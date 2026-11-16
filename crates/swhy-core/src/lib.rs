@@ -10,6 +10,8 @@ pub mod classify;
 pub mod git;
 pub mod guard;
 pub mod model;
+// Signatures are lists of byte ranges; a list with one range is the normal case.
+#[allow(clippy::single_range_in_vec_init)]
 pub mod parse;
 pub mod protect;
 pub mod query;

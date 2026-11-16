@@ -9,10 +9,17 @@ repository.workspace = true
 publish.workspace = true
 
 [dependencies]
+bincode.workspace = true
+blake3.workspace = true
+rusqlite.workspace = true
 serde.workspace = true
+serde_json.workspace = true
+tree-sitter.workspace = true
+tree-sitter-objc.workspace = true
+tree-sitter-swift.workspace = true
 
 [dev-dependencies]
-serde_json.workspace = true
+swhy-fixtures.workspace = true
 
 [lints]
 workspace = true
