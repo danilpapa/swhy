@@ -10,3 +10,6 @@
 # UI build artefacts (E15)
 node_modules/
 /app/ui/dist/
+
+# SwiftSyntax helper build (E2)
+/tools/swhy-swiftsyntax/.build/
