@@ -462,6 +462,9 @@ enum Sub<'t> {
     List(Node<'t>),
     /// A single statement (`else if`).
     Single(Node<'t>),
+    /// A `switch_entry`: its statements and a trailing `fallthrough`, which
+    /// tree-sitter-swift keeps as an anonymous token of the entry.
+    Entry(Node<'t>),
 }
 
 impl<'t> Sub<'t> {
@@ -469,25 +472,94 @@ impl<'t> Sub<'t> {
         match self {
             Sub::List(n) => statement_nodes(*n),
             Sub::Single(n) => vec![*n],
+            Sub::Entry(entry) => {
+                let mut nodes = child_of_kind(*entry, "statements")
+                    .map(statement_nodes)
+                    .unwrap_or_default();
+                nodes.extend(
+                    children(*entry)
+                        .into_iter()
+                        .filter(|c| !c.is_named() && c.kind() == "fallthrough"),
+                );
+                nodes.sort_by_key(|n| n.start_byte());
+                nodes
+            }
         }
     }
 
     fn start(&self) -> usize {
         match self {
-            Sub::List(n) | Sub::Single(n) => n.start_byte(),
+            Sub::List(n) | Sub::Single(n) | Sub::Entry(n) => n.start_byte(),
         }
     }
 }
 
+/// Kinds that cannot be the value of a `return` on the previous line.
+fn is_statement_kind(kind: &str) -> bool {
+    is_compound_kind(kind)
+        || kind.ends_with("_declaration")
+        || matches!(
+            kind,
+            "control_transfer_statement" | "directive" | "fallthrough"
+        )
+}
+
+/// tree-sitter-swift splits `return` followed by an expression on the next
+/// line into two statements; Swift (and SwiftSyntax) reads them as one
+/// `return <expression>`. Pairs a bare `return` with that expression, and a
+/// `statement_label` with the statement it labels.
+fn statement_units<'t>(nodes: &[Node<'t>], src: &[u8]) -> Vec<(Node<'t>, Option<Node<'t>>)> {
+    let mut units = Vec::with_capacity(nodes.len());
+    let mut i = 0;
+    while i < nodes.len() {
+        let node = nodes[i];
+        let bare_return = node.kind() == "control_transfer_statement"
+            && node.named_child_count() == 0
+            && text(node, src).trim() == "return";
+        // `label:` is a sibling of the statement it labels.
+        let label = node.kind() == "statement_label";
+        match nodes.get(i + 1) {
+            Some(next)
+                if label
+                    || (bare_return
+                        && next.is_named()
+                        && !is_statement_kind(next.kind())
+                        && defer_closure(*next, src).is_none()) =>
+            {
+                units.push((node, Some(*next)));
+                i += 2;
+            }
+            _ => {
+                units.push((node, None));
+                i += 1;
+            }
+        }
+    }
+    units
+}
+
+/// End of a statement without a directive that tree-sitter-swift attached to
+/// it (`return` followed by `#endif` on the next line gets the directive as
+/// its result).
+fn statement_end(node: Node<'_>) -> usize {
+    let kids = children(node);
+    match kids.iter().position(|c| c.kind() == "directive") {
+        Some(0) => node.start_byte(),
+        Some(i) => kids[i - 1].end_byte(),
+        None => node.end_byte(),
+    }
+}
+
 fn block(nodes: &[Node<'_>], src: &[u8], prefix: &[PathStep], out: &mut Vec<RawStatement>) {
-    for (i, node) in nodes.iter().enumerate() {
+    for (i, (node, value)) in statement_units(nodes, src).into_iter().enumerate() {
         let mut path = prefix.to_vec();
         path.push(PathStep::Stmt(i as u32));
-        let subs = sub_blocks(*node, src);
+        let inner = value.unwrap_or(node);
+        let subs = sub_blocks(inner, src);
         out.push(RawStatement {
             path: path.clone(),
-            range: node.byte_range(),
-            compound: !subs.is_empty() || is_compound_kind(node.kind()),
+            range: node.start_byte()..statement_end(inner),
+            compound: !subs.is_empty() || is_compound_kind(inner.kind()),
         });
         for (steps, sub) in subs {
             let mut p = path.clone();
@@ -577,8 +649,9 @@ fn sub_blocks<'t>(node: Node<'t>, src: &[u8]) -> Vec<(Vec<PathStep>, Sub<'t>)> {
                 .filter(|c| c.kind() == "switch_entry");
             for (i, entry) in entries.enumerate() {
                 handled.push(entry.id());
-                if let Some(list) = child_of_kind(entry, "statements") {
-                    subs.push((vec![PathStep::Case(i as u32)], Sub::List(list)));
+                let sub = Sub::Entry(entry);
+                if !sub.nodes().is_empty() {
+                    subs.push((vec![PathStep::Case(i as u32)], sub));
                 }
             }
         }
@@ -637,8 +710,9 @@ fn find_closures<'t>(node: Node<'t>, handled: &[usize], out: &mut Vec<Node<'t>>)
         }
         match c.kind() {
             "lambda_literal" => out.push(c),
-            // A local function's body belongs to the function.
-            "function_body" => {}
+            // A local function's body belongs to the function, a local
+            // type's members to the type.
+            "function_body" | "class_declaration" | "protocol_declaration" => {}
             _ => find_closures(c, handled, out),
         }
     }

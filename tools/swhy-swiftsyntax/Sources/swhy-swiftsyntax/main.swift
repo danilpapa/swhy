@@ -295,8 +295,11 @@ final class Walker {
         }
     }
 
+    /// The statement itself: an expression statement gives its expression,
+    /// a labeled statement the statement it labels.
     func unwrap(_ node: Syntax) -> Syntax {
         if let e = node.as(ExpressionStmtSyntax.self) { return Syntax(e.expression) }
+        if let l = node.as(LabeledStmtSyntax.self) { return unwrap(Syntax(l.statement)) }
         return node
     }
 
@@ -334,13 +337,14 @@ final class Walker {
         } else if let s = node.as(RepeatStmtSyntax.self) {
             list(s.body, [.loopBody])
         } else if let s = node.as(SwitchExprSyntax.self) {
-            var i = 0
+            // `#if` around cases is flattened, as the flat directives of
+            // tree-sitter.
+            for (i, c) in switchCases(s.cases).enumerated() {
+                handled.insert(c.id)
+                subs.append((start(c), [.caseN(i)], statementNodes(c.statements)))
+            }
             for element in s.cases {
-                if case .switchCase(let c) = element {
-                    handled.insert(c.id)
-                    subs.append((start(c), [.caseN(i)], statementNodes(c.statements)))
-                    i += 1
-                }
+                if case .ifConfigDecl(let d) = element { handled.insert(d.id) }
             }
         } else if let s = node.as(DoStmtSyntax.self) {
             list(s.body, [.doBody])
@@ -363,6 +367,20 @@ final class Walker {
         return subs.filter { !$0.2.isEmpty }.sorted { $0.0 < $1.0 }.map { ($0.1, $0.2) }
     }
 
+    func switchCases(_ list: SwitchCaseListSyntax) -> [SwitchCaseSyntax] {
+        var out: [SwitchCaseSyntax] = []
+        for element in list {
+            switch element {
+            case .switchCase(let c): out.append(c)
+            case .ifConfigDecl(let d):
+                for clause in d.clauses {
+                    if case .switchCases(let inner)? = clause.elements { out += switchCases(inner) }
+                }
+            }
+        }
+        return out
+    }
+
     func findClosures(_ node: Syntax, _ handled: Set<SyntaxIdentifier>, _ out: inout [ClosureExprSyntax]) {
         for child in node.children(viewMode: .sourceAccurate) {
             if handled.contains(child.id) { continue }
@@ -370,8 +388,13 @@ final class Walker {
                 out.append(c)
                 continue
             }
-            // A local function's body belongs to the function.
-            if child.is(CodeBlockSyntax.self), child.parent?.is(FunctionDeclSyntax.self) == true { continue }
+            // A local function's body belongs to the function, a local
+            // type's members to the type.
+            if child.is(CodeBlockSyntax.self),
+               let parent = child.parent,
+               parent.is(FunctionDeclSyntax.self) || parent.is(InitializerDeclSyntax.self)
+                   || parent.is(DeinitializerDeclSyntax.self) { continue }
+            if child.is(MemberBlockSyntax.self) { continue }
             findClosures(child, handled, &out)
         }
     }

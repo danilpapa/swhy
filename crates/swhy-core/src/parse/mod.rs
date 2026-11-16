@@ -265,6 +265,27 @@ impl Parser {
     }
 }
 
+impl Parser {
+    /// Parses a Swift file with the SwiftSyntax helper regardless of what
+    /// tree-sitter says. Used to compare the two front-ends (eval of E2).
+    pub fn parse_with_helper(&self, path: &str, src: &[u8]) -> Result<ParsedFile, String> {
+        let helper = self.fallback.as_ref().ok_or("no SwiftSyntax helper")?;
+        let out = swiftsyntax::run(helper, src)?;
+        let symbols = symbols::build(Lang::Swift, path, src, out.symbols);
+        let mut file = ParsedFile {
+            path: path.to_string(),
+            lang: Lang::Swift,
+            frontend: Frontend::SwiftSyntax,
+            tree_sitter_error: false,
+            has_error: out.has_error,
+            symbols,
+            warnings: Vec::new(),
+        };
+        disambiguate(std::slice::from_mut(&mut file));
+        Ok(file)
+    }
+}
+
 /// Parses one file with tree-sitter only. Shorthand for
 /// `Parser::new().parse(path, src)`.
 pub fn parse_source(path: &str, src: &[u8]) -> ParsedFile {

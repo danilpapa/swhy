@@ -17,8 +17,10 @@ pub const BLANKED_MACROS: &[&str] = &[
     "NS_UNAVAILABLE",
 ];
 
-/// Enum macros rewritten to `enum Name : T`.
-pub const ENUM_MACROS: &[&str] = &["NS_ENUM", "NS_OPTIONS"];
+/// Enum macros rewritten to `enum Name : T`: `NS_ENUM` and `NS_OPTIONS` of
+/// docs/TZ.md and `NS_CLOSED_ENUM`, which has the same arguments
+/// (docs/decisions.md ADR-17).
+pub const ENUM_MACROS: &[&str] = &["NS_ENUM", "NS_OPTIONS", "NS_CLOSED_ENUM"];
 
 fn is_ident(b: u8) -> bool {
     b.is_ascii_alphanumeric() || b == b'_'
@@ -208,6 +210,10 @@ mod tests {
         assert_eq!(
             run("typedef NS_ENUM(NSInteger, CardKind) {\n    CardKindA,\n};"),
             "enum CardKind : NSInteger            {\n    CardKindA,\n};"
+        );
+        assert_eq!(
+            run("typedef NS_CLOSED_ENUM(uint64_t, State) {"),
+            "enum State : uint64_t                   {"
         );
         assert_eq!(
             run("typedef NS_OPTIONS(NSUInteger, Flags) { FlagA = 1 << 0 };"),

@@ -1178,3 +1178,76 @@ fn clean_files_do_not_call_the_helper_and_a_failing_helper_is_a_warning() {
     assert_eq!(broken.symbols, parse_source("CardView.swift", &src).symbols);
     let _ = std::fs::remove_file(failing);
 }
+
+/// Places where tree-sitter-swift 0.7.4 splits or loses a statement without
+/// reporting an error; the front-end restores what Swift reads (and what the
+/// SwiftSyntax helper reports, docs/decisions.md ADR-15).
+#[test]
+fn statements_tree_sitter_splits_or_drops() {
+    use PathStep::*;
+    let src = b"func f() -> Bool {
+    outer: for x in xs {
+        switch x {
+        case 1:
+            a()
+            fallthrough
+        case 2:
+            break outer
+        default:
+            break
+        }
+    }
+    final class Local {
+        init() { run { inside() } }
+    }
+    if k {
+#if DEBUG
+        return
+#endif
+    }
+    return
+        a && b
+}
+";
+    let f = parse_source("T.swift", src);
+    assert!(!f.has_error, "{:?}", f.warnings);
+    let got: Vec<(Vec<PathStep>, &str)> = f.symbols[0]
+        .anchors
+        .iter()
+        .map(|a| (a.anchor.tree_path.clone(), a.anchor.raw_text.as_str()))
+        .collect();
+    let want: Vec<(Vec<PathStep>, &str)> = vec![
+        // The label belongs to the loop.
+        (vec![Body, Stmt(0)], "outer: for x in xs {"),
+        (vec![Body, Stmt(0), LoopBody, Stmt(0)], "switch x {"),
+        (
+            vec![Body, Stmt(0), LoopBody, Stmt(0), Case(0), Stmt(0)],
+            "a()",
+        ),
+        // `fallthrough` is a statement of the case.
+        (
+            vec![Body, Stmt(0), LoopBody, Stmt(0), Case(0), Stmt(1)],
+            "fallthrough",
+        ),
+        (
+            vec![Body, Stmt(0), LoopBody, Stmt(0), Case(1), Stmt(0)],
+            "break outer",
+        ),
+        (
+            vec![Body, Stmt(0), LoopBody, Stmt(0), Case(2), Stmt(0)],
+            "break",
+        ),
+        // A local type is one statement; closures of its members are not
+        // closures of the function.
+        (
+            vec![Body, Stmt(1)],
+            "final class Local {\n        init() { run { inside() } }\n    }",
+        ),
+        (vec![Body, Stmt(2)], "if k {"),
+        // `#endif` after `return` is not part of the statement.
+        (vec![Body, Stmt(2), IfThen, Stmt(0)], "return"),
+        // `return` and the expression on the next line are one statement.
+        (vec![Body, Stmt(3)], "return\n        a && b"),
+    ];
+    assert_eq!(got, want);
+}
