@@ -936,8 +936,11 @@ dependencies = [
  "clap",
  "serde",
  "serde_json",
+ "swhy-core",
  "swhy-fixtures",
  "toml",
+ "tree-sitter",
+ "tree-sitter-swift",
 ]
 
 [[package]]

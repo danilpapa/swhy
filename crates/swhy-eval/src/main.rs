@@ -43,6 +43,23 @@ enum Command {
         #[arg(long, required_unless_present = "item")]
         command: Option<String>,
     },
+    /// E2: share of files without parse errors and parse time per file at
+    /// the pinned HEAD of a dataset repository
+    ParseStats {
+        /// Name of the repository in eval/repos.toml
+        #[arg(long)]
+        repo: String,
+        /// The SwiftSyntax helper (tools/swhy-swiftsyntax); without it only
+        /// tree-sitter is measured
+        #[arg(long)]
+        swiftsyntax: Option<PathBuf>,
+        /// Result file, for example eval/results/E2-2026-11-17.json
+        #[arg(long)]
+        out: PathBuf,
+        /// The command to record in the result as the way to reproduce it
+        #[arg(long)]
+        command: String,
+    },
     /// E1 oracle: sample methods and describe their `git log -L` history
     OraclePool {
         #[arg(long)]
@@ -240,8 +257,49 @@ fn main() -> ExitCode {
             out,
             command,
         } => measure(&repo, seed, item, out, command).unwrap_or_else(fail),
+        Command::ParseStats {
+            repo,
+            swiftsyntax,
+            out,
+            command,
+        } => parse_stats(&repo, swiftsyntax, &out, &command).unwrap_or_else(fail),
         other => oracle(other).unwrap_or_else(fail),
     }
+}
+
+fn parse_stats(
+    repo: &str,
+    swiftsyntax: Option<PathBuf>,
+    out: &std::path::Path,
+    command: &str,
+) -> Result<ExitCode, String> {
+    let repo = swhy_eval::repos::Repo::find(repo)?;
+    let git = repo.open()?;
+    let helper = match swiftsyntax {
+        Some(path) => {
+            Some(std::fs::canonicalize(&path).map_err(|e| format!("{}: {e}", path.display()))?)
+        }
+        None => None,
+    };
+    let root = std::fs::canonicalize(swhy_eval::workspace_root()).map_err(|e| e.to_string())?;
+    let display = helper.as_ref().map(|h| {
+        h.strip_prefix(&root)
+            .unwrap_or(h)
+            .to_string_lossy()
+            .into_owned()
+    });
+    let (params, metrics) =
+        swhy_eval::parsing::measure(&git, repo.measured(), helper.as_deref(), display)
+            .map_err(|e| e.to_string())?;
+    let result = swhy_eval::result_for_workspace(command, params, metrics);
+    swhy_eval::write_result(out, &result).map_err(|e| format!("{}: {e}", out.display()))?;
+    eprintln!(
+        "swhy-eval: parse stats of {} at {} -> {}",
+        repo.name,
+        repo.sha,
+        out.display()
+    );
+    Ok(ExitCode::SUCCESS)
 }
 
 fn oracle(command: Command) -> Result<ExitCode, String> {
@@ -409,7 +467,9 @@ fn oracle(command: Command) -> Result<ExitCode, String> {
                 return Ok(ExitCode::from(1));
             }
         }
-        Command::FixtureDeterminism { .. } | Command::Measure { .. } => {
+        Command::FixtureDeterminism { .. }
+        | Command::Measure { .. }
+        | Command::ParseStats { .. } => {
             unreachable!("handled in main")
         }
     }

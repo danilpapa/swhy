@@ -7,6 +7,7 @@
 pub mod gitx;
 pub mod measure;
 pub mod oracle;
+pub mod parsing;
 pub mod repos;
 pub mod rng;
 pub mod scan;
