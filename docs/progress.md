@@ -1,6 +1,6 @@
 # Ход работы
 
-По одной записи на этап: дата, что сделано, коммиты, цифры метрик (только из `eval/results/`), известные ограничения. Принят ли этап, решает проверка: `docs/reviews/E<n>.md`.
+По одной записи на этап: дата, что сделано, коммиты, цифры метрик (только из `eval/results/`), известные ограничения. Принят ли этап, решает проверка: `docs/work/reviews/E<n>.md`.
 
 ---
 
@@ -154,3 +154,66 @@ b6ab04d E1: oracle check result (eval/results/E1-2026-11-16.json)
 - Ключи методов построены лексическим сканером E1, а не разбором `swhy-core`; после E2 их нужно сверить. Сканер не различает две реализации метода под `#if`.
 - Источник кандидатов «текущая версия инструмента» пуст (`candidates.tool = 0`): истории в `swhy` ещё нет.
 - Долю коммитов со ссылкой на задачу E1 не измерял. ТЗ отмечает, что у Signal-iOS «почти нет ссылок на задачи» (риск «Нет Jira в открытых репозиториях»); отчёт об этой доле — критерий E8.
+
+## E2. Разбор кода и ключи символов — 2026-11-17
+
+**Ветка:** `feature/swift-objc-parsing`. `git push` не выполнялся.
+
+**Что сделано:**
+
+- `swhy-core/src/parse/`: фронтенды tree-sitter для Swift (`swift.rs`) и ObjC (`objc.rs`, предобработка `objc_prepass.rs`), общий построитель символов (`symbols.rs`: ключи по таблице ТЗ, суффиксы `#n` по ревизии, `body_hash`/`signature_hash`, якоря операторов), лексическая нормализация до E6 (`canon.rs`), скелет для E9 (`skeleton.rs`), вызов SwiftSyntax-утилиты (`swiftsyntax.rs`). `Parser::parse(path, bytes) -> ParsedFile`, `parse::disambiguate` для всей ревизии.
+- У символа: `lines`, хеши, `conditional` (ветки `#if`), `degraded` (`node.has_error()`), `decl_only`, `in_extension`, якоря `[Body, Stmt(i), …]`, скелет. Модель: варианты `PathStep` для всех составных операторов.
+- Кеш `parse` в `<git-common-dir>/swhy/cache.sqlite` (`cache.rs`, rusqlite + bincode 2.0.1), ключ — OID блоба, язык, `PARSER_VERSION`, наличие утилиты.
+- Сработал риск «tree-sitter-swift плохо разбирает реальный код» (доля без ошибок < 0,98): утилита `tools/swhy-swiftsyntax` (SwiftPM, swift-syntax 602.0.0), ядро вызывает её только для Swift-файлов с ошибкой tree-sitter (ADR-15).
+- Fixture `fx-parse`; тесты `crates/swhy-core/tests/parse.rs` (табличный тест ключей и подводных камней, `#if`, `degraded`, ObjC, хеши, якоря, кеш, запасной вариант на записанном ответе утилиты).
+- Замер: `swhy-eval parse-stats`, скрипт `eval/e2.sh`.
+- `rust-version` поднят до 1.90 (ADR-14). `docs/decisions.md`: ADR-14 … ADR-19. `docs/work/E2-checklist.md`.
+
+**Коммиты:**
+
+```
+9f91597 E2: checklist of stage requirements
+31b559e E2: dependencies (tree-sitter, grammars, blake3, rusqlite, bincode) and statement path steps
+7db488d E2: Swift and ObjC parsing into symbols (keys, #if, degraded, pre-pass, hashes, anchors, skeleton)
+70ed8ef E2: parse cache table keyed by blob OID and PARSER_VERSION
+730e5ab E2: SwiftSyntax helper swhy-swiftsyntax (fallback for files with tree-sitter errors)
+ab23c2a E2: fixture fx-parse and acceptance tests (key table, pitfalls, cache, fallback)
+5779880 E2: front-ends agree on labels, fallthrough, return values, switch #if; NS_CLOSED_ENUM in the pre-pass
+6852fd9 E2: parse measurement (swhy-eval parse-stats, eval/e2.sh)
+8496166 E2: decisions ADR-14..19
+4edce57 E2: parse measurement result for Signal-iOS (eval/results/E2-2026-11-17.json)
+d6795b9 E2: ADR-17 wording on the remaining ObjC parse errors
+```
+
+и коммит с этой записью.
+
+**Цифры** — `eval/results/E2-2026-11-17.json` (команда `eval/e2.sh`, `head_sha` `8496166a1f395a056cd49757664b67a4f962fb1d`, `worktree_dirty: false`; Signal-iOS `a690a26d2cfe1bc15f99d73d2ef2054d41ba5e45`, Apple M2, сборка release):
+
+| Поле | Значение | Порог ТЗ |
+| --- | --- | --- |
+| `metrics.swift.files` | 2720 | — |
+| `swift.tree_sitter.without_error_share` (нет `ERROR` и `MISSING`) | 0.9143 (2487) | ≥ 0,98 — не выполнен → запасной вариант |
+| `swift.tree_sitter.without_error_node_share` (нет `ERROR`) | 0.9566 (2602) | — |
+| `swift.tree_sitter.time.median_ms` / `p90_ms` / `max_ms` | 1.707 / 7.403 / 188.64 | медиана ≤ 20 |
+| `swift.with_fallback.without_error_share` | 1.0 (2720) | ≥ 0,98 |
+| `swift.with_fallback.fallback_files` / `fallback_failed` / `fallback_with_error` | 233 / 0 / 0 | — |
+| `swift.with_fallback.time.median_ms` / `p90_ms` / `max_ms` | 1.671 / 10.843 / 192.237 | медиана ≤ 20 |
+| `swift.with_fallback.fallback_time.median_ms` (только файлы через утилиту) | 13.805 | — |
+| `swift.agreement.identical_share` (фронтенды на 2487 файлах без ошибок tree-sitter) | 1.0 (2487 из 2487) | — |
+| `swift.tree_sitter.symbols` / `degraded_symbols` | 75856 / 413 | — |
+| `swift.with_fallback.symbols` / `degraded_symbols` | 75859 / 0 | — |
+| `objc.files` / `without_error_share` / `time.median_ms` | 75 / 0.96 / 1.02 | — (в критерий не входит) |
+| `metrics.criteria` | `tree_sitter_share_ok: false`, `with_fallback_share_ok: true`, `tree_sitter_median_ok: true`, `with_fallback_median_ok: true` | — |
+
+Разделы `time` от запуска к запуску меняются (время машины, ADR-19); остальные поля детерминированы.
+
+**Локальные проверки на Rust 1.94.1, macOS, git 2.46.1, Swift 6.2:** `cargo fmt --check` — код выхода 0; `cargo clippy --all-targets -- -D warnings` — 0; `cargo test --workspace` — 0, 122 теста пройдено, 0 провалено, 0 пропущено.
+
+**Известные ограничения:**
+
+- Критерий «≥ 98%» для одного tree-sitter не выполнен (0,9143); выполнен с запасным вариантом из «Рисков» (ADR-15). Для запасного варианта нужна собранная утилита (Swift 6.2, первая сборка скачивает swift-syntax); в `cargo test` и CI её нет — тесты ядра проверяют протокол записанным ответом утилиты, совпадение фронтендов проверено только замером `eval/e2.sh`.
+- ObjC: 3 файла Signal-iOS с ошибкой разбора (`metrics.objc.files_with_error`), в том числе методы внутри `#ifdef` в `@interface`/`@implementation` — ограничение грамматики tree-sitter-objc 3.0.2 (ADR-17). Запасного разборщика для ObjC в ТЗ нет.
+- Нормализация для хешей до E6 — лексическая (токены без пробелов и комментариев); regex-литералы Swift лексер не распознаёт.
+- Протокольные требования — символы вида `Type` по букве шага 1 (ADR-16).
+- Слой git (E3) ещё не написан: в E2 вызывающий передаёт OID и байты блоба (`cache::parse_blob`); тесты читают блобы fixture через `git cat-file`.
+- Таймаута на процесс утилиты нет.

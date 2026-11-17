@@ -158,10 +158,35 @@ pub struct SymbolSnapshot {
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Hash, PartialOrd, Ord, Serialize, Deserialize)]
 #[serde(rename_all = "snake_case")]
 pub enum PathStep {
+    /// The body of a callable symbol or of a local function.
     Body,
     /// Statement by 0-based index inside its block.
     Stmt(u32),
+    /// Then-branch of `if`.
     IfThen,
+    /// Else-branch of `if`; `else if` is the single statement `Stmt(0)` of it.
+    IfElse,
+    /// Else-block of `guard`.
+    GuardElse,
+    /// Body of `for`, `for-in`, `while`, `repeat-while`, `do-while`.
+    LoopBody,
+    /// Statements of the n-th `case` / `default` of a `switch`.
+    Case(u32),
+    /// Body of `do` (Swift) or `@try` (ObjC).
+    DoBody,
+    /// The n-th `catch` / `@catch` block.
+    Catch(u32),
+    /// `@finally` block (ObjC).
+    Finally,
+    /// Body of `defer`.
+    DeferBody,
+    /// The n-th closure or block literal of a statement (`lambda_literal`, `^{ }`).
+    Closure(u32),
+    /// The n-th accessor (`get`, `set`, `willSet`, `didSet`, ...) of a property or subscript.
+    Accessor(u32),
+    /// Body of any other compound statement: a bare `{ }`, `@autoreleasepool`,
+    /// `@synchronized`.
+    Nested,
 }
 
 /// Address of a statement inside a symbol. The line number is not part of it.
@@ -532,6 +557,34 @@ mod tests {
         );
         assert_eq!(value["symbol"], json!("swift:CardViewModel.reloadCards()"));
         assert_eq!(value["canon_hash"].as_array().unwrap().len(), 32);
+    }
+
+    #[test]
+    fn every_path_step_round_trips() {
+        let steps = vec![
+            PathStep::Body,
+            PathStep::Stmt(1),
+            PathStep::IfThen,
+            PathStep::IfElse,
+            PathStep::GuardElse,
+            PathStep::LoopBody,
+            PathStep::Case(2),
+            PathStep::DoBody,
+            PathStep::Catch(0),
+            PathStep::Finally,
+            PathStep::DeferBody,
+            PathStep::Closure(3),
+            PathStep::Accessor(1),
+            PathStep::Nested,
+        ];
+        assert_eq!(
+            round_trip(&steps),
+            json!([
+                "body", {"stmt": 1}, "if_then", "if_else", "guard_else", "loop_body",
+                {"case": 2}, "do_body", {"catch": 0}, "finally", "defer_body",
+                {"closure": 3}, {"accessor": 1}, "nested"
+            ])
+        );
     }
 
     #[test]

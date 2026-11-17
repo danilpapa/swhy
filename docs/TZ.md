@@ -200,7 +200,7 @@ pub struct TestLink {
 
 ```
 swhy/
-├── Cargo.toml              # workspace, edition = "2024", rust-version = "1.89"
+├── Cargo.toml              # workspace, edition = "2024", rust-version = "1.90"
 ├── rust-toolchain.toml
 ├── crates/
 │   ├── swhy-core/src/
@@ -231,14 +231,14 @@ swhy/
 
 | Крейт / пакет | Версия | Фичи и заметки |
 | --- | --- | --- |
-| `tree-sitter` | 0.27.2 | единая версия на весь workspace |
+| `tree-sitter` | 0.27.2 | единая версия на весь workspace; из-за него MSRV 1.90 (решение @danilpapa, 2026-11-17) |
 | `tree-sitter-swift` | 0.7.4 | грамматика alex-pinkus, ABI 15 |
 | `tree-sitter-objc` | 3.0.2 | ABI 14, последний релиз декабрь 2024 |
 | `gix` | 0.90.0 | `default-features = false`, `features = ["blame", "blob-diff", "revision", "max-performance", "sha1"]` |
 | `git2` | 0.21.0 | опционально, фича `git2-baseline`: blame с поиском копий для базовой линии |
 | `imara-diff` | 0.2.0 | алгоритм Histogram |
 | `strsim` | последняя | Jaro-Winkler, Levenshtein |
-| `rusqlite` | 0.41.1 | `bundled`; из-за него MSRV 1.89 |
+| `rusqlite` | 0.41.1 | `bundled`; сам требует Rust 1.89 |
 | `serde`, `serde_json` | 1.0.229, 1.0.154 |  |
 | `blake3` | 1.8.7 | хеши тел и якорей |
 | `rayon` | 1.12.0 | разбор файлов коммита параллельно |
@@ -466,7 +466,7 @@ llm = false                       # сжатие описаний задач ч�
 4. `parse/objc_prepass.rs` и `parse/objc.rs`: предобработка, `@interface`, `@implementation`, категории, селекторы, `-`/`+`, `.h`.
 5. Для каждого символа: `lines`, `signature_hash`, `body_hash` (до E6 — по тексту без пробелов и комментариев; после — по канонической форме), якоря операторов (путь в дереве + хеш), скелет для E9.
 6. Результат разбора блоба — в кеш `parse` по OID.
-7. Замер на HEAD всех репозиториев E1: доля файлов без `ERROR`, время разбора на файл.
+7. Замер на HEAD всех репозиториев E1: доля файлов без `ERROR`, время разбора на файл. После сужения датасета E1 (решение @danilpapa, 2026-11-14) это один репозиторий — Signal-iOS на SHA из `eval/repos.toml`.
 
 **Критерии приёмки:**
 
