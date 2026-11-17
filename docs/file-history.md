@@ -1,8 +1,8 @@
 # File History
 
-Индекс по файлам: в каком MR файл появился, как менялся и для чего нужен сейчас. Подробности каждого MR — в `docs/changelog.md`. MR #3 (E2) пока в ветке `feature/swift-objc-parsing`.
+Индекс по файлам: в каком MR файл появился, как менялся и для чего нужен сейчас. Подробности каждого MR — в `docs/changelog.md`.
 
-Удалённых файлов нет. В список не входят результаты замеров и данные эталона по одному: они перечислены группами.
+Удалённых файлов нет; отчёты проверки перенесены из `docs/reviews/` в `docs/work/reviews/` в MR #3. В список не входят результаты замеров и данные эталона по одному: они перечислены группами.
 
 ## Сборка и процесс
 
@@ -14,9 +14,9 @@
 | `.gitignore` | до MR #1 | MR #1 — `target/`, `data/repos/`, артефакты UI; MR #3 — `tools/swhy-swiftsyntax/.build/` | исключения git |
 | `.github/workflows/ci.yml` | MR #1 | — | CI: fmt, clippy, test на `macos-latest` |
 | `LICENSE-MIT`, `LICENSE-APACHE`, `THIRD_PARTY.md` | MR #1 | — | лицензии и уведомления о заимствованиях |
-| `skills/swhy-observer/SKILL.md` | MR #1 | MR #1 (`9c5f829`) — ветки `feature/<описание>`, коммит отчёта, merge в `main` | скилл наблюдателя: ведёт этап через исполнителя и проверяющего |
-| `.claude/agents/swhy-implementer.md` | MR #1 | MR #1 (`9c5f829`) — коммитить только в текущую ветку | определение агента-исполнителя |
-| `.claude/agents/swhy-verifier.md` | MR #1 | — | определение агента-проверяющего |
+| `skills/swhy-observer/SKILL.md` | MR #1 | MR #1 (`9c5f829`) — ветки `feature/<описание>`, коммит отчёта, merge в `main`; MR #3 (`bfc91ed`) — changelog после принятия, «Решения пользователя», путь `docs/work/reviews/` | скилл наблюдателя: ведёт этап через исполнителя и проверяющего, обновляет changelog |
+| `.claude/agents/swhy-implementer.md` | MR #1 | MR #1 (`9c5f829`) — коммитить только в текущую ветку; MR #3 — путь `docs/work/reviews/` | определение агента-исполнителя |
+| `.claude/agents/swhy-verifier.md` | MR #1 | MR #3 — путь `docs/work/reviews/`, changelog не является доказательством | определение агента-проверяющего |
 
 ## `crates/swhy-core` — ядро
 
@@ -104,14 +104,14 @@
 
 | Файл | MR появления | Последующие изменения | Текущее назначение |
 |---|---|---|---|
-| `docs/TZ.md` | MR #1 | MR #2 — сужение E1 до Signal-iOS; MR #3 — уточнение шага 7 E2 | техническое задание |
+| `docs/TZ.md` | MR #1 | MR #2 — сужение E1 до Signal-iOS; MR #3 — уточнение шага 7 E2, `rust-version` 1.89 → 1.90 | техническое задание |
 | `docs/decisions.md` | MR #1 | MR #2 — ADR-8…13; MR #3 — ADR-14…19 | решения вне ТЗ |
-| `docs/progress.md` | MR #1 | MR #2, MR #3 — запись этапа | журнал этапов от исполнителя |
+| `docs/progress.md` | MR #1 | MR #2, MR #3 — запись этапа; MR #3 — путь к отчётам | журнал этапов от исполнителя |
 | `docs/oracle-guide.md` | MR #1 (заготовка) | MR #2 — правила разметки эталона | правила разметки эталонов |
-| `docs/stages/E0.md` | MR #1 (`3ffa9d0`) | — | обзор этапа E0; дальше вместо таких обзоров — `docs/changelog.md` |
+| `docs/stages/E0.md` | MR #1 (`3ffa9d0`) | MR #3 — путь к отчёту | обзор этапа E0; дальше вместо таких обзоров — `docs/changelog.md` |
 | `docs/work/E<n>-checklist.md` | MR #1, MR #2, MR #3 | — | рабочие чек-листы исполнителя |
-| `docs/work/reviews/E0.md` | MR #1 (`3ffa9d0`) как `docs/reviews/E0.md` | перенесён в `docs/work/reviews/` после MR #3 | отчёт проверки E0 |
-| `docs/work/reviews/E1.md` | MR #2 как `docs/reviews/E1.md` | `715cfa3` — отметка о принятии; перенесён | отчёт проверки E1 |
-| `docs/work/reviews/E2.md` | MR #3 как `docs/reviews/E2.md` | перенесён | отчёт проверки E2, раунд 1 |
-| `docs/changelog.md` | после MR #3 | — | история реализации по MR |
-| `docs/file-history.md` | после MR #3 | — | этот индекс |
+| `docs/work/reviews/E0.md` | MR #1 (`3ffa9d0`) как `docs/reviews/E0.md` | MR #3 — перенесён в `docs/work/reviews/` | отчёт проверки E0 |
+| `docs/work/reviews/E1.md` | MR #2 как `docs/reviews/E1.md` | `715cfa3` — отметка о принятии; MR #3 — перенесён | отчёт проверки E1 |
+| `docs/work/reviews/E2.md` | MR #3 как `docs/reviews/E2.md` | MR #3 — перенесён, перезаписан раундом 2 | отчёт проверки E2 |
+| `docs/changelog.md` | MR #3 (`bfc91ed`) | — | история реализации по MR |
+| `docs/file-history.md` | MR #3 (`bfc91ed`) | — | этот индекс |

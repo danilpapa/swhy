@@ -10,7 +10,7 @@
 |---|---|---|---|---|
 | MR #1 | E0 | Каркас проекта | workspace из 6 пакетов `swhy-*`, модель данных, `swhy --version` и `swhy mcp`, фреймворк fixture-репозиториев, CI, замер детерминизма | влит: `feee606` (PR #1), `3ffa9d0` |
 | MR #2 | E1 | Датасет, замер проблемы, эталон | Signal-iOS как единственный датасет, замер шума `git blame` и обрывов `git log -L`, инструменты эталона истории методов, 50 размеченных методов | влит: `683a752` (PR #2), `715cfa3` |
-| MR #3 | E2 | Разбор кода и ключи символов | разбор Swift и ObjC в символы на tree-sitter, запасной разборщик на SwiftSyntax, хеши, якоря операторов, скелет, кеш разбора в SQLite, замер качества разбора | в ветке `feature/swift-objc-parsing`, не влит |
+| MR #3 | E2 | Разбор кода и ключи символов | разбор Swift и ObjC в символы на tree-sitter, запасной разборщик на SwiftSyntax, хеши, якоря операторов, скелет, кеш разбора в SQLite, замер качества разбора; changelog | влит: merge ветки `feature/swift-objc-parsing` |
 
 ```mermaid
 gitGraph
@@ -29,7 +29,9 @@ gitGraph
     merge feature/setting-up-dataset id: "683a752 PR #2"
     commit id: "715cfa3 E1 принят"
     branch feature/swift-objc-parsing
-    commit id: "E2: 14 коммитов"
+    commit id: "E2: 18 коммитов"
+    checkout main
+    merge feature/swift-objc-parsing id: "MR #3"
 ```
 
 ## MR #1 — E0. Каркас проекта
@@ -283,11 +285,11 @@ flowchart TD
 
 | | |
 |---|---|
-| Ветка | `feature/swift-objc-parsing` от `715cfa3`, HEAD `77f27fa`; не влита |
-| Коммиты | `597534f..77f27fa` (14 коммитов) |
+| Ветка | `feature/swift-objc-parsing` от `715cfa3`, влита в `main` через `git merge --no-ff` |
+| Коммиты | 18 коммитов от `597534f`: 12 коммитов кода этапа (`9f91597..8817a88`), правка ТЗ (`597534f`, `c62a689`), changelog и процесс (`bfc91ed`), отчёты проверки и запись changelog |
 | Период | 2026-11-17 |
-| Объём | `715cfa3..77f27fa`: 33 файла, +6834 / −12 |
-| Статус проверки | отклонён в раунде 1 по одному пункту: `rust-version = "1.90"` при `"1.89"` в ТЗ (`docs/work/reviews/E2.md`) |
+| Объём | код этапа `597534f..8817a88`: 31 файл, +6783 / −11; весь MR — 41 файл |
+| Проверка | раунд 1 — отклонён по одному пункту: `rust-version = "1.90"` при `"1.89"` в ТЗ; пользователь поправил ТЗ (`c62a689`); раунд 2 — принят, 31 пункт из 31 (`docs/work/reviews/E2.md`) |
 
 ### Контекст и цель
 
@@ -325,14 +327,20 @@ flowchart TD
 | `crates/swhy-core/src/lib.rs` | — | `#[allow(clippy::single_range_in_vec_init)]` на модуле `parse` |
 | `crates/swhy-core/Cargo.toml` | зависимость только `serde`; `serde_json` — dev | зависимости разбора и кеша; `serde_json` стал обычной зависимостью (JSON утилиты); dev-зависимость `swhy-fixtures` |
 | `Cargo.toml` | `rust-version = "1.89"` | `"1.90"`: этого требует `tree-sitter` 0.27.2 (ADR-14); новые зависимости |
+| `docs/TZ.md` (структура и зависимости) | `rust-version = "1.89"`, у `rusqlite` — «из-за него MSRV 1.89» | `"1.90"`, у `tree-sitter` — «из-за него MSRV 1.90» (`c62a689`, решение пользователя): ТЗ требовало обе версии одновременно |
 | `crates/swhy-eval/{Cargo.toml,src/lib.rs,src/main.rs}` | замеры E0 и E1 | модуль `parsing`, команда `parse-stats`; `swhy-eval` впервые зависит от `swhy-core` |
 | `.gitignore` | — | `/tools/swhy-swiftsyntax/.build/` |
 | `docs/TZ.md` | шаг 7 E2 — «все репозитории E1» | уточнено: после сужения это Signal-iOS (`597534f`) |
 | `docs/decisions.md` | ADR-1…13 | ADR-14…19 |
+| `docs/reviews/E0.md`, `E1.md`, `E2.md` | отчёты проверки в `docs/reviews/` | перенесены в `docs/work/reviews/` (`bfc91ed`): это рабочие файлы цикла исполнитель ↔ проверяющий, историю для людей ведёт `docs/changelog.md` |
+| `skills/swhy-observer/SKILL.md` | после принятия — merge | после принятия — обновление `docs/changelog.md` и `docs/file-history.md`, затем merge; раздел «Решения пользователя»: правка ТЗ при противоречии и этап, принятый пользователем (`bfc91ed`) |
+| `.claude/agents/swhy-implementer.md`, `swhy-verifier.md` | путь `docs/reviews/` | путь `docs/work/reviews/`; проверяющему запрещено использовать changelog как доказательство (`bfc91ed`) |
+
+Добавлены также `docs/changelog.md` и `docs/file-history.md` (`bfc91ed`) — история MR #1…#3 и индекс файлов.
 
 ### Удалено
 
-Ничего. Заглушки `parse/*.rs` и `cache.rs` не удалены, а заменены реализацией. `serde_json` перенесён из `[dev-dependencies]` в `[dependencies]` крейта `swhy-core`.
+Ничего. Отчёты из `docs/reviews/` не удалены, а перенесены. Заглушки `parse/*.rs` и `cache.rs` не удалены, а заменены реализацией. `serde_json` перенесён из `[dev-dependencies]` в `[dependencies]` крейта `swhy-core`.
 
 ### Реализация
 
@@ -375,7 +383,7 @@ flowchart TD
 
 ### Технические решения
 
-- ADR-14 — `rust-version` 1.90. Проверка не засчитала: ТЗ требует 1.89 и при этом закрепляет `tree-sitter` 0.27.2, которому нужен 1.90.
+- ADR-14 — `rust-version` 1.90. В раунде 1 проверка не засчитала: ТЗ требовало 1.89 и при этом закрепляло `tree-sitter` 0.27.2, которому нужен 1.90. Пользователь поправил ТЗ на 1.90 (`c62a689`), в раунде 2 пункт прошёл.
 - ADR-15 — сработал риск ТЗ «tree-sitter-swift плохо разбирает реальный код»: утилита на SwiftSyntax только для файлов с ошибками; общий код ключей и хешей для обоих фронтендов.
 - ADR-16 — формат ключей там, где ТЗ молчит: ключ типа, extension и категория не являются символами, `deinit`, C-функции, свойства, `#if`, новые варианты `PathStep`.
 - ADR-17 — `NS_CLOSED_ENUM` в предобработке ObjC.
@@ -410,7 +418,7 @@ flowchart TD
 
 ## Текущее состояние проекта
 
-После трёх MR (MR #3 — в ветке) проект состоит из ядра, которое уже разбирает код в символы, но ещё не строит историю, и набора инструментов замера, которые описывают проблему на Signal-iOS.
+После трёх MR проект состоит из ядра, которое уже разбирает код в символы, но ещё не строит историю, и набора инструментов замера, которые описывают проблему на Signal-iOS.
 
 ```mermaid
 flowchart LR
