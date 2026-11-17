@@ -104,6 +104,7 @@
 
 | Файл | MR появления | Последующие изменения | Текущее назначение |
 |---|---|---|---|
+| `docs/guide.md` | служебный merge `feature/project-guide` | — | путеводитель: структура, данные, скрипты, как проверить |
 | `docs/TZ.md` | [MR #1](MR-01-E0-workspace.md) | [MR #2](MR-02-E1-dataset.md) — сужение E1 до Signal-iOS; [MR #3](MR-03-E2-parsing.md) — уточнение шага 7 E2, `rust-version` 1.89 → 1.90 | техническое задание |
 | `docs/decisions.md` | [MR #1](MR-01-E0-workspace.md) | [MR #2](MR-02-E1-dataset.md) — ADR-8…13; [MR #3](MR-03-E2-parsing.md) — ADR-14…19 | решения вне ТЗ |
 | `docs/progress.md` | [MR #1](MR-01-E0-workspace.md) | [MR #2](MR-02-E1-dataset.md), [MR #3](MR-03-E2-parsing.md) — запись этапа; [MR #3](MR-03-E2-parsing.md) — путь к отчётам | журнал этапов от исполнителя |
