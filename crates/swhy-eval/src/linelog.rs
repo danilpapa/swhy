@@ -15,9 +15,12 @@
 //! 2. the commits of v0 with full ids through the library
 //!    (`swhy_core::query::run_history`, the function behind the binary);
 //! 3. `git log -L <a>,<b>:<file> <sha> --format=%H --no-patch`;
-//! 4. for a range where the sets differ, v0 again with the Myers line diff
-//!    (close to git's xdiff), to tell differences of the diff algorithm from
-//!    the rest.
+//! 4. for a range where the sets differ, v0 again with two other line
+//!    diffs: imara-diff's Myers, and git's own xdiff — the hunks of
+//!    `git diff --no-index -U0 --no-indent-heuristic --diff-algorithm=myers`,
+//!    the same diff (Myers, no indent heuristic, no context) that
+//!    `git log -L` computes. When v0 on git's hunks gives git's commits, the
+//!    difference comes from the line diff alone.
 //!
 //! The clone is only read, except for the cache file of `swhy` in
 //! `.git/swhy/`, which is cleared at the end.
@@ -26,12 +29,16 @@ use std::{
     collections::BTreeSet,
     path::{Path, PathBuf},
     process::{Command, Output},
+    sync::atomic::{AtomicUsize, Ordering},
     time::Instant,
 };
 
 use serde::Serialize;
 use swhy_core::{
-    git::{diff::LineDiff, walk::WalkOptions},
+    git::{
+        diff::{Hunk, LineDiff},
+        walk::WalkOptions,
+    },
     query::{CacheLocation, Request, run_history},
 };
 
@@ -150,9 +157,12 @@ pub struct RangeResult {
     pub missing: Vec<String>,
     /// In `v0` only.
     pub extra: Vec<String>,
-    /// For a range that does not match: whether v0 with the Myers line diff
+    /// For a range that does not match: whether v0 with imara-diff's Myers
     /// gives the commits of git.
     pub myers_matches: Option<bool>,
+    /// For a range that does not match: whether v0 on git's own xdiff hunks
+    /// gives the commits of git.
+    pub xdiff_matches: Option<bool>,
     pub first_ms: f64,
     pub repeated_ms: f64,
     pub git_ms: f64,
@@ -180,8 +190,10 @@ pub struct E3Metrics {
     pub matching_share: f64,
     /// Ids of the ranges whose sets differ.
     pub mismatched_ranges: Vec<usize>,
-    /// Of those, ranges where v0 with the Myers diff matches git.
+    /// Of those, ranges where v0 with imara-diff's Myers matches git.
     pub mismatches_explained_by_myers: Vec<usize>,
+    /// Of those, ranges where v0 on git's own xdiff hunks matches git.
+    pub mismatches_explained_by_xdiff: Vec<usize>,
     pub git_commits: usize,
     pub v0_commits: usize,
     pub common_commits: usize,
@@ -259,6 +271,71 @@ fn v0_commits(
     Ok((commits, out.warnings))
 }
 
+/// Hunks of git's own diff between two texts: `git diff --no-index -U0
+/// --no-indent-heuristic --diff-algorithm=myers`, which runs xdiff with the
+/// options of `git log -L` (Myers, no indent heuristic, no context, common
+/// tail trimmed).
+pub fn git_xdiff_hunks(before: &[u8], after: &[u8]) -> Vec<Hunk> {
+    static COUNTER: AtomicUsize = AtomicUsize::new(0);
+    let dir = std::env::temp_dir().join(format!("swhy-eval-xdiff-{}", std::process::id()));
+    std::fs::create_dir_all(&dir).expect("create the xdiff scratch directory");
+    let n = COUNTER.fetch_add(1, Ordering::Relaxed);
+    let (a, b) = (dir.join(format!("{n}.a")), dir.join(format!("{n}.b")));
+    std::fs::write(&a, before).expect("write the old text");
+    std::fs::write(&b, after).expect("write the new text");
+    let out = Command::new("git")
+        .env("GIT_CONFIG_GLOBAL", "/dev/null")
+        .env("GIT_CONFIG_SYSTEM", "/dev/null")
+        .env("GIT_CONFIG_NOSYSTEM", "1")
+        .env("LC_ALL", "C")
+        .args([
+            "diff",
+            "--no-index",
+            "--no-ext-diff",
+            "--no-textconv",
+            "--no-color",
+            "--no-indent-heuristic",
+            "--diff-algorithm=myers",
+            "-U0",
+        ])
+        .arg(&a)
+        .arg(&b)
+        .output()
+        .expect("run git diff --no-index");
+    let _ = std::fs::remove_file(&a);
+    let _ = std::fs::remove_file(&b);
+    // Exit code 1 means "the files differ".
+    assert!(
+        matches!(out.status.code(), Some(0 | 1)),
+        "git diff --no-index: {}",
+        String::from_utf8_lossy(&out.stderr)
+    );
+    String::from_utf8_lossy(&out.stdout)
+        .lines()
+        .filter_map(parse_hunk_header)
+        .collect()
+}
+
+/// `@@ -a,b +c,d @@` → 0-based half-open ranges. A count is 1 when
+/// omitted; with a count of 0 the number is the line *before* the change.
+fn parse_hunk_header(line: &str) -> Option<Hunk> {
+    let rest = line.strip_prefix("@@ -")?;
+    let (old, rest) = rest.split_once(" +")?;
+    let (new, _) = rest.split_once(" @@")?;
+    let side = |text: &str| -> Option<std::ops::Range<u32>> {
+        let (start, count) = match text.split_once(',') {
+            Some((s, c)) => (s.parse::<u32>().ok()?, c.parse::<u32>().ok()?),
+            None => (text.parse::<u32>().ok()?, 1),
+        };
+        let first = if count == 0 { start } else { start - 1 };
+        Some(first..first + count)
+    };
+    Some(Hunk {
+        before: side(old)?,
+        after: side(new)?,
+    })
+}
+
 /// Short ids of the events of a `swhy` answer.
 fn answer_commits(out: &Output) -> Option<Vec<String>> {
     let body: serde_json::Value = serde_json::from_slice(&out.stdout).ok()?;
@@ -328,6 +405,13 @@ pub fn measure(
         } else {
             Some(v0_commits(&clone, &repo.sha, r, LineDiff::Myers)?.0 == git_set)
         };
+        let xdiff_matches = if matches {
+            None
+        } else {
+            Some(
+                v0_commits(&clone, &repo.sha, r, LineDiff::External(git_xdiff_hunks))?.0 == git_set,
+            )
+        };
         eprintln!(
             "swhy-eval: range {:3} {}:{range} git {} v0 {} {} first {:.0} ms repeated {:.0} ms",
             r.id,
@@ -349,6 +433,7 @@ pub fn measure(
             missing,
             extra,
             myers_matches,
+            xdiff_matches,
             first_ms,
             repeated_ms,
             git_ms,
@@ -376,6 +461,11 @@ pub fn measure(
         .filter(|r| r.myers_matches == Some(true))
         .map(|r| r.id)
         .collect();
+    let mismatches_explained_by_xdiff = results
+        .iter()
+        .filter(|r| r.xdiff_matches == Some(true))
+        .map(|r| r.id)
+        .collect();
     let matching = results.iter().filter(|r| r.matches).count();
     let metrics = E3Metrics {
         ranges: results.len(),
@@ -384,6 +474,7 @@ pub fn measure(
             / 10_000.0,
         mismatched_ranges,
         mismatches_explained_by_myers,
+        mismatches_explained_by_xdiff,
         git_commits: results.iter().map(|r| r.git.len()).sum(),
         v0_commits: results.iter().map(|r| r.v0.len()).sum(),
         common_commits: results.iter().map(|r| r.git.len() - r.missing.len()).sum(),
@@ -427,6 +518,50 @@ pub fn measure(
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn hunk_headers() {
+        assert_eq!(
+            parse_hunk_header("@@ -5,0 +6 @@ import Foundation"),
+            Some(Hunk {
+                before: 5..5,
+                after: 5..6
+            })
+        );
+        assert_eq!(
+            parse_hunk_header("@@ -100,5 +122,0 @@"),
+            Some(Hunk {
+                before: 99..104,
+                after: 122..122
+            })
+        );
+        assert_eq!(
+            parse_hunk_header("@@ -0,0 +1,3 @@"),
+            Some(Hunk {
+                before: 0..0,
+                after: 0..3
+            })
+        );
+        assert_eq!(parse_hunk_header("+let x = 1"), None);
+    }
+
+    #[test]
+    fn git_xdiff_hunks_are_the_hunks_of_imara_myers_on_simple_input() {
+        let before = b"a\nb\nc\nd\n";
+        let after = b"a\nB\nc\nd\ne\n";
+        assert_eq!(
+            git_xdiff_hunks(before, after),
+            swhy_core::git::diff::hunks(before, after, LineDiff::Myers)
+        );
+        assert_eq!(
+            git_xdiff_hunks(b"", b"x\ny\n"),
+            vec![Hunk {
+                before: 0..0,
+                after: 0..2
+            }]
+        );
+        assert_eq!(git_xdiff_hunks(before, before), vec![]);
+    }
 
     #[test]
     fn source_files_by_extension() {

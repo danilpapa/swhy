@@ -62,7 +62,7 @@ pub enum PathSource {
 }
 
 /// Options of the walk.
-#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+#[derive(Debug, Clone, Copy)]
 pub struct WalkOptions {
     /// Use the `git log` fast path when `git` is installed. Defaults to
     /// whether the feature `git-cli-fastpath` is on.
@@ -316,20 +316,34 @@ pub fn build_graph(
     };
     let mut nodes = BTreeMap::new();
     for &commit in &commits {
-        if repo.file_entry(commit, path)?.is_none() {
-            continue;
+        // A commit that cannot be read (for example beyond the boundary of a
+        // shallow clone) ends the history there instead of failing it.
+        match repo.file_entry(commit, path) {
+            Ok(Some(_)) => {}
+            Ok(None) => continue,
+            Err(e) => {
+                warnings.push(format!("revision_unreadable: {commit}: {e}"));
+                continue;
+            }
         }
+        let parent_ids = repo.parents(commit).unwrap_or_else(|e| {
+            warnings.push(format!("revision_unreadable: {commit}: {e}"));
+            Vec::new()
+        });
         let mut parents = Vec::new();
-        for parent in repo.parents(commit)? {
-            let edge = if repo.file_entry(parent, path)?.is_some() {
-                ParentEdge::Same {
+        for parent in parent_ids {
+            let edge = match repo.file_entry(parent, path) {
+                Ok(Some(_)) => ParentEdge::Same {
                     parent: parent.to_string(),
-                    next: chains.next(repo, parent)?.map(|c| c.to_string()),
-                }
-            } else {
-                ParentEdge::Absent {
+                    next: chains.next(repo, parent, warnings).map(|c| c.to_string()),
+                },
+                Ok(None) => ParentEdge::Absent {
                     parent: parent.to_string(),
                     rename: None,
+                },
+                Err(e) => {
+                    warnings.push(format!("revision_unreadable: {parent}: {e}"));
+                    continue;
                 }
             };
             parents.push(edge);
@@ -337,7 +351,7 @@ pub fn build_graph(
         nodes.insert(commit.to_string(), GraphNode { parents });
     }
     let top = match repo.file_entry(start, path)? {
-        Some(_) => chains.next(repo, start)?.map(|c| c.to_string()),
+        Some(_) => chains.next(repo, start, warnings).map(|c| c.to_string()),
         None => None,
     };
     Ok(FileGraph {
@@ -357,7 +371,12 @@ struct Chains<'a> {
 }
 
 impl Chains<'_> {
-    fn next(&mut self, repo: &Repo, from: ObjectId) -> Result<Option<ObjectId>, GitError> {
+    fn next(
+        &mut self,
+        repo: &Repo,
+        from: ObjectId,
+        warnings: &mut Vec<String>,
+    ) -> Option<ObjectId> {
         let mut chain = Vec::new();
         let mut current = from;
         let found = loop {
@@ -370,15 +389,21 @@ impl Chains<'_> {
             chain.push(current);
             // Not in the list: the file is the same in every parent, and
             // `git log -L` follows the first one.
-            match repo.parents(current)?.first() {
-                Some(parent) => current = *parent,
-                None => break None,
+            match repo.parents(current) {
+                Ok(parents) => match parents.first() {
+                    Some(parent) => current = *parent,
+                    None => break None,
+                },
+                Err(e) => {
+                    warnings.push(format!("revision_unreadable: {current}: {e}"));
+                    break None;
+                }
             }
         };
         for commit in chain {
             self.memo.insert(commit, found);
         }
-        Ok(found)
+        found
     }
 }
 
@@ -422,6 +447,8 @@ pub struct WalkStats {
     pub renames_looked_up: usize,
     /// Commits whose file was diffed with a parent.
     pub commits_diffed: usize,
+    /// The whole history came from the `line_history` table.
+    pub history_cached: bool,
 }
 
 /// Result of [`line_history`].
@@ -444,6 +471,162 @@ impl LineHistory {
     /// Ids of the commits of the history.
     pub fn commits(&self) -> Vec<ObjectId> {
         self.events.iter().map(|e| e.info.id).collect()
+    }
+}
+
+/// A commit as stored in the `line_history` table.
+#[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
+pub struct StoredCommit {
+    pub id: String,
+    pub parents: Vec<String>,
+    pub author: String,
+    pub author_time: i64,
+    pub author_offset: i32,
+    pub committer_time: i64,
+}
+
+impl From<&CommitInfo> for StoredCommit {
+    fn from(i: &CommitInfo) -> Self {
+        Self {
+            id: i.id.to_string(),
+            parents: i.parents.iter().map(ObjectId::to_string).collect(),
+            author: i.author.clone(),
+            author_time: i.author_time,
+            author_offset: i.author_offset,
+            committer_time: i.committer_time,
+        }
+    }
+}
+
+impl StoredCommit {
+    fn info(&self) -> Result<CommitInfo, GitError> {
+        Ok(CommitInfo {
+            id: parse_id(&self.id)?,
+            parents: self
+                .parents
+                .iter()
+                .map(|p| parse_id(p))
+                .collect::<Result<_, _>>()?,
+            author: self.author.clone(),
+            author_time: self.author_time,
+            author_offset: self.author_offset,
+            committer_time: self.committer_time,
+        })
+    }
+}
+
+/// An event as stored in the `line_history` table.
+#[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
+pub struct StoredEvent {
+    pub commit: StoredCommit,
+    pub path: String,
+    pub change: TextChange,
+    pub head_lines: Vec<u32>,
+}
+
+/// A rename as stored in the `line_history` table.
+#[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
+pub struct StoredMove {
+    pub commit: StoredCommit,
+    pub from: String,
+    pub to: String,
+}
+
+/// The result of one history request, cached in the table `line_history`
+/// («Всё считается по запросу, результат кешируется»).
+#[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
+pub struct StoredHistory {
+    pub events: Vec<StoredEvent>,
+    pub moves: Vec<StoredMove>,
+    /// Warnings about the history itself (not about the cache or `git`).
+    pub warnings: Vec<String>,
+}
+
+impl StoredHistory {
+    fn of(h: &LineHistory) -> Self {
+        Self {
+            events: h
+                .events
+                .iter()
+                .map(|e| StoredEvent {
+                    commit: (&e.info).into(),
+                    path: e.path.clone(),
+                    change: e.change,
+                    head_lines: e.head_lines.clone(),
+                })
+                .collect(),
+            moves: h
+                .moves
+                .iter()
+                .map(|m| StoredMove {
+                    commit: (&m.info).into(),
+                    from: m.from.clone(),
+                    to: m.to.clone(),
+                })
+                .collect(),
+            warnings: h
+                .warnings
+                .iter()
+                .filter(|w| !is_transient(w))
+                .cloned()
+                .collect(),
+        }
+    }
+
+    fn history(
+        &self,
+        start: ObjectId,
+        path: &str,
+        lines: (u32, u32),
+    ) -> Result<LineHistory, GitError> {
+        Ok(LineHistory {
+            start,
+            path: path.to_string(),
+            lines,
+            events: self
+                .events
+                .iter()
+                .map(|e| {
+                    Ok(LineEvent {
+                        info: e.commit.info()?,
+                        path: e.path.clone(),
+                        change: e.change,
+                        head_lines: e.head_lines.clone(),
+                    })
+                })
+                .collect::<Result<_, GitError>>()?,
+            moves: self
+                .moves
+                .iter()
+                .map(|m| {
+                    Ok(FileMove {
+                        info: m.commit.info()?,
+                        from: m.from.clone(),
+                        to: m.to.clone(),
+                    })
+                })
+                .collect::<Result<_, GitError>>()?,
+            warnings: self.warnings.clone(),
+            stats: WalkStats {
+                history_cached: true,
+                ..WalkStats::default()
+            },
+        })
+    }
+}
+
+/// Warnings about this run (the cache, `git`), not about the history.
+fn is_transient(warning: &str) -> bool {
+    warning.starts_with("cache_unavailable") || warning.starts_with("git_log_failed")
+}
+
+/// Name of the line diff in the key of the `line_history` table; `None`
+/// for an external diff, whose results are not cached.
+pub fn line_diff_name(diff: LineDiff) -> Option<&'static str> {
+    match diff {
+        LineDiff::Histogram => Some("histogram"),
+        LineDiff::Myers => Some("myers"),
+        LineDiff::External(_) => None,
     }
 }
 
@@ -784,7 +967,18 @@ impl<'a> Walk<'a> {
             if let Some(tracked) = pending.remove(&commit)
                 && !tracked.is_empty()
             {
-                for out in self.process(&mut graph, commit, &task.path, &tracked)? {
+                // A revision that cannot be read stops this branch of the
+                // history; the request goes on (docs/TZ.md, «Постоянные
+                // правила»).
+                let outs = match self.process(&mut graph, commit, &task.path, &tracked) {
+                    Ok(outs) => outs,
+                    Err(e) => {
+                        self.warnings
+                            .push(format!("revision_unreadable: {commit}: {e}"));
+                        Vec::new()
+                    }
+                };
+                for out in outs {
                     match out {
                         Out::Next(next, t) => {
                             let slot = pending.entry(next).or_default();
@@ -846,6 +1040,15 @@ pub fn line_history(
     last: u32,
     opts: WalkOptions,
 ) -> Result<LineHistory, GitError> {
+    let mut cache_warnings = Vec::new();
+    let variant = line_diff_name(opts.diff);
+    if let (Some(cache), Some(variant)) = (cache, variant) {
+        match cache.get_line_history(&start.to_string(), path, first, last, variant) {
+            Ok(Some(stored)) => return stored.history(start, path, (first, last)),
+            Ok(None) => {}
+            Err(e) => cache_warnings.push(format!("cache_unavailable: {e}")),
+        }
+    }
     let mut walk = Walk {
         repo,
         cache,
@@ -886,9 +1089,10 @@ pub fn line_history(
             .then(a.from.cmp(&b.from))
     });
     let mut warnings = walk.warnings;
+    warnings.extend(cache_warnings);
     warnings.sort();
     warnings.dedup();
-    Ok(LineHistory {
+    let history = LineHistory {
         start,
         path: path.to_string(),
         lines: (first, last),
@@ -896,5 +1100,17 @@ pub fn line_history(
         moves,
         warnings,
         stats: walk.stats,
-    })
+    };
+    if let (Some(cache), Some(variant)) = (cache, variant) {
+        let stored = StoredHistory::of(&history);
+        if let Err(e) =
+            cache.put_line_history(&start.to_string(), path, first, last, variant, &stored)
+        {
+            let mut history = history;
+            history.warnings.push(format!("cache_unavailable: {e}"));
+            history.warnings.sort();
+            return Ok(history);
+        }
+    }
+    Ok(history)
 }

@@ -239,16 +239,22 @@ fn the_cache_lives_in_the_git_common_dir_and_is_managed_by_swhy_cache() {
     assert_eq!(out.status.code(), Some(0));
     assert!(file.is_file());
     let stats = json_of(&swhy(repo.path(), &["cache", "stats"]));
-    // One parsed blob (the file at HEAD) and three file graphs (the file and
-    // its two old names).
-    assert_eq!(stats["tables"], json!({"parse": 1, "file_commits": 3}));
+    // One parsed blob (the file at HEAD), three file graphs (the file and
+    // its two old names) and the answer.
+    assert_eq!(
+        stats["tables"],
+        json!({"parse": 1, "file_commits": 3, "line_history": 1})
+    );
 
     let cleared = swhy(repo.path(), &["cache", "clear"]);
     assert_eq!(cleared.status.code(), Some(0));
     assert_eq!(json_of(&cleared)["cleared"], true);
     assert!(!file.exists());
     let stats = json_of(&swhy(repo.path(), &["cache", "stats"]));
-    assert_eq!(stats["tables"], json!({"parse": 0, "file_commits": 0}));
+    assert_eq!(
+        stats["tables"],
+        json!({"parse": 0, "file_commits": 0, "line_history": 0})
+    );
 
     // warm: the only way to compute ahead. Four Swift files at HEAD.
     let warm = swhy(repo.path(), &["cache", "warm", "."]);
@@ -263,7 +269,10 @@ fn the_cache_lives_in_the_git_common_dir_and_is_managed_by_swhy_cache() {
         json!({"files": 3, "parsed": 0, "graphs": 0, "warnings": []})
     );
     let stats = json_of(&swhy(repo.path(), &["cache", "stats"]));
-    assert_eq!(stats["tables"], json!({"parse": 4, "file_commits": 4}));
+    assert_eq!(
+        stats["tables"],
+        json!({"parse": 4, "file_commits": 4, "line_history": 0})
+    );
     // A query after warm gives the same answer as a cold one.
     let warmed = swhy(repo.path(), &[MAIN, "14-18"]);
     assert_eq!(warmed.stdout, out.stdout);

@@ -340,3 +340,41 @@ pub fn warm(
     report.warnings.dedup();
     Ok(report)
 }
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    const SRC: &str = "\
+final class CardList {
+    private var cards: [Card] = []
+
+    func reload() {
+        cards = []
+    }
+
+    func filter() -> [Card] {
+        cards
+    }
+}
+";
+
+    #[test]
+    fn symbols_are_the_innermost_ones_that_overlap_the_lines() {
+        let file = parse::parse_source("Cards/CardList.swift", SRC.as_bytes());
+        // Inside one method.
+        assert_eq!(symbols_in(&file, 5, 5), vec!["swift:CardList.reload()"]);
+        // Across two methods: both, in source order.
+        assert_eq!(
+            symbols_in(&file, 5, 9),
+            vec!["swift:CardList.reload()", "swift:CardList.filter()"]
+        );
+        // A blank line between members belongs only to the class.
+        assert_eq!(symbols_in(&file, 3, 3), vec!["swift:CardList"]);
+        // The property and the method.
+        assert_eq!(
+            symbols_in(&file, 2, 4),
+            vec!["swift:CardList.cards", "swift:CardList.reload()"]
+        );
+    }
+}

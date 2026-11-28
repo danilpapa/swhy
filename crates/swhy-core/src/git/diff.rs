@@ -37,8 +37,12 @@ impl Hunk {
     }
 }
 
+/// A diff computed outside the crate: hunks turning the first text into the
+/// second.
+pub type HunkFn = fn(&[u8], &[u8]) -> Vec<Hunk>;
+
 /// How hunks are computed.
-#[derive(Debug, Clone, Copy, PartialEq, Eq, Hash, Default)]
+#[derive(Debug, Clone, Copy, Default)]
 pub enum LineDiff {
     /// Histogram and `postprocess_lines`: the diff of docs/TZ.md (E3, step
     /// 4). Used by every query.
@@ -48,6 +52,9 @@ pub enum LineDiff {
     /// the indent heuristic, which is what `git log -L` uses. Only for the
     /// analysis of differences from git in `eval/`.
     Myers,
+    /// Hunks from a function outside the crate; `eval/` passes git's own
+    /// diff to tell differences of the diff from differences of the walk.
+    External(HunkFn),
 }
 
 /// Number of lines in `data`, counted as git and imara-diff count them: a
@@ -60,6 +67,9 @@ pub fn line_count(data: &[u8]) -> u32 {
 
 /// Hunks turning `before` into `after`, in order.
 pub fn hunks(before: &[u8], after: &[u8], how: LineDiff) -> Vec<Hunk> {
+    if let LineDiff::External(f) = how {
+        return f(before, after);
+    }
     let input = InternedInput::new(before, after);
     let diff = match how {
         LineDiff::Histogram => {
@@ -67,7 +77,7 @@ pub fn hunks(before: &[u8], after: &[u8], how: LineDiff) -> Vec<Hunk> {
             d.postprocess_lines(&input);
             d
         }
-        LineDiff::Myers => {
+        LineDiff::Myers | LineDiff::External(_) => {
             let mut d = Diff::compute(Algorithm::Myers, &input);
             d.postprocess_no_heuristic(&input);
             d

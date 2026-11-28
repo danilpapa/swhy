@@ -463,13 +463,28 @@ fn the_list_of_commits_of_a_file_is_cached_by_start_sha() {
         }]
     );
 
-    // The same query again: nothing is listed or looked up again.
+    // The same query again: the result comes from the `line_history`
+    // table, nothing is listed, looked up or diffed.
+    assert_eq!(cache.rows("line_history").unwrap(), 1);
+    assert!(!first.stats.history_cached);
     let second = history(&repo, Some(&cache), MAIN, 14, 18);
+    assert!(second.stats.history_cached);
     assert_eq!(second.stats.graphs_built, 0);
-    assert_eq!(second.stats.graphs_cached, 3);
-    assert_eq!(second.stats.renames_looked_up, 0);
+    assert_eq!(second.stats.graphs_cached, 0);
+    assert_eq!(second.stats.commits_diffed, 0);
     assert_eq!(second.events, first.events);
     assert_eq!(second.moves, first.moves);
+    assert_eq!(second.warnings, first.warnings);
+
+    // Another range of the same file: the cached lists of commits and the
+    // cached old names are used.
+    let other = history(&repo, Some(&cache), MAIN, 20, 23);
+    assert!(!other.stats.history_cached);
+    assert_eq!(other.stats.graphs_built, 0);
+    assert_eq!(other.stats.graphs_cached, 3);
+    assert_eq!(other.stats.renames_looked_up, 0);
+    assert_eq!(cache.rows("line_history").unwrap(), 2);
+    assert_eq!(cache.rows("file_commits").unwrap(), 3);
 }
 
 #[test]
@@ -489,4 +504,55 @@ fn the_gix_walk_gives_the_same_history_as_the_fast_path() {
         assert_eq!(fast.events, gix.events, "{a}-{b}");
         assert_eq!(fast.moves, gix.moves, "{a}-{b}");
     }
+}
+
+#[test]
+fn an_unreadable_revision_does_not_fail_the_request() {
+    // docs/TZ.md, «Постоянные правила»: «Ошибка разбора одного файла или одной
+    // ревизии не роняет запрос … причина пишется в `warnings`». In a shallow
+    // clone the parents of the boundary commits are missing.
+    let dir = fixture();
+    let shallow = fixtures::root()
+        .join(".history")
+        .join(format!("shallow-{}", std::process::id()));
+    if shallow.exists() {
+        std::fs::remove_dir_all(&shallow).unwrap();
+    }
+    std::fs::create_dir_all(shallow.parent().unwrap()).unwrap();
+    fixtures::git(
+        shallow.parent().unwrap(),
+        &[
+            "clone",
+            "--quiet",
+            "--depth",
+            "4",
+            &format!("file://{}", dir.display()),
+            shallow.to_str().unwrap(),
+        ],
+    );
+    let repo = Repo::discover(&shallow).unwrap();
+    let head = repo.resolve("HEAD").unwrap();
+    let h = line_history(&repo, None, head, MAIN, 14, 18, WalkOptions::default()).unwrap();
+    assert!(
+        h.warnings
+            .iter()
+            .any(|w| w.starts_with("revision_unreadable: ")),
+        "{:?}",
+        h.warnings
+    );
+    // The boundary commit "Add clear()" holds the lines, as in git, which
+    // treats it as a root.
+    let names = subjects(&dir);
+    let named: Vec<&str> = h
+        .events
+        .iter()
+        .map(|e| names[&e.info.id.to_string()].as_str())
+        .collect();
+    assert_eq!(named, vec!["Add clear()"]);
+    assert_eq!(h.events[0].change, TextChange::Introduced);
+    assert_eq!(
+        commit_set(&h),
+        git_log_l(&shallow, &fixtures::head_sha(&shallow), MAIN, 14, 18)
+    );
+    std::fs::remove_dir_all(&shallow).unwrap();
 }
