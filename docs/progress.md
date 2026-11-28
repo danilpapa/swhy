@@ -264,7 +264,7 @@ a8f24ad E3: cache the answer of a history request (table line_history); unreadab
 | `metrics.answers_identical` / `binary_agrees` | true / true | — |
 | `metrics.criteria` | `all_ranges_match: false`, `first_query_ok: true`, `repeated_query_ok: true` | — |
 
-Разделы времени от запуска к запуску меняются (машина, файловый кеш ОС); множества коммитов и `results[].divergence` детерминированы — три прогона дали одно и то же. Первый прогон без таблицы `line_history` (файл в коммите `a8f24ad`) дал повторный запрос до 524.088 мс — отсюда таблица (ADR-21).
+Разделы времени от запуска к запуску меняются (машина, файловый кеш ОС); множества коммитов детерминированы: у прогона в коммите `a8f24ad` и итогового (`results[].path`, `start`, `end`, `git`, `v0`) они совпадают по всем 100 диапазонам. Первый прогон без таблицы `line_history` (файл в коммите `a8f24ad`) дал повторный запрос до 524.088 мс — отсюда таблица (ADR-21).
 
 **Локальные проверки на Rust 1.94.1, macOS, git 2.46.1:** `cargo fmt --check` — код выхода 0; `cargo clippy --all-targets -- -D warnings` — 0; `cargo test --workspace` — 0, 162 теста пройдено, 0 провалено, 0 пропущено.
 
