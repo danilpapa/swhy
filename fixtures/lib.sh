@@ -149,3 +149,13 @@ fx_merge() {
     _fx_check_date "$3"
     GIT_AUTHOR_DATE="$3" GIT_COMMITTER_DATE="$3" git merge --quiet --no-ff -m "$2" "$1"
 }
+
+# fx_merge_start <branch>
+# Starts a merge of <branch> into the current branch without committing it
+# (no fast-forward), so the script can change files before fx_commit records
+# the merge commit. A conflict is an error in the fixture script.
+fx_merge_start() {
+    [ $# -eq 1 ] || _fx_die "usage: fx_merge_start <branch>"
+    _fx_in_repo fx_merge_start
+    git merge --quiet --no-ff --no-commit "$1" >/dev/null
+}
