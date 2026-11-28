@@ -20,7 +20,9 @@
 //!    `git diff --no-index -U0 --no-indent-heuristic --diff-algorithm=myers`,
 //!    the same diff (Myers, no indent heuristic, no context) that
 //!    `git log -L` computes. When v0 on git's hunks gives git's commits, the
-//!    difference comes from the line diff alone.
+//!    difference comes from the line diff alone; then the first commit of
+//!    git's history where the two diffs carry git's lines differently is
+//!    recorded with both sets of hunks ([`Divergence`]).
 //!
 //! The clone is only read, except for the cache file of `swhy` in
 //! `.git/swhy/`, which is cleared at the end.
@@ -163,6 +165,8 @@ pub struct RangeResult {
     /// For a range that does not match: whether v0 on git's own xdiff hunks
     /// gives the commits of git.
     pub xdiff_matches: Option<bool>,
+    /// For a range that does not match: where the two diffs part.
+    pub divergence: Option<Divergence>,
     pub first_ms: f64,
     pub repeated_ms: f64,
     pub git_ms: f64,
@@ -269,6 +273,156 @@ fn v0_commits(
         .collect();
     commits.sort();
     Ok((commits, out.warnings))
+}
+
+/// The first commit of git's history (newest first, merges skipped) where
+/// Histogram and git's xdiff carry the lines git tracks there differently.
+#[derive(Debug, Clone, PartialEq, Eq, Serialize)]
+pub struct Divergence {
+    pub commit: String,
+    pub date: String,
+    pub path: String,
+    /// Lines git tracks in that commit, `a-b`, 1-based.
+    pub tracked: Vec<String>,
+    /// Touched hunks, `-<old start>,<count> +<new start>,<count>`.
+    pub histogram_touched: Vec<String>,
+    /// The lines in the parent.
+    pub histogram_parent: Vec<String>,
+    pub xdiff_touched: Vec<String>,
+    pub xdiff_parent: Vec<String>,
+}
+
+/// A commit of `git log -L` with the lines it tracks.
+struct GitStep {
+    commit: String,
+    parents: Vec<String>,
+    old_path: Option<String>,
+    new_path: Option<String>,
+    /// 0-based, half-open.
+    tracked: Vec<std::ops::Range<u32>>,
+}
+
+/// Commits of `git log -L` with paths and tracked lines, from its patch
+/// output (`--- a/…`, `+++ b/…`, `@@ -p,n +t,m @@` per tracked range).
+fn git_steps(clone: &Path, sha: &str, r: &SampledRange) -> Result<Vec<GitStep>, String> {
+    let out = Command::new("git")
+        .current_dir(clone)
+        .env("GIT_CONFIG_GLOBAL", "/dev/null")
+        .env("GIT_CONFIG_SYSTEM", "/dev/null")
+        .env("GIT_CONFIG_NOSYSTEM", "1")
+        .env("LC_ALL", "C")
+        .args([
+            "--no-pager",
+            "-c",
+            "core.quotePath=false",
+            "log",
+            "--no-color",
+            "-L",
+        ])
+        .arg(format!("{},{}:{}", r.start, r.end, r.path))
+        .args([sha, "--format=COMMIT %H %P"])
+        .output()
+        .map_err(|e| e.to_string())?;
+    let mut steps: Vec<GitStep> = Vec::new();
+    for line in String::from_utf8_lossy(&out.stdout).lines() {
+        if let Some(rest) = line.strip_prefix("COMMIT ") {
+            let mut ids = rest.split_whitespace().map(str::to_string);
+            steps.push(GitStep {
+                commit: ids.next().unwrap_or_default(),
+                parents: ids.collect(),
+                old_path: None,
+                new_path: None,
+                tracked: Vec::new(),
+            });
+        } else if let Some(step) = steps.last_mut() {
+            if let Some(p) = line.strip_prefix("--- a/") {
+                step.old_path = Some(p.to_string());
+            } else if let Some(p) = line.strip_prefix("+++ b/") {
+                step.new_path = Some(p.to_string());
+            } else if line.starts_with("@@ ")
+                && let Some(h) = parse_hunk_header(line)
+            {
+                step.tracked.push(h.after);
+            }
+        }
+    }
+    Ok(steps)
+}
+
+fn hunk_text(h: &Hunk) -> String {
+    format!(
+        "-{},{} +{},{}",
+        h.before.start + 1,
+        h.before.end - h.before.start,
+        h.after.start + 1,
+        h.after.end - h.after.start
+    )
+}
+
+fn ranges_text(rs: &swhy_core::git::diff::RangeSet) -> Vec<String> {
+    rs.ranges()
+        .iter()
+        .map(|r| format!("{}-{}", r.start + 1, r.end))
+        .collect()
+}
+
+/// Finds the [`Divergence`] of a range.
+fn divergence(clone: &Path, sha: &str, r: &SampledRange) -> Result<Option<Divergence>, String> {
+    use swhy_core::git::{
+        diff::{RangeSet, hunks, map_across},
+        repo::Repo,
+    };
+    let repo = Repo::discover(clone).map_err(|e| e.to_string())?;
+    let oid = |hex: &str| repo.resolve(hex).map_err(|e| e.to_string());
+    for step in git_steps(clone, sha, r)? {
+        let (Some(new_path), [parent]) = (&step.new_path, step.parents.as_slice()) else {
+            continue;
+        };
+        if step.tracked.is_empty() {
+            continue;
+        }
+        let commit = oid(&step.commit)?;
+        let parent = oid(parent)?;
+        let read = |id, path: &str| -> Result<Vec<u8>, String> {
+            match repo.file_entry(id, path).map_err(|e| e.to_string())? {
+                Some(e) => repo.blob(e.oid).map_err(|e| e.to_string()),
+                None => Ok(Vec::new()),
+            }
+        };
+        let new = read(commit, new_path)?;
+        let old = match &step.old_path {
+            Some(p) => read(parent, p)?,
+            None => Vec::new(),
+        };
+        let rs = RangeSet::new(step.tracked.iter().cloned());
+        let mapped = |how| {
+            let h = hunks(&old, &new, how);
+            let (parent, touched) = map_across(&rs, &h);
+            (
+                touched
+                    .iter()
+                    .map(|&i| hunk_text(&h[i]))
+                    .collect::<Vec<_>>(),
+                ranges_text(&parent),
+            )
+        };
+        let (ht, hp) = mapped(LineDiff::Histogram);
+        let (xt, xp) = mapped(LineDiff::External(git_xdiff_hunks));
+        if (&ht, &hp) != (&xt, &xp) {
+            let info = repo.commit_info(commit).map_err(|e| e.to_string())?;
+            return Ok(Some(Divergence {
+                commit: step.commit.clone(),
+                date: info.date(),
+                path: new_path.clone(),
+                tracked: ranges_text(&rs),
+                histogram_touched: ht,
+                histogram_parent: hp,
+                xdiff_touched: xt,
+                xdiff_parent: xp,
+            }));
+        }
+    }
+    Ok(None)
 }
 
 /// Hunks of git's own diff between two texts: `git diff --no-index -U0
@@ -412,6 +566,11 @@ pub fn measure(
                 v0_commits(&clone, &repo.sha, r, LineDiff::External(git_xdiff_hunks))?.0 == git_set,
             )
         };
+        let divergence = if matches {
+            None
+        } else {
+            divergence(&clone, &repo.sha, r)?
+        };
         eprintln!(
             "swhy-eval: range {:3} {}:{range} git {} v0 {} {} first {:.0} ms repeated {:.0} ms",
             r.id,
@@ -434,6 +593,7 @@ pub fn measure(
             extra,
             myers_matches,
             xdiff_matches,
+            divergence,
             first_ms,
             repeated_ms,
             git_ms,
@@ -561,6 +721,48 @@ mod tests {
             }]
         );
         assert_eq!(git_xdiff_hunks(before, before), vec![]);
+    }
+
+    #[test]
+    fn steps_of_git_log_l_and_no_divergence_on_simple_edits() {
+        let repo = fixtures::build("fx-history");
+        let sha = fixtures::head_sha(&repo);
+        let r = SampledRange {
+            id: 0,
+            path: "Feature/CardListModel.swift".into(),
+            start: 14,
+            end: 18,
+        };
+        let steps = git_steps(&repo, &sha, &r).unwrap();
+        let listed: Vec<String> = fixtures::git(
+            &repo,
+            &[
+                "log",
+                "-L",
+                "14,18:Feature/CardListModel.swift",
+                &sha,
+                "--format=%H",
+                "--no-patch",
+            ],
+        )
+        .lines()
+        .map(str::to_string)
+        .collect();
+        assert_eq!(
+            steps.iter().map(|s| s.commit.clone()).collect::<Vec<_>>(),
+            listed
+        );
+        // "Stop fetching in reload": the lines are 14-18 there, as at HEAD.
+        assert_eq!(steps[0].tracked, vec![13..18]);
+        assert_eq!(
+            steps[0].new_path.as_deref(),
+            Some("Feature/CardListModel.swift")
+        );
+        assert_eq!(steps[0].parents.len(), 1);
+        // The oldest step is the root commit that adds the file.
+        assert_eq!(steps.last().unwrap().old_path, None);
+        assert!(steps.last().unwrap().parents.is_empty());
+        assert_eq!(divergence(&repo, &sha, &r).unwrap(), None);
     }
 
     #[test]
