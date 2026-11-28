@@ -2,7 +2,7 @@
 
 Индекс по файлам: в каком MR файл появился, как менялся и для чего нужен сейчас. Подробности каждого MR — по ссылке в таблице или в [README](README.md).
 
-Удалён один файл — `docs/changelog.md` (разбит на файлы по MR). Отчёты проверки перенесены из `docs/reviews/` в `docs/work/reviews/` в [MR #3](MR-03-E2-parsing.md). В список не входят результаты замеров и данные эталона по одному: они перечислены группами.
+Удалён один файл — `docs/changelog.md` (разбит на файлы по MR). Технические файлы MR, этот индекс и шаблон перенесены из `docs/changelog/` в `docs/agenticLog/` в служебном merge `feature/human-changelog`; в `docs/changelog/` теперь человеческая версия. Отчёты проверки перенесены из `docs/reviews/` в `docs/work/reviews/` в [MR #3](MR-03-E2-parsing.md). В список не входят результаты замеров и данные эталона по одному: они перечислены группами.
 
 ## Сборка и процесс
 
@@ -14,9 +14,9 @@
 | `.gitignore` | до [MR #1](MR-01-E0-workspace.md) | [MR #1](MR-01-E0-workspace.md) — `target/`, `data/repos/`, артефакты UI; [MR #3](MR-03-E2-parsing.md) — `tools/swhy-swiftsyntax/.build/` | исключения git |
 | `.github/workflows/ci.yml` | [MR #1](MR-01-E0-workspace.md) | — | CI: fmt, clippy, test на `macos-latest` |
 | `LICENSE-MIT`, `LICENSE-APACHE`, `THIRD_PARTY.md` | [MR #1](MR-01-E0-workspace.md) | — | лицензии и уведомления о заимствованиях |
-| `skills/swhy-observer/SKILL.md` | [MR #1](MR-01-E0-workspace.md) | [MR #1](MR-01-E0-workspace.md) (`9c5f829`) — ветки `feature/<описание>`, коммит отчёта, merge в `main`; [MR #3](MR-03-E2-parsing.md) (`bfc91ed`) — changelog после принятия, «Решения пользователя», путь `docs/work/reviews/` | скилл наблюдателя: ведёт этап через исполнителя и проверяющего, обновляет changelog |
-| `.claude/agents/swhy-implementer.md` | [MR #1](MR-01-E0-workspace.md) | [MR #1](MR-01-E0-workspace.md) (`9c5f829`) — коммитить только в текущую ветку; [MR #3](MR-03-E2-parsing.md) — путь `docs/work/reviews/` | определение агента-исполнителя |
-| `.claude/agents/swhy-verifier.md` | [MR #1](MR-01-E0-workspace.md) | [MR #3](MR-03-E2-parsing.md) — путь `docs/work/reviews/`, changelog не является доказательством | определение агента-проверяющего |
+| `skills/swhy-observer/SKILL.md` | [MR #1](MR-01-E0-workspace.md) | [MR #1](MR-01-E0-workspace.md) (`9c5f829`) — ветки `feature/<описание>`, коммит отчёта, merge в `main`; [MR #3](MR-03-E2-parsing.md) (`bfc91ed`) — changelog после принятия, «Решения пользователя», путь `docs/work/reviews/`; `feature/human-changelog` — два журнала: `docs/changelog/` и `docs/agenticLog/` | скилл наблюдателя: ведёт этап через исполнителя и проверяющего, пишет человеческий changelog и технический agenticLog |
+| `.claude/agents/swhy-implementer.md` | [MR #1](MR-01-E0-workspace.md) | [MR #1](MR-01-E0-workspace.md) (`9c5f829`) — коммитить только в текущую ветку; [MR #3](MR-03-E2-parsing.md) — путь `docs/work/reviews/`; `feature/human-changelog` — `docs/agenticLog/` как справка о прошлых этапах | определение агента-исполнителя |
+| `.claude/agents/swhy-verifier.md` | [MR #1](MR-01-E0-workspace.md) | [MR #3](MR-03-E2-parsing.md) — путь `docs/work/reviews/`, changelog не является доказательством; `feature/human-changelog` — `docs/agenticLog/` тоже | определение агента-проверяющего |
 
 ## `crates/swhy-core` — ядро
 
@@ -109,11 +109,12 @@
 | `docs/decisions.md` | [MR #1](MR-01-E0-workspace.md) | [MR #2](MR-02-E1-dataset.md) — ADR-8…13; [MR #3](MR-03-E2-parsing.md) — ADR-14…19 | решения вне ТЗ |
 | `docs/progress.md` | [MR #1](MR-01-E0-workspace.md) | [MR #2](MR-02-E1-dataset.md), [MR #3](MR-03-E2-parsing.md) — запись этапа; [MR #3](MR-03-E2-parsing.md) — путь к отчётам | журнал этапов от исполнителя |
 | `docs/oracle-guide.md` | [MR #1](MR-01-E0-workspace.md) (заготовка) | [MR #2](MR-02-E1-dataset.md) — правила разметки эталона | правила разметки эталонов |
-| `docs/stages/E0.md` | [MR #1](MR-01-E0-workspace.md) (`3ffa9d0`) | [MR #3](MR-03-E2-parsing.md) — путь к отчёту | обзор этапа E0; дальше вместо таких обзоров — файлы MR в `docs/changelog/` |
+| `docs/stages/E0.md` | [MR #1](MR-01-E0-workspace.md) (`3ffa9d0`) | [MR #3](MR-03-E2-parsing.md) — путь к отчёту | обзор этапа E0; дальше вместо таких обзоров — файлы MR в `docs/changelog/` и `docs/agenticLog/` |
 | `docs/work/E<n>-checklist.md` | [MR #1](MR-01-E0-workspace.md), [MR #2](MR-02-E1-dataset.md), [MR #3](MR-03-E2-parsing.md) | — | рабочие чек-листы исполнителя |
 | `docs/work/reviews/E0.md` | [MR #1](MR-01-E0-workspace.md) (`3ffa9d0`) как `docs/reviews/E0.md` | [MR #3](MR-03-E2-parsing.md) — перенесён в `docs/work/reviews/` | отчёт проверки E0 |
 | `docs/work/reviews/E1.md` | [MR #2](MR-02-E1-dataset.md) как `docs/reviews/E1.md` | `715cfa3` — отметка о принятии; [MR #3](MR-03-E2-parsing.md) — перенесён | отчёт проверки E1 |
 | `docs/work/reviews/E2.md` | [MR #3](MR-03-E2-parsing.md) как `docs/reviews/E2.md` | [MR #3](MR-03-E2-parsing.md) — перенесён, перезаписан раундом 2 | отчёт проверки E2 |
-| `docs/changelog/README.md`, `MR-*.md`, `_template.md` | служебный merge `feature/changelog-per-merge` | — | история по MR: индекс, файл на каждый MR, шаблон |
-| `docs/changelog/file-history.md` | [MR #3](MR-03-E2-parsing.md) (`bfc91ed`) как `docs/file-history.md` | служебный merge — перенесён в `docs/changelog/` | этот индекс |
+| `docs/agenticLog/README.md`, `MR-*.md`, `_template.md` | служебный merge `feature/changelog-per-merge` как `docs/changelog/…` | служебный merge `feature/human-changelog` — перенесены в `docs/agenticLog/`, добавлены ссылки на человеческую версию | технический журнал по MR: пути, функции, замеры, ADR |
+| `docs/agenticLog/file-history.md` | [MR #3](MR-03-E2-parsing.md) (`bfc91ed`) как `docs/file-history.md` | `feature/changelog-per-merge` — в `docs/changelog/`; `feature/human-changelog` — в `docs/agenticLog/` | этот индекс |
+| `docs/changelog/README.md`, `MR-*.md`, `_template.md` | служебный merge `feature/human-changelog` (новые) | — | человеческая версия: какое требование ТЗ закрыто и как это работает, без путей |
 | `docs/changelog.md` | [MR #3](MR-03-E2-parsing.md) (`bfc91ed`) | **удалён** в служебном merge `feature/changelog-per-merge`: разбит на файлы `docs/changelog/MR-*.md` | — |
