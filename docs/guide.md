@@ -157,7 +157,8 @@ swhy/
 ├── docs/
 │   ├── TZ.md                  техническое задание — единственный источник требований
 │   ├── guide.md               этот файл
-│   ├── changelog/             история по merge: файл на каждый этап
+│   ├── changelog/             история по merge простыми словами: что закрыто из ТЗ
+│   ├── agenticLog/            та же история технически: пути, функции, замеры
 │   ├── decisions.md           решения, которых нет в ТЗ (ADR-1…19)
 │   ├── oracle-guide.md        правила разметки эталона
 │   ├── progress.md            журнал этапов от исполнителя
@@ -482,13 +483,13 @@ flowchart LR
     TZ["docs/TZ.md<br/>этап E&lt;n&gt;"] --> IMPL["swhy-implementer<br/>пишет код и тесты"]
     IMPL --> VER["swhy-verifier<br/>проверяет по ТЗ<br/>без объяснений исполнителя"]
     VER -- "REJECTED, до 3 раундов" --> IMPL
-    VER -- ACCEPTED --> CL["changelog<br/>docs/changelog/MR-…"]
+    VER -- ACCEPTED --> CL["changelog + agenticLog<br/>docs/changelog/MR-…<br/>docs/agenticLog/MR-…"]
     CL --> MERGE["merge в main"]
 ```
 
 - **ТЗ** (`docs/TZ.md`) — единственный источник требований. Если ТЗ молчит, решение записывается в `docs/decisions.md` как ADR (контекст, решение, отвергнутые варианты).
 - **Агенты** (`.claude/agents/`): исполнитель реализует этап, проверяющий независимо сверяет результат с ТЗ — только по коду и выводу команд. Отчёт проверки — `docs/work/reviews/E<n>.md`.
-- **Наблюдатель** (скилл `skills/swhy-observer/`) гоняет их по кругу, коммитит отчёты, пишет changelog и вливает ветку.
+- **Наблюдатель** (скилл `skills/swhy-observer/`) гоняет их по кругу, коммитит отчёты, пишет два журнала — changelog для человека и agenticLog с техникой — и вливает ветку.
 - **Ветки:** у каждого этапа своя `feature/<описание>`, потом merge в `main`. Push делает пользователь.
 - **Каждый коммит этапа** начинается с `E<n>:` и проходит `cargo fmt --check`, `cargo clippy --all-targets -- -D warnings`, `cargo test --workspace` — то же самое проверяет CI.
 
@@ -496,8 +497,9 @@ flowchart LR
 
 | Хочу понять… | Читать |
 |---|---|
-| что сделано в конкретном этапе и как это работает | `docs/changelog/MR-*.md` |
-| в каком этапе появился файл | `docs/changelog/file-history.md` |
+| какое требование ТЗ закрыл этап и как это примерно работает | `docs/changelog/MR-*.md` |
+| то же технически: файлы, функции, номера строк, тесты | `docs/agenticLog/MR-*.md` |
+| в каком этапе появился файл | `docs/agenticLog/file-history.md` |
 | почему сделано именно так | `docs/decisions.md` |
 | точные требования | `docs/TZ.md`, раздел этапа |
 | правила разметки эталона | `docs/oracle-guide.md` |
