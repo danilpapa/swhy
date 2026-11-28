@@ -1,6 +1,6 @@
 {
-  "head_sha": "a8f24ad8731a3e0462294812ecc5b409c650100f",
-  "worktree_dirty": true,
+  "head_sha": "303bd106eb51f49a0ef11ef16a7c6f30c4ffee37",
+  "worktree_dirty": false,
   "command": "eval/e3.sh",
   "params": {
     "repo": {
@@ -75,24 +75,24 @@
     "common_commits": 618,
     "first_query": {
       "files": 100,
-      "median_ms": 1291.285,
-      "p90_ms": 2064.757,
-      "max_ms": 2927.774,
-      "mean_ms": 1344.182
+      "median_ms": 1334.574,
+      "p90_ms": 1981.741,
+      "max_ms": 3006.114,
+      "mean_ms": 1341.638
     },
     "repeated_query": {
       "files": 100,
-      "median_ms": 11.314,
-      "p90_ms": 13.253,
-      "max_ms": 24.01,
-      "mean_ms": 11.999
+      "median_ms": 11.717,
+      "p90_ms": 13.924,
+      "max_ms": 25.861,
+      "mean_ms": 12.439
     },
     "git_log_l": {
       "files": 100,
-      "median_ms": 564.094,
-      "p90_ms": 646.605,
-      "max_ms": 929.692,
-      "mean_ms": 576.348
+      "median_ms": 559.962,
+      "p90_ms": 643.0,
+      "max_ms": 892.332,
+      "mean_ms": 578.945
     },
     "answers_identical": true,
     "binary_agrees": true,
@@ -118,9 +118,10 @@
         "extra": [],
         "myers_matches": null,
         "xdiff_matches": null,
-        "first_ms": 2138.884,
-        "repeated_ms": 9.999,
-        "git_ms": 628.893,
+        "divergence": null,
+        "first_ms": 1981.741,
+        "repeated_ms": 10.037,
+        "git_ms": 622.591,
         "answers_identical": true,
         "binary_agrees": true,
         "warnings": []
@@ -149,9 +150,10 @@
         "extra": [],
         "myers_matches": null,
         "xdiff_matches": null,
-        "first_ms": 1688.222,
-        "repeated_ms": 10.282,
-        "git_ms": 626.212,
+        "divergence": null,
+        "first_ms": 1701.101,
+        "repeated_ms": 11.03,
+        "git_ms": 617.173,
         "answers_identical": true,
         "binary_agrees": true,
         "warnings": []
@@ -172,9 +174,10 @@
         "extra": [],
         "myers_matches": null,
         "xdiff_matches": null,
-        "first_ms": 2927.774,
-        "repeated_ms": 10.108,
-        "git_ms": 582.265,
+        "divergence": null,
+        "first_ms": 3006.114,
+        "repeated_ms": 13.069,
+        "git_ms": 606.408,
         "answers_identical": true,
         "binary_agrees": true,
         "warnings": [
@@ -206,9 +209,27 @@
         "extra": [],
         "myers_matches": true,
         "xdiff_matches": true,
-        "first_ms": 694.878,
-        "repeated_ms": 10.705,
-        "git_ms": 487.772,
+        "divergence": {
+          "commit": "f2eb7f5a2215563568f78b73c51dc5481f6d8175",
+          "date": "2024-07-26",
+          "path": "SignalUI/LinkPreview/LinkPreviewFetcher.swift",
+          "tracked": [
+            "120-120"
+          ],
+          "histogram_touched": [
+            "-203,0 +108,205"
+          ],
+          "histogram_parent": [],
+          "xdiff_touched": [
+            "-55,1 +119,13"
+          ],
+          "xdiff_parent": [
+            "55-55"
+          ]
+        },
+        "first_ms": 698.203,
+        "repeated_ms": 11.579,
+        "git_ms": 489.784,
         "answers_identical": true,
         "binary_agrees": true,
         "warnings": []
@@ -231,9 +252,10 @@
         "extra": [],
         "myers_matches": null,
         "xdiff_matches": null,
-        "first_ms": 763.085,
-        "repeated_ms": 12.253,
-        "git_ms": 508.778,
+        "divergence": null,
+        "first_ms": 746.41,
+        "repeated_ms": 10.574,
+        "git_ms": 524.082,
         "answers_identical": true,
         "binary_agrees": true,
         "warnings": []
@@ -261,9 +283,28 @@
         "extra": [],
         "myers_matches": true,
         "xdiff_matches": true,
-        "first_ms": 1506.904,
-        "repeated_ms": 10.531,
-        "git_ms": 574.118,
+        "divergence": {
+          "commit": "ef1dfc131610323f3181b8a93f3bb44dd2523578",
+          "date": "2023-07-07",
+          "path": "Signal/src/util/DisplayableText.swift",
+          "tracked": [
+            "185-188"
+          ],
+          "histogram_touched": [
+            "-230,0 +171,26"
+          ],
+          "histogram_parent": [],
+          "xdiff_touched": [
+            "-216,3 +177,9",
+            "-220,0 +187,2"
+          ],
+          "xdiff_parent": [
+            "216-219"
+          ]
+        },
+        "first_ms": 1595.954,
+        "repeated_ms": 12.596,
+        "git_ms": 594.013,
         "answers_identical": true,
         "binary_agrees": true,
         "warnings": []
@@ -300,9 +341,10 @@
         "extra": [],
         "myers_matches": null,
         "xdiff_matches": null,
-        "first_ms": 1273.23,
-        "repeated_ms": 10.864,
-        "git_ms": 519.804,
+        "divergence": null,
+        "first_ms": 1330.28,
+        "repeated_ms": 12.214,
+        "git_ms": 535.644,
         "answers_identical": true,
         "binary_agrees": true,
         "warnings": []
@@ -337,9 +379,10 @@
         "extra": [],
         "myers_matches": null,
         "xdiff_matches": null,
-        "first_ms": 1119.688,
-        "repeated_ms": 11.863,
-        "git_ms": 654.313,
+        "divergence": null,
+        "first_ms": 1141.403,
+        "repeated_ms": 13.741,
+        "git_ms": 679.528,
         "answers_identical": true,
         "binary_agrees": true,
         "warnings": []
@@ -362,9 +405,10 @@
         "extra": [],
         "myers_matches": null,
         "xdiff_matches": null,
-        "first_ms": 720.154,
-        "repeated_ms": 11.539,
-        "git_ms": 521.569,
+        "divergence": null,
+        "first_ms": 770.318,
+        "repeated_ms": 11.712,
+        "git_ms": 538.049,
         "answers_identical": true,
         "binary_agrees": true,
         "warnings": []
@@ -385,9 +429,10 @@
         "extra": [],
         "myers_matches": null,
         "xdiff_matches": null,
-        "first_ms": 1019.836,
-        "repeated_ms": 11.76,
-        "git_ms": 631.046,
+        "divergence": null,
+        "first_ms": 1037.246,
+        "repeated_ms": 9.162,
+        "git_ms": 637.581,
         "answers_identical": true,
         "binary_agrees": true,
         "warnings": [
@@ -430,9 +475,10 @@
         "extra": [],
         "myers_matches": null,
         "xdiff_matches": null,
-        "first_ms": 2500.199,
-        "repeated_ms": 12.411,
-        "git_ms": 524.343,
+        "divergence": null,
+        "first_ms": 2607.404,
+        "repeated_ms": 13.484,
+        "git_ms": 556.276,
         "answers_identical": true,
         "binary_agrees": true,
         "warnings": [
@@ -457,9 +503,10 @@
         "extra": [],
         "myers_matches": null,
         "xdiff_matches": null,
-        "first_ms": 853.944,
-        "repeated_ms": 11.319,
-        "git_ms": 620.059,
+        "divergence": null,
+        "first_ms": 841.497,
+        "repeated_ms": 11.563,
+        "git_ms": 634.944,
         "answers_identical": true,
         "binary_agrees": true,
         "warnings": []
@@ -480,9 +527,10 @@
         "extra": [],
         "myers_matches": null,
         "xdiff_matches": null,
-        "first_ms": 762.837,
-        "repeated_ms": 10.121,
-        "git_ms": 536.733,
+        "divergence": null,
+        "first_ms": 774.255,
+        "repeated_ms": 11.999,
+        "git_ms": 541.907,
         "answers_identical": true,
         "binary_agrees": true,
         "warnings": []
@@ -503,9 +551,10 @@
         "extra": [],
         "myers_matches": null,
         "xdiff_matches": null,
-        "first_ms": 1426.212,
-        "repeated_ms": 9.59,
-        "git_ms": 552.319,
+        "divergence": null,
+        "first_ms": 1447.911,
+        "repeated_ms": 12.012,
+        "git_ms": 575.108,
         "answers_identical": true,
         "binary_agrees": true,
         "warnings": []
@@ -538,9 +587,10 @@
         "extra": [],
         "myers_matches": null,
         "xdiff_matches": null,
-        "first_ms": 2264.435,
-        "repeated_ms": 12.089,
-        "git_ms": 518.587,
+        "divergence": null,
+        "first_ms": 2375.382,
+        "repeated_ms": 12.035,
+        "git_ms": 538.139,
         "answers_identical": true,
         "binary_agrees": true,
         "warnings": []
@@ -561,9 +611,10 @@
         "extra": [],
         "myers_matches": null,
         "xdiff_matches": null,
-        "first_ms": 1200.533,
-        "repeated_ms": 10.729,
-        "git_ms": 484.541,
+        "divergence": null,
+        "first_ms": 1159.262,
+        "repeated_ms": 9.63,
+        "git_ms": 499.542,
         "answers_identical": true,
         "binary_agrees": true,
         "warnings": []
@@ -588,9 +639,10 @@
         "extra": [],
         "myers_matches": null,
         "xdiff_matches": null,
-        "first_ms": 1489.103,
-        "repeated_ms": 11.593,
-        "git_ms": 608.989,
+        "divergence": null,
+        "first_ms": 1533.726,
+        "repeated_ms": 10.198,
+        "git_ms": 611.48,
         "answers_identical": true,
         "binary_agrees": true,
         "warnings": []
@@ -615,9 +667,10 @@
         "extra": [],
         "myers_matches": null,
         "xdiff_matches": null,
-        "first_ms": 739.419,
-        "repeated_ms": 11.516,
-        "git_ms": 498.06,
+        "divergence": null,
+        "first_ms": 752.337,
+        "repeated_ms": 11.838,
+        "git_ms": 510.813,
         "answers_identical": true,
         "binary_agrees": true,
         "warnings": []
@@ -901,9 +954,35 @@
         ],
         "myers_matches": true,
         "xdiff_matches": true,
-        "first_ms": 1423.85,
-        "repeated_ms": 18.985,
-        "git_ms": 546.598,
+        "divergence": {
+          "commit": "64b970f40dfdcabacd06e838b14654dfb9b6a020",
+          "date": "2024-03-12",
+          "path": "SignalServiceKit/Dependencies/DependenciesBridge.swift",
+          "tracked": [
+            "235-251"
+          ],
+          "histogram_touched": [
+            "-319,26 +232,5",
+            "-347,0 +239,1",
+            "-348,439 +241,5",
+            "-788,0 +247,20"
+          ],
+          "histogram_parent": [
+            "319-787"
+          ],
+          "xdiff_touched": [
+            "-319,26 +232,5",
+            "-347,0 +239,1",
+            "-348,305 +241,7",
+            "-654,9 +249,15"
+          ],
+          "xdiff_parent": [
+            "319-662"
+          ]
+        },
+        "first_ms": 1428.225,
+        "repeated_ms": 18.609,
+        "git_ms": 531.56,
         "answers_identical": true,
         "binary_agrees": true,
         "warnings": []
@@ -968,9 +1047,10 @@
         "extra": [],
         "myers_matches": null,
         "xdiff_matches": null,
-        "first_ms": 1364.002,
-        "repeated_ms": 12.788,
-        "git_ms": 564.87,
+        "divergence": null,
+        "first_ms": 1431.63,
+        "repeated_ms": 13.519,
+        "git_ms": 591.243,
         "answers_identical": true,
         "binary_agrees": true,
         "warnings": []
@@ -1005,9 +1085,10 @@
         "extra": [],
         "myers_matches": null,
         "xdiff_matches": null,
-        "first_ms": 1244.14,
-        "repeated_ms": 12.052,
-        "git_ms": 522.042,
+        "divergence": null,
+        "first_ms": 1307.758,
+        "repeated_ms": 11.964,
+        "git_ms": 536.355,
         "answers_identical": true,
         "binary_agrees": true,
         "warnings": []
@@ -1028,9 +1109,10 @@
         "extra": [],
         "myers_matches": null,
         "xdiff_matches": null,
-        "first_ms": 749.788,
-        "repeated_ms": 9.902,
-        "git_ms": 520.966,
+        "divergence": null,
+        "first_ms": 741.597,
+        "repeated_ms": 10.773,
+        "git_ms": 548.215,
         "answers_identical": true,
         "binary_agrees": true,
         "warnings": []
@@ -1057,9 +1139,10 @@
         "extra": [],
         "myers_matches": null,
         "xdiff_matches": null,
-        "first_ms": 992.387,
-        "repeated_ms": 11.473,
-        "git_ms": 621.704,
+        "divergence": null,
+        "first_ms": 1009.415,
+        "repeated_ms": 12.433,
+        "git_ms": 627.792,
         "answers_identical": true,
         "binary_agrees": true,
         "warnings": []
@@ -1082,9 +1165,10 @@
         "extra": [],
         "myers_matches": null,
         "xdiff_matches": null,
-        "first_ms": 705.76,
-        "repeated_ms": 12.086,
-        "git_ms": 530.838,
+        "divergence": null,
+        "first_ms": 709.423,
+        "repeated_ms": 9.592,
+        "git_ms": 527.352,
         "answers_identical": true,
         "binary_agrees": true,
         "warnings": [
@@ -1109,9 +1193,10 @@
         "extra": [],
         "myers_matches": null,
         "xdiff_matches": null,
-        "first_ms": 1295.816,
-        "repeated_ms": 9.659,
-        "git_ms": 558.311,
+        "divergence": null,
+        "first_ms": 1313.716,
+        "repeated_ms": 10.757,
+        "git_ms": 553.108,
         "answers_identical": true,
         "binary_agrees": true,
         "warnings": []
@@ -1138,9 +1223,10 @@
         "extra": [],
         "myers_matches": null,
         "xdiff_matches": null,
-        "first_ms": 921.23,
-        "repeated_ms": 11.011,
-        "git_ms": 594.896,
+        "divergence": null,
+        "first_ms": 907.344,
+        "repeated_ms": 10.03,
+        "git_ms": 594.643,
         "answers_identical": true,
         "binary_agrees": true,
         "warnings": []
@@ -1197,9 +1283,10 @@
         "extra": [],
         "myers_matches": null,
         "xdiff_matches": null,
-        "first_ms": 937.486,
-        "repeated_ms": 11.647,
-        "git_ms": 615.572,
+        "divergence": null,
+        "first_ms": 924.448,
+        "repeated_ms": 11.826,
+        "git_ms": 618.041,
         "answers_identical": true,
         "binary_agrees": true,
         "warnings": []
@@ -1223,9 +1310,27 @@
         "extra": [],
         "myers_matches": true,
         "xdiff_matches": true,
-        "first_ms": 780.074,
-        "repeated_ms": 9.722,
-        "git_ms": 532.586,
+        "divergence": {
+          "commit": "71f8b829ba9cd0abd37d8a528a35ffd87ea39927",
+          "date": "2025-01-08",
+          "path": "Signal/Provisioning/ProvisioningCoordinatorImpl.swift",
+          "tracked": [
+            "234-234"
+          ],
+          "histogram_touched": [
+            "-112,0 +117,134"
+          ],
+          "histogram_parent": [],
+          "xdiff_touched": [
+            "-109,1 +114,127"
+          ],
+          "xdiff_parent": [
+            "109-109"
+          ]
+        },
+        "first_ms": 790.89,
+        "repeated_ms": 12.177,
+        "git_ms": 544.307,
         "answers_identical": true,
         "binary_agrees": true,
         "warnings": []
@@ -1255,9 +1360,27 @@
         "extra": [],
         "myers_matches": false,
         "xdiff_matches": true,
-        "first_ms": 1464.544,
-        "repeated_ms": 11.429,
-        "git_ms": 609.077,
+        "divergence": {
+          "commit": "5c5058c1d169e7bf1fe279c82e4fcd54a4223490",
+          "date": "2022-09-13",
+          "path": "SignalServiceKit/src/Messages/Stories/SystemStoryManager.swift",
+          "tracked": [
+            "373-379"
+          ],
+          "histogram_touched": [
+            "-262,0 +369,28"
+          ],
+          "histogram_parent": [],
+          "xdiff_touched": [
+            "-234,9 +368,19"
+          ],
+          "xdiff_parent": [
+            "234-242"
+          ]
+        },
+        "first_ms": 1457.182,
+        "repeated_ms": 11.986,
+        "git_ms": 612.133,
         "answers_identical": true,
         "binary_agrees": true,
         "warnings": []
@@ -1278,9 +1401,10 @@
         "extra": [],
         "myers_matches": null,
         "xdiff_matches": null,
-        "first_ms": 2279.366,
-        "repeated_ms": 11.049,
-        "git_ms": 521.915,
+        "divergence": null,
+        "first_ms": 1959.995,
+        "repeated_ms": 11.716,
+        "git_ms": 517.365,
         "answers_identical": true,
         "binary_agrees": true,
         "warnings": [
@@ -1315,9 +1439,28 @@
         ],
         "myers_matches": true,
         "xdiff_matches": true,
-        "first_ms": 1795.839,
-        "repeated_ms": 23.989,
-        "git_ms": 776.807,
+        "divergence": {
+          "commit": "972b28a28890bb571e6e393fc7a62efed079b5fd",
+          "date": "2026-03-18",
+          "path": "SignalServiceKit/Protos/Generated/SSKProto.swift",
+          "tracked": [
+            "19060-19085"
+          ],
+          "histogram_touched": [],
+          "histogram_parent": [
+            "19515-19540"
+          ],
+          "xdiff_touched": [
+            "-19179,1 +19078,1",
+            "-19181,2 +19080,2"
+          ],
+          "xdiff_parent": [
+            "19161-19186"
+          ]
+        },
+        "first_ms": 1808.927,
+        "repeated_ms": 23.072,
+        "git_ms": 780.566,
         "answers_identical": true,
         "binary_agrees": true,
         "warnings": []
@@ -1348,9 +1491,10 @@
         "extra": [],
         "myers_matches": null,
         "xdiff_matches": null,
-        "first_ms": 1232.014,
-        "repeated_ms": 10.991,
-        "git_ms": 503.531,
+        "divergence": null,
+        "first_ms": 1208.332,
+        "repeated_ms": 9.434,
+        "git_ms": 489.394,
         "answers_identical": true,
         "binary_agrees": true,
         "warnings": []
@@ -1385,9 +1529,10 @@
         "extra": [],
         "myers_matches": null,
         "xdiff_matches": null,
-        "first_ms": 1404.601,
-        "repeated_ms": 11.0,
-        "git_ms": 567.385,
+        "divergence": null,
+        "first_ms": 1400.855,
+        "repeated_ms": 10.392,
+        "git_ms": 558.253,
         "answers_identical": true,
         "binary_agrees": true,
         "warnings": []
@@ -1420,9 +1565,10 @@
         "extra": [],
         "myers_matches": null,
         "xdiff_matches": null,
-        "first_ms": 967.706,
-        "repeated_ms": 11.735,
-        "git_ms": 622.497,
+        "divergence": null,
+        "first_ms": 943.534,
+        "repeated_ms": 12.538,
+        "git_ms": 612.37,
         "answers_identical": true,
         "binary_agrees": true,
         "warnings": []
@@ -1471,9 +1617,10 @@
         "extra": [],
         "myers_matches": null,
         "xdiff_matches": null,
-        "first_ms": 1619.227,
-        "repeated_ms": 10.219,
-        "git_ms": 631.967,
+        "divergence": null,
+        "first_ms": 1628.336,
+        "repeated_ms": 12.37,
+        "git_ms": 629.316,
         "answers_identical": true,
         "binary_agrees": true,
         "warnings": []
@@ -1494,9 +1641,10 @@
         "extra": [],
         "myers_matches": null,
         "xdiff_matches": null,
-        "first_ms": 1383.52,
-        "repeated_ms": 10.658,
-        "git_ms": 548.924,
+        "divergence": null,
+        "first_ms": 1361.427,
+        "repeated_ms": 12.21,
+        "git_ms": 557.839,
         "answers_identical": true,
         "binary_agrees": true,
         "warnings": []
@@ -1531,9 +1679,10 @@
         "extra": [],
         "myers_matches": null,
         "xdiff_matches": null,
-        "first_ms": 1116.074,
-        "repeated_ms": 10.949,
-        "git_ms": 684.577,
+        "divergence": null,
+        "first_ms": 1105.238,
+        "repeated_ms": 10.397,
+        "git_ms": 661.769,
         "answers_identical": true,
         "binary_agrees": true,
         "warnings": []
@@ -1554,9 +1703,10 @@
         "extra": [],
         "myers_matches": null,
         "xdiff_matches": null,
-        "first_ms": 662.051,
-        "repeated_ms": 10.019,
-        "git_ms": 482.383,
+        "divergence": null,
+        "first_ms": 668.08,
+        "repeated_ms": 11.128,
+        "git_ms": 485.168,
         "answers_identical": true,
         "binary_agrees": true,
         "warnings": [
@@ -1585,9 +1735,10 @@
         "extra": [],
         "myers_matches": null,
         "xdiff_matches": null,
-        "first_ms": 1794.438,
-        "repeated_ms": 22.988,
-        "git_ms": 728.575,
+        "divergence": null,
+        "first_ms": 1783.849,
+        "repeated_ms": 23.465,
+        "git_ms": 709.607,
         "answers_identical": true,
         "binary_agrees": true,
         "warnings": []
@@ -1616,9 +1767,10 @@
         "extra": [],
         "myers_matches": null,
         "xdiff_matches": null,
-        "first_ms": 1660.286,
-        "repeated_ms": 21.152,
-        "git_ms": 646.935,
+        "divergence": null,
+        "first_ms": 1669.676,
+        "repeated_ms": 22.148,
+        "git_ms": 656.396,
         "answers_identical": true,
         "binary_agrees": true,
         "warnings": []
@@ -1641,9 +1793,10 @@
         "extra": [],
         "myers_matches": null,
         "xdiff_matches": null,
-        "first_ms": 1227.923,
-        "repeated_ms": 9.728,
-        "git_ms": 527.871,
+        "divergence": null,
+        "first_ms": 1235.356,
+        "repeated_ms": 9.242,
+        "git_ms": 505.122,
         "answers_identical": true,
         "binary_agrees": true,
         "warnings": []
@@ -1674,9 +1827,10 @@
         "extra": [],
         "myers_matches": null,
         "xdiff_matches": null,
-        "first_ms": 1493.08,
-        "repeated_ms": 12.383,
-        "git_ms": 620.371,
+        "divergence": null,
+        "first_ms": 1525.93,
+        "repeated_ms": 11.887,
+        "git_ms": 636.405,
         "answers_identical": true,
         "binary_agrees": true,
         "warnings": []
@@ -1708,9 +1862,29 @@
         "extra": [],
         "myers_matches": true,
         "xdiff_matches": true,
-        "first_ms": 2058.253,
-        "repeated_ms": 12.728,
-        "git_ms": 579.661,
+        "divergence": {
+          "commit": "e4f9629bee2def39e6bc253c94b8fa316378a12c",
+          "date": "2021-06-02",
+          "path": "Signal/src/util/Emoji/Emoji+Name.swift",
+          "tracked": [
+            "1819-1823"
+          ],
+          "histogram_touched": [
+            "-1456,2 +508,1312"
+          ],
+          "histogram_parent": [
+            "1456-1461"
+          ],
+          "xdiff_touched": [
+            "-1435,23 +1820,0"
+          ],
+          "xdiff_parent": [
+            "1434-1461"
+          ]
+        },
+        "first_ms": 2053.239,
+        "repeated_ms": 13.505,
+        "git_ms": 583.201,
         "answers_identical": true,
         "binary_agrees": true,
         "warnings": []
@@ -1739,9 +1913,10 @@
         "extra": [],
         "myers_matches": null,
         "xdiff_matches": null,
-        "first_ms": 1519.216,
-        "repeated_ms": 9.356,
-        "git_ms": 607.51,
+        "divergence": null,
+        "first_ms": 1533.24,
+        "repeated_ms": 12.571,
+        "git_ms": 643.0,
         "answers_identical": true,
         "binary_agrees": true,
         "warnings": []
@@ -1768,9 +1943,10 @@
         "extra": [],
         "myers_matches": null,
         "xdiff_matches": null,
-        "first_ms": 672.394,
-        "repeated_ms": 11.361,
-        "git_ms": 523.231,
+        "divergence": null,
+        "first_ms": 699.076,
+        "repeated_ms": 10.221,
+        "git_ms": 568.371,
         "answers_identical": true,
         "binary_agrees": true,
         "warnings": [
@@ -1803,9 +1979,10 @@
         "extra": [],
         "myers_matches": null,
         "xdiff_matches": null,
-        "first_ms": 1486.564,
-        "repeated_ms": 10.301,
-        "git_ms": 617.658,
+        "divergence": null,
+        "first_ms": 1490.149,
+        "repeated_ms": 10.331,
+        "git_ms": 612.217,
         "answers_identical": true,
         "binary_agrees": true,
         "warnings": []
@@ -1834,9 +2011,10 @@
         "extra": [],
         "myers_matches": null,
         "xdiff_matches": null,
-        "first_ms": 1401.619,
-        "repeated_ms": 11.549,
-        "git_ms": 614.796,
+        "divergence": null,
+        "first_ms": 1436.029,
+        "repeated_ms": 10.924,
+        "git_ms": 624.389,
         "answers_identical": true,
         "binary_agrees": true,
         "warnings": []
@@ -1865,9 +2043,10 @@
         "extra": [],
         "myers_matches": null,
         "xdiff_matches": null,
-        "first_ms": 1260.257,
-        "repeated_ms": 11.603,
-        "git_ms": 535.319,
+        "divergence": null,
+        "first_ms": 1338.868,
+        "repeated_ms": 11.85,
+        "git_ms": 562.387,
         "answers_identical": true,
         "binary_agrees": true,
         "warnings": []
@@ -1894,9 +2073,10 @@
         "extra": [],
         "myers_matches": null,
         "xdiff_matches": null,
-        "first_ms": 927.814,
-        "repeated_ms": 11.502,
-        "git_ms": 623.531,
+        "divergence": null,
+        "first_ms": 981.141,
+        "repeated_ms": 11.388,
+        "git_ms": 626.858,
         "answers_identical": true,
         "binary_agrees": true,
         "warnings": []
@@ -1921,9 +2101,10 @@
         "extra": [],
         "myers_matches": null,
         "xdiff_matches": null,
-        "first_ms": 1756.899,
-        "repeated_ms": 10.555,
-        "git_ms": 608.35,
+        "divergence": null,
+        "first_ms": 1844.04,
+        "repeated_ms": 11.738,
+        "git_ms": 625.556,
         "answers_identical": true,
         "binary_agrees": true,
         "warnings": []
@@ -1944,9 +2125,10 @@
         "extra": [],
         "myers_matches": null,
         "xdiff_matches": null,
-        "first_ms": 673.358,
-        "repeated_ms": 11.002,
-        "git_ms": 514.206,
+        "divergence": null,
+        "first_ms": 683.967,
+        "repeated_ms": 12.017,
+        "git_ms": 519.409,
         "answers_identical": true,
         "binary_agrees": true,
         "warnings": []
@@ -1972,9 +2154,30 @@
         "extra": [],
         "myers_matches": true,
         "xdiff_matches": true,
-        "first_ms": 963.051,
-        "repeated_ms": 11.065,
-        "git_ms": 612.156,
+        "divergence": {
+          "commit": "917e44dd5eef4e0886dd2acd349b018ca8460b6d",
+          "date": "2025-12-05",
+          "path": "Signal/src/ViewControllers/MediaGallery/MediaControlPanelView.swift",
+          "tracked": [
+            "759-775"
+          ],
+          "histogram_touched": [
+            "-511,0 +691,272"
+          ],
+          "histogram_parent": [],
+          "xdiff_touched": [
+            "-518,4 +717,53",
+            "-523,3 +771,0",
+            "-527,1 +772,2",
+            "-529,0 +775,13"
+          ],
+          "xdiff_parent": [
+            "518-528"
+          ]
+        },
+        "first_ms": 1014.042,
+        "repeated_ms": 11.073,
+        "git_ms": 620.273,
         "answers_identical": true,
         "binary_agrees": true,
         "warnings": [
@@ -2007,9 +2210,10 @@
         "extra": [],
         "myers_matches": null,
         "xdiff_matches": null,
-        "first_ms": 948.861,
-        "repeated_ms": 11.573,
-        "git_ms": 616.472,
+        "divergence": null,
+        "first_ms": 1017.761,
+        "repeated_ms": 9.554,
+        "git_ms": 631.196,
         "answers_identical": true,
         "binary_agrees": true,
         "warnings": []
@@ -2056,9 +2260,10 @@
         "extra": [],
         "myers_matches": null,
         "xdiff_matches": null,
-        "first_ms": 1427.222,
-        "repeated_ms": 11.489,
-        "git_ms": 587.205,
+        "divergence": null,
+        "first_ms": 1429.849,
+        "repeated_ms": 10.82,
+        "git_ms": 588.834,
         "answers_identical": true,
         "binary_agrees": true,
         "warnings": []
@@ -2081,9 +2286,10 @@
         "extra": [],
         "myers_matches": null,
         "xdiff_matches": null,
-        "first_ms": 1286.754,
-        "repeated_ms": 13.253,
-        "git_ms": 518.185,
+        "divergence": null,
+        "first_ms": 1312.553,
+        "repeated_ms": 12.917,
+        "git_ms": 534.198,
         "answers_identical": true,
         "binary_agrees": true,
         "warnings": []
@@ -2104,9 +2310,10 @@
         "extra": [],
         "myers_matches": null,
         "xdiff_matches": null,
-        "first_ms": 973.516,
-        "repeated_ms": 24.01,
-        "git_ms": 558.261,
+        "divergence": null,
+        "first_ms": 963.102,
+        "repeated_ms": 25.861,
+        "git_ms": 557.14,
         "answers_identical": true,
         "binary_agrees": true,
         "warnings": []
@@ -2131,9 +2338,10 @@
         "extra": [],
         "myers_matches": null,
         "xdiff_matches": null,
-        "first_ms": 1176.933,
-        "repeated_ms": 12.062,
-        "git_ms": 502.482,
+        "divergence": null,
+        "first_ms": 1231.225,
+        "repeated_ms": 12.268,
+        "git_ms": 515.547,
         "answers_identical": true,
         "binary_agrees": true,
         "warnings": []
@@ -2161,9 +2369,27 @@
         "extra": [],
         "myers_matches": true,
         "xdiff_matches": true,
-        "first_ms": 1420.135,
-        "repeated_ms": 12.186,
-        "git_ms": 580.407,
+        "divergence": {
+          "commit": "36c6cb12638a6ba121c1bf90e8117f70308ced18",
+          "date": "2020-01-08",
+          "path": "SignalServiceKit/src/Protos/Generated/Groups.pb.swift",
+          "tracked": [
+            "1454-1456"
+          ],
+          "histogram_touched": [
+            "-986,0 +1327,148"
+          ],
+          "histogram_parent": [],
+          "xdiff_touched": [
+            "-972,2 +1436,28"
+          ],
+          "xdiff_parent": [
+            "972-973"
+          ]
+        },
+        "first_ms": 1503.701,
+        "repeated_ms": 16.7,
+        "git_ms": 600.93,
         "answers_identical": true,
         "binary_agrees": true,
         "warnings": []
@@ -2192,9 +2418,10 @@
         "extra": [],
         "myers_matches": null,
         "xdiff_matches": null,
-        "first_ms": 1510.847,
-        "repeated_ms": 9.39,
-        "git_ms": 544.365,
+        "divergence": null,
+        "first_ms": 1474.302,
+        "repeated_ms": 9.74,
+        "git_ms": 522.799,
         "answers_identical": true,
         "binary_agrees": true,
         "warnings": []
@@ -2215,9 +2442,10 @@
         "extra": [],
         "myers_matches": null,
         "xdiff_matches": null,
-        "first_ms": 1013.975,
-        "repeated_ms": 9.109,
-        "git_ms": 546.852,
+        "divergence": null,
+        "first_ms": 712.485,
+        "repeated_ms": 10.708,
+        "git_ms": 557.658,
         "answers_identical": true,
         "binary_agrees": true,
         "warnings": []
@@ -2240,9 +2468,10 @@
         "extra": [],
         "myers_matches": null,
         "xdiff_matches": null,
-        "first_ms": 1666.819,
-        "repeated_ms": 22.211,
-        "git_ms": 646.758,
+        "divergence": null,
+        "first_ms": 1703.441,
+        "repeated_ms": 22.894,
+        "git_ms": 652.999,
         "answers_identical": true,
         "binary_agrees": true,
         "warnings": []
@@ -2290,9 +2519,35 @@
         "extra": [],
         "myers_matches": true,
         "xdiff_matches": true,
-        "first_ms": 1860.582,
-        "repeated_ms": 10.413,
-        "git_ms": 517.678,
+        "divergence": {
+          "commit": "b7df52ec77b331a7ffe3947ff2d747c05baa1c2f",
+          "date": "2025-07-14",
+          "path": "Signal/Backups/BackupDisablingManager.swift",
+          "tracked": [
+            "96-131"
+          ],
+          "histogram_touched": [
+            "-115,2 +97,0",
+            "-121,8 +101,70"
+          ],
+          "histogram_parent": [
+            "114-128"
+          ],
+          "xdiff_touched": [
+            "-115,2 +97,0",
+            "-121,8 +101,7",
+            "-131,1 +110,0",
+            "-133,9 +111,3",
+            "-143,3 +115,10",
+            "-147,4 +126,20"
+          ],
+          "xdiff_parent": [
+            "114-150"
+          ]
+        },
+        "first_ms": 1882.178,
+        "repeated_ms": 12.273,
+        "git_ms": 553.445,
         "answers_identical": true,
         "binary_agrees": true,
         "warnings": []
@@ -2319,9 +2574,10 @@
         "extra": [],
         "myers_matches": null,
         "xdiff_matches": null,
-        "first_ms": 1454.256,
-        "repeated_ms": 11.543,
-        "git_ms": 513.817,
+        "divergence": null,
+        "first_ms": 1524.807,
+        "repeated_ms": 10.807,
+        "git_ms": 524.718,
         "answers_identical": true,
         "binary_agrees": true,
         "warnings": []
@@ -2346,9 +2602,10 @@
         "extra": [],
         "myers_matches": null,
         "xdiff_matches": null,
-        "first_ms": 2369.664,
-        "repeated_ms": 10.022,
-        "git_ms": 552.113,
+        "divergence": null,
+        "first_ms": 2432.347,
+        "repeated_ms": 11.928,
+        "git_ms": 559.305,
         "answers_identical": true,
         "binary_agrees": true,
         "warnings": []
@@ -2371,9 +2628,10 @@
         "extra": [],
         "myers_matches": null,
         "xdiff_matches": null,
-        "first_ms": 1741.396,
-        "repeated_ms": 21.555,
-        "git_ms": 717.27,
+        "divergence": null,
+        "first_ms": 1749.266,
+        "repeated_ms": 22.729,
+        "git_ms": 690.937,
         "answers_identical": true,
         "binary_agrees": true,
         "warnings": []
@@ -2398,9 +2656,10 @@
         "extra": [],
         "myers_matches": null,
         "xdiff_matches": null,
-        "first_ms": 726.989,
-        "repeated_ms": 10.987,
-        "git_ms": 535.947,
+        "divergence": null,
+        "first_ms": 700.969,
+        "repeated_ms": 10.841,
+        "git_ms": 547.711,
         "answers_identical": true,
         "binary_agrees": true,
         "warnings": []
@@ -2441,9 +2700,10 @@
         "extra": [],
         "myers_matches": null,
         "xdiff_matches": null,
-        "first_ms": 1824.958,
-        "repeated_ms": 11.001,
-        "git_ms": 534.315,
+        "divergence": null,
+        "first_ms": 1774.751,
+        "repeated_ms": 12.981,
+        "git_ms": 540.848,
         "answers_identical": true,
         "binary_agrees": true,
         "warnings": []
@@ -2464,9 +2724,10 @@
         "extra": [],
         "myers_matches": null,
         "xdiff_matches": null,
-        "first_ms": 599.753,
-        "repeated_ms": 9.993,
-        "git_ms": 477.979,
+        "divergence": null,
+        "first_ms": 579.352,
+        "repeated_ms": 11.007,
+        "git_ms": 474.108,
         "answers_identical": true,
         "binary_agrees": true,
         "warnings": []
@@ -2493,9 +2754,10 @@
         "extra": [],
         "myers_matches": null,
         "xdiff_matches": null,
-        "first_ms": 690.979,
-        "repeated_ms": 9.507,
-        "git_ms": 522.172,
+        "divergence": null,
+        "first_ms": 709.472,
+        "repeated_ms": 12.049,
+        "git_ms": 516.28,
         "answers_identical": true,
         "binary_agrees": true,
         "warnings": []
@@ -2526,9 +2788,10 @@
         "extra": [],
         "myers_matches": null,
         "xdiff_matches": null,
-        "first_ms": 2061.507,
-        "repeated_ms": 10.967,
-        "git_ms": 682.493,
+        "divergence": null,
+        "first_ms": 2030.787,
+        "repeated_ms": 11.306,
+        "git_ms": 662.734,
         "answers_identical": true,
         "binary_agrees": true,
         "warnings": [
@@ -2557,9 +2820,10 @@
         "extra": [],
         "myers_matches": null,
         "xdiff_matches": null,
-        "first_ms": 1944.296,
-        "repeated_ms": 12.067,
-        "git_ms": 564.768,
+        "divergence": null,
+        "first_ms": 1896.237,
+        "repeated_ms": 10.742,
+        "git_ms": 560.618,
         "answers_identical": true,
         "binary_agrees": true,
         "warnings": []
@@ -2592,9 +2856,27 @@
         ],
         "myers_matches": true,
         "xdiff_matches": true,
-        "first_ms": 1746.96,
-        "repeated_ms": 22.886,
-        "git_ms": 646.605,
+        "divergence": {
+          "commit": "972b28a28890bb571e6e393fc7a62efed079b5fd",
+          "date": "2026-03-18",
+          "path": "SignalServiceKit/Protos/Generated/SSKProto.swift",
+          "tracked": [
+            "16535-16545"
+          ],
+          "histogram_touched": [],
+          "histogram_parent": [
+            "16990-17000"
+          ],
+          "xdiff_touched": [
+            "-16430,6 +16276,301"
+          ],
+          "xdiff_parent": [
+            "16430-16435"
+          ]
+        },
+        "first_ms": 1751.8,
+        "repeated_ms": 23.664,
+        "git_ms": 640.073,
         "answers_identical": true,
         "binary_agrees": true,
         "warnings": []
@@ -2617,9 +2899,10 @@
         "extra": [],
         "myers_matches": null,
         "xdiff_matches": null,
-        "first_ms": 1815.123,
-        "repeated_ms": 9.156,
-        "git_ms": 518.772,
+        "divergence": null,
+        "first_ms": 1777.2,
+        "repeated_ms": 10.76,
+        "git_ms": 529.897,
         "answers_identical": true,
         "binary_agrees": true,
         "warnings": []
@@ -2644,9 +2927,10 @@
         "extra": [],
         "myers_matches": null,
         "xdiff_matches": null,
-        "first_ms": 1308.11,
-        "repeated_ms": 10.307,
-        "git_ms": 578.964,
+        "divergence": null,
+        "first_ms": 1351.055,
+        "repeated_ms": 10.238,
+        "git_ms": 575.387,
         "answers_identical": true,
         "binary_agrees": true,
         "warnings": []
@@ -2701,9 +2985,10 @@
         "extra": [],
         "myers_matches": null,
         "xdiff_matches": null,
-        "first_ms": 1422.161,
-        "repeated_ms": 11.535,
-        "git_ms": 587.902,
+        "divergence": null,
+        "first_ms": 1392.687,
+        "repeated_ms": 11.299,
+        "git_ms": 587.048,
         "answers_identical": true,
         "binary_agrees": true,
         "warnings": []
@@ -2730,9 +3015,10 @@
         "extra": [],
         "myers_matches": null,
         "xdiff_matches": null,
-        "first_ms": 2466.591,
-        "repeated_ms": 11.504,
-        "git_ms": 557.655,
+        "divergence": null,
+        "first_ms": 2441.348,
+        "repeated_ms": 11.717,
+        "git_ms": 548.072,
         "answers_identical": true,
         "binary_agrees": true,
         "warnings": []
@@ -2757,9 +3043,10 @@
         "extra": [],
         "myers_matches": null,
         "xdiff_matches": null,
-        "first_ms": 933.298,
-        "repeated_ms": 10.219,
-        "git_ms": 603.142,
+        "divergence": null,
+        "first_ms": 867.655,
+        "repeated_ms": 10.013,
+        "git_ms": 617.624,
         "answers_identical": true,
         "binary_agrees": true,
         "warnings": []
@@ -2788,9 +3075,10 @@
         "extra": [],
         "myers_matches": null,
         "xdiff_matches": null,
-        "first_ms": 2705.576,
-        "repeated_ms": 10.328,
-        "git_ms": 619.559,
+        "divergence": null,
+        "first_ms": 2588.201,
+        "repeated_ms": 10.207,
+        "git_ms": 619.059,
         "answers_identical": true,
         "binary_agrees": true,
         "warnings": []
@@ -2817,9 +3105,10 @@
         "extra": [],
         "myers_matches": null,
         "xdiff_matches": null,
-        "first_ms": 894.658,
-        "repeated_ms": 10.2,
-        "git_ms": 614.137,
+        "divergence": null,
+        "first_ms": 915.524,
+        "repeated_ms": 12.414,
+        "git_ms": 620.407,
         "answers_identical": true,
         "binary_agrees": true,
         "warnings": []
@@ -2840,9 +3129,10 @@
         "extra": [],
         "myers_matches": null,
         "xdiff_matches": null,
-        "first_ms": 1792.735,
-        "repeated_ms": 9.329,
-        "git_ms": 570.507,
+        "divergence": null,
+        "first_ms": 1780.04,
+        "repeated_ms": 12.249,
+        "git_ms": 558.945,
         "answers_identical": true,
         "binary_agrees": true,
         "warnings": []
@@ -2875,9 +3165,10 @@
         "extra": [],
         "myers_matches": null,
         "xdiff_matches": null,
-        "first_ms": 784.0,
-        "repeated_ms": 12.195,
-        "git_ms": 511.433,
+        "divergence": null,
+        "first_ms": 780.383,
+        "repeated_ms": 12.078,
+        "git_ms": 497.855,
         "answers_identical": true,
         "binary_agrees": true,
         "warnings": []
@@ -2904,9 +3195,10 @@
         "extra": [],
         "myers_matches": null,
         "xdiff_matches": null,
-        "first_ms": 998.131,
-        "repeated_ms": 10.589,
-        "git_ms": 631.083,
+        "divergence": null,
+        "first_ms": 1002.439,
+        "repeated_ms": 12.345,
+        "git_ms": 625.225,
         "answers_identical": true,
         "binary_agrees": true,
         "warnings": []
@@ -2983,9 +3275,10 @@
         "extra": [],
         "myers_matches": null,
         "xdiff_matches": null,
-        "first_ms": 1431.631,
-        "repeated_ms": 13.22,
-        "git_ms": 563.419,
+        "divergence": null,
+        "first_ms": 1382.142,
+        "repeated_ms": 12.176,
+        "git_ms": 553.591,
         "answers_identical": true,
         "binary_agrees": true,
         "warnings": []
@@ -3018,9 +3311,10 @@
         "extra": [],
         "myers_matches": null,
         "xdiff_matches": null,
-        "first_ms": 1009.248,
-        "repeated_ms": 12.551,
-        "git_ms": 621.227,
+        "divergence": null,
+        "first_ms": 1036.185,
+        "repeated_ms": 10.196,
+        "git_ms": 623.522,
         "answers_identical": true,
         "binary_agrees": true,
         "warnings": [
@@ -3093,9 +3387,10 @@
         "extra": [],
         "myers_matches": null,
         "xdiff_matches": null,
-        "first_ms": 1132.408,
-        "repeated_ms": 13.196,
-        "git_ms": 673.844,
+        "divergence": null,
+        "first_ms": 1133.734,
+        "repeated_ms": 13.629,
+        "git_ms": 660.048,
         "answers_identical": true,
         "binary_agrees": true,
         "warnings": []
@@ -3118,9 +3413,10 @@
         "extra": [],
         "myers_matches": null,
         "xdiff_matches": null,
-        "first_ms": 764.56,
-        "repeated_ms": 8.447,
-        "git_ms": 524.982,
+        "divergence": null,
+        "first_ms": 740.921,
+        "repeated_ms": 11.406,
+        "git_ms": 529.966,
         "answers_identical": true,
         "binary_agrees": true,
         "warnings": []
@@ -3143,9 +3439,10 @@
         "extra": [],
         "myers_matches": null,
         "xdiff_matches": null,
-        "first_ms": 1243.239,
-        "repeated_ms": 11.063,
-        "git_ms": 513.485,
+        "divergence": null,
+        "first_ms": 1252.317,
+        "repeated_ms": 11.722,
+        "git_ms": 517.78,
         "answers_identical": true,
         "binary_agrees": true,
         "warnings": []
@@ -3178,9 +3475,10 @@
         "extra": [],
         "myers_matches": null,
         "xdiff_matches": null,
-        "first_ms": 1427.052,
-        "repeated_ms": 9.908,
-        "git_ms": 639.686,
+        "divergence": null,
+        "first_ms": 1416.507,
+        "repeated_ms": 10.628,
+        "git_ms": 556.967,
         "answers_identical": true,
         "binary_agrees": true,
         "warnings": []
@@ -3207,9 +3505,10 @@
         "extra": [],
         "myers_matches": null,
         "xdiff_matches": null,
-        "first_ms": 2064.757,
-        "repeated_ms": 12.958,
-        "git_ms": 532.35,
+        "divergence": null,
+        "first_ms": 1871.727,
+        "repeated_ms": 11.626,
+        "git_ms": 523.936,
         "answers_identical": true,
         "binary_agrees": true,
         "warnings": []
@@ -3232,9 +3531,10 @@
         "extra": [],
         "myers_matches": null,
         "xdiff_matches": null,
-        "first_ms": 695.582,
-        "repeated_ms": 10.11,
-        "git_ms": 511.224,
+        "divergence": null,
+        "first_ms": 673.864,
+        "repeated_ms": 10.047,
+        "git_ms": 504.839,
         "answers_identical": true,
         "binary_agrees": true,
         "warnings": []
@@ -3255,9 +3555,10 @@
         "extra": [],
         "myers_matches": null,
         "xdiff_matches": null,
-        "first_ms": 724.483,
-        "repeated_ms": 11.308,
-        "git_ms": 517.899,
+        "divergence": null,
+        "first_ms": 707.286,
+        "repeated_ms": 10.913,
+        "git_ms": 532.153,
         "answers_identical": true,
         "binary_agrees": true,
         "warnings": [
@@ -3286,9 +3587,10 @@
         "extra": [],
         "myers_matches": null,
         "xdiff_matches": null,
-        "first_ms": 686.625,
-        "repeated_ms": 10.071,
-        "git_ms": 520.135,
+        "divergence": null,
+        "first_ms": 699.603,
+        "repeated_ms": 11.77,
+        "git_ms": 520.463,
         "answers_identical": true,
         "binary_agrees": true,
         "warnings": []
@@ -3333,9 +3635,30 @@
         ],
         "myers_matches": false,
         "xdiff_matches": true,
-        "first_ms": 2155.676,
-        "repeated_ms": 16.632,
-        "git_ms": 929.692,
+        "divergence": {
+          "commit": "c554060f751a59a7a918a7578436628b69cfba8b",
+          "date": "2022-11-14",
+          "path": "SignalServiceKit/src/Storage/Database/GRDBSchemaMigrator.swift",
+          "tracked": [
+            "453-475"
+          ],
+          "histogram_touched": [
+            "-415,0 +454,14",
+            "-417,32 +470,19"
+          ],
+          "histogram_parent": [
+            "414-448"
+          ],
+          "xdiff_touched": [
+            "-349,8 +411,120"
+          ],
+          "xdiff_parent": [
+            "349-356"
+          ]
+        },
+        "first_ms": 2131.839,
+        "repeated_ms": 17.216,
+        "git_ms": 892.332,
         "answers_identical": true,
         "binary_agrees": true,
         "warnings": [
@@ -3364,9 +3687,10 @@
         "extra": [],
         "myers_matches": null,
         "xdiff_matches": null,
-        "first_ms": 926.057,
-        "repeated_ms": 13.615,
-        "git_ms": 574.825,
+        "divergence": null,
+        "first_ms": 868.736,
+        "repeated_ms": 13.924,
+        "git_ms": 580.272,
         "answers_identical": true,
         "binary_agrees": true,
         "warnings": []
@@ -3399,9 +3723,10 @@
         "extra": [],
         "myers_matches": null,
         "xdiff_matches": null,
-        "first_ms": 2034.342,
-        "repeated_ms": 11.701,
-        "git_ms": 532.519,
+        "divergence": null,
+        "first_ms": 1944.727,
+        "repeated_ms": 11.657,
+        "git_ms": 504.297,
         "answers_identical": true,
         "binary_agrees": true,
         "warnings": []
@@ -3426,9 +3751,10 @@
         "extra": [],
         "myers_matches": null,
         "xdiff_matches": null,
-        "first_ms": 732.59,
-        "repeated_ms": 11.937,
-        "git_ms": 534.497,
+        "divergence": null,
+        "first_ms": 739.869,
+        "repeated_ms": 11.399,
+        "git_ms": 535.356,
         "answers_identical": true,
         "binary_agrees": true,
         "warnings": []
@@ -3457,9 +3783,10 @@
         "extra": [],
         "myers_matches": null,
         "xdiff_matches": null,
-        "first_ms": 751.124,
-        "repeated_ms": 11.483,
-        "git_ms": 524.223,
+        "divergence": null,
+        "first_ms": 710.269,
+        "repeated_ms": 11.404,
+        "git_ms": 514.855,
         "answers_identical": true,
         "binary_agrees": true,
         "warnings": []
@@ -3504,9 +3831,10 @@
         "extra": [],
         "myers_matches": null,
         "xdiff_matches": null,
-        "first_ms": 1956.097,
-        "repeated_ms": 11.361,
-        "git_ms": 587.193,
+        "divergence": null,
+        "first_ms": 1949.278,
+        "repeated_ms": 10.433,
+        "git_ms": 580.514,
         "answers_identical": true,
         "binary_agrees": true,
         "warnings": []
@@ -3531,9 +3859,10 @@
         "extra": [],
         "myers_matches": null,
         "xdiff_matches": null,
-        "first_ms": 724.33,
-        "repeated_ms": 10.88,
-        "git_ms": 536.886,
+        "divergence": null,
+        "first_ms": 685.453,
+        "repeated_ms": 10.445,
+        "git_ms": 534.113,
         "answers_identical": true,
         "binary_agrees": true,
         "warnings": []
@@ -3584,9 +3913,10 @@
         "extra": [],
         "myers_matches": null,
         "xdiff_matches": null,
-        "first_ms": 2067.611,
-        "repeated_ms": 9.917,
-        "git_ms": 641.426,
+        "divergence": null,
+        "first_ms": 2046.923,
+        "repeated_ms": 10.394,
+        "git_ms": 634.892,
         "answers_identical": true,
         "binary_agrees": true,
         "warnings": []

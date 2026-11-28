@@ -217,3 +217,62 @@ d6795b9 E2: ADR-17 wording on the remaining ObjC parse errors
 - Протокольные требования — символы вида `Type` по букве шага 1 (ADR-16).
 - Слой git (E3) ещё не написан: в E2 вызывающий передаёт OID и байты блоба (`cache::parse_blob`); тесты читают блобы fixture через `git cat-file`.
 - Таймаута на процесс утилиты нет.
+
+---
+
+## E3. Слой git и история строк v0 — 2026-11-29
+
+**Ветка:** `feature/git-line-history`. `git push` не выполнялся.
+
+**Что сделано:**
+
+- Зависимости: `gix` 0.90.0 (`default-features = false`, `blame`, `blob-diff`, `revision`, `max-performance`, `sha1`), `imara-diff` 0.2.0, dev — `insta` 1.49.0. Фича `git-cli-fastpath` у `swhy-core` (в `default`).
+- `git/repo.rs`: `Repo` поверх `gix::ThreadSafeRepository` (+ `to_thread_local()`), `resolve`, `commit_info`, `entry` (`tree.lookup_entry_by_path`), `blob_at(rev, path)`, `files`, `short_id` (кратчайший однозначный префикс ≥ 7), `repo_relative`.
+- `git/walk.rs`: список коммитов пути (`git log --format=%H --full-history <старт> -- <путь>` или обход gix со сравнением записи с каждым родителем); граф файла (следующий коммит по цепочке первых родителей, старое имя при пропаже пути); поиск старого имени — `diff_tree_to_tree` с `Rewrites { percentage: Some(0.5), limit: 0, .. }`; история строк v0 — правила `git log -L` (ADR-20), merge-коммиты по правилу git, топологический порядок, переименования; нечитаемая ревизия заканчивает ветку истории с предупреждением.
+- `git/diff.rs`: ханки imara-diff (Histogram + `postprocess_lines`), порт правил `line-log.c` (`RangeSet`, `map_across`) и `Tracked` — те же строки плюс происхождение каждой строки от запрошенных (для `lines` и `kind` событий).
+- Кеш: таблица `parse` (запрос разбирает файл стартовой ревизии для `symbols`), `file_commits` (граф файла по SHA старта и пути), `line_history` (результат запроса). ADR-21.
+- `query::query(Request) -> Response`, ответ `swhy/1` v0 (`response.rs`, ADR-23); CLI `swhy <file> <a>-<b> [--rev]` и `swhy cache stats | clear | warm <path>`.
+- Fixture `fx-history` (переименования, переименование с правкой, merge с правкой в самом merge-коммите, файл из ветки, файл без старого имени, переписанный файл) и `fx_merge_start` в `lib.sh`.
+- Тесты: `crates/swhy-core/tests/history.rs` (v0 = `git log -L` на всех 862 диапазонах всех файлов fixture; быстрый путь = обход gix; поиск старого имени; события, `lines`, `kind`, переименования; кеш по SHA старта и повторный запрос из `line_history`; неполный клон), unit-тесты `git::diff` (в том числе property-тест `Tracked` против порта git), `crates/swhy-cli/tests/history.rs` (snapshot ответа `insta`, одинаковые байты дважды, коды ошибок, `--rev`, относительный путь, кеш в `<git-common-dir>/swhy/`, `swhy cache`).
+- Замер: `swhy-eval line-history`, скрипт `eval/e3.sh`. `docs/decisions.md`: ADR-20 … ADR-25. `docs/work/E3-checklist.md`.
+
+**Коммиты:**
+
+```
+eee0209 E3: checklist of stage requirements
+b367166 E3: git layer — repo (ThreadSafeRepository, blob_at), path walk with git log fast path, rename lookup, line mapping through imara-diff hunks, line history v0
+5e2507d E3: query(Request) -> Response with the swhy/1 answer v0; swhy <file> <a>-<b> [--rev]; swhy cache stats|clear|warm
+59d4dda E3: measurement of v0 against git log -L and of query time (swhy-eval line-history, eval/e3.sh)
+a8f24ad E3: cache the answer of a history request (table line_history); unreadable revisions end a branch with a warning; xdiff diagnostic in the measurement
+303bd10 E3: divergence finder in the measurement; ADR-20..25 (v0 rules, file graph and cache tables, rename lookup, swhy/1 answer v0, measurement, discrepancies with git log -L)
+```
+
+и коммит с этой записью и результатом замера.
+
+**Цифры** — `eval/results/E3-2026-11-29.json` (команда `eval/e3.sh`, `head_sha` `303bd106eb51f49a0ef11ef16a7c6f30c4ffee37`, `worktree_dirty: false`; Signal-iOS `a690a26d2cfe1bc15f99d73d2ef2054d41ba5e45`, Apple M2, git 2.46.1, сборка release):
+
+| Поле | Значение | Порог ТЗ |
+| --- | --- | --- |
+| `metrics.ranges` / `matching_ranges` / `matching_share` | 100 / 88 / 0.88 | совпадение множеств, расхождения разобраны |
+| `metrics.mismatched_ranges` | 3, 5, 18, 27, 28, 30, 42, 51, 57, 61, 71, 92 | разбор — ADR-25 |
+| `metrics.mismatches_explained_by_xdiff` | все 12 | — |
+| `metrics.mismatches_explained_by_myers` | 10 (кроме 28, 92) | — |
+| `metrics.git_commits` / `v0_commits` / `common_commits` | 642 / 651 / 618 | — |
+| `metrics.first_query` median / p90 / max, мс | 1334.574 / 1981.741 / 3006.114 | max ≤ 10 000 |
+| `metrics.repeated_query` median / p90 / max, мс | 11.717 / 13.924 / 25.861 | max ≤ 200 |
+| `metrics.git_log_l` median / max, мс (для сравнения) | 559.962 / 892.332 | — |
+| `metrics.answers_identical` / `binary_agrees` | true / true | — |
+| `metrics.criteria` | `all_ranges_match: false`, `first_query_ok: true`, `repeated_query_ok: true` | — |
+
+Разделы времени от запуска к запуску меняются (машина, файловый кеш ОС); множества коммитов и `results[].divergence` детерминированы — три прогона дали одно и то же. Первый прогон без таблицы `line_history` (файл в коммите `a8f24ad`) дал повторный запрос до 524.088 мс — отсюда таблица (ADR-21).
+
+**Локальные проверки на Rust 1.94.1, macOS, git 2.46.1:** `cargo fmt --check` — код выхода 0; `cargo clippy --all-targets -- -D warnings` — 0; `cargo test --workspace` — 0, 162 теста пройдено, 0 провалено, 0 пропущено.
+
+**Известные ограничения:**
+
+- 12 из 100 диапазонов расходятся с `git log -L`: шаг 4 ТЗ требует Histogram + `postprocess_lines`, а git использует xdiff Myers без эвристики отступов; на ханках git обход v0 совпадает с git на всех 12 (ADR-25).
+- Первый запрос мерился без сброса файлового кеша ОС (ADR-24).
+- Схождение двух веток истории с разными путями файла обрабатывается как два отдельных обхода; правило merge-коммита применяется к каждому пути отдельно (у git — ко всем путям сразу). На fixture и 100 диапазонах Signal-iOS такого не встретилось.
+- `symbols` в ответе — по разбору tree-sitter (или утилиты SwiftSyntax, если она найдена); без утилиты у файла с синтаксической ошибкой в `warnings` — `parse_error`.
+- `swhy cache warm` строит граф каждого файла заново (по одному `git log` на файл); на всём Signal-iOS это долго.
+- Формат `full`, `text`, бюджет ответа и MCP-инструменты — E14.
