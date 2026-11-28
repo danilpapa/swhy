@@ -1,1 +1,342 @@
-//! Entry point `query(Request) -> Response` shared by CLI, MCP and the app. Filled in from E3.
+//! Entry point `query(Request) -> Response` shared by the CLI, the MCP server
+//! and the app (docs/TZ.md, «Интерфейсы»).
+//!
+//! E3: the history of a range of lines at text level (v0). The request is
+//! checked (repository, path, language, revision, range), the symbols that
+//! overlap the lines are read through the `parse` cache table, and the
+//! history comes from [`crate::git::walk::line_history`] with the
+//! `file_commits` cache table. Nothing is computed before the request.
+
+use std::path::PathBuf;
+
+use crate::{
+    cache::{self, Cache},
+    git::{
+        diff::line_count,
+        repo::{GitError, Repo, repo_relative},
+        walk::{LineHistory, TextChange, WalkOptions, line_history},
+    },
+    model::CommitType,
+    parse::{self, ParsedFile, Parser},
+    response::{
+        ErrorCode, ErrorResponse, EventKindOut, EventOut, History, MoveKind, MoveOut, Response,
+        SCHEMA, Skipped,
+    },
+};
+
+/// Where the cache lives.
+#[derive(Debug, Clone, PartialEq, Eq, Default)]
+pub enum CacheLocation {
+    /// `<git-common-dir>/swhy/cache.sqlite` (docs/TZ.md, «Кеш»).
+    #[default]
+    Repository,
+    /// Only in memory, for this request.
+    InMemory,
+}
+
+/// A request for the history of lines.
+#[derive(Debug, Clone, PartialEq, Eq)]
+pub struct Request {
+    /// Directory the request is made from: the repository is found from
+    /// here, and a relative `file` is relative to it.
+    pub cwd: PathBuf,
+    /// The file: relative to `cwd` or absolute; relative to the repository
+    /// root in a bare repository.
+    pub file: String,
+    /// 1-based, inclusive.
+    pub lines: (u32, u32),
+    /// Start revision, `HEAD` by default.
+    pub rev: String,
+    pub cache: CacheLocation,
+}
+
+impl Request {
+    pub fn new(cwd: impl Into<PathBuf>, file: impl Into<String>, lines: (u32, u32)) -> Self {
+        Self {
+            cwd: cwd.into(),
+            file: file.into(),
+            lines,
+            rev: "HEAD".to_string(),
+            cache: CacheLocation::Repository,
+        }
+    }
+}
+
+/// A failed request, before it becomes an [`ErrorResponse`].
+#[derive(Debug, Clone, PartialEq, Eq)]
+pub struct QueryError {
+    pub code: ErrorCode,
+    pub message: String,
+}
+
+impl QueryError {
+    fn new(code: ErrorCode, message: impl Into<String>) -> Self {
+        Self {
+            code,
+            message: message.into(),
+        }
+    }
+}
+
+impl From<GitError> for QueryError {
+    fn from(e: GitError) -> Self {
+        let code = match e {
+            GitError::NotARepo(_) => ErrorCode::NotARepo,
+            GitError::BadRevision(_) => ErrorCode::NotTracked,
+            GitError::Internal(_) => ErrorCode::Internal,
+        };
+        Self::new(code, e.to_string())
+    }
+}
+
+/// Everything a history request found, with full commit ids.
+#[derive(Debug, Clone)]
+pub struct HistoryOutput {
+    /// Path relative to the repository root.
+    pub file: String,
+    pub history: LineHistory,
+    pub symbols: Vec<String>,
+    /// Problems that did not stop the request, sorted.
+    pub warnings: Vec<String>,
+    /// Abbreviations of the start commit and of every commit in the answer.
+    pub short: std::collections::BTreeMap<gix::ObjectId, String>,
+}
+
+/// Opens the cache of `repo` as `location` says. A cache that cannot be
+/// opened is replaced by one in memory, with the reason in `warnings`.
+pub fn open_cache(repo: &Repo, location: &CacheLocation, warnings: &mut Vec<String>) -> Cache {
+    let opened = match location {
+        CacheLocation::Repository => Cache::for_git_common_dir(repo.common_dir()),
+        CacheLocation::InMemory => Cache::in_memory(),
+    };
+    match opened {
+        Ok(cache) => cache,
+        Err(e) => {
+            warnings.push(format!("cache_unavailable: {e}"));
+            Cache::in_memory().expect("an in-memory SQLite database opens")
+        }
+    }
+}
+
+/// Keys of the innermost symbols of `file` that overlap lines `a..=b`, in
+/// source order.
+fn symbols_in(file: &ParsedFile, a: u32, b: u32) -> Vec<String> {
+    let overlapping: Vec<&parse::ParsedSymbol> = file
+        .symbols
+        .iter()
+        .filter(|s| s.snapshot.lines.0 <= b && a <= s.snapshot.lines.1)
+        .collect();
+    let contains = |outer: &parse::ParsedSymbol, inner: &parse::ParsedSymbol| {
+        !std::ptr::eq(outer, inner)
+            && outer.bytes.0 <= inner.bytes.0
+            && inner.bytes.1 <= outer.bytes.1
+            && outer.bytes != inner.bytes
+    };
+    let mut keys: Vec<((u32, u32), String)> = overlapping
+        .iter()
+        .filter(|s| !overlapping.iter().any(|other| contains(s, other)))
+        .map(|s| (s.bytes, s.snapshot.key.0.clone()))
+        .collect();
+    keys.sort();
+    let mut out: Vec<String> = Vec::new();
+    for (_, key) in keys {
+        if !out.contains(&key) {
+            out.push(key);
+        }
+    }
+    out
+}
+
+/// Runs a history request with the given walk options. [`query`] uses the
+/// defaults; `eval/` also runs other line diffs.
+pub fn run_history(req: &Request, opts: WalkOptions) -> Result<HistoryOutput, QueryError> {
+    let repo = Repo::discover(&req.cwd)?;
+    let file = match repo.workdir() {
+        Some(workdir) => repo_relative(workdir, &req.cwd, &req.file).ok_or_else(|| {
+            QueryError::new(
+                ErrorCode::NotTracked,
+                format!("{} is outside the repository", req.file),
+            )
+        })?,
+        None => req.file.trim_start_matches("./").to_string(),
+    };
+    if parse::lang_for_path(&file).is_none() {
+        return Err(QueryError::new(
+            ErrorCode::UnsupportedLanguage,
+            format!("{file}: only Swift (.swift) and Objective-C (.m, .h, .mm) files"),
+        ));
+    }
+    let start = repo.resolve(&req.rev)?;
+    let blob = repo.blob_at(&start.to_string(), &file)?.ok_or_else(|| {
+        QueryError::new(
+            ErrorCode::NotTracked,
+            format!("{file} is not in {}", req.rev),
+        )
+    })?;
+    let n = line_count(&blob.data);
+    let (a, b) = req.lines;
+    if a == 0 || b < a || b > n {
+        return Err(QueryError::new(
+            ErrorCode::BadRange,
+            format!("lines {a}-{b}: the file has lines 1-{n}"),
+        ));
+    }
+    let mut warnings = Vec::new();
+    let cache = open_cache(&repo, &req.cache, &mut warnings);
+    let mut parser = Parser::from_env();
+    let (parsed, _) = cache::parse_blob(
+        &mut parser,
+        &cache,
+        &blob.oid.to_string(),
+        &file,
+        &blob.data,
+    );
+    warnings.extend(parsed.warnings.iter().cloned());
+    let symbols = symbols_in(&parsed, a, b);
+    let history = line_history(&repo, Some(&cache), start, &file, a, b, opts)?;
+    warnings.extend(history.warnings.iter().cloned());
+    warnings.sort();
+    warnings.dedup();
+    let mut short = std::collections::BTreeMap::new();
+    for id in std::iter::once(start)
+        .chain(history.events.iter().map(|e| e.info.id))
+        .chain(history.moves.iter().map(|m| m.info.id))
+    {
+        short.entry(id).or_insert_with(|| repo.short_id(id));
+    }
+    Ok(HistoryOutput {
+        file,
+        history,
+        symbols,
+        warnings,
+        short,
+    })
+}
+
+/// Builds the `compact` answer from a history.
+pub fn history_response(out: &HistoryOutput) -> History {
+    let short = |id: &gix::ObjectId| out.short[id].clone();
+    History {
+        schema: SCHEMA.to_string(),
+        file: out.file.clone(),
+        lines: [out.history.lines.0, out.history.lines.1],
+        rev: short(&out.history.start),
+        symbols: out.symbols.clone(),
+        events: out
+            .history
+            .events
+            .iter()
+            .map(|e| EventOut {
+                date: e.info.date(),
+                commit: short(&e.info.id),
+                commit_type: CommitType::Unknown,
+                kind: match e.change {
+                    TextChange::Introduced => EventKindOut::Introduced,
+                    TextChange::Changed => EventKindOut::BodyChanged,
+                },
+                lines: e.head_lines.clone(),
+            })
+            .collect(),
+        moves: out
+            .history
+            .moves
+            .iter()
+            .map(|m| MoveOut {
+                date: m.info.date(),
+                commit: short(&m.info.id),
+                kind: MoveKind::MovedFile,
+                from: m.from.clone(),
+                to: m.to.clone(),
+            })
+            .collect(),
+        protected_lines: Vec::new(),
+        skipped: Skipped::default(),
+        truncated: None,
+        warnings: out.warnings.clone(),
+    }
+}
+
+/// History of a range of lines: the one function behind every entry point.
+pub fn query(req: &Request) -> Response {
+    match run_history(req, WalkOptions::default()) {
+        Ok(out) => Response::History(history_response(&out)),
+        Err(e) => Response::Error(ErrorResponse::new(e.code, e.message)),
+    }
+}
+
+/// What `swhy cache warm` computed.
+#[derive(Debug, Clone, Default, PartialEq, Eq, serde::Serialize)]
+pub struct WarmReport {
+    /// Swift and Objective-C files under the path.
+    pub files: usize,
+    /// Files parsed now (the others were in the `parse` table).
+    pub parsed: usize,
+    /// File graphs built now (the others were in the `file_commits` table).
+    pub graphs: usize,
+    pub warnings: Vec<String>,
+}
+
+/// `swhy cache warm <path>`: parses every Swift and Objective-C file under
+/// `path` at `rev` and lists the commits of each, through the cache. The
+/// only way to compute anything before a request (docs/TZ.md, «Постоянные
+/// правила»).
+pub fn warm(
+    cwd: &std::path::Path,
+    path: &str,
+    rev: &str,
+    location: &CacheLocation,
+) -> Result<WarmReport, QueryError> {
+    let repo = Repo::discover(cwd)?;
+    let prefix = match repo.workdir() {
+        Some(workdir) => {
+            let canonical =
+                |p: &std::path::Path| std::fs::canonicalize(p).unwrap_or_else(|_| p.to_path_buf());
+            if canonical(&cwd.join(path)) == canonical(workdir) {
+                String::new()
+            } else {
+                repo_relative(workdir, cwd, path).ok_or_else(|| {
+                    QueryError::new(
+                        ErrorCode::NotTracked,
+                        format!("{path} is outside the repository"),
+                    )
+                })?
+            }
+        }
+        None => path.trim_start_matches("./").trim_matches('/').to_string(),
+    };
+    let start = repo.resolve(rev)?;
+    let mut report = WarmReport::default();
+    let cache = open_cache(&repo, location, &mut report.warnings);
+    let mut parser = Parser::from_env();
+    let opts = WalkOptions::default();
+    for (file, oid) in repo.files(start, &prefix)? {
+        if parse::lang_for_path(&file).is_none() {
+            continue;
+        }
+        report.files += 1;
+        let data = repo.blob(oid)?;
+        let (_, lookup) = cache::parse_blob(&mut parser, &cache, &oid.to_string(), &file, &data);
+        if lookup == cache::Lookup::Miss {
+            report.parsed += 1;
+        }
+        let cached = cache
+            .get_file_graph(&start.to_string(), &file)
+            .unwrap_or(None);
+        if cached.is_none() {
+            let graph = crate::git::walk::build_graph(
+                &repo,
+                start,
+                &file,
+                opts.fastpath,
+                &mut report.warnings,
+            )?;
+            if let Err(e) = cache.put_file_graph(&graph) {
+                report.warnings.push(format!("cache_unavailable: {e}"));
+            }
+            report.graphs += 1;
+        }
+    }
+    report.warnings.sort();
+    report.warnings.dedup();
+    Ok(report)
+}

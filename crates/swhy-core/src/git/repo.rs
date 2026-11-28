@@ -260,6 +260,38 @@ impl Repo {
         }))
     }
 
+    /// Files of commit `id` at `prefix` — the file itself or every file under
+    /// the directory — as `(path, blob)`, sorted by path. An empty prefix
+    /// means the whole tree.
+    pub fn files(&self, id: ObjectId, prefix: &str) -> Result<Vec<(String, ObjectId)>, GitError> {
+        let tree = self
+            .local
+            .find_commit(id)
+            .map_err(internal)?
+            .tree()
+            .map_err(internal)?;
+        let mut recorder = gix::traverse::tree::Recorder::default();
+        tree.traverse()
+            .breadthfirst(&mut recorder)
+            .map_err(internal)?;
+        let prefix = prefix.trim_end_matches('/');
+        let mut out: Vec<(String, ObjectId)> = recorder
+            .records
+            .into_iter()
+            .filter(|e| e.mode.is_blob())
+            .map(|e| (e.filepath.to_string(), e.oid))
+            .filter(|(path, _)| {
+                prefix.is_empty()
+                    || path == prefix
+                    || path
+                        .strip_prefix(prefix)
+                        .is_some_and(|rest| rest.starts_with('/'))
+            })
+            .collect();
+        out.sort();
+        Ok(out)
+    }
+
     /// Shortest unambiguous abbreviation of `id`, at least
     /// [`SHORT_ID_LEN`] hex digits.
     pub fn short_id(&self, id: ObjectId) -> String {

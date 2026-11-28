@@ -1,0 +1,5 @@
+---
+source: crates/swhy-cli/tests/history.rs
+expression: text
+---
+{"schema":"swhy/1","file":"Feature/CardListModel.swift","lines":[14,18],"rev":"59b3d72","symbols":["swift:CardList.reload()"],"events":[{"date":"2024-01-10","commit":"7bf9ef6","type":"unknown","kind":"introduced","lines":[14,15,16,18]},{"date":"2024-01-12","commit":"052841c","type":"unknown","kind":"body_changed","lines":[15]},{"date":"2024-01-14","commit":"1780b1f","type":"unknown","kind":"body_changed","lines":[15,16]},{"date":"2024-01-20","commit":"09f9b0b","type":"unknown","kind":"introduced","lines":[17]},{"date":"2024-01-21","commit":"63f8c63","type":"unknown","kind":"body_changed","lines":[15,16]}],"moves":[{"date":"2024-01-13","commit":"f5caef6","kind":"moved_file","from":"Cards/CardList.swift","to":"Cards/CardListModel.swift"},{"date":"2024-01-14","commit":"1780b1f","kind":"moved_file","from":"Cards/CardListModel.swift","to":"Feature/CardListModel.swift"}],"protected_lines":[],"skipped":{"formatting":0,"moves":0},"truncated":null,"warnings":[]}

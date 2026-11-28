@@ -2214,7 +2214,10 @@ name = "swhy-cli"
 version = "0.1.0"
 dependencies = [
  "clap",
+ "insta",
  "serde_json",
+ "swhy-core",
+ "swhy-fixtures",
  "swhy-mcp",
 ]
 
