@@ -104,6 +104,126 @@ $ swhy Feature/CardListModel.swift 14-18
 - 12 из 100 диапазонов расходятся с git из-за алгоритма сравнения. Учёт строк по смыслу — задача E7.
 - Тип коммита (`fix`, `refactor`…) пока не определяется: это этап E8.
 
+## Как проверить самому
+
+Всё запускается из корня проекта. Подготовка — один раз, около минуты:
+
+```bash
+ROOT=$PWD
+cargo build --release -p swhy-cli
+export PATH="$ROOT/target/release:$PATH"   # теперь `swhy` работает в этом окне терминала
+```
+
+**1. Пример выше — своими руками.** Скрипт строит тестовый репозиторий во временной папке, с теми же SHA, что в примере:
+
+```bash
+bash fixtures/fx-history.sh /tmp/fx-history
+cd /tmp/fx-history
+sed -n 14,18p Feature/CardListModel.swift
+swhy Feature/CardListModel.swift 14-18 | jq -c '.events[] | [.date, .commit, .kind]'
+```
+
+```
+    func reload() {
+        guard api.isReachable, !api.isBusy else { return }
+…
+["2024-01-10","7bf9ef6","introduced"]
+["2024-01-12","052841c","body_changed"]
+["2024-01-14","1780b1f","body_changed"]
+["2024-01-20","09f9b0b","introduced"]
+["2024-01-21","63f8c63","body_changed"]
+```
+
+Строка `Automatic merge went well` при сборке — это нормально: скрипт сам делает merge-коммиты. В непустую папку скрипт писать откажется — возьми другое имя.
+
+**2. Сравнить с git.**
+
+```bash
+git log -L 14,18:Feature/CardListModel.swift --format=%h --no-patch
+```
+
+```
+63f8c63
+09f9b0b
+1780b1f
+052841c
+7bf9ef6
+```
+
+Те же 5 коммитов, только git печатает их от новых к старым.
+
+**3. Кеш.** Повтори запрос с замером и посмотри, что сохранилось:
+
+```bash
+time swhy Feature/CardListModel.swift 14-18 > /dev/null
+swhy cache stats
+```
+
+Повторный запрос — несколько миллисекунд. `cache stats` покажет, где лежит кеш и сколько в нём записей. `"line_history":1` — это сохранённый ответ.
+
+**4. Настоящий репозиторий.** Метод отправки сообщений в Signal-iOS. Первый запрос — 2–3 секунды:
+
+```bash
+cd "$ROOT/data/repos/Signal-iOS"
+sed -n 414,418p SignalServiceKit/Messages/MessageSender.swift
+swhy SignalServiceKit/Messages/MessageSender.swift 414-418 | jq -c '.events[] | [.date, .commit, .kind]'
+```
+
+```
+    private func waitForPreKeyRotationIfNeeded(registeredState: RegisteredState) async throws {
+        while let taskToWaitFor = preKeyRotationTaskIfNeeded(registeredState: registeredState) {
+…
+["2020-07-14","b276e8e","introduced"]
+["2020-07-21","b95df2f","body_changed"]
+…
+["2023-11-27","bee46c3","body_changed"]
+["2024-03-26","3df4d46","body_changed"]
+["2026-09-29","3c5ea6b","body_changed"]
+```
+
+Всего 18 событий, и `git log -L` даёт те же 18 коммитов. Если смотреть ответ целиком, там будет предупреждение `parse_error`: tree-sitter спотыкается на этом файле. На историю это не влияет. Кеш лежит внутри `.git` клона, сам репозиторий не меняется. Убрать кеш — `swhy cache clear`.
+
+Здесь виден потолок истории по строкам. Метод написан на `async/await` и появился 27 ноября 2023 года в коммите `bee46c3`. В ответе этот коммит есть, но выглядит как обычная правка. А история начинается в июле 2020: тогда на этом месте файла был совсем другой метод, и строки унаследовали его историю. git ошибается точно так же:
+
+```bash
+git log -L 414,418:SignalServiceKit/Messages/MessageSender.swift --format='%h %ad %s' --date=short --no-patch | tail -1
+```
+
+```
+b276e8eb02 2020-07-14 IOS-445: Do CDS lookup during message send for recipients without UUID
+```
+
+Это и чинит E4: он будет следить за методом по ключу, а не за строками.
+
+**5. Повторить замер приёмки.** Около 5 минут:
+
+```bash
+cd "$ROOT"
+eval/e3.sh
+jq '.metrics | {matching_ranges, explained: (.mismatches_explained_by_xdiff | length), first_max_ms: .first_query.max_ms, repeated_max_ms: .repeated_query.max_ms}' eval/results/E3-$(date +%F).json
+```
+
+```
+{
+  "matching_ranges": 88,
+  "explained": 12,
+  "first_max_ms": 3134.623,
+  "repeated_max_ms": 25.256
+}
+```
+
+Скрипт пишет файл результата с сегодняшней датой. Время у тебя будет немного другим, а 88 и 12 — те же: диапазоны выбираются случайно, но каждый раз одни и те же.
+
+**6. Тест на тестовом репозитории.** Сравнение с `git log -L` на всех 862 диапазонах, около 40 секунд:
+
+```bash
+cargo test -p swhy-core --test history v0_gives
+```
+
+```
+test v0_gives_the_commits_of_git_log_l_on_every_range_of_every_file ... ok
+```
+
 ---
 
 [← MR #3](MR-03-E2-parsing.md) · [Все этапы](README.md) · [Техника](../agenticLog/MR-04-E3-line-history.md)

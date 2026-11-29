@@ -57,7 +57,7 @@ flowchart LR
 | 2022 | переписан на Swift, теперь `AudioPlayer` |
 | 2024 | переезд в другой файл |
 
-`git log -L` нашёл по этому методу всего 3 коммита. Именно такие истории `swhy` должен будет восстанавливать целиком.
+Сам `git log -L` видит у этого метода 1 коммит — 2022 года, когда метод переписали на Swift. Даже если вручную продолжить его по старому ObjC-файлу, он найдёт 3 коммита из 7. Именно такие истории `swhy` должен будет восстанавливать целиком.
 
 Так выглядит начало записи эталона: метод, откуда он, в какой он половине:
 
@@ -112,6 +112,80 @@ flowchart LR
 - Нужен второй разметчик-человек на 15 методов, чтобы посчитать каппу. Задание для него уже подготовлено.
 - Первым разметчиком был агент, и он видел проверочную половину эталона.
 - Построчный эталон по ТЗ делается позже, на неделе 10.
+
+## Как проверить самому
+
+Всё запускается из корня проекта. Нужен клон Signal-iOS в папке датасета. Скрипты сами собирают программу замеров: первый запуск — около минуты дольше.
+
+```bash
+ROOT=$PWD
+```
+
+**1. Один вопрос замера — доля багфиксов.** Секунд 5:
+
+```bash
+eval/measure/4-bugfix-share.sh
+```
+
+```
+{
+  "commits": 34987,
+  "bugfix_commits": 4647,
+  "bugfix_share": 0.1328,
+  …
+```
+
+Те же 13,3%, что в таблице. Коммитов здесь меньше 41 004, потому что merge-коммиты не считаются. Остальные вопросы — соседние скрипты `1-repo-stats.sh`, `2-blame-noise.sh`, `3-history-breaks.sh` в той же папке.
+
+**2. Метод из примера — по эталону.**
+
+```bash
+jq -r '.history[] | "\(.date)  \(.class)  \(.path)"' eval/oracle/methods/signal-ios-01.json
+```
+
+```
+2017-04-20  Introduced  Signal/src/ViewControllers/OWSAudioAttachmentPlayer.m
+2017-12-07  MoveOnly  SignalMessaging/attachments/OWSAudioAttachmentPlayer.m
+2018-02-26  MoveOnly  SignalMessaging/utils/OWSAudioPlayer.m
+2019-08-21  Semantic  SignalMessaging/utils/OWSAudioPlayer.m
+2021-10-19  MoveOnly  SignalUI/Utils/OWSAudioPlayer.m
+2022-12-06  Semantic  SignalUI/Utils/AudioPlayer.swift
+2024-03-25  MoveOnly  SignalUI/AV/AudioPlayer.swift
+```
+
+Смотри только методы половины для подбора — у них `"split": "train"`. Проверочную половину (`"test"`) по ТЗ не открываем до E17. Список половины для подбора:
+
+```bash
+jq -r 'select(.split=="train") | "\(.id)  \(.method.key)"' eval/oracle/methods/*.json
+```
+
+**3. Тот же метод — глазами git.**
+
+```bash
+cd "$ROOT/data/repos/Signal-iOS"
+git log -L 319,322:SignalUI/AV/AudioPlayer.swift --format='%h %ad %s' --date=short --no-patch
+```
+
+```
+41b1469f7a 2022-12-06 Convert OWSAudioPlayer to swift and lose 'OWS' prefix.
+```
+
+Один коммит вместо семи: для git метод родился в 2022 году. `swhy` из MR #4 пока тоже видит один — он, как и git, следит за строками. Научить его видеть все семь — работа E4–E9.
+
+**4. Проверка эталона.** Секунды:
+
+```bash
+cd "$ROOT"
+eval/oracle/check.sh
+```
+
+```
+swhy-eval: second annotator: 15 methods required, found 0
+swhy-eval: Cohen's kappa is not computed
+swhy-eval: oracle check -> eval/results/E1-<сегодня>.json
+```
+
+Скрипт завершится с кодом 1, и это ожидаемо: обе жалобы — долг про второго разметчика. Других нарушений нет: в файле результата список `violations` состоит из этих двух строк. Там же остальные цифры эталона: 50 методов, 12 из ObjC, 19 с переездом, 374 коммита. Скрипт пишет файл результата с сегодняшней датой.
 
 ---
 

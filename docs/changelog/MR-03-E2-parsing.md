@@ -95,6 +95,103 @@ swift:<global>.formatAmount(_:)
 - Запасной разборщик не собирается в CI, и у него нет ограничения по времени.
 - 3 ObjC-файла из 75 разбираются с ошибкой.
 
+## Как проверить самому
+
+Сразу после E2 разбор был виден только в тестах и в замере. С E3 его видно и в ответе `swhy`: поле `symbols` — ключи самых глубоких символов, которые задевает диапазон строк.
+
+Всё запускается из корня проекта. Подготовка — один раз, около минуты:
+
+```bash
+ROOT=$PWD
+cargo build --release -p swhy-cli
+export PATH="$ROOT/target/release:$PATH"   # теперь `swhy` работает в этом окне терминала
+```
+
+**1. Пример выше — своими руками.** Скрипт строит во временной папке тестовый репозиторий с кодом из примера:
+
+```bash
+bash fixtures/fx-parse.sh /tmp/fx-parse
+cd /tmp/fx-parse
+swhy Cards/CardViewModel.swift 1-45 | jq -r '.symbols[]'
+```
+
+```
+swift:CardViewModel.isEmpty
+swift:CardViewModel.items
+swift:CardViewModel.init(api:)
+swift:CardViewModel.reloadCards()
+swift:CardViewModel.load(id:completion:)
+…
+swift:CardViewModel.State.reset()
+swift:CardViewModel.dump()
+swift:CardViewModel.dump()#2
+```
+
+`1-45` — весь файл. `dump()#2` — второй `dump()`: в файле две его версии, под `#if DEBUG` и под `#else`.
+
+**2. Extension в другом модуле и Objective-C.**
+
+```bash
+swhy Network/CardViewModel+Network.swift 1-5 | jq -r '.symbols[]'
+swhy Legacy/CardsController.h 1-18 | jq -r '.symbols[]'
+```
+
+```
+swift:CardViewModel.refresh()
+objc:CardsController.cards
+objc:CardsController.-initWithName:
+objc:CardsController.-loadCardsWithId:completion:
+objc:CardsController.+sharedInstance
+objc:CardsController.-reset
+```
+
+Метод из extension в модуле `Network` получил ключ того же типа `CardViewModel`, без модуля и файла.
+
+**3. Настоящий Objective-C из Signal-iOS.**
+
+```bash
+cd "$ROOT/data/repos/Signal-iOS"
+swhy SignalServiceKit/Messages/Interactions/TSUnreadIndicatorInteraction.m 1-54 | jq -r '.symbols[]'
+```
+
+```
+objc:TSUnreadIndicatorInteraction.-initWithGrdbId:uniqueId:receivedAtTimestamp:sortId:timestamp:uniqueThreadId:
+objc:TSUnreadIndicatorInteraction.-shouldUseReceiptDateForSorting
+objc:TSUnreadIndicatorInteraction.-isDynamicInteraction
+objc:TSUnreadIndicatorInteraction.-interactionType
+```
+
+Первый метод в файле записан на 7 строках, по строке на каждую часть селектора. В ключе они собраны в одно имя. Кеш остаётся внутри `.git` клона, убрать — `swhy cache clear`.
+
+**4. Отпечаток не замечает оформления.** Команды, которая показывает хеши, нет. Зато есть тест: он сравнивает метод с его копией с другими пробелами и комментариями, с изменённым телом и с другим атрибутом.
+
+```bash
+cd "$ROOT"
+cargo test -p swhy-core --test parse hashes_ignore
+```
+
+```
+test hashes_ignore_whitespace_and_comments_until_e6 ... ok
+```
+
+**5. Повторить замер приёмки.** Около 3 минут. При самой первой сборке запасного разборщика скачивается SwiftSyntax — это ещё несколько минут.
+
+```bash
+eval/e2.sh
+jq '.metrics.swift | {tree_sitter: .tree_sitter.without_error_share, with_fallback: .with_fallback.without_error_share, fallback_files: .with_fallback.fallback_files, median_ms: .with_fallback.time.median_ms}' eval/results/E2-$(date +%F).json
+```
+
+```
+{
+  "tree_sitter": 0.9143,
+  "with_fallback": 1.0,
+  "fallback_files": 233,
+  "median_ms": 3.092
+}
+```
+
+Доли и 233 файла совпадут точно. Медиана зависит от загрузки машины: в замере этапа было 1,7 мс, у меня при параллельной нагрузке вышло 3,1 мс. Порог — 20 мс. Скрипт пишет файл результата с сегодняшней датой.
+
 ---
 
 [← MR #2](MR-02-E1-dataset.md) · [Все этапы](README.md) · [Техника](../agenticLog/MR-03-E2-parsing.md) · [MR #4 →](MR-04-E3-line-history.md)
