@@ -249,7 +249,22 @@ a8f24ad E3: cache the answer of a history request (table line_history); unreadab
 
 и коммит с этой записью и результатом замера.
 
-**Цифры** — `eval/results/E3-2026-11-29.json` (команда `eval/e3.sh`, `head_sha` `303bd106eb51f49a0ef11ef16a7c6f30c4ffee37`, `worktree_dirty: false`; Signal-iOS `a690a26d2cfe1bc15f99d73d2ef2054d41ba5e45`, Apple M2, git 2.46.1, сборка release):
+**Доработка по проверке 1** (`docs/work/reviews/E3.md`, пункты 14 и 18):
+
+- Пункт 14. Добавлена JSON-схема ответа `docs/schema/swhy-1.schema.json`. Она генерируется из типов `response.rs` (`schemars` 1.2.3, `swhy_core::schema`) и описывает весь формат `compact` из «Интерфейсов». Тест падает, если файл схемы отличается от типов. Каждый ответ в тестах CLI проверяется по схеме (`swhy_core::schema::validate`). Пример ответа из ТЗ проходит проверку. Из `moves[]` убран ключ `commit`, которого нет в схеме ТЗ; snapshot обновлён. ADR-26.
+- Пункт 18. Если родитель коммита не читается, событие коммита получает `"confidence": "low"`. Если не считается диф самого коммита, ветка заканчивается событием `body_changed` с `low`. Предупреждения о нечитаемых ревизиях теперь хранятся в графе файла: ответ одинаков при свежем графе и при графе из кеша, а в `warnings` попадают только ревизии, связанные с запрошенными строками. `WALK_VERSION` = 2. ADR-27.
+- Тесты: `schema::tests` (5 тестов), `history.rs` ядра — уверенность в неглубоком клоне (свежий граф, граф из кеша, ответ из `line_history`) и при потерянном блобе; в полном fixture все события уверенные; `history.rs` CLI — snapshot ответа неглубокого клона `fx_history_shallow_14_18`.
+- Коммиты:
+
+```
+d1cf0aa E3: JSON Schema of the swhy/1 answer (docs/schema/swhy-1.schema.json, generated from the response types and checked by tests); moves without commit, as in the specification; events that rest on an unreadable revision get "confidence": "low"; unreadable revisions kept in the file graph so cached and fresh answers carry the same warnings
+d635994 E3: measurement rerun on d1cf0aa (eval/results/E3-2026-11-29.json)
+95ce62a E3: ADR-26 (JSON Schema of swhy/1, moves without commit), ADR-27 (low confidence on events that rest on an unreadable revision)
+```
+
+и коммит с этой записью. Замер перезапущен на `d1cf0aa`, файл `eval/results/E3-2026-11-29.json` заменён (имя по дате то же).
+
+**Цифры** — `eval/results/E3-2026-11-29.json` (команда `eval/e3.sh`, `head_sha` `d1cf0aa1b0ef7b0576aae04c8c4862074cbd460a`, `worktree_dirty: false`; Signal-iOS `a690a26d2cfe1bc15f99d73d2ef2054d41ba5e45`, Apple M2, git 2.46.1, сборка release):
 
 | Поле | Значение | Порог ТЗ |
 | --- | --- | --- |
@@ -258,18 +273,20 @@ a8f24ad E3: cache the answer of a history request (table line_history); unreadab
 | `metrics.mismatches_explained_by_xdiff` | все 12 | — |
 | `metrics.mismatches_explained_by_myers` | 10 (кроме 28, 92) | — |
 | `metrics.git_commits` / `v0_commits` / `common_commits` | 642 / 651 / 618 | — |
-| `metrics.first_query` median / p90 / max, мс | 1334.574 / 1981.741 / 3006.114 | max ≤ 10 000 |
-| `metrics.repeated_query` median / p90 / max, мс | 11.717 / 13.924 / 25.861 | max ≤ 200 |
-| `metrics.git_log_l` median / max, мс (для сравнения) | 559.962 / 892.332 | — |
+| `metrics.first_query` median / p90 / max, мс | 1354.021 / 2065.459 / 3134.623 | max ≤ 10 000 |
+| `metrics.repeated_query` median / p90 / max, мс | 11.431 / 13.673 / 25.256 | max ≤ 200 |
+| `metrics.git_log_l` median / max, мс (для сравнения) | 573.842 / 892.33 | — |
 | `metrics.answers_identical` / `binary_agrees` | true / true | — |
 | `metrics.criteria` | `all_ranges_match: false`, `first_query_ok: true`, `repeated_query_ok: true` | — |
 
-Разделы времени от запуска к запуску меняются (машина, файловый кеш ОС); множества коммитов детерминированы: у прогона в коммите `a8f24ad` и итогового (`results[].path`, `start`, `end`, `git`, `v0`) они совпадают по всем 100 диапазонам. Первый прогон без таблицы `line_history` (файл в коммите `a8f24ad`) дал повторный запрос до 524.088 мс — отсюда таблица (ADR-21).
+Разделы времени от запуска к запуску меняются (машина, файловый кеш ОС); множества коммитов детерминированы: у прогона в коммите `a8f24ad`, прогона на `303bd10` (файл в коммите `6789341`) и итогового на `d1cf0aa` (`results[].path`, `start`, `end`, `git`, `v0`) они совпадают по всем 100 диапазонам. Прогон на `303bd10` дал first max 3006.114 мс, repeated max 25.861 мс. Первый прогон без таблицы `line_history` (файл в коммите `a8f24ad`) дал повторный запрос до 524.088 мс — отсюда таблица (ADR-21).
 
-**Локальные проверки на Rust 1.94.1, macOS, git 2.46.1:** `cargo fmt --check` — код выхода 0; `cargo clippy --all-targets -- -D warnings` — 0; `cargo test --workspace` — 0, 162 теста пройдено, 0 провалено, 0 пропущено.
+**Локальные проверки на Rust 1.94.1, macOS, git 2.46.1:** `cargo fmt --check` — код выхода 0; `cargo clippy --all-targets -- -D warnings` — 0; `cargo test --workspace` — 0, 169 тестов пройдено, 0 провалено, 0 пропущено (до доработки по проверке — 162).
 
 **Известные ограничения:**
 
+- Событие `body_changed` с `low` у коммита, диф которого не считается, ставится на все дошедшие до него строки: тронул ли коммит эти строки, неизвестно (ADR-27). Замер на Signal-iOS этот случай не проверяет — в полном клоне все ревизии читаются; проверено тестами на fixture (неглубокий клон, удалённый блоб).
+- Схема описывает и поля, которые E3 ещё не заполняет (`task`, `title`, `summary`, `caused`, `protected_lines`, `moved_module`, `cross_language`) — по примеру из «Интерфейсов». Если следующие этапы уточнят их вид, это будет изменение формата вместе со схемой (ADR-26).
 - 12 из 100 диапазонов расходятся с `git log -L`: шаг 4 ТЗ требует Histogram + `postprocess_lines`, а git использует xdiff Myers без эвристики отступов; на ханках git обход v0 совпадает с git на всех 12 (ADR-25).
 - Первый запрос мерился без сброса файлового кеша ОС (ADR-24).
 - Схождение двух веток истории с разными путями файла обрабатывается как два отдельных обхода; правило merge-коммита применяется к каждому пути отдельно (у git — ко всем путям сразу). На fixture и 100 диапазонах Signal-iOS такого не встретилось.
