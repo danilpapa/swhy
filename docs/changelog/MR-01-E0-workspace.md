@@ -73,6 +73,81 @@ $ swhy mcp          # AI-агент спрашивает «какие у теб�
 
 - Заготовка интерфейса приложения не собиралась: на машине нет Node. Нужна только в E15.
 
+## Как проверить самому
+
+Всё запускается из корня проекта. Подготовка — один раз, около минуты:
+
+```bash
+ROOT=$PWD
+cargo build --release -p swhy-cli
+export PATH="$ROOT/target/release:$PATH"   # теперь `swhy` работает в этом окне терминала
+```
+
+**1. Бинарь живой.**
+
+```bash
+swhy --version
+```
+
+```
+swhy 0.1.0
+```
+
+**2. Сервер для AI-агентов.** Так агент с ним знакомится: здоровается и спрашивает список инструментов.
+
+```bash
+printf '%s\n' \
+  '{"jsonrpc":"2.0","id":1,"method":"initialize","params":{"protocolVersion":"2025-06-18","capabilities":{},"clientInfo":{"name":"demo","version":"0"}}}' \
+  '{"jsonrpc":"2.0","method":"notifications/initialized"}' \
+  '{"jsonrpc":"2.0","id":2,"method":"tools/list"}' | swhy mcp
+```
+
+```
+{"jsonrpc":"2.0","id":1,"result":{"protocolVersion":"2025-06-18","capabilities":{"tools":{}},"serverInfo":{"name":"swhy","version":"0.1.0"}}}
+{"jsonrpc":"2.0","id":2,"result":{"tools":[]}}
+```
+
+`"tools":[]` — инструментов пока нет. Они появятся в E14.
+
+**3. Одинаковые SHA на любой машине.** Собери тестовый репозиторий из 7 коммитов во временной папке:
+
+```bash
+bash fixtures/fx-rename.sh /tmp/fx-rename
+git -C /tmp/fx-rename log --oneline
+```
+
+```
+917c1cb Fix duplicated cards after reload
+eac1aee Merge branch 'extract-reload'
+07c321b Store fetched cards before calling completion
+9462e00 Move reloadCards into an extension
+a407d87 Use load(for:) label
+24009f1 Rename refresh to reloadCards
+b63dc21 Add CardViewModel
+```
+
+У тебя будут ровно эти SHA — те же, что у меня и в CI. Удали папку и собери ещё раз: SHA не изменятся. В непустую папку скрипт писать откажется.
+
+**4. Проверка приёмки.** Каждый тестовый репозиторий собирается дважды с нуля, SHA сравниваются. Около 10 секунд:
+
+```bash
+eval/e0.sh
+```
+
+```
+swhy-eval: 5 of 5 fixtures identical over 2 builds -> eval/results/E0-<сегодня>.json
+```
+
+Тестовых репозиториев теперь 5: остальные добавили следующие этапы. Скрипт пишет файл результата с сегодняшней датой.
+
+**5. Все тесты — так же, как в CI.** Около 2 минут:
+
+```bash
+cargo test --workspace
+```
+
+Все строки `test result` — `ok`, `0 failed`. Тестов теперь 169, после E0 их было 33.
+
 ---
 
 [Все этапы](README.md) · [Техника](../agenticLog/MR-01-E0-workspace.md) · [MR #2 →](MR-02-E1-dataset.md)
