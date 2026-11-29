@@ -16,6 +16,7 @@ pub mod parse;
 pub mod protect;
 pub mod query;
 pub mod response;
+pub mod schema;
 pub mod tests;
 pub mod track;
 pub mod tracker;

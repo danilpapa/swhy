@@ -2231,6 +2231,7 @@ dependencies = [
  "imara-diff",
  "insta",
  "rusqlite",
+ "schemars",
  "serde",
  "serde_json",
  "swhy-fixtures",

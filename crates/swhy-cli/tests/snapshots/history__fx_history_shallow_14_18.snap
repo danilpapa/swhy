@@ -1,0 +1,5 @@
+---
+source: crates/swhy-cli/tests/history.rs
+expression: stdout(&out)
+---
+{"schema":"swhy/1","file":"Feature/CardListModel.swift","lines":[14,18],"rev":"59b3d72","symbols":["swift:CardList.reload()"],"events":[{"date":"2024-01-22","commit":"8a4694f","type":"unknown","kind":"introduced","lines":[14,15,16,17,18],"confidence":"low"}],"moves":[],"protected_lines":[],"skipped":{"formatting":0,"moves":0},"truncated":null,"warnings":["revision_unreadable: 63f8c63e887b835f8ef282826423b025a3dfc34a: git: An object with id 63f8c63e887b835f8ef282826423b025a3dfc34a could not be found"]}

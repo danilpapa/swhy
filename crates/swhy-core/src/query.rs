@@ -16,7 +16,7 @@ use crate::{
         repo::{GitError, Repo, repo_relative},
         walk::{LineHistory, TextChange, WalkOptions, line_history},
     },
-    model::CommitType,
+    model::{CommitType, Confidence},
     parse::{self, ParsedFile, Parser},
     response::{
         ErrorCode, ErrorResponse, EventKindOut, EventOut, History, MoveKind, MoveOut, Response,
@@ -198,10 +198,7 @@ pub fn run_history(req: &Request, opts: WalkOptions) -> Result<HistoryOutput, Qu
     warnings.sort();
     warnings.dedup();
     let mut short = std::collections::BTreeMap::new();
-    for id in std::iter::once(start)
-        .chain(history.events.iter().map(|e| e.info.id))
-        .chain(history.moves.iter().map(|m| m.info.id))
-    {
+    for id in std::iter::once(start).chain(history.events.iter().map(|e| e.info.id)) {
         short.entry(id).or_insert_with(|| repo.short_id(id));
     }
     Ok(HistoryOutput {
@@ -211,6 +208,14 @@ pub fn run_history(req: &Request, opts: WalkOptions) -> Result<HistoryOutput, Qu
         warnings,
         short,
     })
+}
+
+/// `confidence` of an event in the answer: absent when certain.
+fn confidence_out(c: Confidence) -> Option<Confidence> {
+    match c {
+        Confidence::High => None,
+        other => Some(other),
+    }
 }
 
 /// Builds the `compact` answer from a history.
@@ -234,7 +239,12 @@ pub fn history_response(out: &HistoryOutput) -> History {
                     TextChange::Introduced => EventKindOut::Introduced,
                     TextChange::Changed => EventKindOut::BodyChanged,
                 },
+                task: None,
+                title: None,
+                summary: None,
                 lines: e.head_lines.clone(),
+                caused: Vec::new(),
+                confidence: confidence_out(e.confidence),
             })
             .collect(),
         moves: out
@@ -243,10 +253,10 @@ pub fn history_response(out: &HistoryOutput) -> History {
             .iter()
             .map(|m| MoveOut {
                 date: m.info.date(),
-                commit: short(&m.info.id),
                 kind: MoveKind::MovedFile,
                 from: m.from.clone(),
-                to: m.to.clone(),
+                to: Some(m.to.clone()),
+                confidence: None,
             })
             .collect(),
         protected_lines: Vec::new(),
@@ -330,6 +340,7 @@ pub fn warm(
                 opts.fastpath,
                 &mut report.warnings,
             )?;
+            report.warnings.extend(graph.all_warnings());
             if let Err(e) = cache.put_file_graph(&graph) {
                 report.warnings.push(format!("cache_unavailable: {e}"));
             }

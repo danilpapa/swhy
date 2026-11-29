@@ -1,0 +1,375 @@
+{
+  "$defs": {
+    "CommitType": {
+      "enum": [
+        "bugfix",
+        "feature",
+        "refactoring",
+        "formatting",
+        "test",
+        "build",
+        "merge",
+        "unknown"
+      ],
+      "type": "string"
+    },
+    "Confidence": {
+      "enum": [
+        "high",
+        "medium",
+        "low"
+      ],
+      "type": "string"
+    },
+    "ErrorBody": {
+      "additionalProperties": false,
+      "properties": {
+        "code": {
+          "$ref": "#/$defs/ErrorCode"
+        },
+        "message": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "code",
+        "message"
+      ],
+      "type": "object"
+    },
+    "ErrorCode": {
+      "description": "Error codes of the specification.",
+      "enum": [
+        "bad_range",
+        "not_tracked",
+        "not_a_repo",
+        "unsupported_language",
+        "internal"
+      ],
+      "type": "string"
+    },
+    "ErrorResponse": {
+      "additionalProperties": false,
+      "description": "`{\"schema\":\"swhy/1\",\"error\":{\"code\":…,\"message\":…}}`.",
+      "properties": {
+        "error": {
+          "$ref": "#/$defs/ErrorBody"
+        },
+        "schema": {
+          "const": "swhy/1",
+          "description": "Always `swhy/1`.",
+          "type": "string"
+        }
+      },
+      "required": [
+        "schema",
+        "error"
+      ],
+      "type": "object"
+    },
+    "EventKindOut": {
+      "description": "Kind of an event: the variants of `EventKind` of the data model, same\nspelling. The line history v0 gives `introduced` (the touched lines\nappeared in the commit) and `body_changed` (the commit changed or removed\nsome of them).",
+      "enum": [
+        "introduced",
+        "body_changed",
+        "signature_changed",
+        "renamed",
+        "moved_file",
+        "moved_module",
+        "cross_language",
+        "split",
+        "format_only",
+        "removed"
+      ],
+      "type": "string"
+    },
+    "EventOut": {
+      "additionalProperties": false,
+      "description": "One event of `events`.",
+      "properties": {
+        "caused": {
+          "description": "Tasks of the bugs this change caused (E11).",
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "commit": {
+          "description": "Abbreviated SHA of the commit.",
+          "type": "string"
+        },
+        "confidence": {
+          "$ref": "#/$defs/Confidence",
+          "description": "Absent when the event is certain; `low` when it rests on a revision\nor a file that could not be read or parsed (the reason is in\n`warnings`)."
+        },
+        "date": {
+          "description": "Author date, `YYYY-MM-DD`.",
+          "type": "string"
+        },
+        "kind": {
+          "$ref": "#/$defs/EventKindOut"
+        },
+        "lines": {
+          "description": "Requested lines touched by the commit.",
+          "items": {
+            "format": "uint32",
+            "minimum": 0,
+            "type": "integer"
+          },
+          "type": "array"
+        },
+        "summary": {
+          "description": "Summary of the task, at most 160 characters (E8).",
+          "type": "string"
+        },
+        "task": {
+          "description": "Key of the task of the commit (E8).",
+          "type": "string"
+        },
+        "title": {
+          "description": "Title of the task (E8).",
+          "type": "string"
+        },
+        "type": {
+          "$ref": "#/$defs/CommitType"
+        }
+      },
+      "required": [
+        "date",
+        "commit",
+        "type",
+        "kind",
+        "lines"
+      ],
+      "type": "object"
+    },
+    "History": {
+      "additionalProperties": false,
+      "description": "A successful answer, format `compact`.",
+      "properties": {
+        "events": {
+          "description": "Oldest first.",
+          "items": {
+            "$ref": "#/$defs/EventOut"
+          },
+          "type": "array"
+        },
+        "file": {
+          "description": "Path relative to the repository root.",
+          "type": "string"
+        },
+        "lines": {
+          "description": "Requested lines, 1-based, inclusive.",
+          "items": {
+            "format": "uint32",
+            "minimum": 0,
+            "type": "integer"
+          },
+          "maxItems": 2,
+          "minItems": 2,
+          "type": "array"
+        },
+        "moves": {
+          "description": "Oldest first.",
+          "items": {
+            "$ref": "#/$defs/MoveOut"
+          },
+          "type": "array"
+        },
+        "protected_lines": {
+          "description": "By line number; filled in at E10.",
+          "items": {
+            "$ref": "#/$defs/ProtectedLineOut"
+          },
+          "type": "array"
+        },
+        "rev": {
+          "description": "The start commit, abbreviated.",
+          "type": "string"
+        },
+        "schema": {
+          "const": "swhy/1",
+          "description": "Always `swhy/1`.",
+          "type": "string"
+        },
+        "skipped": {
+          "$ref": "#/$defs/Skipped"
+        },
+        "symbols": {
+          "description": "Keys of the innermost symbols that overlap the lines.",
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "truncated": {
+          "description": "What the budget cut (E14); `null` when nothing.",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "warnings": {
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        }
+      },
+      "required": [
+        "schema",
+        "file",
+        "lines",
+        "rev",
+        "symbols",
+        "events",
+        "moves",
+        "protected_lines",
+        "skipped",
+        "truncated",
+        "warnings"
+      ],
+      "type": "object"
+    },
+    "MoveKind": {
+      "description": "Kind of an entry of `moves`: `moved_file` — the file was renamed or\nmoved, `from` and `to` are paths; `moved_module` — the code moved to\nanother module, `from` and `to` are modules (E5); `cross_language` — the\ncode was rewritten from Objective-C to Swift, `from` is the old file (E9).",
+      "enum": [
+        "moved_file",
+        "moved_module",
+        "cross_language"
+      ],
+      "type": "string"
+    },
+    "MoveOut": {
+      "additionalProperties": false,
+      "description": "One entry of `moves`.",
+      "properties": {
+        "confidence": {
+          "$ref": "#/$defs/Confidence",
+          "description": "Absent when the move is certain."
+        },
+        "date": {
+          "description": "Author date of the commit of the move, `YYYY-MM-DD`.",
+          "type": "string"
+        },
+        "from": {
+          "type": "string"
+        },
+        "kind": {
+          "$ref": "#/$defs/MoveKind"
+        },
+        "to": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "date",
+        "kind",
+        "from"
+      ],
+      "type": "object"
+    },
+    "ProtectedLineOut": {
+      "additionalProperties": false,
+      "description": "One entry of `protected_lines` (E10).",
+      "properties": {
+        "broke_before": {
+          "description": "Tasks of earlier breakages of the line (E11).",
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "line": {
+          "format": "uint32",
+          "minimum": 0,
+          "type": "integer"
+        },
+        "protects": {
+          "description": "Task of the bug the line protects against.",
+          "type": "string"
+        },
+        "reason": {
+          "type": "string"
+        },
+        "tests": {
+          "items": {
+            "$ref": "#/$defs/TestOut"
+          },
+          "type": "array"
+        }
+      },
+      "required": [
+        "line",
+        "protects",
+        "reason",
+        "broke_before",
+        "tests"
+      ],
+      "type": "object"
+    },
+    "Skipped": {
+      "additionalProperties": false,
+      "description": "`skipped`: technical commits that are counted, not listed (E6).",
+      "properties": {
+        "formatting": {
+          "format": "uint32",
+          "minimum": 0,
+          "type": "integer"
+        },
+        "moves": {
+          "format": "uint32",
+          "minimum": 0,
+          "type": "integer"
+        }
+      },
+      "required": [
+        "formatting",
+        "moves"
+      ],
+      "type": "object"
+    },
+    "TestOut": {
+      "additionalProperties": false,
+      "description": "A test linked to a protected line (E12).",
+      "properties": {
+        "id": {
+          "type": "string"
+        },
+        "run": {
+          "description": "Command that runs the test.",
+          "type": "string"
+        },
+        "strength": {
+          "$ref": "#/$defs/TestStrength"
+        }
+      },
+      "required": [
+        "id",
+        "strength",
+        "run"
+      ],
+      "type": "object"
+    },
+    "TestStrength": {
+      "enum": [
+        "history",
+        "covered",
+        "guarding",
+        "stale"
+      ],
+      "type": "string"
+    }
+  },
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "anyOf": [
+    {
+      "$ref": "#/$defs/History"
+    },
+    {
+      "$ref": "#/$defs/ErrorResponse"
+    }
+  ],
+  "description": "An answer of `swhy`, format `compact`: the history of lines or an error.",
+  "title": "swhy/1"
+}

@@ -20,6 +20,7 @@ use swhy_core::{
             line_history, path_commits,
         },
     },
+    model::Confidence,
 };
 
 const MAIN: &str = "Feature/CardListModel.swift";
@@ -284,6 +285,11 @@ fn v0_gives_the_commits_of_git_log_l_on_every_range_of_every_file() {
                     "{path} {a}-{b}"
                 );
                 assert!(h.warnings.is_empty(), "{path} {a}-{b}: {:?}", h.warnings);
+                // Every revision is readable: every event is certain.
+                assert!(
+                    h.events.iter().all(|e| e.confidence == Confidence::High),
+                    "{path} {a}-{b}"
+                );
                 ranges += 1;
             }
         }
@@ -509,8 +515,9 @@ fn the_gix_walk_gives_the_same_history_as_the_fast_path() {
 #[test]
 fn an_unreadable_revision_does_not_fail_the_request() {
     // docs/TZ.md, «Постоянные правила»: «Ошибка разбора одного файла или одной
-    // ревизии не роняет запрос … причина пишется в `warnings`». In a shallow
-    // clone the parents of the boundary commits are missing.
+    // ревизии не роняет запрос: событие помечается `"confidence": "low"`,
+    // причина пишется в `warnings`». In a shallow clone the parents of the
+    // boundary commits are missing.
     let dir = fixture();
     let shallow = fixtures::root()
         .join(".history")
@@ -533,10 +540,12 @@ fn an_unreadable_revision_does_not_fail_the_request() {
     let repo = Repo::discover(&shallow).unwrap();
     let head = repo.resolve("HEAD").unwrap();
     let h = line_history(&repo, None, head, MAIN, 14, 18, WalkOptions::default()).unwrap();
+    // The missing parent of "Add clear()" (the boundary) is named.
+    let stop = sha(&dir, "Stop fetching in reload");
     assert!(
         h.warnings
             .iter()
-            .any(|w| w.starts_with("revision_unreadable: ")),
+            .any(|w| w.starts_with(&format!("revision_unreadable: {stop}: "))),
         "{:?}",
         h.warnings
     );
@@ -550,9 +559,128 @@ fn an_unreadable_revision_does_not_fail_the_request() {
         .collect();
     assert_eq!(named, vec!["Add clear()"]);
     assert_eq!(h.events[0].change, TextChange::Introduced);
+    assert_eq!(h.events[0].head_lines, vec![14, 15, 16, 17, 18]);
+    // Its parent could not be read, so the lines are not really known to
+    // appear there: low confidence.
+    assert_eq!(h.events[0].confidence, Confidence::Low);
     assert_eq!(
         commit_set(&h),
         git_log_l(&shallow, &fixtures::head_sha(&shallow), MAIN, 14, 18)
     );
+    // Only the revision behind that event is named (not the missing parent
+    // of the other boundary, "Badge shows up to 999").
+    let missing: Vec<&String> = h
+        .warnings
+        .iter()
+        .filter(|w| w.starts_with("revision_unreadable: "))
+        .collect();
+    assert_eq!(missing.len(), 1, "{missing:?}");
+    // The same answer, warnings included, when the file graph comes from the
+    // cache of a request on other lines, and when the whole answer comes
+    // from the `line_history` table.
+    let cache = Cache::in_memory().unwrap();
+    let opts = WalkOptions::default;
+    line_history(&repo, Some(&cache), head, MAIN, 1, 37, opts()).unwrap();
+    let from_graph = line_history(&repo, Some(&cache), head, MAIN, 14, 18, opts()).unwrap();
+    assert_eq!(from_graph.stats.graphs_built, 0);
+    assert_eq!(
+        (&from_graph.events, &from_graph.warnings),
+        (&h.events, &h.warnings)
+    );
+    let stored = line_history(&repo, Some(&cache), head, MAIN, 14, 18, opts()).unwrap();
+    assert!(stored.stats.history_cached);
+    assert_eq!((&stored.events, &stored.warnings), (&h.events, &h.warnings));
+    // A file added inside the clone, on a readable parent, stays certain.
+    let fresh = line_history(&repo, None, head, "Cards/Fresh.swift", 1, 8, opts()).unwrap();
+    let named: Vec<(&str, Confidence)> = fresh
+        .events
+        .iter()
+        .map(|e| (names[&e.info.id.to_string()].as_str(), e.confidence))
+        .collect();
+    assert_eq!(named, vec![("Add Fresh, drop the notes", Confidence::High)]);
+    assert!(fresh.warnings.is_empty(), "{:?}", fresh.warnings);
     std::fs::remove_dir_all(&shallow).unwrap();
+}
+
+#[test]
+fn a_missing_blob_ends_the_branch_with_an_event_of_low_confidence() {
+    // A revision whose file cannot be read in the middle of the history (a
+    // lost object): the request goes on, the commit whose diff needs the
+    // object gets an event of low confidence on the lines that reached it,
+    // and the reason is in `warnings`.
+    let copy = fixtures::root()
+        .join(".history")
+        .join(format!("lost-blob-{}", std::process::id()));
+    if copy.exists() {
+        std::fs::remove_dir_all(&copy).unwrap();
+    }
+    fixtures::build_fresh("fx-history", &copy);
+    // The file of "Insert header above" is the parent's file of "Edit
+    // reload guard", which changed line 15.
+    let header = sha(&copy, "Insert header above");
+    let blob = fixtures::git(
+        &copy,
+        &["rev-parse", &format!("{header}:Cards/CardList.swift")],
+    );
+    let blob = blob.trim();
+    let loose = copy.join(".git/objects").join(&blob[..2]).join(&blob[2..]);
+    assert!(loose.is_file(), "{} is not a loose object", loose.display());
+    std::fs::remove_file(&loose).unwrap();
+
+    let repo = Repo::discover(&copy).unwrap();
+    let head = repo.resolve("HEAD").unwrap();
+    let h = line_history(&repo, None, head, MAIN, 14, 18, WalkOptions::default()).unwrap();
+    let names = subjects(&copy);
+    let guard = sha(&copy, "Edit reload guard");
+    assert!(
+        h.warnings
+            .iter()
+            .any(|w| w.starts_with(&format!("revision_unreadable: {guard}: "))),
+        "{:?}",
+        h.warnings
+    );
+    let events: Vec<(&str, TextChange, Vec<u32>, Confidence)> = h
+        .events
+        .iter()
+        .map(|e| {
+            (
+                names[&e.info.id.to_string()].as_str(),
+                e.change,
+                e.head_lines.clone(),
+                e.confidence,
+            )
+        })
+        .collect();
+    assert_eq!(
+        events,
+        vec![
+            // How it changed the lines is unknown; the branch ends here, so
+            // "Add CardList" is not reached.
+            (
+                "Edit reload guard",
+                TextChange::Changed,
+                vec![14, 15, 16, 18],
+                Confidence::Low
+            ),
+            (
+                "Move to Feature and sort cards",
+                TextChange::Changed,
+                vec![15, 16],
+                Confidence::High
+            ),
+            (
+                "Merge evil and log reloads",
+                TextChange::Introduced,
+                vec![17],
+                Confidence::High
+            ),
+            (
+                "Stop fetching in reload",
+                TextChange::Changed,
+                vec![15, 16],
+                Confidence::High
+            ),
+        ]
+    );
+    std::fs::remove_dir_all(&copy).unwrap();
 }

@@ -27,6 +27,22 @@
 //! parent is followed and the merge is not shown; otherwise the merge is shown
 //! and every parent is followed. Commits are processed in topological order of
 //! the file graph, so a commit receives the lines of all its children first.
+//!
+//! **Revisions that cannot be read** (docs/TZ.md, «Постоянные правила»: «Ошибка
+//! разбора одного файла или одной ревизии не роняет запрос: событие
+//! помечается `"confidence": "low"`, причина пишется в `warnings`»). A parent
+//! that cannot be read (beyond the boundary of a shallow clone, a missing
+//! object) is left out of the diff of its child, and the child is marked in
+//! the graph ([`GraphNode::missing_parents`]): the event of that commit, if
+//! any, is [`Confidence::Low`] — with no readable parent at all, every
+//! tracked line is `introduced` there, as in git, but with low confidence.
+//! A commit whose own diff cannot be computed ends its branch of the history
+//! with a [`TextChange::Changed`] event of low confidence on all the lines
+//! that reached it. Each case writes `revision_unreadable: …` to `warnings`.
+//! What building the graph could not read is kept in the graph
+//! ([`GraphNode::warnings`], [`FileGraph::warnings`]) and repeated by every
+//! request that reaches that commit, so an answer is the same whether the
+//! graph was built now or read from the cache.
 
 use std::{
     cmp::Reverse,
@@ -40,12 +56,13 @@ use super::{
     diff::{self, LineDiff, Tracked},
     repo::{CommitInfo, GitError, Repo},
 };
-use crate::cache::Cache;
+use crate::{cache::Cache, model::Confidence};
 
 /// Version of the file graph and of the line history. Part of the key of
-/// the `file_commits` cache table: any change of what [`FileGraph`] holds or
-/// how it is built must increase it.
-pub const WALK_VERSION: u32 = 1;
+/// the `file_commits` and `line_history` cache tables: any change of what
+/// [`FileGraph`] or [`StoredHistory`] hold or how they are built must
+/// increase it. 2: unreadable parents and event confidence.
+pub const WALK_VERSION: u32 = 2;
 
 /// Similarity for the old name of a file that disappeared (docs/TZ.md, E3
 /// step 3).
@@ -278,7 +295,16 @@ pub enum ParentEdge {
 /// A commit of a [`FileGraph`] that has the file.
 #[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
 pub struct GraphNode {
+    /// The parents that could be read.
     pub parents: Vec<ParentEdge>,
+    /// Some parent of the commit, or the list of its parents, could not be
+    /// read: the commit is diffed only with `parents`, and its event is of
+    /// low confidence.
+    pub missing_parents: bool,
+    /// What could not be read while building this node (`revision_unreadable:
+    /// …`), sorted; part of the warnings of every request that processes the
+    /// commit.
+    pub warnings: Vec<String>,
 }
 
 /// The history graph of one path from one start commit; cached in the table
@@ -298,9 +324,35 @@ pub struct FileGraph {
     /// newest commit below it that changed the path. `None` when the start
     /// has no file at the path.
     pub top: Option<String>,
+    /// What could not be read while looking for `top`; part of the warnings
+    /// of every request on this graph.
+    pub warnings: Vec<String>,
 }
 
-/// Builds the file graph of `path` from `start` (no cache).
+impl FileGraph {
+    /// Every problem kept in the graph, sorted.
+    pub fn all_warnings(&self) -> Vec<String> {
+        let mut all: Vec<String> = self
+            .warnings
+            .iter()
+            .chain(self.nodes.values().flat_map(|n| &n.warnings))
+            .cloned()
+            .collect();
+        all.sort();
+        all.dedup();
+        all
+    }
+}
+
+fn sorted(mut v: Vec<String>) -> Vec<String> {
+    v.sort();
+    v.dedup();
+    v
+}
+
+/// Builds the file graph of `path` from `start` (no cache). `warnings` gets
+/// only problems of this run (`git_log_failed`); what could not be read is
+/// kept in the graph.
 pub fn build_graph(
     repo: &Repo,
     start: ObjectId,
@@ -316,18 +368,18 @@ pub fn build_graph(
     };
     let mut nodes = BTreeMap::new();
     for &commit in &commits {
-        // A commit that cannot be read (for example beyond the boundary of a
-        // shallow clone) ends the history there instead of failing it.
+        // A commit whose file cannot be read (for example beyond the
+        // boundary of a shallow clone) gets no node: a request that reaches
+        // it fails to diff it and says so (`Walk::run`).
         match repo.file_entry(commit, path) {
             Ok(Some(_)) => {}
-            Ok(None) => continue,
-            Err(e) => {
-                warnings.push(format!("revision_unreadable: {commit}: {e}"));
-                continue;
-            }
+            Ok(None) | Err(_) => continue,
         }
+        let mut missing_parents = false;
+        let mut node_warnings = Vec::new();
         let parent_ids = repo.parents(commit).unwrap_or_else(|e| {
-            warnings.push(format!("revision_unreadable: {commit}: {e}"));
+            node_warnings.push(format!("revision_unreadable: {commit}: {e}"));
+            missing_parents = true;
             Vec::new()
         });
         let mut parents = Vec::new();
@@ -335,23 +387,36 @@ pub fn build_graph(
             let edge = match repo.file_entry(parent, path) {
                 Ok(Some(_)) => ParentEdge::Same {
                     parent: parent.to_string(),
-                    next: chains.next(repo, parent, warnings).map(|c| c.to_string()),
+                    next: chains
+                        .next(repo, parent, &mut node_warnings)
+                        .map(|c| c.to_string()),
                 },
                 Ok(None) => ParentEdge::Absent {
                     parent: parent.to_string(),
                     rename: None,
                 },
                 Err(e) => {
-                    warnings.push(format!("revision_unreadable: {parent}: {e}"));
+                    node_warnings.push(format!("revision_unreadable: {parent}: {e}"));
+                    missing_parents = true;
                     continue;
                 }
             };
             parents.push(edge);
         }
-        nodes.insert(commit.to_string(), GraphNode { parents });
+        nodes.insert(
+            commit.to_string(),
+            GraphNode {
+                parents,
+                missing_parents,
+                warnings: sorted(node_warnings),
+            },
+        );
     }
+    let mut graph_warnings = Vec::new();
     let top = match repo.file_entry(start, path)? {
-        Some(_) => chains.next(repo, start, warnings).map(|c| c.to_string()),
+        Some(_) => chains
+            .next(repo, start, &mut graph_warnings)
+            .map(|c| c.to_string()),
         None => None,
     };
     Ok(FileGraph {
@@ -361,16 +426,24 @@ pub fn build_graph(
         commits: commits.iter().map(ObjectId::to_string).collect(),
         nodes,
         top,
+        warnings: sorted(graph_warnings),
     })
 }
+
+/// Where a chain of [`Chains`] ends: the commit found, or `None`, and what
+/// could not be read on the way.
+type ChainEnd = (Option<ObjectId>, Option<String>);
 
 /// "Next commit that changed the path" along first parents, memoised.
 struct Chains<'a> {
     changed: &'a HashSet<ObjectId>,
-    memo: HashMap<ObjectId, Option<ObjectId>>,
+    memo: HashMap<ObjectId, ChainEnd>,
 }
 
 impl Chains<'_> {
+    /// The next commit; a revision that cannot be read ends the chain with
+    /// `None` and its warning in `warnings` (every time the chain is asked
+    /// for, memoised or not).
     fn next(
         &mut self,
         repo: &Repo,
@@ -379,12 +452,12 @@ impl Chains<'_> {
     ) -> Option<ObjectId> {
         let mut chain = Vec::new();
         let mut current = from;
-        let found = loop {
+        let end: ChainEnd = loop {
             if self.changed.contains(&current) {
-                break Some(current);
+                break (Some(current), None);
             }
             if let Some(known) = self.memo.get(&current) {
-                break *known;
+                break known.clone();
             }
             chain.push(current);
             // Not in the list: the file is the same in every parent, and
@@ -392,18 +465,18 @@ impl Chains<'_> {
             match repo.parents(current) {
                 Ok(parents) => match parents.first() {
                     Some(parent) => current = *parent,
-                    None => break None,
+                    None => break (None, None),
                 },
-                Err(e) => {
-                    warnings.push(format!("revision_unreadable: {current}: {e}"));
-                    break None;
-                }
+                Err(e) => break (None, Some(format!("revision_unreadable: {current}: {e}"))),
             }
         };
         for commit in chain {
-            self.memo.insert(commit, found);
+            self.memo.insert(commit, end.clone());
         }
-        found
+        if let Some(w) = &end.1 {
+            warnings.push(w.clone());
+        }
+        end.0
     }
 }
 
@@ -426,6 +499,9 @@ pub struct LineEvent {
     pub change: TextChange,
     /// Requested lines (start numbering, 1-based) the commit touched.
     pub head_lines: Vec<u32>,
+    /// [`Confidence::Low`] when the event rests on a revision that could not
+    /// be read; [`Confidence::High`] otherwise.
+    pub confidence: Confidence,
 }
 
 /// A rename the history went through.
@@ -522,6 +598,7 @@ pub struct StoredEvent {
     pub path: String,
     pub change: TextChange,
     pub head_lines: Vec<u32>,
+    pub confidence: Confidence,
 }
 
 /// A rename as stored in the `line_history` table.
@@ -553,6 +630,7 @@ impl StoredHistory {
                     path: e.path.clone(),
                     change: e.change,
                     head_lines: e.head_lines.clone(),
+                    confidence: e.confidence,
                 })
                 .collect(),
             moves: h
@@ -592,6 +670,7 @@ impl StoredHistory {
                         path: e.path.clone(),
                         change: e.change,
                         head_lines: e.head_lines.clone(),
+                        confidence: e.confidence,
                     })
                 })
                 .collect::<Result<_, GitError>>()?,
@@ -654,6 +733,10 @@ struct LoadedGraph {
     graph: FileGraph,
     index: HashMap<ObjectId, usize>,
     nodes: HashMap<ObjectId, Vec<Edge>>,
+    /// Commits with [`GraphNode::missing_parents`].
+    missing_parents: HashSet<ObjectId>,
+    /// [`GraphNode::warnings`] by commit.
+    node_warnings: HashMap<ObjectId, Vec<String>>,
     top: Option<ObjectId>,
     dirty: bool,
 }
@@ -681,7 +764,15 @@ impl LoadedGraph {
             index.entry(parse_id(c)?).or_insert(i);
         }
         let mut nodes = HashMap::new();
+        let mut missing_parents = HashSet::new();
+        let mut node_warnings = HashMap::new();
         for (c, node) in &graph.nodes {
+            if node.missing_parents {
+                missing_parents.insert(parse_id(c)?);
+            }
+            if !node.warnings.is_empty() {
+                node_warnings.insert(parse_id(c)?, node.warnings.clone());
+            }
             let edges = node
                 .parents
                 .iter()
@@ -705,6 +796,8 @@ impl LoadedGraph {
             graph,
             index,
             nodes,
+            missing_parents,
+            node_warnings,
             top,
             dirty: false,
         })
@@ -777,6 +870,12 @@ impl<'a> Walk<'a> {
     }
 
     fn graph(&mut self, start: ObjectId, path: &str) -> Result<LoadedGraph, GitError> {
+        let loaded = self.load_graph(start, path)?;
+        self.warnings.extend(loaded.graph.warnings.iter().cloned());
+        Ok(loaded)
+    }
+
+    fn load_graph(&mut self, start: ObjectId, path: &str) -> Result<LoadedGraph, GitError> {
         let key = start.to_string();
         if let Some(cache) = self.cache {
             match cache.get_file_graph(&key, path) {
@@ -824,16 +923,29 @@ impl<'a> Walk<'a> {
         commit: ObjectId,
         path: &str,
         sides: &[&diff::Mapped],
+        confidence: Confidence,
     ) -> Result<(), GitError> {
-        let mut head_lines: Vec<u32> = sides.iter().flat_map(|m| m.origin()).collect();
-        head_lines.sort_unstable();
-        head_lines.dedup();
+        let head_lines: Vec<u32> = sides.iter().flat_map(|m| m.origin()).collect();
         let introduced = sides.iter().flat_map(|m| &m.touched).all(|t| t.insertion);
         let change = if introduced {
             TextChange::Introduced
         } else {
             TextChange::Changed
         };
+        self.record(commit, path, change, head_lines, confidence)
+    }
+
+    /// Adds an event, or merges it into the event of the same commit.
+    fn record(
+        &mut self,
+        commit: ObjectId,
+        path: &str,
+        change: TextChange,
+        mut head_lines: Vec<u32>,
+        confidence: Confidence,
+    ) -> Result<(), GitError> {
+        head_lines.sort_unstable();
+        head_lines.dedup();
         let info = self.info(commit)?;
         match self.events.get_mut(&commit) {
             // The same commit reached again along another path or with lines
@@ -845,6 +957,7 @@ impl<'a> Walk<'a> {
                 if change == TextChange::Changed {
                     event.change = TextChange::Changed;
                 }
+                event.confidence = least_certain(event.confidence, confidence);
             }
             None => {
                 self.events.insert(
@@ -854,6 +967,7 @@ impl<'a> Walk<'a> {
                         path: path.to_string(),
                         change,
                         head_lines,
+                        confidence,
                     },
                 );
             }
@@ -870,13 +984,23 @@ impl<'a> Walk<'a> {
         tracked: &Tracked,
     ) -> Result<Vec<Out>, GitError> {
         let edges = graph.nodes.get(&commit).cloned().unwrap_or_default();
+        if let Some(w) = graph.node_warnings.get(&commit) {
+            self.warnings.extend(w.iter().cloned());
+        }
+        // A parent left out of the diff makes the event uncertain.
+        let confidence = if graph.missing_parents.contains(&commit) {
+            Confidence::Low
+        } else {
+            Confidence::High
+        };
         let new = self.file(commit, path)?;
         self.stats.commits_diffed += 1;
         if edges.is_empty() {
-            // A root commit: everything was added here.
+            // A root commit, or one whose parents cannot be read (the
+            // boundary of a shallow clone): everything was added here.
             let mapped = tracked.map(&diff::hunks(b"", &new, self.opts.diff));
             if !mapped.touched.is_empty() {
-                self.report(commit, path, &[&mapped])?;
+                self.report(commit, path, &[&mapped], confidence)?;
             }
             return Ok(Vec::new());
         }
@@ -928,7 +1052,7 @@ impl<'a> Walk<'a> {
             .filter(|m| !m.touched.is_empty())
             .collect();
         if !touched.is_empty() {
-            self.report(commit, path, &touched)?;
+            self.report(commit, path, &touched, confidence)?;
         }
         Ok(sides
             .into_iter()
@@ -969,12 +1093,24 @@ impl<'a> Walk<'a> {
             {
                 // A revision that cannot be read stops this branch of the
                 // history; the request goes on (docs/TZ.md, «Постоянные
-                // правила»).
+                // правила»). The commit changed the file and the lines reached
+                // it, but how it changed them is unknown: an event of low
+                // confidence on all of them.
                 let outs = match self.process(&mut graph, commit, &task.path, &tracked) {
                     Ok(outs) => outs,
                     Err(e) => {
                         self.warnings
                             .push(format!("revision_unreadable: {commit}: {e}"));
+                        if let Err(e) = self.record(
+                            commit,
+                            &task.path,
+                            TextChange::Changed,
+                            tracked.origin(),
+                            Confidence::Low,
+                        ) {
+                            self.warnings
+                                .push(format!("revision_unreadable: {commit}: {e}"));
+                        }
                         Vec::new()
                     }
                 };
@@ -1026,6 +1162,16 @@ impl<'a> Walk<'a> {
         self.save(&graph);
         Ok(renamed)
     }
+}
+
+/// The less certain of two confidences.
+fn least_certain(a: Confidence, b: Confidence) -> Confidence {
+    let rank = |c: Confidence| match c {
+        Confidence::High => 0,
+        Confidence::Medium => 1,
+        Confidence::Low => 2,
+    };
+    if rank(a) >= rank(b) { a } else { b }
 }
 
 /// History of lines `first..=last` (1-based) of `path` at commit `start`:
