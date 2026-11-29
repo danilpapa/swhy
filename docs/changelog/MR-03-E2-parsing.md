@@ -1,4 +1,4 @@
-[← MR #2](MR-02-E1-dataset.md) · [Все этапы](README.md) · [Техника](../agenticLog/MR-03-E2-parsing.md)
+[← MR #2](MR-02-E1-dataset.md) · [Все этапы](README.md) · [Техника](../agenticLog/MR-03-E2-parsing.md) · [MR #4 →](MR-04-E3-line-history.md)
 
 # MR #3 · E2 — Разбор кода
 
@@ -97,4 +97,4 @@ swift:<global>.formatAmount(_:)
 
 ---
 
-[← MR #2](MR-02-E1-dataset.md) · [Все этапы](README.md) · [Техника](../agenticLog/MR-03-E2-parsing.md)
+[← MR #2](MR-02-E1-dataset.md) · [Все этапы](README.md) · [Техника](../agenticLog/MR-03-E2-parsing.md) · [MR #4 →](MR-04-E3-line-history.md)

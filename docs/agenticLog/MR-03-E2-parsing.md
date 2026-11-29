@@ -1,4 +1,4 @@
-[← MR #2](MR-02-E1-dataset.md) · [Все MR](README.md) · [Для человека](../changelog/MR-03-E2-parsing.md)
+[← MR #2](MR-02-E1-dataset.md) · [Все MR](README.md) · [Для человека](../changelog/MR-03-E2-parsing.md) · [Следующий: MR #4 →](MR-04-E3-line-history.md)
 
 # MR #3 · E2 — Разбор кода и ключи символов
 
@@ -209,4 +209,4 @@ SwiftSyntax — официальный парсер Swift от Apple, он по�
 
 ---
 
-[← MR #2](MR-02-E1-dataset.md) · [Все MR](README.md) · [Для человека](../changelog/MR-03-E2-parsing.md)
+[← MR #2](MR-02-E1-dataset.md) · [Все MR](README.md) · [Для человека](../changelog/MR-03-E2-parsing.md) · [Следующий: MR #4 →](MR-04-E3-line-history.md)
