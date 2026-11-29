@@ -8,10 +8,19 @@ license.workspace = true
 repository.workspace = true
 publish.workspace = true
 
+[features]
+default = ["git-cli-fastpath"]
+# docs/TZ.md, "Подводные камни API": the list of commits of a file comes from
+# `git log --format=%H --full-history -- <path>` when `git` is installed.
+git-cli-fastpath = []
+
 [dependencies]
 bincode.workspace = true
 blake3.workspace = true
+gix.workspace = true
+imara-diff.workspace = true
 rusqlite.workspace = true
+schemars.workspace = true
 serde.workspace = true
 serde_json.workspace = true
 tree-sitter.workspace = true
@@ -19,7 +28,9 @@ tree-sitter-objc.workspace = true
 tree-sitter-swift.workspace = true
 
 [dev-dependencies]
+insta.workspace = true
 swhy-fixtures.workspace = true
+
 
 [lints]
 workspace = true

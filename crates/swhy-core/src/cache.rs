@@ -1,10 +1,18 @@
 //! SQLite cache in `<git-common-dir>/swhy/cache.sqlite` (docs/TZ.md, «Кеш»).
 //!
-//! E2 fills the table `parse`: the parse result of a blob, keyed by the blob
-//! OID and [`PARSER_VERSION`], stored with bincode. Commits and blobs are
-//! immutable, so entries never go stale; a new parser version simply stops
-//! reading the old rows. Nothing is computed in the background: an entry is
-//! written when a blob is parsed on request.
+//! - `parse` (E2): the parse result of a blob, keyed by the blob OID and
+//!   [`PARSER_VERSION`], stored with bincode;
+//! - `file_commits` (E3): the history graph of a path — the list of commits
+//!   that changed it and their parents — keyed by the start commit, the path
+//!   and [`WALK_VERSION`] («список коммитов файла по SHA старта»);
+//! - `line_history` (E3): the result of a history request — keyed by the
+//!   start commit, the path, the lines, the line diff and [`WALK_VERSION`]
+//!   («Всё считается по запросу, результат кешируется»).
+//!
+//! Commits and blobs are immutable, so entries never go stale; a new version
+//! of an algorithm simply stops reading the old rows. Nothing is computed in
+//! the background: an entry is written when something is computed on
+//! request (or by `swhy cache warm`).
 
 use std::{
     fmt,
@@ -14,6 +22,7 @@ use std::{
 use rusqlite::{Connection, OptionalExtension, params};
 
 use crate::{
+    git::walk::{FileGraph, StoredHistory, WALK_VERSION},
     model::Lang,
     parse::{PARSER_VERSION, ParsedFile, Parser},
 };
@@ -50,7 +59,27 @@ CREATE TABLE IF NOT EXISTS parse (
     data           BLOB    NOT NULL,
     PRIMARY KEY (oid, lang, parser_version, fallback)
 ) WITHOUT ROWID;
+CREATE TABLE IF NOT EXISTS file_commits (
+    start        TEXT    NOT NULL,
+    path         TEXT    NOT NULL,
+    walk_version INTEGER NOT NULL,
+    data         BLOB    NOT NULL,
+    PRIMARY KEY (start, path, walk_version)
+) WITHOUT ROWID;
+CREATE TABLE IF NOT EXISTS line_history (
+    start        TEXT    NOT NULL,
+    path         TEXT    NOT NULL,
+    first_line   INTEGER NOT NULL,
+    last_line    INTEGER NOT NULL,
+    line_diff    TEXT    NOT NULL,
+    walk_version INTEGER NOT NULL,
+    data         BLOB    NOT NULL,
+    PRIMARY KEY (start, path, first_line, last_line, line_diff, walk_version)
+) WITHOUT ROWID;
 ";
+
+/// Tables of the cache, for `swhy cache stats`.
+pub const TABLES: [&str; 3] = ["parse", "file_commits", "line_history"];
 
 /// Path of the cache for a repository: `<git-common-dir>/swhy/cache.sqlite`.
 pub fn cache_path(git_common_dir: &Path) -> PathBuf {
@@ -138,10 +167,99 @@ impl Cache {
 
     /// Number of rows of the `parse` table (all parser versions).
     pub fn parse_rows(&self) -> Result<u64, CacheError> {
+        self.rows("parse")
+    }
+
+    /// Number of rows of one of [`TABLES`] (all versions).
+    pub fn rows(&self, table: &str) -> Result<u64, CacheError> {
+        if !TABLES.contains(&table) {
+            return Err(CacheError(format!("no table {table}")));
+        }
         let n: i64 = self
             .conn
-            .query_row("SELECT COUNT(*) FROM parse", [], |row| row.get(0))?;
+            .query_row(&format!("SELECT COUNT(*) FROM {table}"), [], |row| {
+                row.get(0)
+            })?;
         Ok(u64::try_from(n).unwrap_or(0))
+    }
+
+    /// The cached history graph of `path` from commit `start` (hex). An
+    /// undecodable row is a miss.
+    pub fn get_file_graph(&self, start: &str, path: &str) -> Result<Option<FileGraph>, CacheError> {
+        let data: Option<Vec<u8>> = self
+            .conn
+            .query_row(
+                "SELECT data FROM file_commits
+                 WHERE start = ?1 AND path = ?2 AND walk_version = ?3",
+                params![start, path, WALK_VERSION],
+                |row| row.get(0),
+            )
+            .optional()?;
+        Ok(data.and_then(|bytes| {
+            bincode::serde::decode_from_slice::<FileGraph, _>(&bytes, bincode_config())
+                .ok()
+                .map(|(graph, _)| graph)
+        }))
+    }
+
+    /// The cached history of lines `first..=last` of `path` from commit
+    /// `start` (hex), computed with the line diff `line_diff`.
+    pub fn get_line_history(
+        &self,
+        start: &str,
+        path: &str,
+        first: u32,
+        last: u32,
+        line_diff: &str,
+    ) -> Result<Option<StoredHistory>, CacheError> {
+        let data: Option<Vec<u8>> = self
+            .conn
+            .query_row(
+                "SELECT data FROM line_history
+                 WHERE start = ?1 AND path = ?2 AND first_line = ?3 AND last_line = ?4
+                   AND line_diff = ?5 AND walk_version = ?6",
+                params![start, path, first, last, line_diff, WALK_VERSION],
+                |row| row.get(0),
+            )
+            .optional()?;
+        Ok(data.and_then(|bytes| {
+            bincode::serde::decode_from_slice::<StoredHistory, _>(&bytes, bincode_config())
+                .ok()
+                .map(|(history, _)| history)
+        }))
+    }
+
+    /// Stores the history of lines `first..=last` of `path` from `start`.
+    pub fn put_line_history(
+        &self,
+        start: &str,
+        path: &str,
+        first: u32,
+        last: u32,
+        line_diff: &str,
+        history: &StoredHistory,
+    ) -> Result<(), CacheError> {
+        let bytes = bincode::serde::encode_to_vec(history, bincode_config())
+            .map_err(|e| CacheError(e.to_string()))?;
+        self.conn.execute(
+            "INSERT OR REPLACE INTO line_history
+                 (start, path, first_line, last_line, line_diff, walk_version, data)
+             VALUES (?1, ?2, ?3, ?4, ?5, ?6, ?7)",
+            params![start, path, first, last, line_diff, WALK_VERSION, bytes],
+        )?;
+        Ok(())
+    }
+
+    /// Stores the history graph of `graph.path` from `graph.start`.
+    pub fn put_file_graph(&self, graph: &FileGraph) -> Result<(), CacheError> {
+        let bytes = bincode::serde::encode_to_vec(graph, bincode_config())
+            .map_err(|e| CacheError(e.to_string()))?;
+        self.conn.execute(
+            "INSERT OR REPLACE INTO file_commits (start, path, walk_version, data)
+             VALUES (?1, ?2, ?3, ?4)",
+            params![graph.start, graph.path, WALK_VERSION, bytes],
+        )?;
+        Ok(())
     }
 }
 

@@ -1,0 +1,3926 @@
+{
+  "head_sha": "d1cf0aa1b0ef7b0576aae04c8c4862074cbd460a",
+  "worktree_dirty": false,
+  "command": "eval/e3.sh",
+  "params": {
+    "repo": {
+      "name": "Signal-iOS",
+      "url": "https://github.com/signalapp/Signal-iOS",
+      "sha": "a690a26d2cfe1bc15f99d73d2ef2054d41ba5e45"
+    },
+    "seed": 20261129,
+    "ranges": 100,
+    "max_range_lines": 40,
+    "extensions": [
+      "swift",
+      "m",
+      "h",
+      "mm"
+    ],
+    "git_version": "2.46.1",
+    "machine": "Apple M2",
+    "swhy_binary": "target/release/swhy",
+    "swiftsyntax_helper": "tools/swhy-swiftsyntax/.build/arm64-apple-macosx/release/swhy-swiftsyntax",
+    "baseline": "git log -L <start>,<end>:<path> <sha> --format=%H --no-patch (GIT_CONFIG_GLOBAL=/dev/null, GIT_CONFIG_SYSTEM=/dev/null)",
+    "max_first_ms": 10000.0,
+    "max_repeated_ms": 200.0,
+    "timing": "wall-clock time of one `swhy <path> <start>-<end> --rev <sha>` process, release build, run in the clone; first = right after `swhy cache clear`, repeated = the same command once more"
+  },
+  "metrics": {
+    "ranges": 100,
+    "matching_ranges": 88,
+    "matching_share": 0.88,
+    "mismatched_ranges": [
+      3,
+      5,
+      18,
+      27,
+      28,
+      30,
+      42,
+      51,
+      57,
+      61,
+      71,
+      92
+    ],
+    "mismatches_explained_by_myers": [
+      3,
+      5,
+      18,
+      27,
+      30,
+      42,
+      51,
+      57,
+      61,
+      71
+    ],
+    "mismatches_explained_by_xdiff": [
+      3,
+      5,
+      18,
+      27,
+      28,
+      30,
+      42,
+      51,
+      57,
+      61,
+      71,
+      92
+    ],
+    "git_commits": 642,
+    "v0_commits": 651,
+    "common_commits": 618,
+    "first_query": {
+      "files": 100,
+      "median_ms": 1354.021,
+      "p90_ms": 2065.459,
+      "max_ms": 3134.623,
+      "mean_ms": 1371.227
+    },
+    "repeated_query": {
+      "files": 100,
+      "median_ms": 11.431,
+      "p90_ms": 13.673,
+      "max_ms": 25.256,
+      "mean_ms": 12.101
+    },
+    "git_log_l": {
+      "files": 100,
+      "median_ms": 573.842,
+      "p90_ms": 658.208,
+      "max_ms": 892.33,
+      "mean_ms": 586.357
+    },
+    "answers_identical": true,
+    "binary_agrees": true,
+    "criteria": {
+      "all_ranges_match": false,
+      "first_query_ok": true,
+      "repeated_query_ok": true
+    },
+    "results": [
+      {
+        "id": 0,
+        "path": "SignalServiceKit/Util/UnknownEnumCodable.swift",
+        "start": 1,
+        "end": 19,
+        "git": [
+          "ff7567370c3a91fcae92e40c7d8fc7669cf48da6"
+        ],
+        "v0": [
+          "ff7567370c3a91fcae92e40c7d8fc7669cf48da6"
+        ],
+        "matches": true,
+        "missing": [],
+        "extra": [],
+        "myers_matches": null,
+        "xdiff_matches": null,
+        "divergence": null,
+        "first_ms": 2065.459,
+        "repeated_ms": 10.839,
+        "git_ms": 633.816,
+        "answers_identical": true,
+        "binary_agrees": true,
+        "warnings": []
+      },
+      {
+        "id": 1,
+        "path": "Signal/src/ViewControllers/MemberLabels/MemberLabelViewController.swift",
+        "start": 189,
+        "end": 200,
+        "git": [
+          "235f9be892afd7ee7a52924d340684278e06dc05",
+          "313e4f631efea7cdef818817d46da89c27d4a0b7",
+          "3b6d3f5e0e4e4a81ca2d8d76529ebf5ff13006a5",
+          "89dc7ce432179d98420494ab78066c7516d0f884",
+          "b7bb1d895ecf19ef85ef7e4e7b3f87e15d6668d8"
+        ],
+        "v0": [
+          "235f9be892afd7ee7a52924d340684278e06dc05",
+          "313e4f631efea7cdef818817d46da89c27d4a0b7",
+          "3b6d3f5e0e4e4a81ca2d8d76529ebf5ff13006a5",
+          "89dc7ce432179d98420494ab78066c7516d0f884",
+          "b7bb1d895ecf19ef85ef7e4e7b3f87e15d6668d8"
+        ],
+        "matches": true,
+        "missing": [],
+        "extra": [],
+        "myers_matches": null,
+        "xdiff_matches": null,
+        "divergence": null,
+        "first_ms": 1821.802,
+        "repeated_ms": 10.057,
+        "git_ms": 636.663,
+        "answers_identical": true,
+        "binary_agrees": true,
+        "warnings": []
+      },
+      {
+        "id": 2,
+        "path": "SignalServiceKit/StorageService/StorageServiceManager.swift",
+        "start": 2588,
+        "end": 2610,
+        "git": [
+          "c13ebc7482c8a4886b35f01984234902b0a3da8a"
+        ],
+        "v0": [
+          "c13ebc7482c8a4886b35f01984234902b0a3da8a"
+        ],
+        "matches": true,
+        "missing": [],
+        "extra": [],
+        "myers_matches": null,
+        "xdiff_matches": null,
+        "divergence": null,
+        "first_ms": 3134.623,
+        "repeated_ms": 12.562,
+        "git_ms": 606.196,
+        "answers_identical": true,
+        "binary_agrees": true,
+        "warnings": [
+          "parse_error: the file has syntax errors"
+        ]
+      },
+      {
+        "id": 3,
+        "path": "SignalUI/LinkPreview/LinkPreviewFetcher.swift",
+        "start": 174,
+        "end": 174,
+        "git": [
+          "0d655f9e1a34fe70944abe0f46929e47ccff0066",
+          "33524e4a3e09d007b5eda510acb08c365a69ad34",
+          "6d14b97ab6009aeb801cfd4b45f2c3a7362ef766",
+          "82a87d6c9f960be974764c92ade7b43c056c6950",
+          "f2eb7f5a2215563568f78b73c51dc5481f6d8175"
+        ],
+        "v0": [
+          "0d655f9e1a34fe70944abe0f46929e47ccff0066",
+          "33524e4a3e09d007b5eda510acb08c365a69ad34",
+          "6d14b97ab6009aeb801cfd4b45f2c3a7362ef766",
+          "f2eb7f5a2215563568f78b73c51dc5481f6d8175"
+        ],
+        "matches": false,
+        "missing": [
+          "82a87d6c9f960be974764c92ade7b43c056c6950"
+        ],
+        "extra": [],
+        "myers_matches": true,
+        "xdiff_matches": true,
+        "divergence": {
+          "commit": "f2eb7f5a2215563568f78b73c51dc5481f6d8175",
+          "date": "2024-07-26",
+          "path": "SignalUI/LinkPreview/LinkPreviewFetcher.swift",
+          "tracked": [
+            "120-120"
+          ],
+          "histogram_touched": [
+            "-203,0 +108,205"
+          ],
+          "histogram_parent": [],
+          "xdiff_touched": [
+            "-55,1 +119,13"
+          ],
+          "xdiff_parent": [
+            "55-55"
+          ]
+        },
+        "first_ms": 693.804,
+        "repeated_ms": 12.304,
+        "git_ms": 516.671,
+        "answers_identical": true,
+        "binary_agrees": true,
+        "warnings": []
+      },
+      {
+        "id": 4,
+        "path": "SignalServiceKit/Calls/CallRecord/GroupCallRecordRingUpdateDelegate.swift",
+        "start": 95,
+        "end": 130,
+        "git": [
+          "b4f15c7ccbc285afbb21f729b47f854cea5aec2e",
+          "b954d87562f71938082923d6a8468c6dfa606e00"
+        ],
+        "v0": [
+          "b4f15c7ccbc285afbb21f729b47f854cea5aec2e",
+          "b954d87562f71938082923d6a8468c6dfa606e00"
+        ],
+        "matches": true,
+        "missing": [],
+        "extra": [],
+        "myers_matches": null,
+        "xdiff_matches": null,
+        "divergence": null,
+        "first_ms": 778.735,
+        "repeated_ms": 11.35,
+        "git_ms": 525.499,
+        "answers_identical": true,
+        "binary_agrees": true,
+        "warnings": []
+      },
+      {
+        "id": 5,
+        "path": "Signal/util/DisplayableText.swift",
+        "start": 186,
+        "end": 189,
+        "git": [
+          "0b638f4831a7001c5757b998901c5b3f40e9df9b",
+          "111338b59dea9d9604441b45f1ec9236cfe6f27b",
+          "4696a4d9935bff545061f11087e9caf2f34bc1f9",
+          "ef1dfc131610323f3181b8a93f3bb44dd2523578"
+        ],
+        "v0": [
+          "ef1dfc131610323f3181b8a93f3bb44dd2523578"
+        ],
+        "matches": false,
+        "missing": [
+          "0b638f4831a7001c5757b998901c5b3f40e9df9b",
+          "111338b59dea9d9604441b45f1ec9236cfe6f27b",
+          "4696a4d9935bff545061f11087e9caf2f34bc1f9"
+        ],
+        "extra": [],
+        "myers_matches": true,
+        "xdiff_matches": true,
+        "divergence": {
+          "commit": "ef1dfc131610323f3181b8a93f3bb44dd2523578",
+          "date": "2023-07-07",
+          "path": "Signal/src/util/DisplayableText.swift",
+          "tracked": [
+            "185-188"
+          ],
+          "histogram_touched": [
+            "-230,0 +171,26"
+          ],
+          "histogram_parent": [],
+          "xdiff_touched": [
+            "-216,3 +177,9",
+            "-220,0 +187,2"
+          ],
+          "xdiff_parent": [
+            "216-219"
+          ]
+        },
+        "first_ms": 1485.441,
+        "repeated_ms": 11.704,
+        "git_ms": 571.626,
+        "answers_identical": true,
+        "binary_agrees": true,
+        "warnings": []
+      },
+      {
+        "id": 6,
+        "path": "SignalServiceKit/Megaphones/ExperienceUpgrade.swift",
+        "start": 75,
+        "end": 108,
+        "git": [
+          "102b164f896d30f27f81b60d61f5b9855ad821a2",
+          "151e8b80446850c0eb4445f6ae7c798e1151ee67",
+          "48cbe6ab98c1da16471a229b3a2f9b9cfcdd2770",
+          "4caec2f2d37a969f15e9b3e1fa859f3359941a81",
+          "7dded9229a11fb3b8c8f979335e65f48cb081c66",
+          "7fb1da0cec7753e16c3ead26de7c2863559a97cf",
+          "94467ce7332bcb13cfee505ec6d266c9edfe9aac",
+          "c7dd7f4c84ed43108fcd1e1097ce11876f65bbe3",
+          "c9fbc9a9ee6a3d91b3bc0e4cb685a350ca71b199"
+        ],
+        "v0": [
+          "102b164f896d30f27f81b60d61f5b9855ad821a2",
+          "151e8b80446850c0eb4445f6ae7c798e1151ee67",
+          "48cbe6ab98c1da16471a229b3a2f9b9cfcdd2770",
+          "4caec2f2d37a969f15e9b3e1fa859f3359941a81",
+          "7dded9229a11fb3b8c8f979335e65f48cb081c66",
+          "7fb1da0cec7753e16c3ead26de7c2863559a97cf",
+          "94467ce7332bcb13cfee505ec6d266c9edfe9aac",
+          "c7dd7f4c84ed43108fcd1e1097ce11876f65bbe3",
+          "c9fbc9a9ee6a3d91b3bc0e4cb685a350ca71b199"
+        ],
+        "matches": true,
+        "missing": [],
+        "extra": [],
+        "myers_matches": null,
+        "xdiff_matches": null,
+        "divergence": null,
+        "first_ms": 1303.37,
+        "repeated_ms": 12.178,
+        "git_ms": 558.227,
+        "answers_identical": true,
+        "binary_agrees": true,
+        "warnings": []
+      },
+      {
+        "id": 7,
+        "path": "Signal/src/ViewControllers/ThreadSettings/ConversationSettingsViewController.swift",
+        "start": 1089,
+        "end": 1090,
+        "git": [
+          "44bb1181839a035bf16920eb74e49d74003b71bb",
+          "5d00f6a94a23751b15d53b78bca7d00204e55e61",
+          "74c21054a69fec878895946e66e45d379b6804cd",
+          "94d4ff7dfff80e3abcdf8da00cead10256df156f",
+          "aee8f185080e0efbc9a0c0da8db32eee0be21065",
+          "b155c38fd5b318294945c88bec62f98f976dbbf5",
+          "b5dfa1d68fd7286fbacf214ab4ce9191038bdf80",
+          "ed6ec5362d0420d12e85efbd7b10bd857f2c51f6"
+        ],
+        "v0": [
+          "44bb1181839a035bf16920eb74e49d74003b71bb",
+          "5d00f6a94a23751b15d53b78bca7d00204e55e61",
+          "74c21054a69fec878895946e66e45d379b6804cd",
+          "94d4ff7dfff80e3abcdf8da00cead10256df156f",
+          "aee8f185080e0efbc9a0c0da8db32eee0be21065",
+          "b155c38fd5b318294945c88bec62f98f976dbbf5",
+          "b5dfa1d68fd7286fbacf214ab4ce9191038bdf80",
+          "ed6ec5362d0420d12e85efbd7b10bd857f2c51f6"
+        ],
+        "matches": true,
+        "missing": [],
+        "extra": [],
+        "myers_matches": null,
+        "xdiff_matches": null,
+        "divergence": null,
+        "first_ms": 1158.371,
+        "repeated_ms": 11.363,
+        "git_ms": 669.402,
+        "answers_identical": true,
+        "binary_agrees": true,
+        "warnings": []
+      },
+      {
+        "id": 8,
+        "path": "SignalServiceKit/Network/OWSCountryMetadata.swift",
+        "start": 73,
+        "end": 110,
+        "git": [
+          "91cf6f20ff8bf31ddf3976724dcb9fd46ad9ad38",
+          "cbd5d860bcec84bdf1d3f6800fdd2c0042a547fd"
+        ],
+        "v0": [
+          "91cf6f20ff8bf31ddf3976724dcb9fd46ad9ad38",
+          "cbd5d860bcec84bdf1d3f6800fdd2c0042a547fd"
+        ],
+        "matches": true,
+        "missing": [],
+        "extra": [],
+        "myers_matches": null,
+        "xdiff_matches": null,
+        "divergence": null,
+        "first_ms": 767.515,
+        "repeated_ms": 11.663,
+        "git_ms": 526.912,
+        "answers_identical": true,
+        "binary_agrees": true,
+        "warnings": []
+      },
+      {
+        "id": 9,
+        "path": "Signal/src/ViewControllers/HomeView/Stories/MyStoriesViewController.swift",
+        "start": 159,
+        "end": 159,
+        "git": [
+          "7a84d7605b255d947046089f4e97951fd7b61873"
+        ],
+        "v0": [
+          "7a84d7605b255d947046089f4e97951fd7b61873"
+        ],
+        "matches": true,
+        "missing": [],
+        "extra": [],
+        "myers_matches": null,
+        "xdiff_matches": null,
+        "divergence": null,
+        "first_ms": 1023.455,
+        "repeated_ms": 10.099,
+        "git_ms": 637.35,
+        "answers_identical": true,
+        "binary_agrees": true,
+        "warnings": [
+          "parse_error: the file has syntax errors"
+        ]
+      },
+      {
+        "id": 10,
+        "path": "SignalServiceKit/Contacts/SyncManager.swift",
+        "start": 691,
+        "end": 721,
+        "git": [
+          "047e3a38dff2bbe9c6a74b4dad8d1bf4e25a4c16",
+          "12ce531f8e6b2a49cd5824321c54bd9aeef7a212",
+          "1a5cbd9183770eacde3d59a10b4161e99012999f",
+          "243fc80b8b1fa00233e75362f076d486ec413d7c",
+          "4059335aace45a310ba6758af745b15be0d4b1e3",
+          "874c2c64b7d8fdc0533795718e48f2fb0b4234ec",
+          "889b744c888285a7f27e2c015e1db39d4ad74aca",
+          "bb048e8b59618bd7aa54b84e6afa64675a0b9eb1",
+          "be619eb10b09490c35b784513320d37271814060",
+          "d267ec8305d7c5799228df145d2d830659344afb",
+          "de32c7799d8191c592de262b9cea3639acac9c17"
+        ],
+        "v0": [
+          "047e3a38dff2bbe9c6a74b4dad8d1bf4e25a4c16",
+          "12ce531f8e6b2a49cd5824321c54bd9aeef7a212",
+          "1a5cbd9183770eacde3d59a10b4161e99012999f",
+          "243fc80b8b1fa00233e75362f076d486ec413d7c",
+          "4059335aace45a310ba6758af745b15be0d4b1e3",
+          "874c2c64b7d8fdc0533795718e48f2fb0b4234ec",
+          "889b744c888285a7f27e2c015e1db39d4ad74aca",
+          "bb048e8b59618bd7aa54b84e6afa64675a0b9eb1",
+          "be619eb10b09490c35b784513320d37271814060",
+          "d267ec8305d7c5799228df145d2d830659344afb",
+          "de32c7799d8191c592de262b9cea3639acac9c17"
+        ],
+        "matches": true,
+        "missing": [],
+        "extra": [],
+        "myers_matches": null,
+        "xdiff_matches": null,
+        "divergence": null,
+        "first_ms": 2670.115,
+        "repeated_ms": 13.417,
+        "git_ms": 542.194,
+        "answers_identical": true,
+        "binary_agrees": true,
+        "warnings": [
+          "parse_error: the file has syntax errors"
+        ]
+      },
+      {
+        "id": 11,
+        "path": "Signal/src/ViewControllers/MemberLabels/MemberLabelHeroSheets.swift",
+        "start": 3,
+        "end": 40,
+        "git": [
+          "56700923e4a16c1774fbe400adebdbabae8ec559",
+          "9b7b6da57df85c25232086414d7893d2304ee00a"
+        ],
+        "v0": [
+          "56700923e4a16c1774fbe400adebdbabae8ec559",
+          "9b7b6da57df85c25232086414d7893d2304ee00a"
+        ],
+        "matches": true,
+        "missing": [],
+        "extra": [],
+        "myers_matches": null,
+        "xdiff_matches": null,
+        "divergence": null,
+        "first_ms": 893.922,
+        "repeated_ms": 11.494,
+        "git_ms": 633.68,
+        "answers_identical": true,
+        "binary_agrees": true,
+        "warnings": []
+      },
+      {
+        "id": 12,
+        "path": "Signal/Registration/UserInterface/RegistrationViewUtil.swift",
+        "start": 212,
+        "end": 224,
+        "git": [
+          "7bcd72324acb4d4f8adc1722cbc9c3ca1b0e5cd1"
+        ],
+        "v0": [
+          "7bcd72324acb4d4f8adc1722cbc9c3ca1b0e5cd1"
+        ],
+        "matches": true,
+        "missing": [],
+        "extra": [],
+        "myers_matches": null,
+        "xdiff_matches": null,
+        "divergence": null,
+        "first_ms": 785.931,
+        "repeated_ms": 11.035,
+        "git_ms": 553.343,
+        "answers_identical": true,
+        "binary_agrees": true,
+        "warnings": []
+      },
+      {
+        "id": 13,
+        "path": "SignalTests/Utils/UserProfileTest.swift",
+        "start": 232,
+        "end": 251,
+        "git": [
+          "d24c370cb108bf17a3b5c9e3b68d85c39d7fd327"
+        ],
+        "v0": [
+          "d24c370cb108bf17a3b5c9e3b68d85c39d7fd327"
+        ],
+        "matches": true,
+        "missing": [],
+        "extra": [],
+        "myers_matches": null,
+        "xdiff_matches": null,
+        "divergence": null,
+        "first_ms": 1443.418,
+        "repeated_ms": 12.63,
+        "git_ms": 612.742,
+        "answers_identical": true,
+        "binary_agrees": true,
+        "warnings": []
+      },
+      {
+        "id": 14,
+        "path": "SignalServiceKit/Debugging/DebugLogger.swift",
+        "start": 45,
+        "end": 68,
+        "git": [
+          "0a5677997ea77532d6721604c7740e604d7baa98",
+          "0ca83a1b50e4cd5b2f04e0823ae09512d8cbd350",
+          "0def4f62f0989e4dc2b081388239909969c42e74",
+          "0ee7557d3b2f853b9acec8e8c618f1ba237a99f6",
+          "81414d4e6034ffc74f4f5f5e8328c690c7bebc1e",
+          "d267ec8305d7c5799228df145d2d830659344afb",
+          "e05d71f64a583116cb5588fe45026c747117592b"
+        ],
+        "v0": [
+          "0a5677997ea77532d6721604c7740e604d7baa98",
+          "0ca83a1b50e4cd5b2f04e0823ae09512d8cbd350",
+          "0def4f62f0989e4dc2b081388239909969c42e74",
+          "0ee7557d3b2f853b9acec8e8c618f1ba237a99f6",
+          "81414d4e6034ffc74f4f5f5e8328c690c7bebc1e",
+          "d267ec8305d7c5799228df145d2d830659344afb",
+          "e05d71f64a583116cb5588fe45026c747117592b"
+        ],
+        "matches": true,
+        "missing": [],
+        "extra": [],
+        "myers_matches": null,
+        "xdiff_matches": null,
+        "divergence": null,
+        "first_ms": 2266.823,
+        "repeated_ms": 9.241,
+        "git_ms": 535.69,
+        "answers_identical": true,
+        "binary_agrees": true,
+        "warnings": []
+      },
+      {
+        "id": 15,
+        "path": "SignalUI/AV/AudioPlayer.swift",
+        "start": 178,
+        "end": 178,
+        "git": [
+          "41b1469f7a46cdce1be5398616e23b5139fac595"
+        ],
+        "v0": [
+          "41b1469f7a46cdce1be5398616e23b5139fac595"
+        ],
+        "matches": true,
+        "missing": [],
+        "extra": [],
+        "myers_matches": null,
+        "xdiff_matches": null,
+        "divergence": null,
+        "first_ms": 1233.442,
+        "repeated_ms": 10.812,
+        "git_ms": 501.11,
+        "answers_identical": true,
+        "binary_agrees": true,
+        "warnings": []
+      },
+      {
+        "id": 16,
+        "path": "Signal/ConversationView/Components/CVComponentFooter.swift",
+        "start": 401,
+        "end": 434,
+        "git": [
+          "2ac759408a68837f8e93c58c6b756670b216d836",
+          "98080a922ddb069f55cfc384d93beeda47d4e5b7",
+          "d267ec8305d7c5799228df145d2d830659344afb"
+        ],
+        "v0": [
+          "2ac759408a68837f8e93c58c6b756670b216d836",
+          "98080a922ddb069f55cfc384d93beeda47d4e5b7",
+          "d267ec8305d7c5799228df145d2d830659344afb"
+        ],
+        "matches": true,
+        "missing": [],
+        "extra": [],
+        "myers_matches": null,
+        "xdiff_matches": null,
+        "divergence": null,
+        "first_ms": 1508.395,
+        "repeated_ms": 11.942,
+        "git_ms": 618.824,
+        "answers_identical": true,
+        "binary_agrees": true,
+        "warnings": []
+      },
+      {
+        "id": 17,
+        "path": "SignalUI/Views/OWSTextField.swift",
+        "start": 47,
+        "end": 56,
+        "git": [
+          "173d8e793c7987e1c78e8331125e7a541e2fb01f",
+          "1aad6898acc42ca2d03d67a252eda565326ec1d7",
+          "98ab8958cede399da117681244d6346f67c0049e"
+        ],
+        "v0": [
+          "173d8e793c7987e1c78e8331125e7a541e2fb01f",
+          "1aad6898acc42ca2d03d67a252eda565326ec1d7",
+          "98ab8958cede399da117681244d6346f67c0049e"
+        ],
+        "matches": true,
+        "missing": [],
+        "extra": [],
+        "myers_matches": null,
+        "xdiff_matches": null,
+        "divergence": null,
+        "first_ms": 751.469,
+        "repeated_ms": 10.027,
+        "git_ms": 516.643,
+        "answers_identical": true,
+        "binary_agrees": true,
+        "warnings": []
+      },
+      {
+        "id": 18,
+        "path": "SignalServiceKit/Environment/DependenciesBridge.swift",
+        "start": 481,
+        "end": 508,
+        "git": [
+          "05b5391dc92ec36ca44dac33e88bab897a3c47f8",
+          "0818e359d5ee01ff91fd7e71ef6bcb1b61101d02",
+          "0935c7e70e3deaeaeec785abdcb5e1081af41b41",
+          "0a24b7b35785276511eeb2601af237124efa63f3",
+          "0a9672911e1fca8d004fabff603a0d63cbdf1092",
+          "0cf9c659aacb9a4ab20f71ab6a4fc9fb7db5a7d2",
+          "0fb2ecc9b8b6a17c25514f270be7ef807ef3c252",
+          "1260db680b562091f4f3a23880d1abdeba164804",
+          "129ba49903fe9250bccd54b7644238af092d978c",
+          "1398e335a0d6a4bbd89cd9f641b3556892593575",
+          "13b676391b966f6fba175ea97862e19e5a3a39db",
+          "13cab8a5c31c3d2e16ce3b228a51d4f28b210fb3",
+          "19bacbf3d04526b3d8504749e1278347b2e29fbf",
+          "1bb84295e6f01833d1c6709faeb5fe40a582fad5",
+          "1bd1354a1da95a79a506a98180db7ae2b3bf5225",
+          "1ee45299a66a01aec521cc062a62cad81a0ebc54",
+          "2855d442fca24fd10ea9b307e1649e678af1e758",
+          "28753eb98b33dd3f87008720631098dcd6ef6606",
+          "294c52e0c8762ffb3c7554bf6e96dcbd0b6cc603",
+          "2c3fdcfddd38465c1834b79c3f673f53d06a2cdd",
+          "33c9da712d35191713e3e8a4f8ecfb7bd9af199d",
+          "3601f82bb9864aa098547589aa95e81647cd74fc",
+          "367fdd769c10d1710062f8c05104de60845f7b1a",
+          "39724bb08ce264293e219bb43f80dc6c4526c9cc",
+          "39ec3d8d5621c8a35ba0d8be4e592df1376a062e",
+          "3ac382d5f64295591ed5edcbe68e4ab504caea7e",
+          "3b18f83b68f7926ccbeb981c86b410c485d1a355",
+          "3c38092f8fbfe7bd0fa254f9067ea9ba03a28458",
+          "402ae1a41ad02d4fe970216fc73dfeb4ad99db45",
+          "434317cb0247e9da74cf483082781c089dfe64f6",
+          "4356b505b2ccfbe70b3e5958f4fa962d8dfebf5c",
+          "43ce8633627439d51f5c91d68ad320393157e151",
+          "44fd37ac90505ec99bb73bfe0ead0b92377e85c8",
+          "4600fbd4402dcd76de97c7e6a092243882556b6c",
+          "46b5b4a9e40ef80c6c22234ce67530ea8a312db6",
+          "4a45dc95b881050f790c506ae29e4819d3877830",
+          "4b21e3956b41e8c16246b3f846e563822798f481",
+          "4c937a722a2afda8035b09b0b2a47d94def9d6c6",
+          "4fe2cc60475c7582808b97b3e7077ac02bbd5aec",
+          "501ee85adf5435cdbe4f134c22f95694c843dd26",
+          "50368d149d2cc37b92aacf0f8c02a5b06834f956",
+          "5136c7dae3743b1f69760fd43c912f0635aa5707",
+          "52bf8a41fc6739992cd4aa8806cd5f1b59481ee4",
+          "555abee78b0ec4d0606afd391bab590179be5213",
+          "5c81c2f29708f61ef7a5cf4f196e49d43b201049",
+          "5ccc0f944cc7b2935686cc94e6434b1b4495730f",
+          "5e6ce4e388ef57f0f8083937c23bf06af5565a7b",
+          "60285f4cdaef450dbd2a741ae389774d394f0064",
+          "6123790a610e2262417eb5cfb37c97d96ce664f0",
+          "62965f6781d3e13b976d8205d3ac9eb2e193e7ea",
+          "64b970f40dfdcabacd06e838b14654dfb9b6a020",
+          "656dc6d654878137a40cc27dc382ee9ad4291bd0",
+          "6576349613986232717e2adf8cd1c328568ba5c0",
+          "6ab13928b987aa81ec6a9a0b703f75fe59d983a5",
+          "6b3397b9364cf0b4f7bfdc4d35211799a7b71c6f",
+          "6e9b796618599d30f2d5ba392f9e574be887b248",
+          "771d01769af33cf73ebc8377a8c3699b1d4a0534",
+          "7d0d59f451a0c64551e8322bc47f7bced4fb1c5d",
+          "7f41ecaa8b63180ebcc835585d3969f4321bfd46",
+          "837c7776a8ee4c0b8aaf6b7cd5b95c829f4d2374",
+          "88101c05592ad4469b6ec7acf849555809d17890",
+          "8a402c8a4c302307daa2dcff8b029704c6675698",
+          "8afa93755bd71accda0782ba51bf49d1e06929d1",
+          "9037c318165427b5dec7ab3d4df9465047e098e1",
+          "9086f536435a46d1c9e2805cdec5d96b36416b2f",
+          "921bdf6c24b6327ebe09ace266c2371d6871c73d",
+          "921c288894b5328a119c4a3e12c648d1066a51eb",
+          "9891ceb13a69b9493803e803b62f8ab157b9ce2e",
+          "9a2ca500a83d5fe2c96301088538aed130cba8c2",
+          "9b498b5ba0efa35aecbb341077ff2adae818fca0",
+          "9d16dd49e0808c8f49b2abad956c3369598e442c",
+          "a301e40ecc1e1e2f0fe5ea41d82be95f9d957402",
+          "a4bbe75320d59e97165b487025102cad4d0486c2",
+          "a7fe33338645b7986ae916eac5a91bfc8b1b565a",
+          "aa0e250cb786c28dab39dc4251f0fed48e2e1f92",
+          "abd97cd35fb1d9ae74d29d0694bf5f67a0870991",
+          "b39c2dd81adc717f29622d655be52b4e8be3df55",
+          "b4d092b63186a48f5df81772223a397cdf0a7efe",
+          "b954d87562f71938082923d6a8468c6dfa606e00",
+          "ba2b662d37583155e76ec0bca31c48c88d836463",
+          "ba4034f5a70f839afbe9bb103ebdcdd9c760d018",
+          "bebbb4b622b967639b3310e6720dbb0767bf3525",
+          "c4fdcfd769312305695b3a26656b79a10572c646",
+          "c5d92b039d11f09c05a0dbace47c3ac37106cb8b",
+          "c86bcb64b977b45bb667ec08544c24ec207aba69",
+          "c912ed67a92bab43a93c77c47aa42126a90d65a3",
+          "ca3b018734aee6fac47053f01c90f161c317ed5a",
+          "cc67fe55add91429dceb4db42989b1a9e0301876",
+          "cd67e81baa40db0048f9b0270d440fffbc656e9b",
+          "ce4959062c9fd0b496e3c24cbcc835e62d1a80de",
+          "d53403afe9225e0838e66b65ccccd7cb8b50921e",
+          "d5848b7dd44c374464a343524383006e172d4c9f",
+          "d9d6ce3ea4c5e7ed110475de432b3c304c1dd749",
+          "de1589d15f92f0d706e22e74edda338c1b9ed914",
+          "ded1d2f5b88872816bfa11b62dabd2c971510092",
+          "e3d39d9fc02ec8e2642ddfebbdec1b8346d3fed2",
+          "e5f1af6c2e37cbdff44d9316c7a1c50de8df5683",
+          "e631162b2b0aaf9c151ae3b9fc4a4c35010696ee",
+          "e727ae53565157978bb9e22da02eb8a1b70d9dfe",
+          "ed048b0eb58d86458efdb3dd405dbd1d9eeaafb4",
+          "f1063c107101e185ac0411019dcaaa5ba41f8765",
+          "f89a56a43e073ebb1d13a6c199f5c7708b3720d6",
+          "f9cecdfb2be4ece774e2204af5901e5bf2e6425d",
+          "f9dda2554f0800adb39d8e606803b28fecab7128",
+          "fdfd8bb2e88818c60aae0ac464c954fe14f26c75"
+        ],
+        "v0": [
+          "0379fb3d747699b0089af988fe6e836a2ab5e126",
+          "05b5391dc92ec36ca44dac33e88bab897a3c47f8",
+          "0818e359d5ee01ff91fd7e71ef6bcb1b61101d02",
+          "0935c7e70e3deaeaeec785abdcb5e1081af41b41",
+          "0a24b7b35785276511eeb2601af237124efa63f3",
+          "0a9672911e1fca8d004fabff603a0d63cbdf1092",
+          "0cf9c659aacb9a4ab20f71ab6a4fc9fb7db5a7d2",
+          "0fb2ecc9b8b6a17c25514f270be7ef807ef3c252",
+          "1260db680b562091f4f3a23880d1abdeba164804",
+          "129ba49903fe9250bccd54b7644238af092d978c",
+          "1398e335a0d6a4bbd89cd9f641b3556892593575",
+          "13b676391b966f6fba175ea97862e19e5a3a39db",
+          "13cab8a5c31c3d2e16ce3b228a51d4f28b210fb3",
+          "19bacbf3d04526b3d8504749e1278347b2e29fbf",
+          "1a93f38ea411a9ef49ea9bfdc95b0307a1f7d2a0",
+          "1bb84295e6f01833d1c6709faeb5fe40a582fad5",
+          "1bd1354a1da95a79a506a98180db7ae2b3bf5225",
+          "1c9ccc0baa2ab3908ad5be0cb27917d9e81cc1e4",
+          "1ee45299a66a01aec521cc062a62cad81a0ebc54",
+          "1efb793d3389bae95da971e139f0f0212b346528",
+          "2576b4d0516b2923e0227ad99bccf897557a471f",
+          "2855d442fca24fd10ea9b307e1649e678af1e758",
+          "28753eb98b33dd3f87008720631098dcd6ef6606",
+          "294c52e0c8762ffb3c7554bf6e96dcbd0b6cc603",
+          "2c3fdcfddd38465c1834b79c3f673f53d06a2cdd",
+          "33c9da712d35191713e3e8a4f8ecfb7bd9af199d",
+          "3601f82bb9864aa098547589aa95e81647cd74fc",
+          "367fdd769c10d1710062f8c05104de60845f7b1a",
+          "39724bb08ce264293e219bb43f80dc6c4526c9cc",
+          "39ec3d8d5621c8a35ba0d8be4e592df1376a062e",
+          "3ac382d5f64295591ed5edcbe68e4ab504caea7e",
+          "3b18f83b68f7926ccbeb981c86b410c485d1a355",
+          "3c38092f8fbfe7bd0fa254f9067ea9ba03a28458",
+          "3c94c266ff7b7b98681b229aea87a99578990b2d",
+          "3e309a08ea3c2495e9f8b5fd66757dd5628f9658",
+          "3e3e0e5acf7989b45609b2b6b9c47af298e5de84",
+          "402ae1a41ad02d4fe970216fc73dfeb4ad99db45",
+          "434317cb0247e9da74cf483082781c089dfe64f6",
+          "4356b505b2ccfbe70b3e5958f4fa962d8dfebf5c",
+          "43ce8633627439d51f5c91d68ad320393157e151",
+          "44fd37ac90505ec99bb73bfe0ead0b92377e85c8",
+          "4600fbd4402dcd76de97c7e6a092243882556b6c",
+          "46b5b4a9e40ef80c6c22234ce67530ea8a312db6",
+          "4a45dc95b881050f790c506ae29e4819d3877830",
+          "4b21e3956b41e8c16246b3f846e563822798f481",
+          "4c937a722a2afda8035b09b0b2a47d94def9d6c6",
+          "4fe2cc60475c7582808b97b3e7077ac02bbd5aec",
+          "501ee85adf5435cdbe4f134c22f95694c843dd26",
+          "50368d149d2cc37b92aacf0f8c02a5b06834f956",
+          "5136c7dae3743b1f69760fd43c912f0635aa5707",
+          "52bf8a41fc6739992cd4aa8806cd5f1b59481ee4",
+          "5429ec20bda832be2bde4959e8779b1afe10cd57",
+          "555abee78b0ec4d0606afd391bab590179be5213",
+          "58916828bacf8c3eb9f7d8e29f559af3d6a67405",
+          "5c81c2f29708f61ef7a5cf4f196e49d43b201049",
+          "5ccc0f944cc7b2935686cc94e6434b1b4495730f",
+          "5ce497e6ee2b874bae00234016d9ffc3521f35a8",
+          "5e0586ba7fa5ae15ab8b93c96469a9fce28c6f32",
+          "5e6ce4e388ef57f0f8083937c23bf06af5565a7b",
+          "60285f4cdaef450dbd2a741ae389774d394f0064",
+          "6123790a610e2262417eb5cfb37c97d96ce664f0",
+          "62965f6781d3e13b976d8205d3ac9eb2e193e7ea",
+          "64b970f40dfdcabacd06e838b14654dfb9b6a020",
+          "656dc6d654878137a40cc27dc382ee9ad4291bd0",
+          "6576349613986232717e2adf8cd1c328568ba5c0",
+          "6990af3fc32ffb87885938334caeba4f79fd24fe",
+          "69eb37d62ab3d5a34a2e7066ec81adedd568014e",
+          "6ab13928b987aa81ec6a9a0b703f75fe59d983a5",
+          "6b3397b9364cf0b4f7bfdc4d35211799a7b71c6f",
+          "6e9b796618599d30f2d5ba392f9e574be887b248",
+          "771d01769af33cf73ebc8377a8c3699b1d4a0534",
+          "7a6abeac0e423177f79b743c184a234e3c9fdbd9",
+          "7d0d59f451a0c64551e8322bc47f7bced4fb1c5d",
+          "7f41ecaa8b63180ebcc835585d3969f4321bfd46",
+          "80885e77ff1e286561508c42152badf26ee93a71",
+          "837c7776a8ee4c0b8aaf6b7cd5b95c829f4d2374",
+          "88101c05592ad4469b6ec7acf849555809d17890",
+          "8a402c8a4c302307daa2dcff8b029704c6675698",
+          "8afa93755bd71accda0782ba51bf49d1e06929d1",
+          "8d8dd688910c5b5ffea5f47c4acab7480ff199d3",
+          "902a8fcc1c90de1b5565e935ada8851250217be8",
+          "9037c318165427b5dec7ab3d4df9465047e098e1",
+          "9086f536435a46d1c9e2805cdec5d96b36416b2f",
+          "921bdf6c24b6327ebe09ace266c2371d6871c73d",
+          "921c288894b5328a119c4a3e12c648d1066a51eb",
+          "9891ceb13a69b9493803e803b62f8ab157b9ce2e",
+          "9a2ca500a83d5fe2c96301088538aed130cba8c2",
+          "9b498b5ba0efa35aecbb341077ff2adae818fca0",
+          "9d16dd49e0808c8f49b2abad956c3369598e442c",
+          "9fefbadc1e9dad0ab77235e6497934be69a96645",
+          "a301e40ecc1e1e2f0fe5ea41d82be95f9d957402",
+          "a423a86c5a4dd8fb414978b13faa0933e910d699",
+          "a4bbe75320d59e97165b487025102cad4d0486c2",
+          "a7fe33338645b7986ae916eac5a91bfc8b1b565a",
+          "aa0e250cb786c28dab39dc4251f0fed48e2e1f92",
+          "abd97cd35fb1d9ae74d29d0694bf5f67a0870991",
+          "ac19cdf0b4b8bacfa2846909fd697948f0f17b7d",
+          "b39c2dd81adc717f29622d655be52b4e8be3df55",
+          "b4d092b63186a48f5df81772223a397cdf0a7efe",
+          "b954d87562f71938082923d6a8468c6dfa606e00",
+          "ba2b662d37583155e76ec0bca31c48c88d836463",
+          "ba4034f5a70f839afbe9bb103ebdcdd9c760d018",
+          "bd0d4218b82a790ada0c5d2981cc0935b8e4906f",
+          "bebbb4b622b967639b3310e6720dbb0767bf3525",
+          "c4fdcfd769312305695b3a26656b79a10572c646",
+          "c5d92b039d11f09c05a0dbace47c3ac37106cb8b",
+          "c86bcb64b977b45bb667ec08544c24ec207aba69",
+          "c912ed67a92bab43a93c77c47aa42126a90d65a3",
+          "ca3b018734aee6fac47053f01c90f161c317ed5a",
+          "cc67fe55add91429dceb4db42989b1a9e0301876",
+          "cd67e81baa40db0048f9b0270d440fffbc656e9b",
+          "ce4959062c9fd0b496e3c24cbcc835e62d1a80de",
+          "d53403afe9225e0838e66b65ccccd7cb8b50921e",
+          "d5848b7dd44c374464a343524383006e172d4c9f",
+          "d8298b6e8d3dd2bc6cbf36d586415fd38a312f5e",
+          "d9d6ce3ea4c5e7ed110475de432b3c304c1dd749",
+          "da921de7af7c1ca9dacac79bca1cfd0100e9f08c",
+          "de1589d15f92f0d706e22e74edda338c1b9ed914",
+          "ded1d2f5b88872816bfa11b62dabd2c971510092",
+          "e3d39d9fc02ec8e2642ddfebbdec1b8346d3fed2",
+          "e5f1af6c2e37cbdff44d9316c7a1c50de8df5683",
+          "e631162b2b0aaf9c151ae3b9fc4a4c35010696ee",
+          "e727ae53565157978bb9e22da02eb8a1b70d9dfe",
+          "ed048b0eb58d86458efdb3dd405dbd1d9eeaafb4",
+          "ef7668fc0c60a4544f8fe942636017b08fa9ee17",
+          "f1063c107101e185ac0411019dcaaa5ba41f8765",
+          "f5a27b9f3b76eb6afd4d357fbacbb88eeb9c02f7",
+          "f7beee69ef1c2a42bc9ddf61a7f3d7f4bc4a39f5",
+          "f89a56a43e073ebb1d13a6c199f5c7708b3720d6",
+          "f9cecdfb2be4ece774e2204af5901e5bf2e6425d",
+          "f9dda2554f0800adb39d8e606803b28fecab7128",
+          "fdfd8bb2e88818c60aae0ac464c954fe14f26c75"
+        ],
+        "matches": false,
+        "missing": [],
+        "extra": [
+          "0379fb3d747699b0089af988fe6e836a2ab5e126",
+          "1a93f38ea411a9ef49ea9bfdc95b0307a1f7d2a0",
+          "1c9ccc0baa2ab3908ad5be0cb27917d9e81cc1e4",
+          "1efb793d3389bae95da971e139f0f0212b346528",
+          "2576b4d0516b2923e0227ad99bccf897557a471f",
+          "3c94c266ff7b7b98681b229aea87a99578990b2d",
+          "3e309a08ea3c2495e9f8b5fd66757dd5628f9658",
+          "3e3e0e5acf7989b45609b2b6b9c47af298e5de84",
+          "5429ec20bda832be2bde4959e8779b1afe10cd57",
+          "58916828bacf8c3eb9f7d8e29f559af3d6a67405",
+          "5ce497e6ee2b874bae00234016d9ffc3521f35a8",
+          "5e0586ba7fa5ae15ab8b93c96469a9fce28c6f32",
+          "6990af3fc32ffb87885938334caeba4f79fd24fe",
+          "69eb37d62ab3d5a34a2e7066ec81adedd568014e",
+          "7a6abeac0e423177f79b743c184a234e3c9fdbd9",
+          "80885e77ff1e286561508c42152badf26ee93a71",
+          "8d8dd688910c5b5ffea5f47c4acab7480ff199d3",
+          "902a8fcc1c90de1b5565e935ada8851250217be8",
+          "9fefbadc1e9dad0ab77235e6497934be69a96645",
+          "a423a86c5a4dd8fb414978b13faa0933e910d699",
+          "ac19cdf0b4b8bacfa2846909fd697948f0f17b7d",
+          "bd0d4218b82a790ada0c5d2981cc0935b8e4906f",
+          "d8298b6e8d3dd2bc6cbf36d586415fd38a312f5e",
+          "da921de7af7c1ca9dacac79bca1cfd0100e9f08c",
+          "ef7668fc0c60a4544f8fe942636017b08fa9ee17",
+          "f5a27b9f3b76eb6afd4d357fbacbb88eeb9c02f7",
+          "f7beee69ef1c2a42bc9ddf61a7f3d7f4bc4a39f5"
+        ],
+        "myers_matches": true,
+        "xdiff_matches": true,
+        "divergence": {
+          "commit": "64b970f40dfdcabacd06e838b14654dfb9b6a020",
+          "date": "2024-03-12",
+          "path": "SignalServiceKit/Dependencies/DependenciesBridge.swift",
+          "tracked": [
+            "235-251"
+          ],
+          "histogram_touched": [
+            "-319,26 +232,5",
+            "-347,0 +239,1",
+            "-348,439 +241,5",
+            "-788,0 +247,20"
+          ],
+          "histogram_parent": [
+            "319-787"
+          ],
+          "xdiff_touched": [
+            "-319,26 +232,5",
+            "-347,0 +239,1",
+            "-348,305 +241,7",
+            "-654,9 +249,15"
+          ],
+          "xdiff_parent": [
+            "319-662"
+          ]
+        },
+        "first_ms": 1483.163,
+        "repeated_ms": 19.829,
+        "git_ms": 553.968,
+        "answers_identical": true,
+        "binary_agrees": true,
+        "warnings": []
+      },
+      {
+        "id": 19,
+        "path": "SignalServiceKit/Contacts/SignalServiceAddress.swift",
+        "start": 241,
+        "end": 266,
+        "git": [
+          "0907a2257feb6bfee8f52be3bbeb1598d3a38a60",
+          "158f2094148c5d7ee78f2511bac5033eed8b8331",
+          "17a2fb4093bd7699af54b07d3e440cd55931478f",
+          "2eff5b187ed5d1501a752ad5c1ab3fe2d678ef38",
+          "3396e1ceb57b5ab96a46b2b0f5c0fb1e27a022c5",
+          "3c33f276f7eb232f0ebd454a456b13351f274eba",
+          "4fb6ecc88859575c84bdb3bade5720795666e4c2",
+          "500e93e312f2510c09ed8b77e1389512b4c8f485",
+          "5482e63c3fbad4e8846b87163bd354aa5f2ce337",
+          "763c3620844b044e60a7358708effe06fe5e28a1",
+          "7939dab86ba8711b795d02a4d69137a14a2babe9",
+          "833bff88899ec09f5301243cc889843bb335d24c",
+          "9696671f8af0bdf5eeefffddacf9590ca89b7c12",
+          "9a9a88485e23eaebc12db4d2af3a6a2ec5b7689c",
+          "aac6b58d8a0e490f52bf9fbb8b7c349f930ce7c6",
+          "b03fac8bbacc54e1db80d7bcbb704ec8ab8841c4",
+          "b593cba6031cf7beb71524870886ad9d72847741",
+          "cd3147965b1f6c68434abaf2696cb4a4c83ca7c1",
+          "d267ec8305d7c5799228df145d2d830659344afb",
+          "d536c8ded07c200f98a49d7fad1145b752b217f7",
+          "e64094e8824a5f9c92d68ba7f8da2f9d323c3723",
+          "ebf6b8f5e7f568717b94b5a5349683d18098a6fe",
+          "fd233fdb02746640a4a6c8aa94298461c437fbe0"
+        ],
+        "v0": [
+          "0907a2257feb6bfee8f52be3bbeb1598d3a38a60",
+          "158f2094148c5d7ee78f2511bac5033eed8b8331",
+          "17a2fb4093bd7699af54b07d3e440cd55931478f",
+          "2eff5b187ed5d1501a752ad5c1ab3fe2d678ef38",
+          "3396e1ceb57b5ab96a46b2b0f5c0fb1e27a022c5",
+          "3c33f276f7eb232f0ebd454a456b13351f274eba",
+          "4fb6ecc88859575c84bdb3bade5720795666e4c2",
+          "500e93e312f2510c09ed8b77e1389512b4c8f485",
+          "5482e63c3fbad4e8846b87163bd354aa5f2ce337",
+          "763c3620844b044e60a7358708effe06fe5e28a1",
+          "7939dab86ba8711b795d02a4d69137a14a2babe9",
+          "833bff88899ec09f5301243cc889843bb335d24c",
+          "9696671f8af0bdf5eeefffddacf9590ca89b7c12",
+          "9a9a88485e23eaebc12db4d2af3a6a2ec5b7689c",
+          "aac6b58d8a0e490f52bf9fbb8b7c349f930ce7c6",
+          "b03fac8bbacc54e1db80d7bcbb704ec8ab8841c4",
+          "b593cba6031cf7beb71524870886ad9d72847741",
+          "cd3147965b1f6c68434abaf2696cb4a4c83ca7c1",
+          "d267ec8305d7c5799228df145d2d830659344afb",
+          "d536c8ded07c200f98a49d7fad1145b752b217f7",
+          "e64094e8824a5f9c92d68ba7f8da2f9d323c3723",
+          "ebf6b8f5e7f568717b94b5a5349683d18098a6fe",
+          "fd233fdb02746640a4a6c8aa94298461c437fbe0"
+        ],
+        "matches": true,
+        "missing": [],
+        "extra": [],
+        "myers_matches": null,
+        "xdiff_matches": null,
+        "divergence": null,
+        "first_ms": 1421.163,
+        "repeated_ms": 12.817,
+        "git_ms": 584.193,
+        "answers_identical": true,
+        "binary_agrees": true,
+        "warnings": []
+      },
+      {
+        "id": 20,
+        "path": "SignalServiceKit/Calls/CallRecord/IncomingCallEventSyncMessageManager.swift",
+        "start": 182,
+        "end": 221,
+        "git": [
+          "0a24456d38aa987b4849b1ed11d7805cbc00e24d",
+          "6bab396c4459c26eab3b18f5bfec8c7be274e6fb",
+          "72926c612147eb01ed887bcc9c082d2de5815b69",
+          "771d01769af33cf73ebc8377a8c3699b1d4a0534",
+          "ce4c5da6a6634c5b39feddfd96b4d4a3d72d9e2f",
+          "d267ec8305d7c5799228df145d2d830659344afb",
+          "d5848b7dd44c374464a343524383006e172d4c9f",
+          "f9dda2554f0800adb39d8e606803b28fecab7128"
+        ],
+        "v0": [
+          "0a24456d38aa987b4849b1ed11d7805cbc00e24d",
+          "6bab396c4459c26eab3b18f5bfec8c7be274e6fb",
+          "72926c612147eb01ed887bcc9c082d2de5815b69",
+          "771d01769af33cf73ebc8377a8c3699b1d4a0534",
+          "ce4c5da6a6634c5b39feddfd96b4d4a3d72d9e2f",
+          "d267ec8305d7c5799228df145d2d830659344afb",
+          "d5848b7dd44c374464a343524383006e172d4c9f",
+          "f9dda2554f0800adb39d8e606803b28fecab7128"
+        ],
+        "matches": true,
+        "missing": [],
+        "extra": [],
+        "myers_matches": null,
+        "xdiff_matches": null,
+        "divergence": null,
+        "first_ms": 1258.671,
+        "repeated_ms": 9.981,
+        "git_ms": 507.349,
+        "answers_identical": true,
+        "binary_agrees": true,
+        "warnings": []
+      },
+      {
+        "id": 21,
+        "path": "Signal/Calls/UserInterface/ReactionsBurstView.swift",
+        "start": 191,
+        "end": 213,
+        "git": [
+          "b089e62f115194ae2dcc40df319ae5985b856f7b"
+        ],
+        "v0": [
+          "b089e62f115194ae2dcc40df319ae5985b856f7b"
+        ],
+        "matches": true,
+        "missing": [],
+        "extra": [],
+        "myers_matches": null,
+        "xdiff_matches": null,
+        "divergence": null,
+        "first_ms": 755.805,
+        "repeated_ms": 10.933,
+        "git_ms": 544.322,
+        "answers_identical": true,
+        "binary_agrees": true,
+        "warnings": []
+      },
+      {
+        "id": 22,
+        "path": "Signal/src/ViewControllers/AppSettings/Privacy/AdvancedPrivacySettingsViewController.swift",
+        "start": 202,
+        "end": 207,
+        "git": [
+          "49930139a0f8f0aac4327a664390c53890fbf077",
+          "5f1435113e620bba4494ef7ce7085013a5d7f29b",
+          "9ce747a5ca6fdecc4e007eb37a2cd9bc8fcc05da",
+          "d267ec8305d7c5799228df145d2d830659344afb"
+        ],
+        "v0": [
+          "49930139a0f8f0aac4327a664390c53890fbf077",
+          "5f1435113e620bba4494ef7ce7085013a5d7f29b",
+          "9ce747a5ca6fdecc4e007eb37a2cd9bc8fcc05da",
+          "d267ec8305d7c5799228df145d2d830659344afb"
+        ],
+        "matches": true,
+        "missing": [],
+        "extra": [],
+        "myers_matches": null,
+        "xdiff_matches": null,
+        "divergence": null,
+        "first_ms": 1018.855,
+        "repeated_ms": 12.661,
+        "git_ms": 624.356,
+        "answers_identical": true,
+        "binary_agrees": true,
+        "warnings": []
+      },
+      {
+        "id": 23,
+        "path": "Signal/Registration/UserInterface/RegistrationSignalLoginSplashViewController.swift",
+        "start": 186,
+        "end": 201,
+        "git": [
+          "1928ca72edc34e447d94199dc09db1966cdd723d",
+          "6e0f2f2f058af08bfaae08c108f45e205077c098"
+        ],
+        "v0": [
+          "1928ca72edc34e447d94199dc09db1966cdd723d",
+          "6e0f2f2f058af08bfaae08c108f45e205077c098"
+        ],
+        "matches": true,
+        "missing": [],
+        "extra": [],
+        "myers_matches": null,
+        "xdiff_matches": null,
+        "divergence": null,
+        "first_ms": 738.493,
+        "repeated_ms": 11.251,
+        "git_ms": 540.103,
+        "answers_identical": true,
+        "binary_agrees": true,
+        "warnings": [
+          "parse_error: the file has syntax errors"
+        ]
+      },
+      {
+        "id": 24,
+        "path": "SignalServiceKit/Network/OWSURLSessionEndpoint.swift",
+        "start": 55,
+        "end": 75,
+        "git": [
+          "0dc492fec517e7b3b3000f3d6ae938f427d258fe",
+          "30bb2a52a887362e22ef0575506ef778fa2cb3fd"
+        ],
+        "v0": [
+          "0dc492fec517e7b3b3000f3d6ae938f427d258fe",
+          "30bb2a52a887362e22ef0575506ef778fa2cb3fd"
+        ],
+        "matches": true,
+        "missing": [],
+        "extra": [],
+        "myers_matches": null,
+        "xdiff_matches": null,
+        "divergence": null,
+        "first_ms": 1365.384,
+        "repeated_ms": 11.562,
+        "git_ms": 576.058,
+        "answers_identical": true,
+        "binary_agrees": true,
+        "warnings": []
+      },
+      {
+        "id": 25,
+        "path": "Signal/src/views/ExpirationNagView.swift",
+        "start": 147,
+        "end": 163,
+        "git": [
+          "624ee6359d8ee45f7dc26c707fde06f237af32f5",
+          "9be7718e54a3ad2897ac75d0c6e82dada94b9d81",
+          "b10a6974984215cbdba26c5f291a4615367c1240",
+          "d267ec8305d7c5799228df145d2d830659344afb"
+        ],
+        "v0": [
+          "624ee6359d8ee45f7dc26c707fde06f237af32f5",
+          "9be7718e54a3ad2897ac75d0c6e82dada94b9d81",
+          "b10a6974984215cbdba26c5f291a4615367c1240",
+          "d267ec8305d7c5799228df145d2d830659344afb"
+        ],
+        "matches": true,
+        "missing": [],
+        "extra": [],
+        "myers_matches": null,
+        "xdiff_matches": null,
+        "divergence": null,
+        "first_ms": 979.751,
+        "repeated_ms": 10.927,
+        "git_ms": 604.129,
+        "answers_identical": true,
+        "binary_agrees": true,
+        "warnings": []
+      },
+      {
+        "id": 26,
+        "path": "Signal/src/ViewControllers/DebugUI/DebugUITableViewController.swift",
+        "start": 22,
+        "end": 58,
+        "git": [
+          "0f43dcacfbad0b62769551d2014f6d5a13b88f61",
+          "2b43b1fef9d293f4956d0981d7bcbe50b97bf2b5",
+          "2fdc7dfa31ef85415f585198fb164b08a7dc3889",
+          "472a38ccec1909d9543c77d6b93427b2182af682",
+          "4b15e46318502aa1fd5196cbf3327fa45ed7f5af",
+          "4c6f45aa5d05b0b8356408b65c51457bea0d5036",
+          "6326b4eb6191814fd7df0aa2930ba8776b9d4b0e",
+          "6389326eeec85df8a3fcad849f3e22f41b27ab41",
+          "6dc5ae04632935e83b9d7d18ef0198444f7fb860",
+          "774895145cb51fcb1a6c7d11f50b93d14c066900",
+          "80cbe7887e22f2293a743fcb3b53faf979241790",
+          "900cb07cb1842a946eca3437197cf6444b0bd023",
+          "a4d65d6119bc149938ae16aa4a3233afa4660595",
+          "a58fe0cd255b3e00b04337a1b9f3532e70a27558",
+          "c9a4e0dbfe8379615f3bd67cbdb7858dd4ebba7d",
+          "d267ec8305d7c5799228df145d2d830659344afb",
+          "dada05cb38b0a446ffbdb6e002a3ce14047101a7",
+          "de32c7799d8191c592de262b9cea3639acac9c17",
+          "f0a14b18f96b7641c39d26b81cc82f2703c45b99"
+        ],
+        "v0": [
+          "0f43dcacfbad0b62769551d2014f6d5a13b88f61",
+          "2b43b1fef9d293f4956d0981d7bcbe50b97bf2b5",
+          "2fdc7dfa31ef85415f585198fb164b08a7dc3889",
+          "472a38ccec1909d9543c77d6b93427b2182af682",
+          "4b15e46318502aa1fd5196cbf3327fa45ed7f5af",
+          "4c6f45aa5d05b0b8356408b65c51457bea0d5036",
+          "6326b4eb6191814fd7df0aa2930ba8776b9d4b0e",
+          "6389326eeec85df8a3fcad849f3e22f41b27ab41",
+          "6dc5ae04632935e83b9d7d18ef0198444f7fb860",
+          "774895145cb51fcb1a6c7d11f50b93d14c066900",
+          "80cbe7887e22f2293a743fcb3b53faf979241790",
+          "900cb07cb1842a946eca3437197cf6444b0bd023",
+          "a4d65d6119bc149938ae16aa4a3233afa4660595",
+          "a58fe0cd255b3e00b04337a1b9f3532e70a27558",
+          "c9a4e0dbfe8379615f3bd67cbdb7858dd4ebba7d",
+          "d267ec8305d7c5799228df145d2d830659344afb",
+          "dada05cb38b0a446ffbdb6e002a3ce14047101a7",
+          "de32c7799d8191c592de262b9cea3639acac9c17",
+          "f0a14b18f96b7641c39d26b81cc82f2703c45b99"
+        ],
+        "matches": true,
+        "missing": [],
+        "extra": [],
+        "myers_matches": null,
+        "xdiff_matches": null,
+        "divergence": null,
+        "first_ms": 977.046,
+        "repeated_ms": 11.491,
+        "git_ms": 649.268,
+        "answers_identical": true,
+        "binary_agrees": true,
+        "warnings": []
+      },
+      {
+        "id": 27,
+        "path": "Signal/Provisioning/ProvisioningCoordinatorImpl.swift",
+        "start": 197,
+        "end": 197,
+        "git": [
+          "71f8b829ba9cd0abd37d8a528a35ffd87ea39927",
+          "9f1c8e3dd0858a0a0a0263a48fc0f1eec7c191dd"
+        ],
+        "v0": [
+          "71f8b829ba9cd0abd37d8a528a35ffd87ea39927"
+        ],
+        "matches": false,
+        "missing": [
+          "9f1c8e3dd0858a0a0a0263a48fc0f1eec7c191dd"
+        ],
+        "extra": [],
+        "myers_matches": true,
+        "xdiff_matches": true,
+        "divergence": {
+          "commit": "71f8b829ba9cd0abd37d8a528a35ffd87ea39927",
+          "date": "2025-01-08",
+          "path": "Signal/Provisioning/ProvisioningCoordinatorImpl.swift",
+          "tracked": [
+            "234-234"
+          ],
+          "histogram_touched": [
+            "-112,0 +117,134"
+          ],
+          "histogram_parent": [],
+          "xdiff_touched": [
+            "-109,1 +114,127"
+          ],
+          "xdiff_parent": [
+            "109-109"
+          ]
+        },
+        "first_ms": 791.973,
+        "repeated_ms": 12.042,
+        "git_ms": 549.382,
+        "answers_identical": true,
+        "binary_agrees": true,
+        "warnings": []
+      },
+      {
+        "id": 28,
+        "path": "SignalServiceKit/Messages/Stories/SystemStoryManager.swift",
+        "start": 460,
+        "end": 468,
+        "git": [
+          "039571e440a483feb880878f43329ddc810fbfa3",
+          "5c5058c1d169e7bf1fe279c82e4fcd54a4223490",
+          "6160765bf8c98b2364e416b56fa1e491149b905c",
+          "87d9e5df2a913680813feaa6780fcdffb5b7fe88",
+          "ee1bfdcf1fce7e0569f4448909094f35722c37aa"
+        ],
+        "v0": [
+          "039571e440a483feb880878f43329ddc810fbfa3",
+          "5c5058c1d169e7bf1fe279c82e4fcd54a4223490",
+          "6160765bf8c98b2364e416b56fa1e491149b905c"
+        ],
+        "matches": false,
+        "missing": [
+          "87d9e5df2a913680813feaa6780fcdffb5b7fe88",
+          "ee1bfdcf1fce7e0569f4448909094f35722c37aa"
+        ],
+        "extra": [],
+        "myers_matches": false,
+        "xdiff_matches": true,
+        "divergence": {
+          "commit": "5c5058c1d169e7bf1fe279c82e4fcd54a4223490",
+          "date": "2022-09-13",
+          "path": "SignalServiceKit/src/Messages/Stories/SystemStoryManager.swift",
+          "tracked": [
+            "373-379"
+          ],
+          "histogram_touched": [
+            "-262,0 +369,28"
+          ],
+          "histogram_parent": [],
+          "xdiff_touched": [
+            "-234,9 +368,19"
+          ],
+          "xdiff_parent": [
+            "234-242"
+          ]
+        },
+        "first_ms": 1435.527,
+        "repeated_ms": 12.134,
+        "git_ms": 620.148,
+        "answers_identical": true,
+        "binary_agrees": true,
+        "warnings": []
+      },
+      {
+        "id": 29,
+        "path": "Signal/Backups/RecoveryKey/BackupSaveKeyViewController.swift",
+        "start": 236,
+        "end": 237,
+        "git": [
+          "a978b4cc8b3190a5601ecc363c18a29ab5e876c8"
+        ],
+        "v0": [
+          "a978b4cc8b3190a5601ecc363c18a29ab5e876c8"
+        ],
+        "matches": true,
+        "missing": [],
+        "extra": [],
+        "myers_matches": null,
+        "xdiff_matches": null,
+        "divergence": null,
+        "first_ms": 2065.324,
+        "repeated_ms": 9.71,
+        "git_ms": 519.411,
+        "answers_identical": true,
+        "binary_agrees": true,
+        "warnings": [
+          "parse_error: the file has syntax errors"
+        ]
+      },
+      {
+        "id": 30,
+        "path": "SignalServiceKit/Protos/Generated/SSKProto.swift",
+        "start": 20912,
+        "end": 20937,
+        "git": [
+          "0dba0878a27dcb3b8a1a70fe07d4d1e01f9a7631",
+          "2d0fdff372c6f1ccd7959cf2cba50eba272ab4b7",
+          "4eeb4e34bebf5bfac6369b3c74827cc3a9df24da",
+          "972b28a28890bb571e6e393fc7a62efed079b5fd",
+          "e9b64395186a130c929f41ad33cde29aed1f2693"
+        ],
+        "v0": [
+          "4c8d7662a61f8a2ad7ecac5340caef638c23829f",
+          "e9b64395186a130c929f41ad33cde29aed1f2693"
+        ],
+        "matches": false,
+        "missing": [
+          "0dba0878a27dcb3b8a1a70fe07d4d1e01f9a7631",
+          "2d0fdff372c6f1ccd7959cf2cba50eba272ab4b7",
+          "4eeb4e34bebf5bfac6369b3c74827cc3a9df24da",
+          "972b28a28890bb571e6e393fc7a62efed079b5fd"
+        ],
+        "extra": [
+          "4c8d7662a61f8a2ad7ecac5340caef638c23829f"
+        ],
+        "myers_matches": true,
+        "xdiff_matches": true,
+        "divergence": {
+          "commit": "972b28a28890bb571e6e393fc7a62efed079b5fd",
+          "date": "2026-03-18",
+          "path": "SignalServiceKit/Protos/Generated/SSKProto.swift",
+          "tracked": [
+            "19060-19085"
+          ],
+          "histogram_touched": [],
+          "histogram_parent": [
+            "19515-19540"
+          ],
+          "xdiff_touched": [
+            "-19179,1 +19078,1",
+            "-19181,2 +19080,2"
+          ],
+          "xdiff_parent": [
+            "19161-19186"
+          ]
+        },
+        "first_ms": 1882.402,
+        "repeated_ms": 23.652,
+        "git_ms": 785.218,
+        "answers_identical": true,
+        "binary_agrees": true,
+        "warnings": []
+      },
+      {
+        "id": 31,
+        "path": "SignalUI/ImageEditor/ImageAttachmentPrepViewController.swift",
+        "start": 79,
+        "end": 105,
+        "git": [
+          "00da9c252432747b4af57265273880336c0c3f7b",
+          "0dca3911370b8fb2cb20f6350af6a70513793af2",
+          "30056a5439df56ac5b3b3ff63fc3e41ad8bf91c4",
+          "7442fd2828196272e5dadfe0a39b05fea7e5f325",
+          "7f4a5f3f7b29ab465c3b30d20fbc78a5448695f9",
+          "f9f5649d4aff781931f4daa9d1b9c922100c9a5b"
+        ],
+        "v0": [
+          "00da9c252432747b4af57265273880336c0c3f7b",
+          "0dca3911370b8fb2cb20f6350af6a70513793af2",
+          "30056a5439df56ac5b3b3ff63fc3e41ad8bf91c4",
+          "7442fd2828196272e5dadfe0a39b05fea7e5f325",
+          "7f4a5f3f7b29ab465c3b30d20fbc78a5448695f9",
+          "f9f5649d4aff781931f4daa9d1b9c922100c9a5b"
+        ],
+        "matches": true,
+        "missing": [],
+        "extra": [],
+        "myers_matches": null,
+        "xdiff_matches": null,
+        "divergence": null,
+        "first_ms": 1285.844,
+        "repeated_ms": 9.563,
+        "git_ms": 509.148,
+        "answers_identical": true,
+        "binary_agrees": true,
+        "warnings": []
+      },
+      {
+        "id": 32,
+        "path": "Signal/Calls/UserInterface/CallControls.swift",
+        "start": 754,
+        "end": 789,
+        "git": [
+          "2d9f375e50527d47cf716c9d88d510be81e924a8",
+          "4412a4763d9777aca5878863a1d3162f0d28f9d0",
+          "53577e82a375096710972eed5f16a670ae7f164c",
+          "82752fcbd1db32f2c3031cf54e956b299aa415f5",
+          "98ab8958cede399da117681244d6346f67c0049e",
+          "c2a76513f4bbf867cf9347fc11e51ef864b7dfd3",
+          "d267ec8305d7c5799228df145d2d830659344afb",
+          "f9d2303a0b58f2db316a8fca590f248391841dd2"
+        ],
+        "v0": [
+          "2d9f375e50527d47cf716c9d88d510be81e924a8",
+          "4412a4763d9777aca5878863a1d3162f0d28f9d0",
+          "53577e82a375096710972eed5f16a670ae7f164c",
+          "82752fcbd1db32f2c3031cf54e956b299aa415f5",
+          "98ab8958cede399da117681244d6346f67c0049e",
+          "c2a76513f4bbf867cf9347fc11e51ef864b7dfd3",
+          "d267ec8305d7c5799228df145d2d830659344afb",
+          "f9d2303a0b58f2db316a8fca590f248391841dd2"
+        ],
+        "matches": true,
+        "missing": [],
+        "extra": [],
+        "myers_matches": null,
+        "xdiff_matches": null,
+        "divergence": null,
+        "first_ms": 1446.096,
+        "repeated_ms": 10.342,
+        "git_ms": 582.67,
+        "answers_identical": true,
+        "binary_agrees": true,
+        "warnings": []
+      },
+      {
+        "id": 33,
+        "path": "Signal/src/ViewControllers/DatabaseRecoveryViewController.swift",
+        "start": 538,
+        "end": 576,
+        "git": [
+          "14237a873f7d5cf9abd24d23c9c771652f9aae8d",
+          "1ec693e2b95a3abcb5bd81e13aecce532432e82a",
+          "296b30b8b088583218f6f85694fa85c275446c09",
+          "349681ff850baec3ce88a3354ac2264b59f89ef3",
+          "543f86f17b6e4232807e7619314b05aed9876ae8",
+          "d267ec8305d7c5799228df145d2d830659344afb",
+          "d2bd4fb16c522443185d03622a99384613c30dd1"
+        ],
+        "v0": [
+          "14237a873f7d5cf9abd24d23c9c771652f9aae8d",
+          "1ec693e2b95a3abcb5bd81e13aecce532432e82a",
+          "296b30b8b088583218f6f85694fa85c275446c09",
+          "349681ff850baec3ce88a3354ac2264b59f89ef3",
+          "543f86f17b6e4232807e7619314b05aed9876ae8",
+          "d267ec8305d7c5799228df145d2d830659344afb",
+          "d2bd4fb16c522443185d03622a99384613c30dd1"
+        ],
+        "matches": true,
+        "missing": [],
+        "extra": [],
+        "myers_matches": null,
+        "xdiff_matches": null,
+        "divergence": null,
+        "first_ms": 955.784,
+        "repeated_ms": 10.224,
+        "git_ms": 629.68,
+        "answers_identical": true,
+        "binary_agrees": true,
+        "warnings": []
+      },
+      {
+        "id": 34,
+        "path": "Signal/src/ViewControllers/ContextMenus/CustomContextMenus/ContextMenuInteraction.swift",
+        "start": 162,
+        "end": 191,
+        "git": [
+          "03bdb55e21176aa8fa0e071a2dbebfb8661f7d4e",
+          "1d52b17acace064836913cfe6b4a7de8c4fb3e8f",
+          "2881a743c1de4eeae007f0fe4bf0c52c5d08d029",
+          "2bc603786e8b808ef16c8a189a6f6a4d502a61d0",
+          "4eec4232b20c3c07ea40e49567c548fe4057c88c",
+          "6678bd5bd1addea335f176821be774ffdd8d13d4",
+          "6850afaf097e5e4737bd97547059dc657b8155ab",
+          "70768e83963a51f0e837dc95259da5aafa215d93",
+          "7daed0ae2f9e2291cad340a01b4d4d103e39cc23",
+          "8b8760319de17fffd44fc0a896912376e0578768",
+          "b1dc925e48920322e865fe9e63b2021b3a8ecced",
+          "be91287904de889fba82074b1e841757b510d563",
+          "dbb258e061e79a36fbf87c83866a320e96645c4c",
+          "e7fa7ca67b7d7da56b7bf5e919aba4a62f11d1fa",
+          "ee65e3f471db4d447b1a6df2e88dcee00a6eae0d"
+        ],
+        "v0": [
+          "03bdb55e21176aa8fa0e071a2dbebfb8661f7d4e",
+          "1d52b17acace064836913cfe6b4a7de8c4fb3e8f",
+          "2881a743c1de4eeae007f0fe4bf0c52c5d08d029",
+          "2bc603786e8b808ef16c8a189a6f6a4d502a61d0",
+          "4eec4232b20c3c07ea40e49567c548fe4057c88c",
+          "6678bd5bd1addea335f176821be774ffdd8d13d4",
+          "6850afaf097e5e4737bd97547059dc657b8155ab",
+          "70768e83963a51f0e837dc95259da5aafa215d93",
+          "7daed0ae2f9e2291cad340a01b4d4d103e39cc23",
+          "8b8760319de17fffd44fc0a896912376e0578768",
+          "b1dc925e48920322e865fe9e63b2021b3a8ecced",
+          "be91287904de889fba82074b1e841757b510d563",
+          "dbb258e061e79a36fbf87c83866a320e96645c4c",
+          "e7fa7ca67b7d7da56b7bf5e919aba4a62f11d1fa",
+          "ee65e3f471db4d447b1a6df2e88dcee00a6eae0d"
+        ],
+        "matches": true,
+        "missing": [],
+        "extra": [],
+        "myers_matches": null,
+        "xdiff_matches": null,
+        "divergence": null,
+        "first_ms": 1649.126,
+        "repeated_ms": 13.673,
+        "git_ms": 658.208,
+        "answers_identical": true,
+        "binary_agrees": true,
+        "warnings": []
+      },
+      {
+        "id": 35,
+        "path": "SignalServiceKitTests/Util/StringExtensionTests.swift",
+        "start": 66,
+        "end": 70,
+        "git": [
+          "1298bc414f77807318acff12e9dad7e82978607e"
+        ],
+        "v0": [
+          "1298bc414f77807318acff12e9dad7e82978607e"
+        ],
+        "matches": true,
+        "missing": [],
+        "extra": [],
+        "myers_matches": null,
+        "xdiff_matches": null,
+        "divergence": null,
+        "first_ms": 1398.185,
+        "repeated_ms": 10.966,
+        "git_ms": 569.09,
+        "answers_identical": true,
+        "binary_agrees": true,
+        "warnings": []
+      },
+      {
+        "id": 36,
+        "path": "Signal/src/ViewControllers/ThreadSettings/ConversationSettingsViewController.swift",
+        "start": 243,
+        "end": 278,
+        "git": [
+          "2d5d4e74560587bc5520531799e4ca3c6eee016c",
+          "6cbaedc0a1f9e7db7fa691ed04784a9a01a653c9",
+          "7c78505a5b4fd8c3cbb47fe87f4e7f667af90718",
+          "94d4ff7dfff80e3abcdf8da00cead10256df156f",
+          "9819ae074a5cf25fe0006100caad3a3d70e6f358",
+          "ca269439ac9f944669ede1fdff5a0d57ae7bec97",
+          "ede04e7f9a2e893efe861b2bca412ce6e6eef9ef",
+          "f983a18940b51c6d3fb8db8704c15914a996a8f6"
+        ],
+        "v0": [
+          "2d5d4e74560587bc5520531799e4ca3c6eee016c",
+          "6cbaedc0a1f9e7db7fa691ed04784a9a01a653c9",
+          "7c78505a5b4fd8c3cbb47fe87f4e7f667af90718",
+          "94d4ff7dfff80e3abcdf8da00cead10256df156f",
+          "9819ae074a5cf25fe0006100caad3a3d70e6f358",
+          "ca269439ac9f944669ede1fdff5a0d57ae7bec97",
+          "ede04e7f9a2e893efe861b2bca412ce6e6eef9ef",
+          "f983a18940b51c6d3fb8db8704c15914a996a8f6"
+        ],
+        "matches": true,
+        "missing": [],
+        "extra": [],
+        "myers_matches": null,
+        "xdiff_matches": null,
+        "divergence": null,
+        "first_ms": 1181.618,
+        "repeated_ms": 12.51,
+        "git_ms": 672.253,
+        "answers_identical": true,
+        "binary_agrees": true,
+        "warnings": []
+      },
+      {
+        "id": 37,
+        "path": "SignalUI/AttachmentApproval/MediaCaptionToolbar.swift",
+        "start": 380,
+        "end": 408,
+        "git": [
+          "4eed866648cf4111761ae7da79d68418be77f52c"
+        ],
+        "v0": [
+          "4eed866648cf4111761ae7da79d68418be77f52c"
+        ],
+        "matches": true,
+        "missing": [],
+        "extra": [],
+        "myers_matches": null,
+        "xdiff_matches": null,
+        "divergence": null,
+        "first_ms": 687.843,
+        "repeated_ms": 11.943,
+        "git_ms": 489.562,
+        "answers_identical": true,
+        "binary_agrees": true,
+        "warnings": [
+          "parse_error: the file has syntax errors"
+        ]
+      },
+      {
+        "id": 38,
+        "path": "SignalServiceKit/Protos/Generated/SSKProto.swift",
+        "start": 13604,
+        "end": 13618,
+        "git": [
+          "0b574cfbc8e1f2814debc638549f4ed7bbfea50c",
+          "be8ba49b4e367f0f0fef3e1e95b5c3b5355616a5",
+          "e9b64395186a130c929f41ad33cde29aed1f2693",
+          "f20625e78025c531aa72d35873558fe1cc2d9801"
+        ],
+        "v0": [
+          "0b574cfbc8e1f2814debc638549f4ed7bbfea50c",
+          "be8ba49b4e367f0f0fef3e1e95b5c3b5355616a5",
+          "e9b64395186a130c929f41ad33cde29aed1f2693",
+          "f20625e78025c531aa72d35873558fe1cc2d9801"
+        ],
+        "matches": true,
+        "missing": [],
+        "extra": [],
+        "myers_matches": null,
+        "xdiff_matches": null,
+        "divergence": null,
+        "first_ms": 1861.0,
+        "repeated_ms": 24.593,
+        "git_ms": 728.951,
+        "answers_identical": true,
+        "binary_agrees": true,
+        "warnings": []
+      },
+      {
+        "id": 39,
+        "path": "SignalServiceKit/Protos/Backups/Backup.pb.swift",
+        "start": 5404,
+        "end": 5443,
+        "git": [
+          "6992f47c64cbd6b771e1242a4b84b988481910a2",
+          "b5e2dfbd81c08d1e5467b8751628c70c7361a9c6",
+          "d87164a073c267b1fe8a98e8b54bd40bcb388deb",
+          "e268bc286a91200f3aec3619f0175f394bc17ea6",
+          "ee0fcf2cff45c7124fed5bf68bc414f17536198a"
+        ],
+        "v0": [
+          "6992f47c64cbd6b771e1242a4b84b988481910a2",
+          "b5e2dfbd81c08d1e5467b8751628c70c7361a9c6",
+          "d87164a073c267b1fe8a98e8b54bd40bcb388deb",
+          "e268bc286a91200f3aec3619f0175f394bc17ea6",
+          "ee0fcf2cff45c7124fed5bf68bc414f17536198a"
+        ],
+        "matches": true,
+        "missing": [],
+        "extra": [],
+        "myers_matches": null,
+        "xdiff_matches": null,
+        "divergence": null,
+        "first_ms": 1680.756,
+        "repeated_ms": 19.865,
+        "git_ms": 672.016,
+        "answers_identical": true,
+        "binary_agrees": true,
+        "warnings": []
+      },
+      {
+        "id": 40,
+        "path": "SignalServiceKitTests/Attachments/PaddingBucketTest.swift",
+        "start": 21,
+        "end": 47,
+        "git": [
+          "795c19871c5ee50d4a03efba96106bd9647a8dbe",
+          "b38390bce3383491f0d47b30875ad2f0a3b5db47"
+        ],
+        "v0": [
+          "795c19871c5ee50d4a03efba96106bd9647a8dbe",
+          "b38390bce3383491f0d47b30875ad2f0a3b5db47"
+        ],
+        "matches": true,
+        "missing": [],
+        "extra": [],
+        "myers_matches": null,
+        "xdiff_matches": null,
+        "divergence": null,
+        "first_ms": 1369.607,
+        "repeated_ms": 9.602,
+        "git_ms": 531.235,
+        "answers_identical": true,
+        "binary_agrees": true,
+        "warnings": []
+      },
+      {
+        "id": 41,
+        "path": "SignalServiceKit/Util/ModelReadCache.swift",
+        "start": 299,
+        "end": 305,
+        "git": [
+          "0d96af0a38d6a12565a64130b2483cc83d277a03",
+          "22c1cb8a22d54527d7653ae02a51d0f2d3226789",
+          "2a213f2b338146498fb29e833dd04edb8f93daf6",
+          "976fd5dfb82f622daf034995490f1e56e4b1d608",
+          "d788c74a0c8b96f372247ae1e2902f37e75e25d2",
+          "e77861ddbb07d323e07cfca8d4fe1bd1b98dd5a9"
+        ],
+        "v0": [
+          "0d96af0a38d6a12565a64130b2483cc83d277a03",
+          "22c1cb8a22d54527d7653ae02a51d0f2d3226789",
+          "2a213f2b338146498fb29e833dd04edb8f93daf6",
+          "976fd5dfb82f622daf034995490f1e56e4b1d608",
+          "d788c74a0c8b96f372247ae1e2902f37e75e25d2",
+          "e77861ddbb07d323e07cfca8d4fe1bd1b98dd5a9"
+        ],
+        "matches": true,
+        "missing": [],
+        "extra": [],
+        "myers_matches": null,
+        "xdiff_matches": null,
+        "divergence": null,
+        "first_ms": 1526.88,
+        "repeated_ms": 10.489,
+        "git_ms": 617.312,
+        "answers_identical": true,
+        "binary_agrees": true,
+        "warnings": []
+      },
+      {
+        "id": 42,
+        "path": "Signal/Emoji/Generated/Emoji+Name.swift",
+        "start": 1931,
+        "end": 1934,
+        "git": [
+          "0805ff8ca953e9423f5d5e2eeb0c871a6eda8ea3",
+          "21fcb5e763d715f4949c32384fcc60c987f12e97",
+          "77b7ea5c4003b4b16e93d7e897254739d402a366",
+          "896b9f990235a7abc359c649e4c34b420c828aba",
+          "e4f9629bee2def39e6bc253c94b8fa316378a12c",
+          "fcf5802b91b11f3dc74101804bac63a075faf422"
+        ],
+        "v0": [
+          "0805ff8ca953e9423f5d5e2eeb0c871a6eda8ea3",
+          "21fcb5e763d715f4949c32384fcc60c987f12e97",
+          "77b7ea5c4003b4b16e93d7e897254739d402a366",
+          "e4f9629bee2def39e6bc253c94b8fa316378a12c",
+          "fcf5802b91b11f3dc74101804bac63a075faf422"
+        ],
+        "matches": false,
+        "missing": [
+          "896b9f990235a7abc359c649e4c34b420c828aba"
+        ],
+        "extra": [],
+        "myers_matches": true,
+        "xdiff_matches": true,
+        "divergence": {
+          "commit": "e4f9629bee2def39e6bc253c94b8fa316378a12c",
+          "date": "2021-06-02",
+          "path": "Signal/src/util/Emoji/Emoji+Name.swift",
+          "tracked": [
+            "1819-1823"
+          ],
+          "histogram_touched": [
+            "-1456,2 +508,1312"
+          ],
+          "histogram_parent": [
+            "1456-1461"
+          ],
+          "xdiff_touched": [
+            "-1435,23 +1820,0"
+          ],
+          "xdiff_parent": [
+            "1434-1461"
+          ]
+        },
+        "first_ms": 2068.279,
+        "repeated_ms": 12.434,
+        "git_ms": 592.655,
+        "answers_identical": true,
+        "binary_agrees": true,
+        "warnings": []
+      },
+      {
+        "id": 43,
+        "path": "Signal/ConversationView/ConversationViewController+OWS.swift",
+        "start": 205,
+        "end": 212,
+        "git": [
+          "7a27aa1f13f48d4b4e45d58488dcdae506d962e0",
+          "a7423679ab3e241ba20328a639bc66056072248b",
+          "c329d64565a708a25c16a3c16a98e0653d01ce01",
+          "d267ec8305d7c5799228df145d2d830659344afb",
+          "e46995bf69aabc59942a5681443556da9c921886"
+        ],
+        "v0": [
+          "7a27aa1f13f48d4b4e45d58488dcdae506d962e0",
+          "a7423679ab3e241ba20328a639bc66056072248b",
+          "c329d64565a708a25c16a3c16a98e0653d01ce01",
+          "d267ec8305d7c5799228df145d2d830659344afb",
+          "e46995bf69aabc59942a5681443556da9c921886"
+        ],
+        "matches": true,
+        "missing": [],
+        "extra": [],
+        "myers_matches": null,
+        "xdiff_matches": null,
+        "divergence": null,
+        "first_ms": 1565.976,
+        "repeated_ms": 11.651,
+        "git_ms": 639.966,
+        "answers_identical": true,
+        "binary_agrees": true,
+        "warnings": []
+      },
+      {
+        "id": 44,
+        "path": "Signal/Screenshots/ScreenshotBlockingManager.swift",
+        "start": 297,
+        "end": 316,
+        "git": [
+          "86e162274651383ce78810b74b28b0549883a526",
+          "9256c95833a12c84578e4062ef0129ae2467f8cb",
+          "c94730b0f7ffc05d2c69bfa7635a6cd664a54645",
+          "da7f7b40d425727307a7d426b168ecde77a9d929"
+        ],
+        "v0": [
+          "86e162274651383ce78810b74b28b0549883a526",
+          "9256c95833a12c84578e4062ef0129ae2467f8cb",
+          "c94730b0f7ffc05d2c69bfa7635a6cd664a54645",
+          "da7f7b40d425727307a7d426b168ecde77a9d929"
+        ],
+        "matches": true,
+        "missing": [],
+        "extra": [],
+        "myers_matches": null,
+        "xdiff_matches": null,
+        "divergence": null,
+        "first_ms": 725.167,
+        "repeated_ms": 9.225,
+        "git_ms": 534.131,
+        "answers_identical": true,
+        "binary_agrees": true,
+        "warnings": [
+          "parse_error: the file has syntax errors"
+        ]
+      },
+      {
+        "id": 45,
+        "path": "Signal/ConversationView/Components/CVComponentBodyMedia.swift",
+        "start": 621,
+        "end": 640,
+        "git": [
+          "192d7f951dc4739d77eb7cb23df18fe47571d75c",
+          "1f861b58bd1c0ae198be94351dd893b97c5f5f2e",
+          "58a66af26235a71412b49bcaeb7b51bb3eb55957",
+          "9c961b98b2e77081c7147d8155d93d7de720a06d",
+          "a33cc6affac811d2b315b17dbc06061c02efaa16",
+          "d26bfaa27b2c502032e8ee4e800740f9c36ee6b3"
+        ],
+        "v0": [
+          "192d7f951dc4739d77eb7cb23df18fe47571d75c",
+          "1f861b58bd1c0ae198be94351dd893b97c5f5f2e",
+          "58a66af26235a71412b49bcaeb7b51bb3eb55957",
+          "9c961b98b2e77081c7147d8155d93d7de720a06d",
+          "a33cc6affac811d2b315b17dbc06061c02efaa16",
+          "d26bfaa27b2c502032e8ee4e800740f9c36ee6b3"
+        ],
+        "matches": true,
+        "missing": [],
+        "extra": [],
+        "myers_matches": null,
+        "xdiff_matches": null,
+        "divergence": null,
+        "first_ms": 1462.741,
+        "repeated_ms": 11.529,
+        "git_ms": 662.277,
+        "answers_identical": true,
+        "binary_agrees": true,
+        "warnings": []
+      },
+      {
+        "id": 46,
+        "path": "SignalServiceKit/Util/OffMainThreadTimer.swift",
+        "start": 1,
+        "end": 28,
+        "git": [
+          "1adc99742250ee537a67ccaf487aba03dc0b8893",
+          "2727a70b9014bf554595f92a7420d7fe6aa8123d",
+          "370ff654e714eca24e78117f47534a75eba2dac0",
+          "b0de59f2e29ead2ecc2d695638ac8d76f1469b98",
+          "d267ec8305d7c5799228df145d2d830659344afb"
+        ],
+        "v0": [
+          "1adc99742250ee537a67ccaf487aba03dc0b8893",
+          "2727a70b9014bf554595f92a7420d7fe6aa8123d",
+          "370ff654e714eca24e78117f47534a75eba2dac0",
+          "b0de59f2e29ead2ecc2d695638ac8d76f1469b98",
+          "d267ec8305d7c5799228df145d2d830659344afb"
+        ],
+        "matches": true,
+        "missing": [],
+        "extra": [],
+        "myers_matches": null,
+        "xdiff_matches": null,
+        "divergence": null,
+        "first_ms": 1428.981,
+        "repeated_ms": 11.344,
+        "git_ms": 623.066,
+        "answers_identical": true,
+        "binary_agrees": true,
+        "warnings": []
+      },
+      {
+        "id": 47,
+        "path": "SignalServiceKit/Account/TSAccountManager/MockTSAccountManager.swift",
+        "start": 88,
+        "end": 127,
+        "git": [
+          "237e90edd50649118adbed251716a838bd5669a0",
+          "71f8b829ba9cd0abd37d8a528a35ffd87ea39927",
+          "a3bd877f521d37ad1a02cf1de86ec663614bf24a",
+          "d267ec8305d7c5799228df145d2d830659344afb",
+          "da921de7af7c1ca9dacac79bca1cfd0100e9f08c"
+        ],
+        "v0": [
+          "237e90edd50649118adbed251716a838bd5669a0",
+          "71f8b829ba9cd0abd37d8a528a35ffd87ea39927",
+          "a3bd877f521d37ad1a02cf1de86ec663614bf24a",
+          "d267ec8305d7c5799228df145d2d830659344afb",
+          "da921de7af7c1ca9dacac79bca1cfd0100e9f08c"
+        ],
+        "matches": true,
+        "missing": [],
+        "extra": [],
+        "myers_matches": null,
+        "xdiff_matches": null,
+        "divergence": null,
+        "first_ms": 1311.262,
+        "repeated_ms": 11.518,
+        "git_ms": 548.407,
+        "answers_identical": true,
+        "binary_agrees": true,
+        "warnings": []
+      },
+      {
+        "id": 48,
+        "path": "Signal/src/ViewControllers/Donations/OneTimeDonationCustomAmountTextField.swift",
+        "start": 174,
+        "end": 197,
+        "git": [
+          "1298bc414f77807318acff12e9dad7e82978607e",
+          "cebad00881af112518f707732779d5e14c3a3ed2",
+          "d267ec8305d7c5799228df145d2d830659344afb",
+          "da63036758ecce2c6627bddd9c24fab2b1f0d857"
+        ],
+        "v0": [
+          "1298bc414f77807318acff12e9dad7e82978607e",
+          "cebad00881af112518f707732779d5e14c3a3ed2",
+          "d267ec8305d7c5799228df145d2d830659344afb",
+          "da63036758ecce2c6627bddd9c24fab2b1f0d857"
+        ],
+        "matches": true,
+        "missing": [],
+        "extra": [],
+        "myers_matches": null,
+        "xdiff_matches": null,
+        "divergence": null,
+        "first_ms": 924.55,
+        "repeated_ms": 11.152,
+        "git_ms": 647.085,
+        "answers_identical": true,
+        "binary_agrees": true,
+        "warnings": []
+      },
+      {
+        "id": 49,
+        "path": "Signal/ConversationView/CellViews/CVStackView.swift",
+        "start": 62,
+        "end": 85,
+        "git": [
+          "111338b59dea9d9604441b45f1ec9236cfe6f27b",
+          "4eec4232b20c3c07ea40e49567c548fe4057c88c",
+          "90ef984abb0f34d4d92f5eb17057032252dd5222"
+        ],
+        "v0": [
+          "111338b59dea9d9604441b45f1ec9236cfe6f27b",
+          "4eec4232b20c3c07ea40e49567c548fe4057c88c",
+          "90ef984abb0f34d4d92f5eb17057032252dd5222"
+        ],
+        "matches": true,
+        "missing": [],
+        "extra": [],
+        "myers_matches": null,
+        "xdiff_matches": null,
+        "divergence": null,
+        "first_ms": 1871.49,
+        "repeated_ms": 11.118,
+        "git_ms": 628.303,
+        "answers_identical": true,
+        "binary_agrees": true,
+        "warnings": []
+      },
+      {
+        "id": 50,
+        "path": "SignalServiceKit/Backups/LocalFileBackup/LocalFileBackupStore.swift",
+        "start": 296,
+        "end": 300,
+        "git": [
+          "385669c468ce7a274dfe22ca1c1c26c8c0585ecd"
+        ],
+        "v0": [
+          "385669c468ce7a274dfe22ca1c1c26c8c0585ecd"
+        ],
+        "matches": true,
+        "missing": [],
+        "extra": [],
+        "myers_matches": null,
+        "xdiff_matches": null,
+        "divergence": null,
+        "first_ms": 660.501,
+        "repeated_ms": 9.084,
+        "git_ms": 524.898,
+        "answers_identical": true,
+        "binary_agrees": true,
+        "warnings": []
+      },
+      {
+        "id": 51,
+        "path": "Signal/src/ViewControllers/MediaGallery/MediaControlPanelView.swift",
+        "start": 784,
+        "end": 800,
+        "git": [
+          "22f16c9a10f41019dd5a43c5f9203ef97e308fc9",
+          "917e44dd5eef4e0886dd2acd349b018ca8460b6d",
+          "c04743676ef272c7cd8edb0a15f6e9c0a2c22e59"
+        ],
+        "v0": [
+          "917e44dd5eef4e0886dd2acd349b018ca8460b6d"
+        ],
+        "matches": false,
+        "missing": [
+          "22f16c9a10f41019dd5a43c5f9203ef97e308fc9",
+          "c04743676ef272c7cd8edb0a15f6e9c0a2c22e59"
+        ],
+        "extra": [],
+        "myers_matches": true,
+        "xdiff_matches": true,
+        "divergence": {
+          "commit": "917e44dd5eef4e0886dd2acd349b018ca8460b6d",
+          "date": "2025-12-05",
+          "path": "Signal/src/ViewControllers/MediaGallery/MediaControlPanelView.swift",
+          "tracked": [
+            "759-775"
+          ],
+          "histogram_touched": [
+            "-511,0 +691,272"
+          ],
+          "histogram_parent": [],
+          "xdiff_touched": [
+            "-518,4 +717,53",
+            "-523,3 +771,0",
+            "-527,1 +772,2",
+            "-529,0 +775,13"
+          ],
+          "xdiff_parent": [
+            "518-528"
+          ]
+        },
+        "first_ms": 990.245,
+        "repeated_ms": 10.887,
+        "git_ms": 628.652,
+        "answers_identical": true,
+        "binary_agrees": true,
+        "warnings": [
+          "parse_error: the file has syntax errors"
+        ]
+      },
+      {
+        "id": 52,
+        "path": "Signal/src/ViewControllers/HomeView/Chat List/CLVViewState.swift",
+        "start": 70,
+        "end": 108,
+        "git": [
+          "1480539e431ab9db1712af5462be990ec86d101d",
+          "23e79b8cdda57715bfd6c4e00b7ee7e51c9951d6",
+          "2b775f21e06e95913c742e050688564f0eb1a762",
+          "6dc5ae04632935e83b9d7d18ef0198444f7fb860",
+          "a82216e06c699200b869fcc0b2400518c98c5417",
+          "d267ec8305d7c5799228df145d2d830659344afb"
+        ],
+        "v0": [
+          "1480539e431ab9db1712af5462be990ec86d101d",
+          "23e79b8cdda57715bfd6c4e00b7ee7e51c9951d6",
+          "2b775f21e06e95913c742e050688564f0eb1a762",
+          "6dc5ae04632935e83b9d7d18ef0198444f7fb860",
+          "a82216e06c699200b869fcc0b2400518c98c5417",
+          "d267ec8305d7c5799228df145d2d830659344afb"
+        ],
+        "matches": true,
+        "missing": [],
+        "extra": [],
+        "myers_matches": null,
+        "xdiff_matches": null,
+        "divergence": null,
+        "first_ms": 961.049,
+        "repeated_ms": 9.556,
+        "git_ms": 646.156,
+        "answers_identical": true,
+        "binary_agrees": true,
+        "warnings": []
+      },
+      {
+        "id": 53,
+        "path": "SignalServiceKit/TestUtils/TestProtocolRunner.swift",
+        "start": 199,
+        "end": 226,
+        "git": [
+          "07c20a5f6f1a3be168f7f633caae9809b5e3df7a",
+          "08f7e848e1694765f63d266dcd3f4c8863bd38bc",
+          "0907a2257feb6bfee8f52be3bbeb1598d3a38a60",
+          "69d94a7719b54bef71d82cca7df0901de09fa9aa",
+          "79c0006dc3ed0c32680cf62317db7233c831166f",
+          "b13ff0c8790db1ea3aa0789f9c45f9c432c2996d",
+          "b90470b3bf02c9e81d285837153a1af7783bb2cd",
+          "bd60168db94eba56022b2e56cf2a578adfe31275",
+          "c34b21fa6a081cc227099f3d25524ceaac7a8441",
+          "e370848f089f6bc57563e6e35281697df0bb1902",
+          "e4dc5ee9b3e37a0776ebd3e78ccd234e6f613f68",
+          "efafd6fb38c52f1ae4e221c0e6232d05846b3c82",
+          "fc6ff8c1f19d1240c186db0426d60538ed785dca",
+          "fdd3c513caa77b44907c36feee0bc572fa1be49c"
+        ],
+        "v0": [
+          "07c20a5f6f1a3be168f7f633caae9809b5e3df7a",
+          "08f7e848e1694765f63d266dcd3f4c8863bd38bc",
+          "0907a2257feb6bfee8f52be3bbeb1598d3a38a60",
+          "69d94a7719b54bef71d82cca7df0901de09fa9aa",
+          "79c0006dc3ed0c32680cf62317db7233c831166f",
+          "b13ff0c8790db1ea3aa0789f9c45f9c432c2996d",
+          "b90470b3bf02c9e81d285837153a1af7783bb2cd",
+          "bd60168db94eba56022b2e56cf2a578adfe31275",
+          "c34b21fa6a081cc227099f3d25524ceaac7a8441",
+          "e370848f089f6bc57563e6e35281697df0bb1902",
+          "e4dc5ee9b3e37a0776ebd3e78ccd234e6f613f68",
+          "efafd6fb38c52f1ae4e221c0e6232d05846b3c82",
+          "fc6ff8c1f19d1240c186db0426d60538ed785dca",
+          "fdd3c513caa77b44907c36feee0bc572fa1be49c"
+        ],
+        "matches": true,
+        "missing": [],
+        "extra": [],
+        "myers_matches": null,
+        "xdiff_matches": null,
+        "divergence": null,
+        "first_ms": 1420.057,
+        "repeated_ms": 9.919,
+        "git_ms": 596.716,
+        "answers_identical": true,
+        "binary_agrees": true,
+        "warnings": []
+      },
+      {
+        "id": 54,
+        "path": "Signal/Backups/RecoveryKey/BackupSaveAndConfirmKeyCoordinator.swift",
+        "start": 240,
+        "end": 270,
+        "git": [
+          "01b7263b1993e76dd3a91c72f477ed80cacb15de",
+          "f87aa22abf485032168b8f519b1e01e477c7a764"
+        ],
+        "v0": [
+          "01b7263b1993e76dd3a91c72f477ed80cacb15de",
+          "f87aa22abf485032168b8f519b1e01e477c7a764"
+        ],
+        "matches": true,
+        "missing": [],
+        "extra": [],
+        "myers_matches": null,
+        "xdiff_matches": null,
+        "divergence": null,
+        "first_ms": 1312.702,
+        "repeated_ms": 8.8,
+        "git_ms": 510.391,
+        "answers_identical": true,
+        "binary_agrees": true,
+        "warnings": []
+      },
+      {
+        "id": 55,
+        "path": "SignalServiceKit/Protos/Generated/SSKProto.swift",
+        "start": 9142,
+        "end": 9146,
+        "git": [
+          "4a0aec54b3085df403a5e0cbc62e3111ffa4ba4e"
+        ],
+        "v0": [
+          "4a0aec54b3085df403a5e0cbc62e3111ffa4ba4e"
+        ],
+        "matches": true,
+        "missing": [],
+        "extra": [],
+        "myers_matches": null,
+        "xdiff_matches": null,
+        "divergence": null,
+        "first_ms": 1003.587,
+        "repeated_ms": 25.256,
+        "git_ms": 560.384,
+        "answers_identical": true,
+        "binary_agrees": true,
+        "warnings": []
+      },
+      {
+        "id": 56,
+        "path": "SignalUI/Stories/MyStorySettingsViewController.swift",
+        "start": 166,
+        "end": 170,
+        "git": [
+          "8a402c8a4c302307daa2dcff8b029704c6675698",
+          "d267ec8305d7c5799228df145d2d830659344afb",
+          "da06c1357cff650c137d7bdc2e3d3d4aef5f20f0"
+        ],
+        "v0": [
+          "8a402c8a4c302307daa2dcff8b029704c6675698",
+          "d267ec8305d7c5799228df145d2d830659344afb",
+          "da06c1357cff650c137d7bdc2e3d3d4aef5f20f0"
+        ],
+        "matches": true,
+        "missing": [],
+        "extra": [],
+        "myers_matches": null,
+        "xdiff_matches": null,
+        "divergence": null,
+        "first_ms": 1211.241,
+        "repeated_ms": 11.702,
+        "git_ms": 519.825,
+        "answers_identical": true,
+        "binary_agrees": true,
+        "warnings": []
+      },
+      {
+        "id": 57,
+        "path": "SignalServiceKit/Protos/Generated/Groups.pb.swift",
+        "start": 2459,
+        "end": 2464,
+        "git": [
+          "2d0fdff372c6f1ccd7959cf2cba50eba272ab4b7",
+          "36c6cb12638a6ba121c1bf90e8117f70308ced18",
+          "6415eef12029e12c90fb04683090580671d456cb",
+          "bb03be620e749555bfc2c297b475a51941141646"
+        ],
+        "v0": [
+          "2d0fdff372c6f1ccd7959cf2cba50eba272ab4b7",
+          "36c6cb12638a6ba121c1bf90e8117f70308ced18",
+          "bb03be620e749555bfc2c297b475a51941141646"
+        ],
+        "matches": false,
+        "missing": [
+          "6415eef12029e12c90fb04683090580671d456cb"
+        ],
+        "extra": [],
+        "myers_matches": true,
+        "xdiff_matches": true,
+        "divergence": {
+          "commit": "36c6cb12638a6ba121c1bf90e8117f70308ced18",
+          "date": "2020-01-08",
+          "path": "SignalServiceKit/src/Protos/Generated/Groups.pb.swift",
+          "tracked": [
+            "1454-1456"
+          ],
+          "histogram_touched": [
+            "-986,0 +1327,148"
+          ],
+          "histogram_parent": [],
+          "xdiff_touched": [
+            "-972,2 +1436,28"
+          ],
+          "xdiff_parent": [
+            "972-973"
+          ]
+        },
+        "first_ms": 1446.573,
+        "repeated_ms": 13.07,
+        "git_ms": 584.833,
+        "answers_identical": true,
+        "binary_agrees": true,
+        "warnings": []
+      },
+      {
+        "id": 58,
+        "path": "SignalUI/Views/LoopingVideoView.swift",
+        "start": 161,
+        "end": 179,
+        "git": [
+          "054c7a0b0cf4fbdcc7c84c8c8645ec86c97e353d",
+          "2814ab76296a2f8d88fd463ca637efeed8f9cfc5",
+          "a678532380d3ab4eecd85e8b6cabefce7efb0184",
+          "ba2a45b21a7435a6be9fcf115003d1d4c71e79f9",
+          "e664f52ff48952540c3717eb080c317974d3006e"
+        ],
+        "v0": [
+          "054c7a0b0cf4fbdcc7c84c8c8645ec86c97e353d",
+          "2814ab76296a2f8d88fd463ca637efeed8f9cfc5",
+          "a678532380d3ab4eecd85e8b6cabefce7efb0184",
+          "ba2a45b21a7435a6be9fcf115003d1d4c71e79f9",
+          "e664f52ff48952540c3717eb080c317974d3006e"
+        ],
+        "matches": true,
+        "missing": [],
+        "extra": [],
+        "myers_matches": null,
+        "xdiff_matches": null,
+        "divergence": null,
+        "first_ms": 1527.223,
+        "repeated_ms": 11.282,
+        "git_ms": 527.173,
+        "answers_identical": true,
+        "binary_agrees": true,
+        "warnings": []
+      },
+      {
+        "id": 59,
+        "path": "SignalServiceKit/Subscriptions/DonationPermitFetcher.swift",
+        "start": 113,
+        "end": 128,
+        "git": [
+          "3e27c570af64954803e1294ad266fc75e190f82c"
+        ],
+        "v0": [
+          "3e27c570af64954803e1294ad266fc75e190f82c"
+        ],
+        "matches": true,
+        "missing": [],
+        "extra": [],
+        "myers_matches": null,
+        "xdiff_matches": null,
+        "divergence": null,
+        "first_ms": 701.246,
+        "repeated_ms": 10.919,
+        "git_ms": 548.112,
+        "answers_identical": true,
+        "binary_agrees": true,
+        "warnings": []
+      },
+      {
+        "id": 60,
+        "path": "SignalServiceKit/Protos/Backups/Backup.pb.swift",
+        "start": 6542,
+        "end": 6576,
+        "git": [
+          "6992f47c64cbd6b771e1242a4b84b988481910a2",
+          "d87164a073c267b1fe8a98e8b54bd40bcb388deb"
+        ],
+        "v0": [
+          "6992f47c64cbd6b771e1242a4b84b988481910a2",
+          "d87164a073c267b1fe8a98e8b54bd40bcb388deb"
+        ],
+        "matches": true,
+        "missing": [],
+        "extra": [],
+        "myers_matches": null,
+        "xdiff_matches": null,
+        "divergence": null,
+        "first_ms": 1725.372,
+        "repeated_ms": 20.572,
+        "git_ms": 651.305,
+        "answers_identical": true,
+        "binary_agrees": true,
+        "warnings": []
+      },
+      {
+        "id": 61,
+        "path": "Signal/Backups/BackupDisablingManager.swift",
+        "start": 146,
+        "end": 176,
+        "git": [
+          "0103dae13bc283478c66ffe609e646dda0c38b89",
+          "0581d75090dcb6df307ba6fd9564a5c5a3b544f8",
+          "0ff8c43679b65bbf46384357151d20d7c619cf12",
+          "38a386441e37b0c3f135b7ae94aa2738adace127",
+          "45e534a712a28904666e2ee6658a64fe66c01b3f",
+          "4f4c79f532af02677a3da9859ae5cf9dd0bf1649",
+          "7586273473ab987fc83610ef7d4c82a98073f846",
+          "8b6eae408bfd961a38776575e8f389935275703c",
+          "8fbb235b75898755e015f74a1fc3da17e08c2095",
+          "93d2a9274dcba91e79c21b13b481052921fdde1f",
+          "b55787706ca3a21dfdae4ce8d7929626cbe25a5c",
+          "b7df52ec77b331a7ffe3947ff2d747c05baa1c2f",
+          "c5523905b486c7e895e8f909fcee4525cb07ca26",
+          "d13e5afb1afa4f118ebc7422eb9be43c3d24c667"
+        ],
+        "v0": [
+          "0581d75090dcb6df307ba6fd9564a5c5a3b544f8",
+          "0ff8c43679b65bbf46384357151d20d7c619cf12",
+          "38a386441e37b0c3f135b7ae94aa2738adace127",
+          "45e534a712a28904666e2ee6658a64fe66c01b3f",
+          "4f4c79f532af02677a3da9859ae5cf9dd0bf1649",
+          "7586273473ab987fc83610ef7d4c82a98073f846",
+          "8b6eae408bfd961a38776575e8f389935275703c",
+          "8fbb235b75898755e015f74a1fc3da17e08c2095",
+          "93d2a9274dcba91e79c21b13b481052921fdde1f",
+          "b55787706ca3a21dfdae4ce8d7929626cbe25a5c",
+          "b7df52ec77b331a7ffe3947ff2d747c05baa1c2f",
+          "c5523905b486c7e895e8f909fcee4525cb07ca26"
+        ],
+        "matches": false,
+        "missing": [
+          "0103dae13bc283478c66ffe609e646dda0c38b89",
+          "d13e5afb1afa4f118ebc7422eb9be43c3d24c667"
+        ],
+        "extra": [],
+        "myers_matches": true,
+        "xdiff_matches": true,
+        "divergence": {
+          "commit": "b7df52ec77b331a7ffe3947ff2d747c05baa1c2f",
+          "date": "2025-07-14",
+          "path": "Signal/Backups/BackupDisablingManager.swift",
+          "tracked": [
+            "96-131"
+          ],
+          "histogram_touched": [
+            "-115,2 +97,0",
+            "-121,8 +101,70"
+          ],
+          "histogram_parent": [
+            "114-128"
+          ],
+          "xdiff_touched": [
+            "-115,2 +97,0",
+            "-121,8 +101,7",
+            "-131,1 +110,0",
+            "-133,9 +111,3",
+            "-143,3 +115,10",
+            "-147,4 +126,20"
+          ],
+          "xdiff_parent": [
+            "114-150"
+          ]
+        },
+        "first_ms": 1932.001,
+        "repeated_ms": 11.909,
+        "git_ms": 524.033,
+        "answers_identical": true,
+        "binary_agrees": true,
+        "warnings": []
+      },
+      {
+        "id": 62,
+        "path": "SignalUI/Views/OWSBubbleShapeView.swift",
+        "start": 144,
+        "end": 178,
+        "git": [
+          "2a4cdfe17c4a5353033f11205fbd862e757050e8",
+          "cfe081a498232f075db7dbe12766e606ed80efce",
+          "d267ec8305d7c5799228df145d2d830659344afb",
+          "da859784d3f5e47e1d69ca65ff0517d7156728d1"
+        ],
+        "v0": [
+          "2a4cdfe17c4a5353033f11205fbd862e757050e8",
+          "cfe081a498232f075db7dbe12766e606ed80efce",
+          "d267ec8305d7c5799228df145d2d830659344afb",
+          "da859784d3f5e47e1d69ca65ff0517d7156728d1"
+        ],
+        "matches": true,
+        "missing": [],
+        "extra": [],
+        "myers_matches": null,
+        "xdiff_matches": null,
+        "divergence": null,
+        "first_ms": 1469.024,
+        "repeated_ms": 9.1,
+        "git_ms": 497.899,
+        "answers_identical": true,
+        "binary_agrees": true,
+        "warnings": []
+      },
+      {
+        "id": 63,
+        "path": "SignalServiceKit/DisappearingMessages/DisappearingMessagesConfigurationStore.swift",
+        "start": 13,
+        "end": 20,
+        "git": [
+          "7d25c4ec12c906e1f38108888e09ef25a75c967c",
+          "bffc980d53ee2f8c39919e5b7b6f23f6facacd91",
+          "ca3b018734aee6fac47053f01c90f161c317ed5a"
+        ],
+        "v0": [
+          "7d25c4ec12c906e1f38108888e09ef25a75c967c",
+          "bffc980d53ee2f8c39919e5b7b6f23f6facacd91",
+          "ca3b018734aee6fac47053f01c90f161c317ed5a"
+        ],
+        "matches": true,
+        "missing": [],
+        "extra": [],
+        "myers_matches": null,
+        "xdiff_matches": null,
+        "divergence": null,
+        "first_ms": 2510.712,
+        "repeated_ms": 11.486,
+        "git_ms": 588.741,
+        "answers_identical": true,
+        "binary_agrees": true,
+        "warnings": []
+      },
+      {
+        "id": 64,
+        "path": "SignalServiceKit/Protos/Generated/SignalService.pb.swift",
+        "start": 5256,
+        "end": 5263,
+        "git": [
+          "1fe5612cff9201fce6be97e7e1840865093497a4",
+          "626f1e2d23c51b2c06c24ad83c62a7669c1a5a8e"
+        ],
+        "v0": [
+          "1fe5612cff9201fce6be97e7e1840865093497a4",
+          "626f1e2d23c51b2c06c24ad83c62a7669c1a5a8e"
+        ],
+        "matches": true,
+        "missing": [],
+        "extra": [],
+        "myers_matches": null,
+        "xdiff_matches": null,
+        "divergence": null,
+        "first_ms": 1792.144,
+        "repeated_ms": 22.124,
+        "git_ms": 713.45,
+        "answers_identical": true,
+        "binary_agrees": true,
+        "warnings": []
+      },
+      {
+        "id": 65,
+        "path": "SignalServiceKit/Messages/Interactions/Polls/OutgoingPollVote.swift",
+        "start": 175,
+        "end": 193,
+        "git": [
+          "85e3cfa35f36bfb8330ae8cabc3284af74b98225",
+          "d267ec8305d7c5799228df145d2d830659344afb",
+          "ffae2627d3c64964eefb72a1a34b782b41557b92"
+        ],
+        "v0": [
+          "85e3cfa35f36bfb8330ae8cabc3284af74b98225",
+          "d267ec8305d7c5799228df145d2d830659344afb",
+          "ffae2627d3c64964eefb72a1a34b782b41557b92"
+        ],
+        "matches": true,
+        "missing": [],
+        "extra": [],
+        "myers_matches": null,
+        "xdiff_matches": null,
+        "divergence": null,
+        "first_ms": 752.199,
+        "repeated_ms": 10.194,
+        "git_ms": 542.65,
+        "answers_identical": true,
+        "binary_agrees": true,
+        "warnings": []
+      },
+      {
+        "id": 66,
+        "path": "SignalServiceKit/Subscriptions/Donations/DonationUtilities.swift",
+        "start": 100,
+        "end": 126,
+        "git": [
+          "082d86411dc386a733b6eb79e210bce3d923a890",
+          "23d852a18bee8cdeaeaad57067eb9c62775225c2",
+          "2f53b3e4ec60cc0776db1886d7f2998c1f10bd2b",
+          "527280f78f9b5c94c9b01941c1e2f2ca2e0cd924",
+          "5c6e63720e0ea0442cd576f7b0dad339ed587cbe",
+          "772d285b56ca15efcb071cc8d1eeadea6a2b7583",
+          "9b2722c3f2ce5e8ccd0974e3620a864a33594939",
+          "b598baabd5fc9fdfe6a1b1b8bde41018bbeb9d86",
+          "bc33958da095a6d974325f08387dc9bd6425e22a",
+          "df7b86f2900cad6122957411c2cf7ed994409df2",
+          "e72ef46a12be4ad5fd4b9076f249a46677ac0c72"
+        ],
+        "v0": [
+          "082d86411dc386a733b6eb79e210bce3d923a890",
+          "23d852a18bee8cdeaeaad57067eb9c62775225c2",
+          "2f53b3e4ec60cc0776db1886d7f2998c1f10bd2b",
+          "527280f78f9b5c94c9b01941c1e2f2ca2e0cd924",
+          "5c6e63720e0ea0442cd576f7b0dad339ed587cbe",
+          "772d285b56ca15efcb071cc8d1eeadea6a2b7583",
+          "9b2722c3f2ce5e8ccd0974e3620a864a33594939",
+          "b598baabd5fc9fdfe6a1b1b8bde41018bbeb9d86",
+          "bc33958da095a6d974325f08387dc9bd6425e22a",
+          "df7b86f2900cad6122957411c2cf7ed994409df2",
+          "e72ef46a12be4ad5fd4b9076f249a46677ac0c72"
+        ],
+        "matches": true,
+        "missing": [],
+        "extra": [],
+        "myers_matches": null,
+        "xdiff_matches": null,
+        "divergence": null,
+        "first_ms": 1876.41,
+        "repeated_ms": 12.324,
+        "git_ms": 538.559,
+        "answers_identical": true,
+        "binary_agrees": true,
+        "warnings": []
+      },
+      {
+        "id": 67,
+        "path": "SignalServiceKitTests/ChatFolders/ChatFolderStoreTest.swift",
+        "start": 195,
+        "end": 228,
+        "git": [
+          "902e56d886b1409913e3672366c5aaa301c4d918"
+        ],
+        "v0": [
+          "902e56d886b1409913e3672366c5aaa301c4d918"
+        ],
+        "matches": true,
+        "missing": [],
+        "extra": [],
+        "myers_matches": null,
+        "xdiff_matches": null,
+        "divergence": null,
+        "first_ms": 616.486,
+        "repeated_ms": 11.691,
+        "git_ms": 494.583,
+        "answers_identical": true,
+        "binary_agrees": true,
+        "warnings": []
+      },
+      {
+        "id": 68,
+        "path": "SignalServiceKit/Backups/Attachments/BackupAttachmentUploadQueueStatusManager.swift",
+        "start": 80,
+        "end": 85,
+        "git": [
+          "3cb8c85185ecaa1051258ec8b254e1750e9b8641",
+          "4e40f729e1236e3fb2b8a374bd7480cfd512335f",
+          "6ae49c28f1ed3b461aed935b8b5b29ad525904c0",
+          "88411d6d971780d540c2d4c33fcd55e024398fc2"
+        ],
+        "v0": [
+          "3cb8c85185ecaa1051258ec8b254e1750e9b8641",
+          "4e40f729e1236e3fb2b8a374bd7480cfd512335f",
+          "6ae49c28f1ed3b461aed935b8b5b29ad525904c0",
+          "88411d6d971780d540c2d4c33fcd55e024398fc2"
+        ],
+        "matches": true,
+        "missing": [],
+        "extra": [],
+        "myers_matches": null,
+        "xdiff_matches": null,
+        "divergence": null,
+        "first_ms": 703.238,
+        "repeated_ms": 10.626,
+        "git_ms": 512.769,
+        "answers_identical": true,
+        "binary_agrees": true,
+        "warnings": []
+      },
+      {
+        "id": 69,
+        "path": "SignalServiceKit/Messages/MessageSender.swift",
+        "start": 484,
+        "end": 495,
+        "git": [
+          "4a6fdf261e75fa56623015451fb8d2a8dd2622db",
+          "590c89eba5dc7727f0599e8a5d778907ab0d993d",
+          "8211c734596a9cf9f1ea5b984fd8d40ea6c48085",
+          "ad20e2be5b9f7aaf611edebec3f43839cf744e23",
+          "b276e8eb027b671d57b8440c56bb97319dc9ffd6",
+          "b95df2f5d2afbf3d1c3a92687ba7f756128418ff"
+        ],
+        "v0": [
+          "4a6fdf261e75fa56623015451fb8d2a8dd2622db",
+          "590c89eba5dc7727f0599e8a5d778907ab0d993d",
+          "8211c734596a9cf9f1ea5b984fd8d40ea6c48085",
+          "ad20e2be5b9f7aaf611edebec3f43839cf744e23",
+          "b276e8eb027b671d57b8440c56bb97319dc9ffd6",
+          "b95df2f5d2afbf3d1c3a92687ba7f756128418ff"
+        ],
+        "matches": true,
+        "missing": [],
+        "extra": [],
+        "myers_matches": null,
+        "xdiff_matches": null,
+        "divergence": null,
+        "first_ms": 2475.188,
+        "repeated_ms": 11.921,
+        "git_ms": 709.41,
+        "answers_identical": true,
+        "binary_agrees": true,
+        "warnings": [
+          "parse_error: the file has syntax errors"
+        ]
+      },
+      {
+        "id": 70,
+        "path": "SignalTests/Utils/ScrubbingLogFormatterTest.swift",
+        "start": 171,
+        "end": 175,
+        "git": [
+          "3a12ee43de9a282983f239398e971784099c70f2",
+          "41ff3c142bbe2db11bfaf344973ecf7e07fab93c",
+          "4e448758920841f02c9cf2b24c701c5de104daf6",
+          "c864c949eec3fbdb860115b9bac1496995ad7c1d"
+        ],
+        "v0": [
+          "3a12ee43de9a282983f239398e971784099c70f2",
+          "41ff3c142bbe2db11bfaf344973ecf7e07fab93c",
+          "4e448758920841f02c9cf2b24c701c5de104daf6",
+          "c864c949eec3fbdb860115b9bac1496995ad7c1d"
+        ],
+        "matches": true,
+        "missing": [],
+        "extra": [],
+        "myers_matches": null,
+        "xdiff_matches": null,
+        "divergence": null,
+        "first_ms": 1963.113,
+        "repeated_ms": 11.725,
+        "git_ms": 576.472,
+        "answers_identical": true,
+        "binary_agrees": true,
+        "warnings": []
+      },
+      {
+        "id": 71,
+        "path": "SignalServiceKit/Protos/Generated/SSKProto.swift",
+        "start": 18302,
+        "end": 18312,
+        "git": [
+          "36c959a6ffa5b0931f4e430becd13983498292eb",
+          "4d66e0df2b4807f96467d4207be7c76ab47a27d7",
+          "972b28a28890bb571e6e393fc7a62efed079b5fd",
+          "c664469f38d93bf6ca16ddfaea64f76277b35260",
+          "e969fff0671a88cd2604af7b0070e200dfdeb38d"
+        ],
+        "v0": [
+          "e9b64395186a130c929f41ad33cde29aed1f2693"
+        ],
+        "matches": false,
+        "missing": [
+          "36c959a6ffa5b0931f4e430becd13983498292eb",
+          "4d66e0df2b4807f96467d4207be7c76ab47a27d7",
+          "972b28a28890bb571e6e393fc7a62efed079b5fd",
+          "c664469f38d93bf6ca16ddfaea64f76277b35260",
+          "e969fff0671a88cd2604af7b0070e200dfdeb38d"
+        ],
+        "extra": [
+          "e9b64395186a130c929f41ad33cde29aed1f2693"
+        ],
+        "myers_matches": true,
+        "xdiff_matches": true,
+        "divergence": {
+          "commit": "972b28a28890bb571e6e393fc7a62efed079b5fd",
+          "date": "2026-03-18",
+          "path": "SignalServiceKit/Protos/Generated/SSKProto.swift",
+          "tracked": [
+            "16535-16545"
+          ],
+          "histogram_touched": [],
+          "histogram_parent": [
+            "16990-17000"
+          ],
+          "xdiff_touched": [
+            "-16430,6 +16276,301"
+          ],
+          "xdiff_parent": [
+            "16430-16435"
+          ]
+        },
+        "first_ms": 1835.579,
+        "repeated_ms": 23.455,
+        "git_ms": 654.152,
+        "answers_identical": true,
+        "binary_agrees": true,
+        "warnings": []
+      },
+      {
+        "id": 72,
+        "path": "SignalServiceKit/Subscriptions/Donations/Stripe.swift",
+        "start": 105,
+        "end": 105,
+        "git": [
+          "5c6e63720e0ea0442cd576f7b0dad339ed587cbe",
+          "c6e36926333376a31c19a243846da356f99a6273"
+        ],
+        "v0": [
+          "5c6e63720e0ea0442cd576f7b0dad339ed587cbe",
+          "c6e36926333376a31c19a243846da356f99a6273"
+        ],
+        "matches": true,
+        "missing": [],
+        "extra": [],
+        "myers_matches": null,
+        "xdiff_matches": null,
+        "divergence": null,
+        "first_ms": 1878.697,
+        "repeated_ms": 9.46,
+        "git_ms": 543.998,
+        "answers_identical": true,
+        "binary_agrees": true,
+        "warnings": []
+      },
+      {
+        "id": 73,
+        "path": "SignalServiceKit/Messages/Interactions/LinkPreview/Manager/LinkPreviewHelper.swift",
+        "start": 110,
+        "end": 148,
+        "git": [
+          "a55476d667b3a7fe03f51d8446273ab7f253b6b2",
+          "b6a049a621cbc0de26817ccd38933b6c78092d5a",
+          "d267ec8305d7c5799228df145d2d830659344afb"
+        ],
+        "v0": [
+          "a55476d667b3a7fe03f51d8446273ab7f253b6b2",
+          "b6a049a621cbc0de26817ccd38933b6c78092d5a",
+          "d267ec8305d7c5799228df145d2d830659344afb"
+        ],
+        "matches": true,
+        "missing": [],
+        "extra": [],
+        "myers_matches": null,
+        "xdiff_matches": null,
+        "divergence": null,
+        "first_ms": 1342.658,
+        "repeated_ms": 9.042,
+        "git_ms": 567.59,
+        "answers_identical": true,
+        "binary_agrees": true,
+        "warnings": []
+      },
+      {
+        "id": 74,
+        "path": "SignalServiceKit/Messages/MessageSender+Errors.swift",
+        "start": 192,
+        "end": 226,
+        "git": [
+          "112dd440adb9ed1b55a59985df8242ee513b9288",
+          "153095a500d15a1cc759fe8769309deb46c19ac3",
+          "30f75d2f27207c9aa8a2bb9a4474c6bf31e81c18",
+          "34ecb9a5a34b4ba655bf2dfe2beed1299589c171",
+          "4b77df38fa6c919434924bc5ae88e98eb70aebd4",
+          "53f4db4f279e3741d254d33359a78c6e603966aa",
+          "787b87f182504a141f55ee82a078721947020aec",
+          "83b37e74a3e427385d43f07d9b6761173a47e39c",
+          "8f9be31ba3d9a064bb63fd994a5d62399ce22234",
+          "97a37407ff99dbb47fd94eacecf07fbc03fafd01",
+          "9d20237b9c00cb8cfac927b9c070f02ba450296e",
+          "aa0e250cb786c28dab39dc4251f0fed48e2e1f92",
+          "c4a64b39650f6e33594c361d4c4a15846cc9a031",
+          "d267ec8305d7c5799228df145d2d830659344afb",
+          "e14f223e799f12903f95663cefafb709cbbb4a59",
+          "eefdcadf0be8ec8c5cd6d03aba9083035a77a305",
+          "fb549a95ea0667c02276c40b5119b47499682b2a",
+          "fcdca12cf5e2e6f55dc87e974369496b784d5782"
+        ],
+        "v0": [
+          "112dd440adb9ed1b55a59985df8242ee513b9288",
+          "153095a500d15a1cc759fe8769309deb46c19ac3",
+          "30f75d2f27207c9aa8a2bb9a4474c6bf31e81c18",
+          "34ecb9a5a34b4ba655bf2dfe2beed1299589c171",
+          "4b77df38fa6c919434924bc5ae88e98eb70aebd4",
+          "53f4db4f279e3741d254d33359a78c6e603966aa",
+          "787b87f182504a141f55ee82a078721947020aec",
+          "83b37e74a3e427385d43f07d9b6761173a47e39c",
+          "8f9be31ba3d9a064bb63fd994a5d62399ce22234",
+          "97a37407ff99dbb47fd94eacecf07fbc03fafd01",
+          "9d20237b9c00cb8cfac927b9c070f02ba450296e",
+          "aa0e250cb786c28dab39dc4251f0fed48e2e1f92",
+          "c4a64b39650f6e33594c361d4c4a15846cc9a031",
+          "d267ec8305d7c5799228df145d2d830659344afb",
+          "e14f223e799f12903f95663cefafb709cbbb4a59",
+          "eefdcadf0be8ec8c5cd6d03aba9083035a77a305",
+          "fb549a95ea0667c02276c40b5119b47499682b2a",
+          "fcdca12cf5e2e6f55dc87e974369496b784d5782"
+        ],
+        "matches": true,
+        "missing": [],
+        "extra": [],
+        "myers_matches": null,
+        "xdiff_matches": null,
+        "divergence": null,
+        "first_ms": 1478.076,
+        "repeated_ms": 12.418,
+        "git_ms": 604.972,
+        "answers_identical": true,
+        "binary_agrees": true,
+        "warnings": []
+      },
+      {
+        "id": 75,
+        "path": "SignalServiceKit/Avatars/AvatarModel.swift",
+        "start": 36,
+        "end": 52,
+        "git": [
+          "0322acd7f1dd825de519cb33cbfc679b2ff2de2b",
+          "29a31bdd200f3de85d4262e420b79a59d1758d3d",
+          "57c47ced2ced291f34a3d6824f309cd322255de4",
+          "d267ec8305d7c5799228df145d2d830659344afb"
+        ],
+        "v0": [
+          "0322acd7f1dd825de519cb33cbfc679b2ff2de2b",
+          "29a31bdd200f3de85d4262e420b79a59d1758d3d",
+          "57c47ced2ced291f34a3d6824f309cd322255de4",
+          "d267ec8305d7c5799228df145d2d830659344afb"
+        ],
+        "matches": true,
+        "missing": [],
+        "extra": [],
+        "myers_matches": null,
+        "xdiff_matches": null,
+        "divergence": null,
+        "first_ms": 2469.745,
+        "repeated_ms": 11.82,
+        "git_ms": 559.115,
+        "answers_identical": true,
+        "binary_agrees": true,
+        "warnings": []
+      },
+      {
+        "id": 76,
+        "path": "Signal/src/ViewControllers/MediaGallery/Cells/MediaGalleryFileCell.swift",
+        "start": 88,
+        "end": 93,
+        "git": [
+          "2e2ff241fc88973ab528c795d9d3be5237e08458",
+          "5e0bfaadbf04c65e888091cbfce3c0d5027d95f4",
+          "90b8cb601da350f6f8cc5e1b1be33edda932b0cc"
+        ],
+        "v0": [
+          "2e2ff241fc88973ab528c795d9d3be5237e08458",
+          "5e0bfaadbf04c65e888091cbfce3c0d5027d95f4",
+          "90b8cb601da350f6f8cc5e1b1be33edda932b0cc"
+        ],
+        "matches": true,
+        "missing": [],
+        "extra": [],
+        "myers_matches": null,
+        "xdiff_matches": null,
+        "divergence": null,
+        "first_ms": 907.478,
+        "repeated_ms": 10.509,
+        "git_ms": 619.611,
+        "answers_identical": true,
+        "binary_agrees": true,
+        "warnings": []
+      },
+      {
+        "id": 77,
+        "path": "Signal/src/ViewControllers/HomeView/Stories/Replies & Views Sheets/Group Reply Sheet/StoryGroupReplyCell.swift",
+        "start": 540,
+        "end": 568,
+        "git": [
+          "49d4a6d89fa45a3b958105b8fd5330c7b5f10095",
+          "6085b8e579eb1eb36c2adbf63ede011f2101d029",
+          "b324b3a3a347e5cd45834a17bf0a90e6f97179da",
+          "d267ec8305d7c5799228df145d2d830659344afb",
+          "f4c2e743fb286e1fa71311bbd132e22288e7bcb5"
+        ],
+        "v0": [
+          "49d4a6d89fa45a3b958105b8fd5330c7b5f10095",
+          "6085b8e579eb1eb36c2adbf63ede011f2101d029",
+          "b324b3a3a347e5cd45834a17bf0a90e6f97179da",
+          "d267ec8305d7c5799228df145d2d830659344afb",
+          "f4c2e743fb286e1fa71311bbd132e22288e7bcb5"
+        ],
+        "matches": true,
+        "missing": [],
+        "extra": [],
+        "myers_matches": null,
+        "xdiff_matches": null,
+        "divergence": null,
+        "first_ms": 2698.241,
+        "repeated_ms": 12.154,
+        "git_ms": 639.304,
+        "answers_identical": true,
+        "binary_agrees": true,
+        "warnings": []
+      },
+      {
+        "id": 78,
+        "path": "Signal/src/ViewControllers/MediaGallery/Cells/MediaGalleryFileCell.swift",
+        "start": 398,
+        "end": 410,
+        "git": [
+          "899749939a70ef8104fc98993ec2c1632407c7f6",
+          "90b8cb601da350f6f8cc5e1b1be33edda932b0cc",
+          "a42bb573bfe554d37164dc9c90977b21e2fce553",
+          "cd1424231694f151e2dceabd4c43da42da1ef7fc"
+        ],
+        "v0": [
+          "899749939a70ef8104fc98993ec2c1632407c7f6",
+          "90b8cb601da350f6f8cc5e1b1be33edda932b0cc",
+          "a42bb573bfe554d37164dc9c90977b21e2fce553",
+          "cd1424231694f151e2dceabd4c43da42da1ef7fc"
+        ],
+        "matches": true,
+        "missing": [],
+        "extra": [],
+        "myers_matches": null,
+        "xdiff_matches": null,
+        "divergence": null,
+        "first_ms": 908.975,
+        "repeated_ms": 10.678,
+        "git_ms": 618.656,
+        "answers_identical": true,
+        "binary_agrees": true,
+        "warnings": []
+      },
+      {
+        "id": 79,
+        "path": "SignalServiceKit/Jobs/JobRecords/CallRecordDeleteAllJobRecord.swift",
+        "start": 23,
+        "end": 37,
+        "git": [
+          "2dd9eb6b83bc972d21b50a598587721cece2a722"
+        ],
+        "v0": [
+          "2dd9eb6b83bc972d21b50a598587721cece2a722"
+        ],
+        "matches": true,
+        "missing": [],
+        "extra": [],
+        "myers_matches": null,
+        "xdiff_matches": null,
+        "divergence": null,
+        "first_ms": 1825.98,
+        "repeated_ms": 9.09,
+        "git_ms": 565.652,
+        "answers_identical": true,
+        "binary_agrees": true,
+        "warnings": []
+      },
+      {
+        "id": 80,
+        "path": "SignalUI/Views/ConversationAvatarView.swift",
+        "start": 161,
+        "end": 192,
+        "git": [
+          "198fc1784a18dbbe1fbfda57d83edcafb712235d",
+          "59645cd456c19775175f83308b25fbbb85b279ae",
+          "5a645228b06ad7a22adc29d429724c3fbb342e24",
+          "60dc4a8dc0c06ddd884d0dcc248733056153fdac",
+          "9ce447de574bab59a8bad4c04ef70e1a10d79843",
+          "bd51ca690a29e4ddf9d8bad3f4ba55377463772c",
+          "d267ec8305d7c5799228df145d2d830659344afb"
+        ],
+        "v0": [
+          "198fc1784a18dbbe1fbfda57d83edcafb712235d",
+          "59645cd456c19775175f83308b25fbbb85b279ae",
+          "5a645228b06ad7a22adc29d429724c3fbb342e24",
+          "60dc4a8dc0c06ddd884d0dcc248733056153fdac",
+          "9ce447de574bab59a8bad4c04ef70e1a10d79843",
+          "bd51ca690a29e4ddf9d8bad3f4ba55377463772c",
+          "d267ec8305d7c5799228df145d2d830659344afb"
+        ],
+        "matches": true,
+        "missing": [],
+        "extra": [],
+        "myers_matches": null,
+        "xdiff_matches": null,
+        "divergence": null,
+        "first_ms": 761.616,
+        "repeated_ms": 9.794,
+        "git_ms": 503.667,
+        "answers_identical": true,
+        "binary_agrees": true,
+        "warnings": []
+      },
+      {
+        "id": 81,
+        "path": "Signal/src/ViewControllers/HomeView/Stories/Context View/StoryItemMediaView.swift",
+        "start": 731,
+        "end": 755,
+        "git": [
+          "8290284e1b72bb09c6c02fc1c9a77b19ef5ed3a9",
+          "8aaafc70c672939a3eb9bd7e2248018f78581a5d",
+          "c9bd43c0ab58a9be6069cd711671d05afe3999c2",
+          "d267ec8305d7c5799228df145d2d830659344afb"
+        ],
+        "v0": [
+          "8290284e1b72bb09c6c02fc1c9a77b19ef5ed3a9",
+          "8aaafc70c672939a3eb9bd7e2248018f78581a5d",
+          "c9bd43c0ab58a9be6069cd711671d05afe3999c2",
+          "d267ec8305d7c5799228df145d2d830659344afb"
+        ],
+        "matches": true,
+        "missing": [],
+        "extra": [],
+        "myers_matches": null,
+        "xdiff_matches": null,
+        "divergence": null,
+        "first_ms": 979.731,
+        "repeated_ms": 10.325,
+        "git_ms": 647.925,
+        "answers_identical": true,
+        "binary_agrees": true,
+        "warnings": []
+      },
+      {
+        "id": 82,
+        "path": "Signal/ConversationView/MessageActions.swift",
+        "start": 4,
+        "end": 31,
+        "git": [
+          "0d564f51ea6d0cf211931f7fd50d6aaf7558f337",
+          "111338b59dea9d9604441b45f1ec9236cfe6f27b",
+          "12f0be1a6282e04f9ef2350f17bd4ea9472a1306",
+          "14237a873f7d5cf9abd24d23c9c771652f9aae8d",
+          "151e1158a95111f7ff8f0ea52a22a617afa8b2be",
+          "16e70eaf59faf63ab1c6d6d52feda64041dd35cc",
+          "1a02a0eff6ebd9a1386621a169b8e4d9b6c84680",
+          "20c55e7decb21c514d8e106511b9cc05b952d6d9",
+          "221777dea69a369b1f7e318b3d3187a907cbba2b",
+          "2ac759408a68837f8e93c58c6b756670b216d836",
+          "44431f19201a805547db4b88526114c0d7ee2ca0",
+          "50698502e3221e21a5c9884dbad69b48d4da6d74",
+          "6a2d58f65f1b8f3ad48d7fda7f668e22d339a05f",
+          "734773c3e656a4b3033d06a6fa0b89fa904a17fb",
+          "786e7cef3d66108acc07c4017131d4ec37ce71fd",
+          "82fdd5b883b3ec2b1676b497706db4060f9f0c06",
+          "95b28d77f4a28a2d3fdcbb15f09048389e76cf84",
+          "a305029f9ade389f651ec4e8e1225dd5bb074e0e",
+          "a31e549e0a495284f2ac3b60d84f2f80c504500f",
+          "a458718893090ba83c1edcce453d006a6aecebb8",
+          "a8435a57864bd1343b357f474cea4fc66e406d7d",
+          "aa0c9413adef75bf2d8a036710d72714df63fbb0",
+          "bb083ca39cd9de89cb4f3d1d9ceffa274237165f",
+          "c9ae8778c522424e016b842d59b3aecf6bc3df16",
+          "d267ec8305d7c5799228df145d2d830659344afb",
+          "dbe3230a7eaf9286565b9ca5052a52bfee549d7a",
+          "f8a79687a72f1366bf7ae1067e6c7b3d8a4b8124",
+          "f90913d8a0309c125236bcef9cb1057a67da21c0",
+          "f927ef1b4b3e1356031f60c5cb51da0a4d8e1ea0"
+        ],
+        "v0": [
+          "0d564f51ea6d0cf211931f7fd50d6aaf7558f337",
+          "111338b59dea9d9604441b45f1ec9236cfe6f27b",
+          "12f0be1a6282e04f9ef2350f17bd4ea9472a1306",
+          "14237a873f7d5cf9abd24d23c9c771652f9aae8d",
+          "151e1158a95111f7ff8f0ea52a22a617afa8b2be",
+          "16e70eaf59faf63ab1c6d6d52feda64041dd35cc",
+          "1a02a0eff6ebd9a1386621a169b8e4d9b6c84680",
+          "20c55e7decb21c514d8e106511b9cc05b952d6d9",
+          "221777dea69a369b1f7e318b3d3187a907cbba2b",
+          "2ac759408a68837f8e93c58c6b756670b216d836",
+          "44431f19201a805547db4b88526114c0d7ee2ca0",
+          "50698502e3221e21a5c9884dbad69b48d4da6d74",
+          "6a2d58f65f1b8f3ad48d7fda7f668e22d339a05f",
+          "734773c3e656a4b3033d06a6fa0b89fa904a17fb",
+          "786e7cef3d66108acc07c4017131d4ec37ce71fd",
+          "82fdd5b883b3ec2b1676b497706db4060f9f0c06",
+          "95b28d77f4a28a2d3fdcbb15f09048389e76cf84",
+          "a305029f9ade389f651ec4e8e1225dd5bb074e0e",
+          "a31e549e0a495284f2ac3b60d84f2f80c504500f",
+          "a458718893090ba83c1edcce453d006a6aecebb8",
+          "a8435a57864bd1343b357f474cea4fc66e406d7d",
+          "aa0c9413adef75bf2d8a036710d72714df63fbb0",
+          "bb083ca39cd9de89cb4f3d1d9ceffa274237165f",
+          "c9ae8778c522424e016b842d59b3aecf6bc3df16",
+          "d267ec8305d7c5799228df145d2d830659344afb",
+          "dbe3230a7eaf9286565b9ca5052a52bfee549d7a",
+          "f8a79687a72f1366bf7ae1067e6c7b3d8a4b8124",
+          "f90913d8a0309c125236bcef9cb1057a67da21c0",
+          "f927ef1b4b3e1356031f60c5cb51da0a4d8e1ea0"
+        ],
+        "matches": true,
+        "missing": [],
+        "extra": [],
+        "myers_matches": null,
+        "xdiff_matches": null,
+        "divergence": null,
+        "first_ms": 1510.943,
+        "repeated_ms": 13.301,
+        "git_ms": 579.748,
+        "answers_identical": true,
+        "binary_agrees": true,
+        "warnings": []
+      },
+      {
+        "id": 83,
+        "path": "Signal/src/ViewControllers/AppSettings/Account/DeleteAccountConfirmationViewController.swift",
+        "start": 224,
+        "end": 247,
+        "git": [
+          "14237a873f7d5cf9abd24d23c9c771652f9aae8d",
+          "241d6726a06d6fdc729afd453bdeafd7fd86485a",
+          "4aec5adac1a972d56e4a4db5df3ea019b6dbd30d",
+          "4f43208fdcd5110d5065b1d85b6bb8d945909051",
+          "7ec572c89f6a2c9469cec0e0520b60e74ac35421",
+          "d267ec8305d7c5799228df145d2d830659344afb",
+          "de32c7799d8191c592de262b9cea3639acac9c17"
+        ],
+        "v0": [
+          "14237a873f7d5cf9abd24d23c9c771652f9aae8d",
+          "241d6726a06d6fdc729afd453bdeafd7fd86485a",
+          "4aec5adac1a972d56e4a4db5df3ea019b6dbd30d",
+          "4f43208fdcd5110d5065b1d85b6bb8d945909051",
+          "7ec572c89f6a2c9469cec0e0520b60e74ac35421",
+          "d267ec8305d7c5799228df145d2d830659344afb",
+          "de32c7799d8191c592de262b9cea3639acac9c17"
+        ],
+        "matches": true,
+        "missing": [],
+        "extra": [],
+        "myers_matches": null,
+        "xdiff_matches": null,
+        "divergence": null,
+        "first_ms": 977.343,
+        "repeated_ms": 11.934,
+        "git_ms": 636.649,
+        "answers_identical": true,
+        "binary_agrees": true,
+        "warnings": [
+          "parse_error: the file has syntax errors"
+        ]
+      },
+      {
+        "id": 84,
+        "path": "Signal/src/ViewControllers/Photos/PhotoCaptureViewController.swift",
+        "start": 32,
+        "end": 58,
+        "git": [
+          "17eeb2b0f2b7b3c3717fa065c8713b62e9a10258",
+          "192ee39f8cc9017a9305adfe18922ed86edec8e4",
+          "20f6a68390d213dfb8d2efa4a947b145600754f8",
+          "21d4d8f038cd8350bb173b572b97dcd596ff5e9b",
+          "284357137fb357b403c331139253dcbee16b586c",
+          "29f75ed03c6d17c5aabec9bdeebdbe8e82bc2dd1",
+          "2e87b8929fafbdfaf1add85a7c561dd736f4cdf1",
+          "3d385c441996f77d226e97dc1e77f59738919d47",
+          "430d7e946947ba26500ed498a9717e1dc73a316b",
+          "520faa95dfd17d5203bd446d92e1720d607c0e49",
+          "5677ad9cfeac14f705f547a3a1e60e17838f47ec",
+          "71ca6d7b2eb8dc67ef47a602184e48082027feb4",
+          "756e162ee5c69edfba0aa1db686ed36c208b05c6",
+          "78f3be02bbe1fecb4dfa41dc382c5d80d010a02b",
+          "8b613f8bc16fc940c8b382244b9abdd65772fee9",
+          "950d979b99439b8590c351443cf660a873439740",
+          "9bb5df31d4cda9f1b40b5a2d57ff5955a0448022",
+          "a6ff75a24c31934433968f1c0627656ea04c46e0",
+          "b560fc0afd15c338b1a5c639b59fb278480fca88",
+          "c1504e582e4a01106592a6813a7e1c0ec96c2a39",
+          "c2523668edc3796e075450e034957d4f16e023d2",
+          "d267ec8305d7c5799228df145d2d830659344afb",
+          "d8dbbd328dae692d639a189947433a3ef6c635f2",
+          "e346fcd1fec826d21d8caa7d942717e6ea014238",
+          "ee78ff1eba11c12e0d46192dd097e05e5e8a2858",
+          "fb6c6863b160d81d0beec22814f377ab6c7b6e2d"
+        ],
+        "v0": [
+          "17eeb2b0f2b7b3c3717fa065c8713b62e9a10258",
+          "192ee39f8cc9017a9305adfe18922ed86edec8e4",
+          "20f6a68390d213dfb8d2efa4a947b145600754f8",
+          "21d4d8f038cd8350bb173b572b97dcd596ff5e9b",
+          "284357137fb357b403c331139253dcbee16b586c",
+          "29f75ed03c6d17c5aabec9bdeebdbe8e82bc2dd1",
+          "2e87b8929fafbdfaf1add85a7c561dd736f4cdf1",
+          "3d385c441996f77d226e97dc1e77f59738919d47",
+          "430d7e946947ba26500ed498a9717e1dc73a316b",
+          "520faa95dfd17d5203bd446d92e1720d607c0e49",
+          "5677ad9cfeac14f705f547a3a1e60e17838f47ec",
+          "71ca6d7b2eb8dc67ef47a602184e48082027feb4",
+          "756e162ee5c69edfba0aa1db686ed36c208b05c6",
+          "78f3be02bbe1fecb4dfa41dc382c5d80d010a02b",
+          "8b613f8bc16fc940c8b382244b9abdd65772fee9",
+          "950d979b99439b8590c351443cf660a873439740",
+          "9bb5df31d4cda9f1b40b5a2d57ff5955a0448022",
+          "a6ff75a24c31934433968f1c0627656ea04c46e0",
+          "b560fc0afd15c338b1a5c639b59fb278480fca88",
+          "c1504e582e4a01106592a6813a7e1c0ec96c2a39",
+          "c2523668edc3796e075450e034957d4f16e023d2",
+          "d267ec8305d7c5799228df145d2d830659344afb",
+          "d8dbbd328dae692d639a189947433a3ef6c635f2",
+          "e346fcd1fec826d21d8caa7d942717e6ea014238",
+          "ee78ff1eba11c12e0d46192dd097e05e5e8a2858",
+          "fb6c6863b160d81d0beec22814f377ab6c7b6e2d"
+        ],
+        "matches": true,
+        "missing": [],
+        "extra": [],
+        "myers_matches": null,
+        "xdiff_matches": null,
+        "divergence": null,
+        "first_ms": 1127.171,
+        "repeated_ms": 14.598,
+        "git_ms": 673.824,
+        "answers_identical": true,
+        "binary_agrees": true,
+        "warnings": []
+      },
+      {
+        "id": 85,
+        "path": "SignalServiceKit/Messages/Interactions/ContactShare/OWSContactEmail.swift",
+        "start": 138,
+        "end": 172,
+        "git": [
+          "8b7cb3d3e411fae0003c565841a3d48ae5ac02b7",
+          "d267ec8305d7c5799228df145d2d830659344afb"
+        ],
+        "v0": [
+          "8b7cb3d3e411fae0003c565841a3d48ae5ac02b7",
+          "d267ec8305d7c5799228df145d2d830659344afb"
+        ],
+        "matches": true,
+        "missing": [],
+        "extra": [],
+        "myers_matches": null,
+        "xdiff_matches": null,
+        "divergence": null,
+        "first_ms": 747.127,
+        "repeated_ms": 9.329,
+        "git_ms": 526.8,
+        "answers_identical": true,
+        "binary_agrees": true,
+        "warnings": []
+      },
+      {
+        "id": 86,
+        "path": "Signal/Backups/RecoveryKey/BackupNeverShareRecoveryKeySheet.swift",
+        "start": 21,
+        "end": 30,
+        "git": [
+          "e964ad81c58eee7e1434ef8864338ad1f35a56a3",
+          "f5892e0aadd0e61cb4e208be5233c02e8a78882c"
+        ],
+        "v0": [
+          "e964ad81c58eee7e1434ef8864338ad1f35a56a3",
+          "f5892e0aadd0e61cb4e208be5233c02e8a78882c"
+        ],
+        "matches": true,
+        "missing": [],
+        "extra": [],
+        "myers_matches": null,
+        "xdiff_matches": null,
+        "divergence": null,
+        "first_ms": 1263.498,
+        "repeated_ms": 9.163,
+        "git_ms": 518.941,
+        "answers_identical": true,
+        "binary_agrees": true,
+        "warnings": []
+      },
+      {
+        "id": 87,
+        "path": "SignalServiceKitTests/Util/OWSErrorTest.swift",
+        "start": 147,
+        "end": 164,
+        "git": [
+          "4b77df38fa6c919434924bc5ae88e98eb70aebd4",
+          "9d20237b9c00cb8cfac927b9c070f02ba450296e",
+          "d267ec8305d7c5799228df145d2d830659344afb",
+          "da64377bbdb058a8865875427ca053097ad5c7f5",
+          "eefdcadf0be8ec8c5cd6d03aba9083035a77a305",
+          "fb549a95ea0667c02276c40b5119b47499682b2a",
+          "fcdca12cf5e2e6f55dc87e974369496b784d5782"
+        ],
+        "v0": [
+          "4b77df38fa6c919434924bc5ae88e98eb70aebd4",
+          "9d20237b9c00cb8cfac927b9c070f02ba450296e",
+          "d267ec8305d7c5799228df145d2d830659344afb",
+          "da64377bbdb058a8865875427ca053097ad5c7f5",
+          "eefdcadf0be8ec8c5cd6d03aba9083035a77a305",
+          "fb549a95ea0667c02276c40b5119b47499682b2a",
+          "fcdca12cf5e2e6f55dc87e974369496b784d5782"
+        ],
+        "matches": true,
+        "missing": [],
+        "extra": [],
+        "myers_matches": null,
+        "xdiff_matches": null,
+        "divergence": null,
+        "first_ms": 1486.935,
+        "repeated_ms": 12.098,
+        "git_ms": 561.28,
+        "answers_identical": true,
+        "binary_agrees": true,
+        "warnings": []
+      },
+      {
+        "id": 88,
+        "path": "SignalUITests/LinkPreview/HTMLMetadataTests.swift",
+        "start": 97,
+        "end": 136,
+        "git": [
+          "1405e46e6277ff10ed054d1127ed6b42928f8ca5",
+          "7f0e73ab16d6a5ba271a7a22710fcae5dc0ee7d3",
+          "d267ec8305d7c5799228df145d2d830659344afb",
+          "e63b16a7e0d7eaa1b6252d2108b1eea79d69d621"
+        ],
+        "v0": [
+          "1405e46e6277ff10ed054d1127ed6b42928f8ca5",
+          "7f0e73ab16d6a5ba271a7a22710fcae5dc0ee7d3",
+          "d267ec8305d7c5799228df145d2d830659344afb",
+          "e63b16a7e0d7eaa1b6252d2108b1eea79d69d621"
+        ],
+        "matches": true,
+        "missing": [],
+        "extra": [],
+        "myers_matches": null,
+        "xdiff_matches": null,
+        "divergence": null,
+        "first_ms": 1855.921,
+        "repeated_ms": 10.75,
+        "git_ms": 541.921,
+        "answers_identical": true,
+        "binary_agrees": true,
+        "warnings": []
+      },
+      {
+        "id": 89,
+        "path": "SignalServiceKit/Devices/SyncMessages/OutgoingBlockedSyncMessage.swift",
+        "start": 13,
+        "end": 28,
+        "git": [
+          "3bb95be50cb5b91ebfe868198c014e29529e225b",
+          "5053ed89f828a293ea3f74e6a5f1e2e0f0d35999"
+        ],
+        "v0": [
+          "3bb95be50cb5b91ebfe868198c014e29529e225b",
+          "5053ed89f828a293ea3f74e6a5f1e2e0f0d35999"
+        ],
+        "matches": true,
+        "missing": [],
+        "extra": [],
+        "myers_matches": null,
+        "xdiff_matches": null,
+        "divergence": null,
+        "first_ms": 724.418,
+        "repeated_ms": 11.375,
+        "git_ms": 516.334,
+        "answers_identical": true,
+        "binary_agrees": true,
+        "warnings": []
+      },
+      {
+        "id": 90,
+        "path": "Signal/Registration/UserInterface/RegistrationSignalLoginDetailsViewController.swift",
+        "start": 262,
+        "end": 274,
+        "git": [
+          "fcd498dc0e14685f764c4ade34686f60030c6c4f"
+        ],
+        "v0": [
+          "fcd498dc0e14685f764c4ade34686f60030c6c4f"
+        ],
+        "matches": true,
+        "missing": [],
+        "extra": [],
+        "myers_matches": null,
+        "xdiff_matches": null,
+        "divergence": null,
+        "first_ms": 713.2,
+        "repeated_ms": 10.323,
+        "git_ms": 534.795,
+        "answers_identical": true,
+        "binary_agrees": true,
+        "warnings": [
+          "parse_error: the file has syntax errors"
+        ]
+      },
+      {
+        "id": 91,
+        "path": "SignalServiceKit/Backups/Attachments/BackupAttachmentCoordinator.swift",
+        "start": 333,
+        "end": 366,
+        "git": [
+          "6405e240f34f90781fb3960f77d743168132009c",
+          "8b6eae408bfd961a38776575e8f389935275703c",
+          "c051d06b111658a58854192a969d23a48442c36f",
+          "d267ec8305d7c5799228df145d2d830659344afb"
+        ],
+        "v0": [
+          "6405e240f34f90781fb3960f77d743168132009c",
+          "8b6eae408bfd961a38776575e8f389935275703c",
+          "c051d06b111658a58854192a969d23a48442c36f",
+          "d267ec8305d7c5799228df145d2d830659344afb"
+        ],
+        "matches": true,
+        "missing": [],
+        "extra": [],
+        "myers_matches": null,
+        "xdiff_matches": null,
+        "divergence": null,
+        "first_ms": 684.108,
+        "repeated_ms": 9.735,
+        "git_ms": 516.388,
+        "answers_identical": true,
+        "binary_agrees": true,
+        "warnings": []
+      },
+      {
+        "id": 92,
+        "path": "SignalServiceKit/Storage/Database/GRDBSchemaMigrator.swift",
+        "start": 1332,
+        "end": 1354,
+        "git": [
+          "08ee88e24ed4ef19d16e644d7ae9afea7664ab31",
+          "56bbb3a35f3ff9a74a12abe0e917b5a74854ec0a",
+          "a01ad40f2236b77dbae3a88be2fcd8c6ecfa3096",
+          "aa3ded0d8d72ca14706750006c2b69b4de226534",
+          "bb048e8b59618bd7aa54b84e6afa64675a0b9eb1",
+          "c554060f751a59a7a918a7578436628b69cfba8b",
+          "d267ec8305d7c5799228df145d2d830659344afb",
+          "d9705728c6ff1ace9f9b67f3116f48ecedad96cf"
+        ],
+        "v0": [
+          "08ee88e24ed4ef19d16e644d7ae9afea7664ab31",
+          "1365e0e6208a12a1a22659a377e02f957a92e414",
+          "14c8f4175e0ad97c087e2673d139ae089a35de20",
+          "56bbb3a35f3ff9a74a12abe0e917b5a74854ec0a",
+          "87ecf90bee2ecee72f88bf27f4483182312b74ac",
+          "a01ad40f2236b77dbae3a88be2fcd8c6ecfa3096",
+          "bb048e8b59618bd7aa54b84e6afa64675a0b9eb1",
+          "be958fffeae452e1cb08c9600117c7471d78980c",
+          "c554060f751a59a7a918a7578436628b69cfba8b",
+          "d267ec8305d7c5799228df145d2d830659344afb"
+        ],
+        "matches": false,
+        "missing": [
+          "aa3ded0d8d72ca14706750006c2b69b4de226534",
+          "d9705728c6ff1ace9f9b67f3116f48ecedad96cf"
+        ],
+        "extra": [
+          "1365e0e6208a12a1a22659a377e02f957a92e414",
+          "14c8f4175e0ad97c087e2673d139ae089a35de20",
+          "87ecf90bee2ecee72f88bf27f4483182312b74ac",
+          "be958fffeae452e1cb08c9600117c7471d78980c"
+        ],
+        "myers_matches": false,
+        "xdiff_matches": true,
+        "divergence": {
+          "commit": "c554060f751a59a7a918a7578436628b69cfba8b",
+          "date": "2022-11-14",
+          "path": "SignalServiceKit/src/Storage/Database/GRDBSchemaMigrator.swift",
+          "tracked": [
+            "453-475"
+          ],
+          "histogram_touched": [
+            "-415,0 +454,14",
+            "-417,32 +470,19"
+          ],
+          "histogram_parent": [
+            "414-448"
+          ],
+          "xdiff_touched": [
+            "-349,8 +411,120"
+          ],
+          "xdiff_parent": [
+            "349-356"
+          ]
+        },
+        "first_ms": 2150.007,
+        "repeated_ms": 17.036,
+        "git_ms": 892.33,
+        "answers_identical": true,
+        "binary_agrees": true,
+        "warnings": [
+          "parse_error: the file has syntax errors"
+        ]
+      },
+      {
+        "id": 93,
+        "path": "SignalServiceKit/Messages/Interactions/TSInteraction+SDS.swift",
+        "start": 662,
+        "end": 678,
+        "git": [
+          "4bed84b2ccb5716454821ebbfaf700f44945196a",
+          "6649b4d4fdf3fa4ae81138290757560fd782b7d2",
+          "6fe99bd69be6a1c9ab220b3f321107ef0f0880cc",
+          "89b6db602f6daa888bd23cf83592e0aa33cb5043"
+        ],
+        "v0": [
+          "4bed84b2ccb5716454821ebbfaf700f44945196a",
+          "6649b4d4fdf3fa4ae81138290757560fd782b7d2",
+          "6fe99bd69be6a1c9ab220b3f321107ef0f0880cc",
+          "89b6db602f6daa888bd23cf83592e0aa33cb5043"
+        ],
+        "matches": true,
+        "missing": [],
+        "extra": [],
+        "myers_matches": null,
+        "xdiff_matches": null,
+        "divergence": null,
+        "first_ms": 875.841,
+        "repeated_ms": 11.704,
+        "git_ms": 579.726,
+        "answers_identical": true,
+        "binary_agrees": true,
+        "warnings": []
+      },
+      {
+        "id": 94,
+        "path": "SignalUI/ImageEditor/ImageEditorCropViewController.swift",
+        "start": 728,
+        "end": 767,
+        "git": [
+          "1a159d4d70916c668600b051e8e187214918d84d",
+          "42c704a4e31188951abc388f9c48f2887e95225f",
+          "618a3b1d4705b9c1f977684382d76daf69c7dbc1",
+          "6548e374e26bfde7763f75582515daa844fb7580",
+          "7f4a5f3f7b29ab465c3b30d20fbc78a5448695f9",
+          "c0f907c4419c040509fbd62c017c8e7b2e7d7448",
+          "d267ec8305d7c5799228df145d2d830659344afb"
+        ],
+        "v0": [
+          "1a159d4d70916c668600b051e8e187214918d84d",
+          "42c704a4e31188951abc388f9c48f2887e95225f",
+          "618a3b1d4705b9c1f977684382d76daf69c7dbc1",
+          "6548e374e26bfde7763f75582515daa844fb7580",
+          "7f4a5f3f7b29ab465c3b30d20fbc78a5448695f9",
+          "c0f907c4419c040509fbd62c017c8e7b2e7d7448",
+          "d267ec8305d7c5799228df145d2d830659344afb"
+        ],
+        "matches": true,
+        "missing": [],
+        "extra": [],
+        "myers_matches": null,
+        "xdiff_matches": null,
+        "divergence": null,
+        "first_ms": 2261.704,
+        "repeated_ms": 12.432,
+        "git_ms": 530.468,
+        "answers_identical": true,
+        "binary_agrees": true,
+        "warnings": []
+      },
+      {
+        "id": 95,
+        "path": "SignalServiceKit/Backups/Archiving/BackupArchiveManagerImpl.swift",
+        "start": 858,
+        "end": 864,
+        "git": [
+          "b1fe6412706f9c5e1cc0f138ba2eed6774095172",
+          "d267ec8305d7c5799228df145d2d830659344afb",
+          "f4f4696650bd4ecfca50d05c870bf5ed8bee15c3"
+        ],
+        "v0": [
+          "b1fe6412706f9c5e1cc0f138ba2eed6774095172",
+          "d267ec8305d7c5799228df145d2d830659344afb",
+          "f4f4696650bd4ecfca50d05c870bf5ed8bee15c3"
+        ],
+        "matches": true,
+        "missing": [],
+        "extra": [],
+        "myers_matches": null,
+        "xdiff_matches": null,
+        "divergence": null,
+        "first_ms": 733.051,
+        "repeated_ms": 11.528,
+        "git_ms": 556.215,
+        "answers_identical": true,
+        "binary_agrees": true,
+        "warnings": []
+      },
+      {
+        "id": 96,
+        "path": "SignalServiceKit/Calls/CallRecord/GroupCallRecordManager.swift",
+        "start": 233,
+        "end": 243,
+        "git": [
+          "69a948cbde222aca25ef2d4db1d97d195326efd2",
+          "72926c612147eb01ed887bcc9c082d2de5815b69",
+          "9086f536435a46d1c9e2805cdec5d96b36416b2f",
+          "c99f5ef58baa602ada0b5486d2b1078d8659cf1e",
+          "d267ec8305d7c5799228df145d2d830659344afb"
+        ],
+        "v0": [
+          "69a948cbde222aca25ef2d4db1d97d195326efd2",
+          "72926c612147eb01ed887bcc9c082d2de5815b69",
+          "9086f536435a46d1c9e2805cdec5d96b36416b2f",
+          "c99f5ef58baa602ada0b5486d2b1078d8659cf1e",
+          "d267ec8305d7c5799228df145d2d830659344afb"
+        ],
+        "matches": true,
+        "missing": [],
+        "extra": [],
+        "myers_matches": null,
+        "xdiff_matches": null,
+        "divergence": null,
+        "first_ms": 740.23,
+        "repeated_ms": 10.996,
+        "git_ms": 555.174,
+        "answers_identical": true,
+        "binary_agrees": true,
+        "warnings": []
+      },
+      {
+        "id": 97,
+        "path": "SignalServiceKit/Messages/Interactions/Quotes/QuotedReplyManager.swift",
+        "start": 775,
+        "end": 805,
+        "git": [
+          "243208af7ceed5d7b899dda1a3d068ba8b699d15",
+          "2b23e1e38ff7fde36c1decdee32c3f31f66647f9",
+          "332ba1133eb7e481fd94d489b31840f6c313f9c9",
+          "3a92f1bbd7e9173fe5cc2465351d23daf939f5cc",
+          "3dc41f246956287a79f919f943460c1c9ae31412",
+          "4d320fd3840fbbf0aa66545aea07f51f51e4bfa7",
+          "51f75d773b5323e4a7f86dd10d426eadb8423e34",
+          "67d0b5b9465db32c7ec137214263216b32d7be42",
+          "8cafb12cde5696cf4fa2497f21f84d6f8c6386de",
+          "a0cde106020f1238332362edf575c35cc5d82812",
+          "abd68d89a9ba1b61518ed4dee774c7ab24d0e801",
+          "d267ec8305d7c5799228df145d2d830659344afb",
+          "f2c112b5b56f828a6a863c2e86956de5a83a3d94"
+        ],
+        "v0": [
+          "243208af7ceed5d7b899dda1a3d068ba8b699d15",
+          "2b23e1e38ff7fde36c1decdee32c3f31f66647f9",
+          "332ba1133eb7e481fd94d489b31840f6c313f9c9",
+          "3a92f1bbd7e9173fe5cc2465351d23daf939f5cc",
+          "3dc41f246956287a79f919f943460c1c9ae31412",
+          "4d320fd3840fbbf0aa66545aea07f51f51e4bfa7",
+          "51f75d773b5323e4a7f86dd10d426eadb8423e34",
+          "67d0b5b9465db32c7ec137214263216b32d7be42",
+          "8cafb12cde5696cf4fa2497f21f84d6f8c6386de",
+          "a0cde106020f1238332362edf575c35cc5d82812",
+          "abd68d89a9ba1b61518ed4dee774c7ab24d0e801",
+          "d267ec8305d7c5799228df145d2d830659344afb",
+          "f2c112b5b56f828a6a863c2e86956de5a83a3d94"
+        ],
+        "matches": true,
+        "missing": [],
+        "extra": [],
+        "myers_matches": null,
+        "xdiff_matches": null,
+        "divergence": null,
+        "first_ms": 2035.677,
+        "repeated_ms": 12.143,
+        "git_ms": 597.203,
+        "answers_identical": true,
+        "binary_agrees": true,
+        "warnings": []
+      },
+      {
+        "id": 98,
+        "path": "SignalServiceKit/Subscriptions/Backups/BackupSubscriptionIssueStore.swift",
+        "start": 114,
+        "end": 125,
+        "git": [
+          "23e79b8cdda57715bfd6c4e00b7ee7e51c9951d6",
+          "6dc5ae04632935e83b9d7d18ef0198444f7fb860",
+          "d4867a55e16da384bdef42e1d0786175b9b82015"
+        ],
+        "v0": [
+          "23e79b8cdda57715bfd6c4e00b7ee7e51c9951d6",
+          "6dc5ae04632935e83b9d7d18ef0198444f7fb860",
+          "d4867a55e16da384bdef42e1d0786175b9b82015"
+        ],
+        "matches": true,
+        "missing": [],
+        "extra": [],
+        "myers_matches": null,
+        "xdiff_matches": null,
+        "divergence": null,
+        "first_ms": 731.817,
+        "repeated_ms": 11.072,
+        "git_ms": 556.693,
+        "answers_identical": true,
+        "binary_agrees": true,
+        "warnings": []
+      },
+      {
+        "id": 99,
+        "path": "Signal/src/ViewControllers/HomeView/Chat List/ChatListViewController+Notifications.swift",
+        "start": 295,
+        "end": 334,
+        "git": [
+          "01457ed4a41c737a4edb7832adfd0cc76d79d91c",
+          "1375cccc899c9d78cadb730c8fcf46970fb5f31b",
+          "1cc5def81f296e3db0892ad2c190f083e581fba6",
+          "1ddbc4fbadc9de9e95c8cba7b62001af9d5c3ddc",
+          "3a12ee43de9a282983f239398e971784099c70f2",
+          "6bdac672ecef6ff7fdd691ab2b33598f6a7d77c3",
+          "6d4347148855f7c6a47b363353b0031ba664d748",
+          "a93d424371696973458f07bd86e72bcdd203650a",
+          "bc74ec395389cf6448334cc9338dee359ab2c90b",
+          "d24c370cb108bf17a3b5c9e3b68d85c39d7fd327",
+          "d267ec8305d7c5799228df145d2d830659344afb",
+          "ddccf02e6e596d1448a17c48cc27f3d6836651bb",
+          "de32c7799d8191c592de262b9cea3639acac9c17",
+          "eeef504ccd1204c756b9ce6b55b13d16b3b53331",
+          "ef4945704bb56e00c8ec61e20ef047dff9fc719e",
+          "f983a18940b51c6d3fb8db8704c15914a996a8f6"
+        ],
+        "v0": [
+          "01457ed4a41c737a4edb7832adfd0cc76d79d91c",
+          "1375cccc899c9d78cadb730c8fcf46970fb5f31b",
+          "1cc5def81f296e3db0892ad2c190f083e581fba6",
+          "1ddbc4fbadc9de9e95c8cba7b62001af9d5c3ddc",
+          "3a12ee43de9a282983f239398e971784099c70f2",
+          "6bdac672ecef6ff7fdd691ab2b33598f6a7d77c3",
+          "6d4347148855f7c6a47b363353b0031ba664d748",
+          "a93d424371696973458f07bd86e72bcdd203650a",
+          "bc74ec395389cf6448334cc9338dee359ab2c90b",
+          "d24c370cb108bf17a3b5c9e3b68d85c39d7fd327",
+          "d267ec8305d7c5799228df145d2d830659344afb",
+          "ddccf02e6e596d1448a17c48cc27f3d6836651bb",
+          "de32c7799d8191c592de262b9cea3639acac9c17",
+          "eeef504ccd1204c756b9ce6b55b13d16b3b53331",
+          "ef4945704bb56e00c8ec61e20ef047dff9fc719e",
+          "f983a18940b51c6d3fb8db8704c15914a996a8f6"
+        ],
+        "matches": true,
+        "missing": [],
+        "extra": [],
+        "myers_matches": null,
+        "xdiff_matches": null,
+        "divergence": null,
+        "first_ms": 2005.804,
+        "repeated_ms": 10.244,
+        "git_ms": 649.001,
+        "answers_identical": true,
+        "binary_agrees": true,
+        "warnings": []
+      }
+    ]
+  }
+}

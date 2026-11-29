@@ -60,6 +60,25 @@ enum Command {
         #[arg(long)]
         command: String,
     },
+    /// E3: commits of the line-range history v0 against `git log -L` on
+    /// random ranges, and the time of the first and the repeated query
+    LineHistory {
+        /// Name of the repository in eval/repos.toml
+        #[arg(long)]
+        repo: String,
+        /// The `swhy` binary to time (a release build)
+        #[arg(long)]
+        swhy: PathBuf,
+        /// The SwiftSyntax helper given to `swhy` (tools/swhy-swiftsyntax)
+        #[arg(long)]
+        swiftsyntax: Option<PathBuf>,
+        /// Result file, for example eval/results/E3-2026-11-29.json
+        #[arg(long)]
+        out: PathBuf,
+        /// The command to record in the result as the way to reproduce it
+        #[arg(long)]
+        command: String,
+    },
     /// E1 oracle: sample methods and describe their `git log -L` history
     OraclePool {
         #[arg(long)]
@@ -263,6 +282,13 @@ fn main() -> ExitCode {
             out,
             command,
         } => parse_stats(&repo, swiftsyntax, &out, &command).unwrap_or_else(fail),
+        Command::LineHistory {
+            repo,
+            swhy,
+            swiftsyntax,
+            out,
+            command,
+        } => line_history(&repo, &swhy, swiftsyntax, &out, &command).unwrap_or_else(fail),
         other => oracle(other).unwrap_or_else(fail),
     }
 }
@@ -297,6 +323,52 @@ fn parse_stats(
         "swhy-eval: parse stats of {} at {} -> {}",
         repo.name,
         repo.sha,
+        out.display()
+    );
+    Ok(ExitCode::SUCCESS)
+}
+
+fn line_history(
+    repo: &str,
+    swhy: &std::path::Path,
+    swiftsyntax: Option<PathBuf>,
+    out: &std::path::Path,
+    command: &str,
+) -> Result<ExitCode, String> {
+    let repo = swhy_eval::repos::Repo::find(repo)?;
+    let git = repo.open()?;
+    let root = std::fs::canonicalize(swhy_eval::workspace_root()).map_err(|e| e.to_string())?;
+    let absolute = |path: &std::path::Path| {
+        std::fs::canonicalize(path).map_err(|e| format!("{}: {e}", path.display()))
+    };
+    let display = |path: &std::path::Path| {
+        path.strip_prefix(&root)
+            .unwrap_or(path)
+            .to_string_lossy()
+            .into_owned()
+    };
+    let binary = absolute(swhy)?;
+    let helper = swiftsyntax.as_deref().map(absolute).transpose()?;
+    let (params, metrics) = swhy_eval::linelog::measure(
+        &git,
+        repo.measured(),
+        &binary,
+        display(&binary),
+        helper.as_deref(),
+        helper.as_deref().map(display),
+    )?;
+    eprintln!(
+        "swhy-eval: {} of {} ranges match git log -L; first query max {} ms, repeated max {} ms",
+        metrics.matching_ranges,
+        metrics.ranges,
+        metrics.first_query.max_ms,
+        metrics.repeated_query.max_ms
+    );
+    let result = swhy_eval::result_for_workspace(command, params, metrics);
+    swhy_eval::write_result(out, &result).map_err(|e| format!("{}: {e}", out.display()))?;
+    eprintln!(
+        "swhy-eval: line history of {} -> {}",
+        repo.name,
         out.display()
     );
     Ok(ExitCode::SUCCESS)
@@ -469,7 +541,8 @@ fn oracle(command: Command) -> Result<ExitCode, String> {
         }
         Command::FixtureDeterminism { .. }
         | Command::Measure { .. }
-        | Command::ParseStats { .. } => {
+        | Command::ParseStats { .. }
+        | Command::LineHistory { .. } => {
             unreachable!("handled in main")
         }
     }

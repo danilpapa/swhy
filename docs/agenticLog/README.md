@@ -11,10 +11,11 @@
 | [MR #1](MR-01-E0-workspace.md) | E0 · Каркас | 2026-11-14 | пустой репозиторий → Rust-workspace, бинарь `swhy`, тестовые репозитории, CI | 33 |
 | [MR #2](MR-02-E1-dataset.md) | E1 · Датасет и эталон | 2026-11-17 | замерили, как врёт стоковый git на Signal-iOS; собрали эталон истории 50 методов | 73 |
 | [MR #3](MR-03-E2-parsing.md) | E2 · Разбор кода | 2026-11-17 | ядро читает Swift и ObjC: символы, ключи, хеши, якоря, кеш | 122 |
+| [MR #4](MR-04-E3-line-history.md) | E3 · История строк v0 | 2026-11-29 | слой git на gix, `swhy <file> <a>-<b>` = порт `git log -L`, кеш графа и ответа, ответ `swhy/1` с JSON-схемой | 169 |
 
 ```mermaid
 flowchart LR
-    M1["MR #1 · E0<br/>каркас"] --> M2["MR #2 · E1<br/>замер и эталон"] --> M3["MR #3 · E2<br/>разбор кода"] -.-> M4["E3<br/>git и история строк"]
+    M1["MR #1 · E0<br/>каркас"] --> M2["MR #2 · E1<br/>замер и эталон"] --> M3["MR #3 · E2<br/>разбор кода"] --> M4["MR #4 · E3<br/>история строк v0"] -.-> M5["E4<br/>отслеживание символа"]
 ```
 
 ## Как читать файл MR
@@ -31,13 +32,13 @@ flowchart LR
 
 ## Проект сейчас
 
-После MR #3 у проекта есть ядро, которое разбирает код в символы, но ещё не строит историю, и набор замеров на Signal-iOS.
+После MR #4 у проекта есть ядро, которое разбирает код в символы и строит текстовую историю диапазона строк (аналог `git log -L`), CLI с ответом `swhy/1` и набор замеров на Signal-iOS.
 
 ```mermaid
 flowchart LR
     CLI["swhy-cli<br/>бинарь swhy"] --> MCP["swhy-mcp"]
     CLI --> CORE
-    MCP --> CORE["swhy-core<br/>model · parse · cache"]
+    MCP --> CORE["swhy-core<br/>model · parse · cache<br/>git · query · response"]
     APP["swhy-app<br/>заготовка"] --> CORE
     EVAL["swhy-eval<br/>замеры"] --> CORE
     EVAL --> FX["swhy-fixtures"]
@@ -49,12 +50,15 @@ flowchart LR
 |---|---|---|
 | модель данных | готова | MR #1 |
 | `swhy --version`, `swhy mcp` | работают; инструментов MCP нет | MR #1 |
-| fixture-репозитории | `fx-smoke`, `fx-rename`, `fx-measure`, `fx-parse` | MR #1, #2, #3 |
+| `swhy <file> <a>-<b> [--rev]`, `swhy cache stats\|clear\|warm` | работают; история v0 на уровне текста | MR #4 |
+| слой git (`git/repo`, `walk`, `diff`) | готов | MR #4 |
+| ответ `swhy/1` и JSON-схема | готовы; `type` всегда `unknown`, `protected_lines` пусто | MR #4 |
+| fixture-репозитории | `fx-smoke`, `fx-rename`, `fx-measure`, `fx-parse`, `fx-history` | MR #1, #2, #3, #4 |
 | замер проблемы на Signal-iOS | готов | MR #2 |
 | эталон истории методов | 50 методов; нет второго разметчика и каппы | MR #2 |
 | разбор Swift и ObjC | готов, только как библиотека | MR #3 |
-| кеш разбора | готов | MR #3 |
-| слой git, отслеживание символов, классификация, трекеры, тесты, guard, формат ответа | заглушки | MR #1 → этапы E3–E14 |
+| кеш: `parse`, `file_commits`, `line_history` | готов | MR #3, #4 |
+| отслеживание символов, классификация, трекеры, тесты, guard | заглушки | MR #1 → этапы E4–E14 |
 
 ## Служебные merge
 

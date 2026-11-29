@@ -5,6 +5,7 @@
 //! the fields `head_sha`, `command`, `params`, `metrics`.
 
 pub mod gitx;
+pub mod linelog;
 pub mod measure;
 pub mod oracle;
 pub mod parsing;
