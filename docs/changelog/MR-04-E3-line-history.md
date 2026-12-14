@@ -1,4 +1,4 @@
-[← MR #3](MR-03-E2-parsing.md) · [Все этапы](README.md) · [Техника](../agenticLog/MR-04-E3-line-history.md)
+[← MR #3](MR-03-E2-parsing.md) · [Все этапы](README.md) · [Техника](../agenticLog/MR-04-E3-line-history.md) · [MR #5 →](MR-05-E4-symbol-history.md)
 
 # MR #4 · E3 — История строк
 
@@ -105,6 +105,8 @@ $ swhy Feature/CardListModel.swift 14-18
 - Тип коммита (`fix`, `refactor`…) пока не определяется: это этап E8.
 
 ## Как проверить самому
+
+Этот раздел описывает E3. В ветке E4 запрос внутри метода уже возвращает историю символа; актуальный пример — в [MR #5](MR-05-E4-symbol-history.md). Исторический вывод E3 ниже сохранён.
 
 Всё запускается из корня проекта. Подготовка — один раз, около минуты:
 
@@ -226,4 +228,4 @@ test v0_gives_the_commits_of_git_log_l_on_every_range_of_every_file ... ok
 
 ---
 
-[← MR #3](MR-03-E2-parsing.md) · [Все этапы](README.md) · [Техника](../agenticLog/MR-04-E3-line-history.md)
+[← MR #3](MR-03-E2-parsing.md) · [Все этапы](README.md) · [Техника](../agenticLog/MR-04-E3-line-history.md) · [MR #5 →](MR-05-E4-symbol-history.md)
