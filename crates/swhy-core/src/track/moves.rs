@@ -23,7 +23,15 @@ pub struct SymbolIndex {
     symbols: Vec<ParsedSymbol>,
     keys: HashMap<SymbolKey, Vec<usize>>,
     bodies: HashMap<[u8; 32], Vec<usize>>,
+    local_keys: HashMap<String, Vec<usize>>,
     bands: OnceCell<LshBands>,
+}
+
+fn local_key(symbol: &ParsedSymbol) -> &str {
+    symbol
+        .base_key
+        .rsplit_once('.')
+        .map_or(&symbol.base_key, |(_, local)| local)
 }
 
 fn permutation(mut value: u64) -> u64 {
@@ -63,9 +71,15 @@ impl SymbolIndex {
             symbols,
             keys: HashMap::new(),
             bodies: HashMap::new(),
+            local_keys: HashMap::new(),
             bands: OnceCell::new(),
         };
         for (i, symbol) in index.symbols.iter().enumerate() {
+            index
+                .local_keys
+                .entry(local_key(symbol).to_owned())
+                .or_default()
+                .push(i);
             index
                 .keys
                 .entry(symbol.snapshot.key.clone())
@@ -115,7 +129,14 @@ impl SymbolIndex {
             bands
         });
         let signature = minhash(current);
+        // A container change changes SymbolKey, but preserves the local
+        // signature. Short or edited bodies may share no token trigram and
+        // therefore no LSH band. Retrieve these candidates independently;
+        // they still have to pass the same Jaro-Winkler threshold below.
         let mut ids = BTreeSet::new();
+        if let Some(local) = self.local_keys.get(local_key(current)) {
+            ids.extend(local);
+        }
         for band in 0..BANDS {
             let rows = signature[band * ROWS..(band + 1) * ROWS]
                 .try_into()
@@ -136,6 +157,33 @@ impl SymbolIndex {
 mod tests {
     use super::*;
     use crate::parse::parse_source;
+
+    #[test]
+    fn local_signature_candidates_still_require_the_body_threshold() {
+        let old = parse_source(
+            "Old.swift",
+            b"class Old { func share(_ value: Int) { sender.send(value) } }",
+        )
+        .symbols
+        .into_iter()
+        .find(|s| s.snapshot.kind == crate::model::SymbolKind::Method)
+        .unwrap();
+        let current = parse_source(
+            "New.swift",
+            b"class New { func share(_ item: Int) { presenter.show(item) } }",
+        )
+        .symbols
+        .into_iter()
+        .find(|s| s.snapshot.kind == crate::model::SymbolKind::Method)
+        .unwrap();
+        let a = old.body_text.split_whitespace().collect::<String>();
+        let b = current.body_text.split_whitespace().collect::<String>();
+        let similarity = strsim::jaro_winkler(&a, &b);
+        assert!((0.50..0.95).contains(&similarity));
+        let index = SymbolIndex::new(vec![old.clone()]);
+        assert_eq!(index.find(&current, similarity), Some(old));
+        assert_eq!(index.find(&current, similarity + 0.000001), None);
+    }
 
     #[test]
     fn index_finds_exact_key_body_and_lsh_candidate_with_a_changed_body() {

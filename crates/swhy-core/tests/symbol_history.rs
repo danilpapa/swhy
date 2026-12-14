@@ -387,3 +387,35 @@ fn cross_file_different_keys_always_include_renamed() {
         );
     }
 }
+
+#[test]
+fn short_changed_method_moves_across_containers_without_shared_token_trigrams() {
+    let repo = Repo::open(&fixtures::build("fx-symbol-short-move")).unwrap();
+    let h = symbol::history(
+        &repo,
+        repo.resolve("HEAD").unwrap(),
+        "New.swift",
+        &SymbolKey("swift:New.share(_:)".into()),
+        None,
+        Options::default(),
+    )
+    .unwrap();
+    assert!(h.warnings.is_empty());
+    assert_eq!(
+        h.events.iter().map(|e| e.date.as_str()).collect::<Vec<_>>(),
+        ["2024-04-01", "2024-04-02"]
+    );
+    assert_eq!(h.events[0].kinds, [EventKind::Introduced]);
+    assert_eq!(
+        h.events[1].kinds,
+        [
+            EventKind::MovedFile {
+                from_path: "Old.swift".into()
+            },
+            EventKind::Renamed {
+                from: SymbolKey("swift:Old.share(_:)".into())
+            },
+            EventKind::BodyChanged
+        ]
+    );
+}

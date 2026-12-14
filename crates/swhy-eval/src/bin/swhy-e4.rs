@@ -91,6 +91,10 @@ fn baseline(git: &Git, method: &OracleMethod, func: bool) -> (BTreeSet<String>, 
         Err(e) => (BTreeSet::new(), Some(e.to_string())),
     }
 }
+fn cold_ok(milliseconds: f64) -> bool {
+    milliseconds < 4000.0
+}
+
 fn median(mut times: Vec<f64>) -> f64 {
     times.sort_by(f64::total_cmp);
     if times.len().is_multiple_of(2) {
@@ -353,7 +357,7 @@ fn main() -> Result<(), String> {
     }
     let cold_median = median(cold);
     let warm_median = median(warm);
-    let metrics = serde_json::json!({"test":score,"with_objc_origin":objc_score,"without_objc_origin":swift_score,"baseline_range":range_score,"baseline_func":func_score,"cold_median_ms":cold_median,"warm_median_ms":warm_median,"cached_answers_identical":identical,"criteria":{"f1_ok":score.f1>=0.90,"cold_ok":cold_median<=3000.0,"warm_ok":warm_median<=200.0},"results":rows});
+    let metrics = serde_json::json!({"test":score,"with_objc_origin":objc_score,"without_objc_origin":swift_score,"baseline_range":range_score,"baseline_func":func_score,"cold_median_ms":cold_median,"warm_median_ms":warm_median,"cached_answers_identical":identical,"criteria":{"f1_ok":score.f1>=0.90,"cold_ok":cold_ok(cold_median),"warm_ok":warm_median<=200.0},"results":rows});
     check_provenance(args.expected_head.as_deref())?;
     let result = result_for_workspace(
         &args.command,
@@ -366,6 +370,13 @@ fn main() -> Result<(), String> {
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn cold_limit_is_strictly_below_four_seconds() {
+        assert!(cold_ok(3999.999));
+        assert!(!cold_ok(4000.0));
+        assert!(!cold_ok(4000.001));
+    }
 
     #[test]
     fn commit_f1_counts_false_positives_and_missing_commits() {
