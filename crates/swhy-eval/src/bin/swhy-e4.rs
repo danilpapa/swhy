@@ -115,6 +115,7 @@ fn result_for_workspace<P: Serialize, M: Serialize>(
             ".",
             ":(exclude)eval/results",
             ":(exclude).codex/agents/*.toml",
+            ":(exclude)docs/work/E4-status.md",
         ],
     )
     .is_empty();
@@ -213,7 +214,7 @@ fn main() -> Result<(), String> {
             check_provenance(args.expected_head.as_deref())?;
             let progress = result_for_workspace(
                 &args.command,
-                serde_json::json!({"split":"train","complete":false,"compiled_head":option_env!("SWHY_EVAL_HEAD")}),
+                serde_json::json!({"split":"train","complete":false,"source_exclusions":["eval/results/",".codex/agents/*.toml","docs/work/E4-status.md"],"compiled_head":option_env!("SWHY_EVAL_HEAD")}),
                 serde_json::json!({"completed_methods":method_index+1,"total_methods":train.len(),"completed_evaluations":(method_index+1)*100,"total_evaluations":train.len()*100,"completed_grid_pairs":if method_index+1==train.len(){100}else{0},"elapsed_seconds":training_started.elapsed().as_secs_f64(),"last_method":method.id,"last_method_seconds":method_started.elapsed().as_secs_f64()}),
             );
             swhy_eval::write_result(&args.out.with_extension("progress.json"), &progress)
@@ -235,7 +236,7 @@ fn main() -> Result<(), String> {
         check_provenance(args.expected_head.as_deref())?;
         let result = result_for_workspace(
             &args.command,
-            serde_json::json!({"split":"train","compiled_head":option_env!("SWHY_EVAL_HEAD"),"algo_version":symbol::ALGO_VERSION,"ids":train.iter().map(|m|&m.id).collect::<Vec<_>>(),"grid_min":0.5,"grid_max":0.95,"grid_step":0.05,"tie_break":"lowest same, then lowest other"}),
+            serde_json::json!({"split":"train","source_exclusions":["eval/results/",".codex/agents/*.toml","docs/work/E4-status.md"],"compiled_head":option_env!("SWHY_EVAL_HEAD"),"algo_version":symbol::ALGO_VERSION,"ids":train.iter().map(|m|&m.id).collect::<Vec<_>>(),"grid_min":0.5,"grid_max":0.95,"grid_step":0.05,"tie_break":"lowest same, then lowest other"}),
             serde_json::json!({"grid":grid,"selected":{"same":best.0,"other":best.1,"f1":best.2}}),
         );
         return swhy_eval::write_result(&args.out, &result).map_err(|e| e.to_string());
@@ -356,7 +357,7 @@ fn main() -> Result<(), String> {
     check_provenance(args.expected_head.as_deref())?;
     let result = result_for_workspace(
         &args.command,
-        serde_json::json!({"repo":dataset.name,"sha":dataset.sha,"split":"test","same":symbol::T_SAME,"other":symbol::T_OTHER,"compiled_head":option_env!("SWHY_EVAL_HEAD"),"algo_version":symbol::ALGO_VERSION,"cold":"fresh tracker, no SQLite parse or result cache; filesystem cache not flushed","warm":"SQLite symbol_history lookup in an on-disk database","baseline_func_driver":swhy_eval::gitx::SWIFT_XFUNCNAME,"no_oracle_filtering":true,"training":training,"training_head_sha":calibration["head_sha"]}),
+        serde_json::json!({"repo":dataset.name,"sha":dataset.sha,"split":"test","same":symbol::T_SAME,"other":symbol::T_OTHER,"source_exclusions":["eval/results/",".codex/agents/*.toml","docs/work/E4-status.md"],"compiled_head":option_env!("SWHY_EVAL_HEAD"),"algo_version":symbol::ALGO_VERSION,"cold":"fresh tracker, no SQLite parse or result cache; filesystem cache not flushed","warm":"SQLite symbol_history lookup in an on-disk database","baseline_func_driver":swhy_eval::gitx::SWIFT_XFUNCNAME,"no_oracle_filtering":true,"training":training,"training_head_sha":calibration["head_sha"]}),
         metrics,
     );
     swhy_eval::write_result(&args.out, &result).map_err(|e| e.to_string())
