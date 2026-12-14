@@ -1,5 +1,6 @@
 [package]
 name = "swhy-eval"
+default-run = "swhy-eval"
 description = "Benchmark and metric tools of swhy; run through the scripts in eval/"
 version.workspace = true
 edition.workspace = true
