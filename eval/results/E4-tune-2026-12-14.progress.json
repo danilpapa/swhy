@@ -1,9 +1,9 @@
 {
-  "head_sha": "2c0dd0af647fb44b9eb99d4af4d3f6deb4778acd",
+  "head_sha": "ae77a4cf06ae38fd15843605ec271494d3a2fc9e",
   "worktree_dirty": false,
   "command": "eval/e4.sh",
   "params": {
-    "compiled_head": "2c0dd0af647fb44b9eb99d4af4d3f6deb4778acd",
+    "compiled_head": "ae77a4cf06ae38fd15843605ec271494d3a2fc9e",
     "complete": false,
     "source_exclusions": [
       "eval/results/",
@@ -16,9 +16,9 @@
     "completed_evaluations": 2500,
     "completed_grid_pairs": 100,
     "completed_methods": 25,
-    "elapsed_seconds": 128.651921,
+    "elapsed_seconds": 210.151253167,
     "last_method": "signal-ios-49",
-    "last_method_seconds": 1.499136542,
+    "last_method_seconds": 1.3384345,
     "total_evaluations": 2500,
     "total_methods": 25
   }

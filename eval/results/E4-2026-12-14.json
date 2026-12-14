@@ -1,16 +1,16 @@
 {
-  "head_sha": "2c0dd0af647fb44b9eb99d4af4d3f6deb4778acd",
+  "head_sha": "ae77a4cf06ae38fd15843605ec271494d3a2fc9e",
   "worktree_dirty": false,
   "command": "eval/e4.sh",
   "params": {
-    "algo_version": 2,
+    "algo_version": 3,
     "baseline_func_driver": "^[ \t]*(.*[^A-Za-z0-9_])?func[ \t]+.*$",
     "cold": "fresh tracker, no SQLite parse or result cache; filesystem cache not flushed",
-    "compiled_head": "2c0dd0af647fb44b9eb99d4af4d3f6deb4778acd",
+    "compiled_head": "ae77a4cf06ae38fd15843605ec271494d3a2fc9e",
     "no_oracle_filtering": true,
     "other": 0.5,
     "repo": "Signal-iOS",
-    "same": 0.8,
+    "same": 0.75,
     "sha": "a690a26d2cfe1bc15f99d73d2ef2054d41ba5e45",
     "source_exclusions": [
       "eval/results/",
@@ -19,7 +19,7 @@
     ],
     "split": "test",
     "training": "eval/results/E4-tune-2026-12-14.json",
-    "training_head_sha": "2c0dd0af647fb44b9eb99d4af4d3f6deb4778acd",
+    "training_head_sha": "ae77a4cf06ae38fd15843605ec271494d3a2fc9e",
     "warm": "SQLite symbol_history lookup in an on-disk database"
   },
   "metrics": {
@@ -40,10 +40,10 @@
       "tp": 117
     },
     "cached_answers_identical": true,
-    "cold_median_ms": 3426.359167,
+    "cold_median_ms": 3657.3434589999997,
     "criteria": {
       "cold_ok": false,
-      "f1_ok": true,
+      "f1_ok": false,
       "warm_ok": true
     },
     "results": [
@@ -55,7 +55,7 @@
           "d06babf59f8ddc22c2df4680b762b2067fe9bbf5",
           "fdcb84d5e33e8f40e40bd5b077df0c8a687b86fb"
         ],
-        "cold_ms": 509.86287500000003,
+        "cold_ms": 597.066833,
         "error": null,
         "expected": [
           "190c56b68bcf27c0b5947bb86dcd407f0a1c8a91",
@@ -109,7 +109,7 @@
           "cccae56dc304ea1aaa5ea4e71d39cdccc87399ce",
           "d8fc50cb424b96486e53453222f012f463faaeea"
         ],
-        "cold_ms": 4287.735167,
+        "cold_ms": 4391.674792,
         "error": null,
         "expected": [
           "2e91c8d92c0c5f8a18f7a1d3a8a5ec6769b833ff",
@@ -151,7 +151,7 @@
           "4f43208fdcd5110d5065b1d85b6bb8d945909051",
           "8910fc4d5b6dd4c7a9aed4b2db0f225ac6e80f5c"
         ],
-        "cold_ms": 1233.999792,
+        "cold_ms": 1159.148667,
         "error": null,
         "expected": [
           "41b1469f7a46cdce1be5398616e23b5139fac595",
@@ -195,7 +195,7 @@
           "2f71d6a2c63785505a7f58d26bbd5c2d50bf3960",
           "6be38ecd5d4fe675a31959744fef872d8e110710"
         ],
-        "cold_ms": 1163.288167,
+        "cold_ms": 1124.350375,
         "error": null,
         "expected": [
           "11de255279572704141167a25df6771ed3fde97f",
@@ -246,7 +246,7 @@
           "2e91c8d92c0c5f8a18f7a1d3a8a5ec6769b833ff",
           "d8fc50cb424b96486e53453222f012f463faaeea"
         ],
-        "cold_ms": 4402.93675,
+        "cold_ms": 4224.743708,
         "error": null,
         "expected": [
           "135d0517615e6ac32787f7dcb3e834fd9db05fb6",
@@ -285,7 +285,7 @@
           "2e91c8d92c0c5f8a18f7a1d3a8a5ec6769b833ff",
           "d8fc50cb424b96486e53453222f012f463faaeea"
         ],
-        "cold_ms": 5859.19675,
+        "cold_ms": 4040.168875,
         "error": null,
         "expected": [
           "164f6e8033462da9aba6a902f94b344666b64582",
@@ -334,7 +334,7 @@
           "da79a53d96008fcc3050dad033a0fc277769fa99",
           "e10faa8593108e7af87d4e8cb32e28016533fa35"
         ],
-        "cold_ms": 4041.2412919999997,
+        "cold_ms": 39247.889624999996,
         "error": null,
         "expected": [
           "251409a47d477fc01d2c61c6a4257c7ccd33e133",
@@ -387,7 +387,7 @@
           "cc0cd24f8819baf521f0be57c3b3a5bac728f52e",
           "fd8e2950ea0318674d91595475cdb1dcf1325d57"
         ],
-        "cold_ms": 5187.561291,
+        "cold_ms": 6121.131875,
         "error": null,
         "expected": [
           "05ed931b10fe5ea97de833da7874864b4daf187d",
@@ -447,7 +447,7 @@
           "bb048e8b59618bd7aa54b84e6afa64675a0b9eb1",
           "e85c7c4f4081286c2dfec305811a916f69066a74"
         ],
-        "cold_ms": 3738.1400409999997,
+        "cold_ms": 8404.028291999999,
         "error": null,
         "expected": [
           "2bed5d0cc3500876c1a03217c362841738949461",
@@ -495,7 +495,7 @@
           "d267ec8305d7c5799228df145d2d830659344afb",
           "d2e6ebceeab0974e0ab76b7fdbe8586031f8bea0"
         ],
-        "cold_ms": 3479.678625,
+        "cold_ms": 4231.057790999999,
         "error": null,
         "expected": [
           "0c3b89c2edaf0c18ce735cdf77272d499a1d6855",
@@ -549,7 +549,7 @@
           "eae1ab1e121761fb5058ff394ea2c089db0470a9",
           "f245dcc2d7a254e8506a3889983d9cae48db87f9"
         ],
-        "cold_ms": 3912.488459,
+        "cold_ms": 5103.648583,
         "error": null,
         "expected": [
           "35d45f4e74a3875a4aedc2cbaddc3a848aa1cefb",
@@ -597,7 +597,7 @@
           "e74445bf30d48b2096d0fce0b87773ff4a640f1d",
           "ec186539942ba94abde0968aa84635b8caf82aaa"
         ],
-        "cold_ms": 4109.633666,
+        "cold_ms": 3657.3434589999997,
         "error": null,
         "expected": [
           "9d16dd49e0808c8f49b2abad956c3369598e442c",
@@ -646,7 +646,7 @@
           "6b5ce3690f0f3a3d20e07fb10afbca1cbc5d76ab",
           "8d3a76e4a01681e1e543b115e1baf2534db1364c"
         ],
-        "cold_ms": 976.595417,
+        "cold_ms": 965.626875,
         "error": null,
         "expected": [
           "1398e335a0d6a4bbd89cd9f641b3556892593575",
@@ -697,7 +697,7 @@
           "7deb825af8fd3ce552cf256377633c155d29b4de",
           "d267ec8305d7c5799228df145d2d830659344afb"
         ],
-        "cold_ms": 527.8533749999999,
+        "cold_ms": 557.128709,
         "error": null,
         "expected": [
           "42bc89e92ddb6b6c3e1869a4fd6e3a2279863942",
@@ -741,7 +741,7 @@
           "dd6074391eeec81611117733985a15fb501f4123",
           "e10faa8593108e7af87d4e8cb32e28016533fa35"
         ],
-        "cold_ms": 4092.7559999999994,
+        "cold_ms": 4426.4265,
         "error": null,
         "expected": [
           "83b37e74a3e427385d43f07d9b6761173a47e39c",
@@ -792,7 +792,7 @@
           "9d17d346f5a9fd96671132bacd734f68b7d9831b",
           "d267ec8305d7c5799228df145d2d830659344afb"
         ],
-        "cold_ms": 890.532667,
+        "cold_ms": 827.220083,
         "error": null,
         "expected": [
           "317226629cee447fd316eb53ba44a147957e8f1e",
@@ -844,7 +844,7 @@
           "f3423d64f8aca8ded0068165c615cafd87f1cb6c",
           "fd8fe4ca36203ff51e81e724942bdc5e23f1f97e"
         ],
-        "cold_ms": 2973.1412920000002,
+        "cold_ms": 2947.951792,
         "error": null,
         "expected": [
           "005a568df9ffaba361c403a7bef4e44d1dffb9dd",
@@ -911,7 +911,7 @@
           "e10faa8593108e7af87d4e8cb32e28016533fa35",
           "e862daf61d637b1071c4e1d61850ab3ed5ca5561"
         ],
-        "cold_ms": 3744.725,
+        "cold_ms": 3464.715167,
         "error": null,
         "expected": [
           "34a8cf2bdaefa455fecd1ac514bd6dc903514687",
@@ -957,7 +957,7 @@
           "7cda68a53fd9c7e15da7c7858b7566d53dfdbf31",
           "cffc4aed509a68b5b8f285ae90dbb26d780bdf4a"
         ],
-        "cold_ms": 708.778125,
+        "cold_ms": 746.97525,
         "error": null,
         "expected": [
           "0485b291ad168dc9ee0263b2028725c2d1d84b36",
@@ -1012,7 +1012,7 @@
           "e5529f2d896873afa48356f7286b005ff7a62a66",
           "ec972806cbcd640827ef09ce760bbea001ae53c3"
         ],
-        "cold_ms": 1337.014709,
+        "cold_ms": 1294.238041,
         "error": null,
         "expected": [
           "05e57bfa7d432d79cca952c631a278feacacb53f",
@@ -1086,7 +1086,7 @@
           "d267ec8305d7c5799228df145d2d830659344afb",
           "f4f4696650bd4ecfca50d05c870bf5ed8bee15c3"
         ],
-        "cold_ms": 1917.754166,
+        "cold_ms": 1799.031416,
         "error": null,
         "expected": [
           "5bc53062c6f92fc1ffb17bc5a60ef1eefc2ce7e4",
@@ -1140,7 +1140,7 @@
           "d267ec8305d7c5799228df145d2d830659344afb",
           "f7f9d1ef82cc296bf34173bc74cd180bd69816f4"
         ],
-        "cold_ms": 3426.359167,
+        "cold_ms": 3853.018333,
         "error": null,
         "expected": [
           "14237a873f7d5cf9abd24d23c9c771652f9aae8d",
@@ -1196,14 +1196,19 @@
       },
       {
         "actual": [
+          "14237a873f7d5cf9abd24d23c9c771652f9aae8d",
+          "3d7d0729137ec084623e497fa14bd1edf2cb9474",
           "65dccf9f42517cbce1aec152610130013cfec833",
           "695a8c916d3f322ad4cc6896e39aeb3fb4582b5f",
+          "6fe99bd69be6a1c9ab220b3f321107ef0f0880cc",
           "7d25c4ec12c906e1f38108888e09ef25a75c967c",
+          "7d88672c217232ec05b878596684c50225f32982",
           "9eb567136cbc1ce3b6ccba0c973fcc64bf8e4d09",
           "aa2e38a6a03bad1deafce6582bd4020c1c116e43",
-          "d267ec8305d7c5799228df145d2d830659344afb"
+          "d267ec8305d7c5799228df145d2d830659344afb",
+          "d81849b7c8a73b2142fe244405e64fdbb6999d0b"
         ],
-        "cold_ms": 714.387917,
+        "cold_ms": 869.2525840000001,
         "error": null,
         "expected": [
           "65dccf9f42517cbce1aec152610130013cfec833",
@@ -1213,7 +1218,12 @@
           "d267ec8305d7c5799228df145d2d830659344afb"
         ],
         "extra": [
-          "aa2e38a6a03bad1deafce6582bd4020c1c116e43"
+          "14237a873f7d5cf9abd24d23c9c771652f9aae8d",
+          "3d7d0729137ec084623e497fa14bd1edf2cb9474",
+          "6fe99bd69be6a1c9ab220b3f321107ef0f0880cc",
+          "7d88672c217232ec05b878596684c50225f32982",
+          "aa2e38a6a03bad1deafce6582bd4020c1c116e43",
+          "d81849b7c8a73b2142fe244405e64fdbb6999d0b"
         ],
         "func_baseline": [
           "3d7d0729137ec084623e497fa14bd1edf2cb9474",
@@ -1237,10 +1247,10 @@
         ],
         "range_error": null,
         "score": {
-          "f1": 0.9090909090909091,
+          "f1": 0.625,
           "fn_": 0,
-          "fp": 1,
-          "precision": 0.8333333333333334,
+          "fp": 6,
+          "precision": 0.45454545454545453,
           "recall": 1.0,
           "tp": 5
         },
@@ -1253,7 +1263,7 @@
           "d267ec8305d7c5799228df145d2d830659344afb",
           "f383d4efbb722992a0ef84be57d21aea6b70e248"
         ],
-        "cold_ms": 6713.312833,
+        "cold_ms": 6156.478875000001,
         "error": null,
         "expected": [
           "5c2c48a75c4923b5bc32c755a3b8b81d8bfbf11a",
@@ -1302,7 +1312,7 @@
           "d267ec8305d7c5799228df145d2d830659344afb",
           "e4fec6082bf5dd57179a740ac0607eee29a3a75c"
         ],
-        "cold_ms": 3329.988208,
+        "cold_ms": 10552.393792,
         "error": null,
         "expected": [
           "06518f578aa77deeabf50ee2ad18138cc2937bed",
@@ -1343,14 +1353,14 @@
       }
     ],
     "test": {
-      "f1": 0.9090909090909091,
+      "f1": 0.8950617283950617,
       "fn_": 27,
-      "fp": 2,
-      "precision": 0.9863945578231292,
+      "fp": 7,
+      "precision": 0.9539473684210527,
       "recall": 0.8430232558139535,
       "tp": 145
     },
-    "warm_median_ms": 0.091833,
+    "warm_median_ms": 0.115041,
     "with_objc_origin": {
       "f1": 0.6333333333333333,
       "fn_": 22,
@@ -1360,10 +1370,10 @@
       "tp": 19
     },
     "without_objc_origin": {
-      "f1": 0.972972972972973,
+      "f1": 0.9545454545454546,
       "fn_": 5,
-      "fp": 2,
-      "precision": 0.984375,
+      "fp": 7,
+      "precision": 0.9473684210526315,
       "recall": 0.9618320610687023,
       "tp": 126
     }
