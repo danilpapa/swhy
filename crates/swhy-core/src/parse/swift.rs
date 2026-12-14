@@ -22,6 +22,7 @@ struct Ctx {
     in_extension: bool,
     in_protocol: bool,
     conditional: Vec<String>,
+    statements: bool,
 }
 
 fn text<'a>(node: Node<'_>, src: &'a [u8]) -> &'a str {
@@ -65,13 +66,25 @@ impl Directives {
 
 /// Parses `src` and returns its declarations and whether tree-sitter found
 /// an error anywhere in the file.
-pub fn parse(parser: &mut tree_sitter::Parser, src: &[u8]) -> (Vec<RawSymbol>, bool) {
+pub fn parse(
+    parser: &mut tree_sitter::Parser,
+    src: &[u8],
+    statements: bool,
+) -> (Vec<RawSymbol>, bool) {
     let Some(tree) = parser.parse(src, None) else {
         return (Vec::new(), true);
     };
     let root = tree.root_node();
     let mut out = Vec::new();
-    members(root, src, &Ctx::default(), &mut out);
+    members(
+        root,
+        src,
+        &Ctx {
+            statements,
+            ..Ctx::default()
+        },
+        &mut out,
+    );
     (out, root.has_error())
 }
 
@@ -234,6 +247,7 @@ fn declaration(node: Node<'_>, src: &[u8], ctx: &Ctx, out: &mut Vec<RawSymbol>) 
                     in_extension: true,
                     in_protocol: false,
                     conditional: ctx.conditional.clone(),
+                    statements: ctx.statements,
                 }
             } else {
                 let type_name = text(name, src).to_string();
@@ -260,6 +274,7 @@ fn declaration(node: Node<'_>, src: &[u8], ctx: &Ctx, out: &mut Vec<RawSymbol>) 
                     in_extension: false,
                     in_protocol: node.kind() == "protocol_declaration",
                     conditional: ctx.conditional.clone(),
+                    statements: ctx.statements,
                 }
             };
             if let Some(body) = body {
@@ -277,7 +292,10 @@ fn declaration(node: Node<'_>, src: &[u8], ctx: &Ctx, out: &mut Vec<RawSymbol>) 
             } else {
                 SymbolKind::Method
             };
-            let statements = body.map(|b| body_statements(b, src)).unwrap_or_default();
+            let statements = body
+                .filter(|_| ctx.statements)
+                .map(|b| body_statements(b, src))
+                .unwrap_or_default();
             out.push(symbol(
                 node,
                 ctx,
@@ -292,7 +310,10 @@ fn declaration(node: Node<'_>, src: &[u8], ctx: &Ctx, out: &mut Vec<RawSymbol>) 
         "init_declaration" => {
             let ps = params(node, src);
             let body = node.child_by_field_name("body");
-            let statements = body.map(|b| body_statements(b, src)).unwrap_or_default();
+            let statements = body
+                .filter(|_| ctx.statements)
+                .map(|b| body_statements(b, src))
+                .unwrap_or_default();
             out.push(symbol(
                 node,
                 ctx,
@@ -306,7 +327,10 @@ fn declaration(node: Node<'_>, src: &[u8], ctx: &Ctx, out: &mut Vec<RawSymbol>) 
         }
         "deinit_declaration" => {
             let body = node.child_by_field_name("body");
-            let statements = body.map(|b| body_statements(b, src)).unwrap_or_default();
+            let statements = body
+                .filter(|_| ctx.statements)
+                .map(|b| body_statements(b, src))
+                .unwrap_or_default();
             out.push(symbol(
                 node,
                 ctx,

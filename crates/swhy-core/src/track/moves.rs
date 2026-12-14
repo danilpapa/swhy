@@ -1,6 +1,9 @@
 //! On-demand changed-symbol candidate index required by E4 phase 3.
 //! E5 adds module rules, file splits and giant-commit scheduling.
-use std::collections::{BTreeSet, HashMap};
+use std::{
+    cell::OnceCell,
+    collections::{BTreeSet, HashMap},
+};
 
 use crate::{
     model::SymbolKey,
@@ -12,13 +15,15 @@ const PERMUTATIONS: usize = 64;
 const BANDS: usize = 16;
 const ROWS: usize = 4;
 
+type LshBands = HashMap<(usize, [u64; ROWS]), Vec<usize>>;
+
 /// Exact keys, exact bodies, and MinHash/LSH of canonical token 3-grams.
 /// Built only on request, from the changed files of a single parent edge.
 pub struct SymbolIndex {
     symbols: Vec<ParsedSymbol>,
     keys: HashMap<SymbolKey, Vec<usize>>,
     bodies: HashMap<[u8; 32], Vec<usize>>,
-    bands: HashMap<(usize, [u64; ROWS]), Vec<usize>>,
+    bands: OnceCell<LshBands>,
 }
 
 fn permutation(mut value: u64) -> u64 {
@@ -58,7 +63,7 @@ impl SymbolIndex {
             symbols,
             keys: HashMap::new(),
             bodies: HashMap::new(),
-            bands: HashMap::new(),
+            bands: OnceCell::new(),
         };
         for (i, symbol) in index.symbols.iter().enumerate() {
             index
@@ -71,16 +76,6 @@ impl SymbolIndex {
                 .entry(symbol.snapshot.body_hash)
                 .or_default()
                 .push(i);
-            if symbol.body_text.is_empty() {
-                continue;
-            }
-            let signature = minhash(symbol);
-            for band in 0..BANDS {
-                let rows = signature[band * ROWS..(band + 1) * ROWS]
-                    .try_into()
-                    .expect("four rows");
-                index.bands.entry((band, rows)).or_default().push(i);
-            }
         }
         index
     }
@@ -101,13 +96,31 @@ impl SymbolIndex {
         {
             return Some(old.clone());
         }
+        // Exact keys and bodies need no MinHash signatures. Build LSH only
+        // for the first fuzzy lookup, once per parent edge in this request.
+        let bands = self.bands.get_or_init(|| {
+            let mut bands: HashMap<_, Vec<_>> = HashMap::new();
+            for (i, symbol) in self.symbols.iter().enumerate() {
+                if symbol.body_text.is_empty() {
+                    continue;
+                }
+                let signature = minhash(symbol);
+                for band in 0..BANDS {
+                    let rows: [u64; ROWS] = signature[band * ROWS..(band + 1) * ROWS]
+                        .try_into()
+                        .expect("four rows");
+                    bands.entry((band, rows)).or_default().push(i);
+                }
+            }
+            bands
+        });
         let signature = minhash(current);
         let mut ids = BTreeSet::new();
         for band in 0..BANDS {
             let rows = signature[band * ROWS..(band + 1) * ROWS]
                 .try_into()
                 .expect("four rows");
-            if let Some(found) = self.bands.get(&(band, rows)) {
+            if let Some(found) = bands.get(&(band, rows)) {
                 ids.extend(found);
             }
         }

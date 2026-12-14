@@ -17,7 +17,7 @@ use crate::{
 };
 
 /// Increment on any change of the history algorithm or stored result.
-pub const ALGO_VERSION: u32 = 1;
+pub const ALGO_VERSION: u32 = 2;
 /// Selected by the E4 10x10 train-only commit-F1 grid (25 methods).
 /// See eval/results/E4-calibration-2026-12-14.json and ADR-30.
 pub const T_SAME: f64 = 0.80;
@@ -229,7 +229,7 @@ impl Context<'_> {
                 )
                 .0
             }
-            None => self.parser.parse(path, &bytes),
+            None => self.parser.parse_for_history(path, &bytes),
         };
         for warning in &file.warnings {
             self.warnings.insert(format!("{commit}:{path}: {warning}"));
