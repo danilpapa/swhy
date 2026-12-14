@@ -2234,6 +2234,7 @@ dependencies = [
  "schemars",
  "serde",
  "serde_json",
+ "strsim",
  "swhy-fixtures",
  "tree-sitter",
  "tree-sitter-objc",

@@ -218,6 +218,7 @@ pub enum EventKind {
     Introduced,
     BodyChanged,
     SignatureChanged,
+    MovedToExtension,
     Renamed { from: SymbolKey },
     MovedFile { from_path: String },
     MovedModule { from_module: String },
@@ -647,4 +648,38 @@ mod tests {
             url: "https://jira.example.com/browse/IOS-7391".to_string(),
         });
     }
+}
+
+/// Swift-specific signature changes (E4). Internal model; compact swhy/1
+/// serialization is owned by response.rs and is unchanged by E4.
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Hash, PartialOrd, Ord, Serialize, Deserialize)]
+#[serde(rename_all = "snake_case")]
+pub enum SignatureChange {
+    Labels,
+    Effects,
+    Attributes,
+    Access,
+    Isolation,
+    Container,
+}
+
+/// One commit of a symbol history. A move and a rename can coexist.
+#[derive(Debug, Clone, PartialEq, Eq, Hash, Serialize, Deserialize)]
+pub struct SymbolEvent {
+    pub commit: CommitId,
+    pub date: String,
+    pub author: String,
+    pub path: String,
+    pub key: SymbolKey,
+    pub kinds: Vec<EventKind>,
+    pub signature_changes: Vec<SignatureChange>,
+    pub extracted_from: Option<SymbolKey>,
+    pub confidence: Confidence,
+}
+
+/// Internal E4 result, before line attribution (E7) and response assembly (E14).
+#[derive(Debug, Clone, PartialEq, Eq, Hash, Serialize, Deserialize)]
+pub struct SymbolHistory {
+    pub events: Vec<SymbolEvent>,
+    pub warnings: Vec<String>,
 }

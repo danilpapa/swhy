@@ -23,6 +23,7 @@ rusqlite.workspace = true
 schemars.workspace = true
 serde.workspace = true
 serde_json.workspace = true
+strsim.workspace = true
 tree-sitter.workspace = true
 tree-sitter-objc.workspace = true
 tree-sitter-swift.workspace = true
