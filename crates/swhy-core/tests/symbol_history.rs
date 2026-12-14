@@ -144,6 +144,28 @@ fn cache_is_identical_and_keyed_by_start_path_key_and_options() {
     let h = run(start, Options::default());
     assert_eq!(h, run(start, Options::default()));
     assert_eq!(cache.rows("symbol_history").unwrap(), 1);
+    let blob = repo
+        .file_entry(start, "Cards/CardViewModel.swift")
+        .unwrap()
+        .unwrap();
+    let parsed = cache
+        .get_parse(
+            &blob.oid.to_string(),
+            swhy_core::model::Lang::Swift,
+            swhy_core::parse::Parser::from_env().fallback().is_some(),
+        )
+        .unwrap()
+        .unwrap();
+    assert!(
+        !parsed
+            .symbols
+            .iter()
+            .find(|s| s.snapshot.key == key)
+            .unwrap()
+            .anchors
+            .is_empty(),
+        "the E4 memo must not strip anchors from the shared E2 parse cache"
+    );
     run(
         start,
         Options {
@@ -265,4 +287,72 @@ fn a_surviving_method_is_not_a_rename_predecessor() {
     assert_eq!(h.events.len(), 1);
     assert_eq!(h.events[0].date, "2024-01-03");
     assert_eq!(h.events[0].kinds, [EventKind::Introduced]);
+}
+
+#[test]
+fn an_unreadable_historical_tree_does_not_fail_the_symbol_query() {
+    let dest = fixtures::root().join(format!("e4-missing-tree-{}", std::process::id()));
+    fixtures::build_fresh("fx-symbol-merge", &dest);
+    let tree = fixtures::git(&dest, &["rev-parse", "HEAD~3^{tree}"]);
+    let tree = tree.trim();
+    std::fs::remove_file(dest.join(".git/objects").join(&tree[..2]).join(&tree[2..])).unwrap();
+    let repo = Repo::open(&dest).unwrap();
+    let h = symbol::history(
+        &repo,
+        repo.resolve("HEAD").unwrap(),
+        "B.swift",
+        &SymbolKey("swift:<global>.renamedWork()".into()),
+        None,
+        Options::default(),
+    )
+    .unwrap();
+    assert!(h.warnings.iter().any(|w| w.contains("revision_unreadable")));
+    assert!(
+        h.events
+            .iter()
+            .any(|e| e.confidence == swhy_core::model::Confidence::Low)
+    );
+    let mut tracker = symbol::Tracker::new(&repo, repo.resolve("HEAD").unwrap(), None);
+    let key = SymbolKey("swift:<global>.renamedWork()".into());
+    let first = tracker
+        .history("B.swift", &key, Options::default())
+        .unwrap();
+    let second = tracker
+        .history("B.swift", &key, Options::default())
+        .unwrap();
+    assert_eq!(h, first);
+    assert_eq!(first, second);
+}
+
+#[test]
+fn objc_selectors_and_categories_keep_an_objc_history() {
+    let repo = Repo::open(&fixtures::build("fx-symbol-objc")).unwrap();
+    let h = symbol::history(
+        &repo,
+        repo.resolve("HEAD").unwrap(),
+        "B.m",
+        &SymbolKey("objc:Cards.-fetch:".into()),
+        None,
+        Options::default(),
+    )
+    .unwrap();
+    assert!(h.warnings.is_empty(), "{:?}", h.warnings);
+    assert_eq!(h.events.len(), 3);
+    assert_eq!(h.events[0].kinds, [EventKind::Introduced]);
+    assert_eq!(
+        h.events[1].kinds,
+        [EventKind::Renamed {
+            from: SymbolKey("objc:Cards.-load:".into())
+        }]
+    );
+    assert_eq!(
+        h.events[2].kinds,
+        [EventKind::MovedFile {
+            from_path: "A.m".into()
+        }]
+    );
+    assert!(
+        h.events.iter().all(|e| e.signature_changes.is_empty()),
+        "Swift-specific subtypes must not be assigned to ObjC categories"
+    );
 }

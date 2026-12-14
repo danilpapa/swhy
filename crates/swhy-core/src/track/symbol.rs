@@ -1,5 +1,8 @@
 //! E4: breadth-first symbol history, comparing every merge parent.
-use std::collections::{BTreeMap, BTreeSet, HashMap, HashSet, VecDeque};
+use std::{
+    collections::{BTreeMap, BTreeSet, HashMap, HashSet, VecDeque},
+    sync::Arc,
+};
 
 use gix::ObjectId;
 
@@ -7,8 +10,8 @@ use crate::{
     cache::{Cache, parse_blob},
     git::repo::{GitError, Repo},
     model::{
-        CommitId, Confidence, EventKind, SignatureChange, SymbolEvent, SymbolHistory, SymbolKey,
-        SymbolKind,
+        CommitId, Confidence, EventKind, Lang, SignatureChange, SymbolEvent, SymbolHistory,
+        SymbolKey, SymbolKind,
     },
     parse::{ParsedFile, ParsedSymbol, Parser, lang_for_path},
 };
@@ -36,6 +39,9 @@ impl Default for Options {
 
 /// Ordered lexical groups, preserving attribute arguments and typed throws.
 pub fn signature_changes(before: &ParsedSymbol, after: &ParsedSymbol) -> Vec<SignatureChange> {
+    if before.snapshot.lang != Lang::Swift || after.snapshot.lang != Lang::Swift {
+        return Vec::new();
+    }
     let mut out = Vec::new();
     let a = &before.signature_text;
     let b = &after.signature_text;
@@ -122,28 +128,52 @@ struct Context<'a> {
     cross_indexes: HashMap<CrossKey, CrossIndex>,
     live_keys: HashMap<(ObjectId, String), HashSet<(SymbolKey, bool)>>,
     changed: HashMap<String, HashSet<ObjectId>>,
+    slow_paths: HashSet<String>,
+    path_warnings: HashMap<String, Vec<String>>,
     jumps: HashMap<(ObjectId, String), Vec<ObjectId>>,
     cache: Option<&'a Cache>,
     parser: Parser,
-    files: HashMap<(ObjectId, String), ParsedFile>,
+    files: HashMap<(ObjectId, String), Arc<ParsedFile>>,
     warnings: BTreeSet<String>,
 }
 impl Context<'_> {
     fn advance(&mut self, start: ObjectId, path: &str) -> Result<Vec<ObjectId>, GitError> {
+        if let Some(warnings) = self.path_warnings.get(path) {
+            self.warnings.extend(warnings.iter().cloned());
+        }
+        if self.slow_paths.contains(path) {
+            return Ok(vec![start]);
+        }
         let lookup = (start, path.to_owned());
         if let Some(next) = self.jumps.get(&lookup) {
             return Ok(next.clone());
         }
         if !self.changed.contains_key(path) {
             let mut warnings = Vec::new();
-            let (commits, _) = crate::git::walk::path_commits(
+            let listed = crate::git::walk::path_commits(
                 self.repo,
                 self.start,
                 path,
                 cfg!(feature = "git-cli-fastpath"),
                 &mut warnings,
-            )?;
+            );
+            self.path_warnings.insert(path.to_owned(), warnings.clone());
             self.warnings.extend(warnings);
+            let (commits, _) = match listed {
+                Ok(list) => list,
+                Err(error) => {
+                    let warning = format!("revision_unreadable: path graph {path}: {error}");
+                    self.path_warnings
+                        .entry(path.to_owned())
+                        .or_default()
+                        .push(warning.clone());
+                    self.warnings.insert(warning);
+                    self.slow_paths.insert(path.to_owned());
+                    // A broken historical tree cannot invalidate a readable
+                    // request. Fall back to visiting actual commits/parents.
+                    return Ok(vec![start]);
+                }
+            };
             self.changed
                 .insert(path.to_owned(), commits.into_iter().collect());
         }
@@ -176,9 +206,9 @@ impl Context<'_> {
         Ok(next)
     }
 
-    fn file(&mut self, commit: ObjectId, path: &str) -> Result<ParsedFile, GitError> {
+    fn file(&mut self, commit: ObjectId, path: &str) -> Result<Arc<ParsedFile>, GitError> {
         let Some(entry) = self.repo.file_entry(commit, path)? else {
-            return Ok(self.parser.parse(path, b""));
+            return Ok(Arc::new(self.parser.parse(path, b"")));
         };
         let cache_key = (entry.oid, path.to_owned());
         if let Some(file) = self.files.get(&cache_key) {
@@ -188,7 +218,7 @@ impl Context<'_> {
             return Ok(file.clone());
         }
         let bytes = self.repo.blob(entry.oid)?;
-        let file = match self.cache {
+        let mut file = match self.cache {
             Some(cache) => {
                 parse_blob(
                     &mut self.parser,
@@ -204,9 +234,12 @@ impl Context<'_> {
         for warning in &file.warnings {
             self.warnings.insert(format!("{commit}:{path}: {warning}"));
         }
-        if self.files.len() >= 128 {
-            self.files.clear();
+        // E4 compares symbols, not statement origins. Keep the full E2 parse
+        // in SQLite, but avoid retaining unused anchors in the request memo.
+        for symbol in &mut file.symbols {
+            symbol.anchors.clear();
         }
+        let file = Arc::new(file);
         self.files.insert(cache_key, file.clone());
         Ok(file)
     }
@@ -217,8 +250,8 @@ impl Context<'_> {
             let keys = self
                 .file(commit, &old.snapshot.path)?
                 .symbols
-                .into_iter()
-                .map(|s| (s.snapshot.key, s.decl_only))
+                .iter()
+                .map(|s| (s.snapshot.key.clone(), s.decl_only))
                 .collect();
             self.live_keys.insert(lookup.clone(), keys);
         }
@@ -318,7 +351,7 @@ impl Context<'_> {
         }
         let mut candidates = Vec::new();
         for path in paths {
-            candidates.extend(self.file(parent, &path)?.symbols);
+            candidates.extend(self.file(parent, &path)?.symbols.iter().cloned());
         }
         Ok(candidates)
     }
@@ -364,7 +397,7 @@ fn changes(old: &ParsedSymbol, current: &ParsedSymbol) -> (Vec<EventKind>, Vec<S
             from_path: old.snapshot.path.clone(),
         });
     }
-    if old.in_extension != current.in_extension {
+    if current.snapshot.lang == Lang::Swift && old.in_extension != current.in_extension {
         kinds.push(if current.in_extension {
             EventKind::MovedToExtension
         } else {
@@ -446,6 +479,8 @@ impl<'a> Tracker<'a> {
             cross_indexes: HashMap::new(),
             live_keys: HashMap::new(),
             changed: HashMap::new(),
+            slow_paths: HashSet::new(),
+            path_warnings: HashMap::new(),
             jumps: HashMap::new(),
             cache,
             parser: Parser::from_env(),
@@ -467,8 +502,9 @@ impl<'a> Tracker<'a> {
         let file = ctx.file(start, path)?;
         let current = file
             .symbols
-            .into_iter()
+            .iter()
             .find(|s| s.snapshot.key == *key)
+            .cloned()
             .ok_or_else(|| internal(format!("symbol not found: {path}:{key}")))?;
         let mut queue = VecDeque::new();
         for commit in ctx.advance(start, path)? {
