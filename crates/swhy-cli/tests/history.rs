@@ -1,5 +1,5 @@
-//! E3, step 5 of docs/TZ.md: «`swhy <file> <a>-<b>` v0: история диапазона
-//! строк только на уровне текста — аналог `git log -L`». The answer is the
+//! CLI range queries expose E4 symbol history; the E3 text walk remains
+//! independently tested in swhy-core/tests/history.rs. The answer is the
 //! `swhy/1` JSON of «Интерфейсы»; errors use its codes. Every answer is
 //! checked against the JSON Schema `docs/schema/swhy-1.schema.json`. Every
 //! test works on a private copy of the fixture `fx-history`, because a query
@@ -106,11 +106,16 @@ fn history_of_lines_is_a_swhy_1_answer() {
             event("Add CardList", "introduced", json!([14, 15, 16, 18])),
             event("Edit reload guard", "body_changed", json!([15])),
             event(
+                "Rename CardList.swift to CardListModel.swift",
+                "moved_file",
+                json!([14, 15, 16, 17, 18])
+            ),
+            event(
                 "Move to Feature and sort cards",
                 "body_changed",
                 json!([15, 16])
             ),
-            event("Merge evil and log reloads", "introduced", json!([17])),
+            event("Merge evil and log reloads", "body_changed", json!([17])),
             event("Stop fetching in reload", "body_changed", json!([15, 16])),
         ])
     );
@@ -251,11 +256,11 @@ fn the_cache_lives_in_the_git_common_dir_and_is_managed_by_swhy_cache() {
     assert_eq!(out.status.code(), Some(0));
     assert!(file.is_file());
     let stats = json_of(&swhy(repo.path(), &["cache", "stats"]));
-    // One parsed blob (the file at HEAD), three file graphs (the file and
-    // its two old names) and the answer.
+    // E3 range walk plus E4 history: historical parses and one symbol answer.
+    // The E3 file graphs and line answer remain reusable by its baseline.
     assert_eq!(
         stats["tables"],
-        json!({"parse": 1, "file_commits": 3, "line_history": 1, "symbol_history": 0})
+        json!({"parse": 12, "file_commits": 3, "line_history": 1, "symbol_history": 1})
     );
 
     let cleared = swhy(repo.path(), &["cache", "clear"]);

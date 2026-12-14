@@ -17,7 +17,7 @@ use crate::{
 };
 
 /// Increment on any change of the history algorithm or stored result.
-pub const ALGO_VERSION: u32 = 2;
+pub const ALGO_VERSION: u32 = 3;
 /// Selected by the E4 10x10 train-only commit-F1 grid (25 methods).
 /// See eval/results/E4-calibration-2026-12-14.json and ADR-30.
 pub const T_SAME: f64 = 0.80;
@@ -128,6 +128,7 @@ struct Context<'a> {
     cross_indexes: HashMap<CrossKey, CrossIndex>,
     live_keys: HashMap<(ObjectId, String), HashSet<(SymbolKey, bool)>>,
     changed: HashMap<String, HashSet<ObjectId>>,
+    graph_roots: HashMap<String, ObjectId>,
     slow_paths: HashSet<String>,
     path_warnings: HashMap<String, Vec<String>>,
     jumps: HashMap<(ObjectId, String), Vec<ObjectId>>,
@@ -148,11 +149,24 @@ impl Context<'_> {
         if let Some(next) = self.jumps.get(&lookup) {
             return Ok(next.clone());
         }
+        // Old paths first become relevant at the move's parent, often years
+        // before the request. Avoid scanning their irrelevant newer history.
+        // If a later BFS branch is outside that root, rebuild from the global
+        // start; a partial path graph must never hide a sibling branch.
+        let outside_scope = self.graph_roots.get(path).is_some_and(|root| {
+            *root != self.start && *root != start
+                && !matches!(self.repo.gix().merge_base(start, *root), Ok(Some(base)) if base == start)
+        });
+        if outside_scope {
+            self.changed.remove(path);
+            self.jumps.retain(|(_, p), _| p != path);
+        }
         if !self.changed.contains_key(path) {
+            let root = if outside_scope { self.start } else { start };
             let mut warnings = Vec::new();
             let listed = crate::git::walk::path_commits(
                 self.repo,
-                self.start,
+                root,
                 path,
                 cfg!(feature = "git-cli-fastpath"),
                 &mut warnings,
@@ -176,6 +190,7 @@ impl Context<'_> {
             };
             self.changed
                 .insert(path.to_owned(), commits.into_iter().collect());
+            self.graph_roots.insert(path.to_owned(), root);
         }
         let changed = &self.changed[path];
         let mut queue = VecDeque::from([start]);
@@ -365,6 +380,7 @@ pub(super) fn choose<'a>(
     current: &ParsedSymbol,
     threshold: f64,
 ) -> Option<ParsedSymbol> {
+    let current_body = comparison_text(current);
     let mut best: Option<(&ParsedSymbol, f64)> = None;
     for old in symbols.filter(|s| {
         s.snapshot.kind == current.snapshot.kind
@@ -374,12 +390,22 @@ pub(super) fn choose<'a>(
         if old.body_text.is_empty() || current.body_text.is_empty() {
             continue;
         }
-        let similarity = strsim::jaro_winkler(&old.body_text, &current.body_text);
+        let similarity = strsim::jaro_winkler(&comparison_text(old), &current_body);
         if similarity >= threshold && best.is_none_or(|(_, score)| similarity > score) {
             best = Some((old, similarity));
         }
     }
     best.map(|(symbol, _)| symbol.clone())
+}
+
+/// E4 compares lexical text without inter-token whitespace or comments.
+/// Keep literal contents and the E2 token-delimited hashes intact.
+fn comparison_text(symbol: &ParsedSymbol) -> String {
+    let src = symbol.body_text.as_bytes();
+    crate::parse::canon::tokens(symbol.snapshot.lang, src, 0..src.len())
+        .iter()
+        .map(|token| token.text(src))
+        .collect()
 }
 
 fn body_inner(body: &str) -> &str {
@@ -391,7 +417,13 @@ fn body_inner(body: &str) -> &str {
 
 fn changes(old: &ParsedSymbol, current: &ParsedSymbol) -> (Vec<EventKind>, Vec<SignatureChange>) {
     let mut kinds = Vec::new();
-    let subtypes = signature_changes(old, current);
+    let subtypes = if old.snapshot.signature_hash != current.snapshot.signature_hash
+        || old.in_extension != current.in_extension
+    {
+        signature_changes(old, current)
+    } else {
+        Vec::new()
+    };
     if old.snapshot.path != current.snapshot.path {
         kinds.push(EventKind::MovedFile {
             from_path: old.snapshot.path.clone(),
@@ -404,13 +436,13 @@ fn changes(old: &ParsedSymbol, current: &ParsedSymbol) -> (Vec<EventKind>, Vec<S
             EventKind::SignatureChanged
         });
     }
-    if old.base_key != current.base_key {
+    if old.snapshot.key != current.snapshot.key {
         let name = |s: &ParsedSymbol| {
             s.base_key
                 .rsplit_once('.')
                 .map(|(_, name)| name.split('(').next().unwrap_or(name).to_string())
         };
-        if name(old) != name(current) {
+        if old.snapshot.path != current.snapshot.path || name(old) != name(current) {
             kinds.push(EventKind::Renamed {
                 from: old.snapshot.key.clone(),
             });
@@ -479,6 +511,7 @@ impl<'a> Tracker<'a> {
             cross_indexes: HashMap::new(),
             live_keys: HashMap::new(),
             changed: HashMap::new(),
+            graph_roots: HashMap::new(),
             slow_paths: HashSet::new(),
             path_warnings: HashMap::new(),
             jumps: HashMap::new(),
@@ -693,10 +726,54 @@ mod review_tests {
         let b = crate::parse::parse_source("A.swift", b"func b() { return b + 2 }")
             .symbols
             .remove(0);
+        assert_eq!(comparison_text(&a), "{returna+1}");
+        let literal =
+            crate::parse::parse_source("A.swift", br#"func a() { return "a b // c" /* note */ }"#)
+                .symbols
+                .remove(0);
+        assert_eq!(comparison_text(&literal), "{return\"a b // c\"}");
         let expected = strsim::jaro_winkler("{returna+1}", "{returnb+2}");
         // Separating spaces increase the score; they must not affect matching.
         assert!(strsim::jaro_winkler(&a.body_text, &b.body_text) > expected);
         assert!(choose(std::iter::once(&a), &b, expected + 0.000001).is_none());
         assert_eq!(choose(std::iter::once(&a), &b, expected), Some(a));
+    }
+}
+
+#[cfg(test)]
+mod graph_review_tests {
+    use super::*;
+
+    #[test]
+    fn scoped_path_graph_matches_full_start_graph_on_both_merge_branches() {
+        let repo = Repo::open(&fixtures::build("fx-rename")).unwrap();
+        let start = repo.resolve("HEAD").unwrap();
+        let mut scoped = Tracker::new(&repo, start, None);
+        let mut full = Tracker::new(&repo, start, None);
+        let path = "Cards/CardViewModel.swift";
+        let mut warnings = Vec::new();
+        let (commits, _) =
+            crate::git::walk::path_commits(&repo, start, path, true, &mut warnings).unwrap();
+        full.ctx
+            .changed
+            .insert(path.into(), commits.into_iter().collect());
+        // First encounter on the extraction branch, then a different branch.
+        for rev in ["HEAD~1^2", "HEAD~1^1", "HEAD~1^2~1"] {
+            let at = repo.resolve(rev).unwrap();
+            assert_eq!(
+                scoped.ctx.advance(at, path).unwrap(),
+                full.ctx.advance(at, path).unwrap()
+            );
+        }
+        for key in [
+            "swift:CardViewModel.load(for:)",
+            "swift:CardViewModel.load(id:completion:)",
+        ] {
+            let key = SymbolKey(key.into());
+            assert_eq!(
+                scoped.history(path, &key, Options::default()).unwrap(),
+                full.history(path, &key, Options::default()).unwrap()
+            );
+        }
     }
 }
