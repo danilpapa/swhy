@@ -1,1 +1,646 @@
-//! Symbol tracking across commits. Filled in at E4.
+//! E4: breadth-first symbol history, comparing every merge parent.
+use std::collections::{BTreeMap, BTreeSet, HashMap, HashSet, VecDeque};
+
+use gix::ObjectId;
+
+use crate::{
+    cache::{Cache, parse_blob},
+    git::repo::{GitError, Repo},
+    model::{
+        CommitId, Confidence, EventKind, SignatureChange, SymbolEvent, SymbolHistory, SymbolKey,
+        SymbolKind,
+    },
+    parse::{ParsedFile, ParsedSymbol, Parser, lang_for_path},
+};
+
+/// Increment on any change of the history algorithm or stored result.
+pub const ALGO_VERSION: u32 = 1;
+/// Initial values prescribed by E4. Replaced only by the training grid;
+/// eval/e4.sh records every grid point and the selected thresholds (ADR-28).
+pub const T_SAME: f64 = 0.70;
+pub const T_OTHER: f64 = 0.75;
+
+#[derive(Debug, Clone, Copy)]
+pub struct Options {
+    pub same: f64,
+    pub other: f64,
+}
+impl Default for Options {
+    fn default() -> Self {
+        Self {
+            same: T_SAME,
+            other: T_OTHER,
+        }
+    }
+}
+
+/// Ordered lexical groups, preserving attribute arguments and typed throws.
+pub fn signature_changes(before: &ParsedSymbol, after: &ParsedSymbol) -> Vec<SignatureChange> {
+    let mut out = Vec::new();
+    let a = &before.signature_text;
+    let b = &after.signature_text;
+    let labels = |s: &ParsedSymbol| s.base_key.split_once('(').map(|(_, rest)| rest.to_owned());
+    if labels(before) != labels(after) {
+        out.push(SignatureChange::Labels);
+    }
+    let group = |s: &str, words: &[&str]| -> Vec<String> {
+        let lexical = crate::parse::canon::tokens(before.snapshot.lang, s.as_bytes(), 0..s.len());
+        let tokens: Vec<_> = lexical.iter().map(|t| t.text(s.as_bytes())).collect();
+        let mut result = Vec::new();
+        for (i, token) in tokens.iter().enumerate() {
+            if words.contains(token)
+                || (words.contains(&"@*") && token.starts_with('@') && *token != "@Sendable")
+            {
+                let mut value = token.to_string();
+                if tokens.get(i + 1) == Some(&"(") {
+                    let mut depth = 0;
+                    for next in tokens.iter().skip(i + 1) {
+                        value.push_str(next);
+                        if *next == "(" {
+                            depth += 1;
+                        }
+                        if *next == ")" {
+                            depth -= 1;
+                            if depth == 0 {
+                                break;
+                            }
+                        }
+                    }
+                }
+                result.push(value);
+            }
+        }
+        result
+    };
+    for (kind, words) in [
+        (
+            SignatureChange::Effects,
+            vec!["async", "throws", "rethrows"],
+        ),
+        (SignatureChange::Attributes, vec!["@*"]),
+        (
+            SignatureChange::Access,
+            vec![
+                "private",
+                "fileprivate",
+                "internal",
+                "public",
+                "open",
+                "package",
+            ],
+        ),
+        (
+            SignatureChange::Isolation,
+            vec![
+                "nonisolated",
+                "isolated",
+                "Sendable",
+                "@Sendable",
+                "sending",
+            ],
+        ),
+    ] {
+        if group(a, &words) != group(b, &words) {
+            out.push(kind);
+        }
+    }
+    if before.in_extension != after.in_extension {
+        out.push(SignatureChange::Container);
+    }
+    out
+}
+
+struct CrossIndex {
+    index: super::moves::SymbolIndex,
+    live_sources: Vec<(String, SymbolKey)>,
+}
+
+type CrossKey = (ObjectId, ObjectId, String, SymbolKind, bool);
+struct Context<'a> {
+    repo: &'a Repo,
+    start: ObjectId,
+    cross_indexes: HashMap<CrossKey, CrossIndex>,
+    live_keys: HashMap<(ObjectId, String), HashSet<(SymbolKey, bool)>>,
+    changed: HashMap<String, HashSet<ObjectId>>,
+    jumps: HashMap<(ObjectId, String), Vec<ObjectId>>,
+    cache: Option<&'a Cache>,
+    parser: Parser,
+    files: HashMap<(ObjectId, String), ParsedFile>,
+    warnings: BTreeSet<String>,
+}
+impl Context<'_> {
+    fn advance(&mut self, start: ObjectId, path: &str) -> Result<Vec<ObjectId>, GitError> {
+        let lookup = (start, path.to_owned());
+        if let Some(next) = self.jumps.get(&lookup) {
+            return Ok(next.clone());
+        }
+        if !self.changed.contains_key(path) {
+            let mut warnings = Vec::new();
+            let (commits, _) = crate::git::walk::path_commits(
+                self.repo,
+                self.start,
+                path,
+                cfg!(feature = "git-cli-fastpath"),
+                &mut warnings,
+            )?;
+            self.warnings.extend(warnings);
+            self.changed
+                .insert(path.to_owned(), commits.into_iter().collect());
+        }
+        let changed = &self.changed[path];
+        let mut queue = VecDeque::from([start]);
+        let mut visited = HashSet::new();
+        let mut next = BTreeSet::new();
+        while let Some(commit) = queue.pop_front() {
+            if !visited.insert(commit) {
+                continue;
+            }
+            if changed.contains(&commit) {
+                next.insert(commit);
+                continue;
+            }
+            match self.repo.parents(commit) {
+                Ok(parents) if parents.len() > 1 => {
+                    next.insert(commit);
+                }
+                Ok(parents) => queue.extend(parents),
+                // Leave unreadable boundaries to the main loop, where a low
+                // confidence event and warning are emitted.
+                Err(_) => {
+                    next.insert(commit);
+                }
+            }
+        }
+        let next: Vec<_> = next.into_iter().collect();
+        self.jumps.insert(lookup, next.clone());
+        Ok(next)
+    }
+
+    fn file(&mut self, commit: ObjectId, path: &str) -> Result<ParsedFile, GitError> {
+        let Some(entry) = self.repo.file_entry(commit, path)? else {
+            return Ok(self.parser.parse(path, b""));
+        };
+        let cache_key = (entry.oid, path.to_owned());
+        if let Some(file) = self.files.get(&cache_key) {
+            for warning in &file.warnings {
+                self.warnings.insert(format!("{commit}:{path}: {warning}"));
+            }
+            return Ok(file.clone());
+        }
+        let bytes = self.repo.blob(entry.oid)?;
+        let file = match self.cache {
+            Some(cache) => {
+                parse_blob(
+                    &mut self.parser,
+                    cache,
+                    &entry.oid.to_string(),
+                    path,
+                    &bytes,
+                )
+                .0
+            }
+            None => self.parser.parse(path, &bytes),
+        };
+        for warning in &file.warnings {
+            self.warnings.insert(format!("{commit}:{path}: {warning}"));
+        }
+        if self.files.len() >= 128 {
+            self.files.clear();
+        }
+        self.files.insert(cache_key, file.clone());
+        Ok(file)
+    }
+
+    fn live(&mut self, commit: ObjectId, old: &ParsedSymbol) -> Result<bool, GitError> {
+        let lookup = (commit, old.snapshot.path.clone());
+        if !self.live_keys.contains_key(&lookup) {
+            let keys = self
+                .file(commit, &old.snapshot.path)?
+                .symbols
+                .into_iter()
+                .map(|s| (s.snapshot.key, s.decl_only))
+                .collect();
+            self.live_keys.insert(lookup.clone(), keys);
+        }
+        Ok(self.live_keys[&lookup].contains(&(old.snapshot.key.clone(), old.decl_only)))
+    }
+
+    fn cross_find(
+        &mut self,
+        commit: ObjectId,
+        parent: ObjectId,
+        current: &ParsedSymbol,
+        threshold: f64,
+    ) -> Result<(Option<ParsedSymbol>, Option<SymbolKey>), GitError> {
+        let lookup = (
+            commit,
+            parent,
+            current.snapshot.path.clone(),
+            current.snapshot.kind,
+            current.decl_only,
+        );
+        if !self.cross_indexes.contains_key(&lookup) {
+            let mut removed = Vec::new();
+            let mut live_sources = Vec::new();
+            for old in self.candidates(commit, parent, &current.snapshot.path)? {
+                if old.snapshot.kind != current.snapshot.kind || old.decl_only != current.decl_only
+                {
+                    continue;
+                }
+                if self.live(commit, &old)? {
+                    live_sources.push((old.body_text, old.snapshot.key));
+                } else {
+                    removed.push(old);
+                }
+            }
+            self.cross_indexes.insert(
+                lookup.clone(),
+                CrossIndex {
+                    index: super::moves::SymbolIndex::new(removed),
+                    live_sources,
+                },
+            );
+        }
+        let index = &self.cross_indexes[&lookup];
+        let found = index.index.find(current, threshold);
+        let inner = body_inner(&current.body_text);
+        let extracted = index
+            .live_sources
+            .iter()
+            .find(|(body, key)| {
+                *key != current.snapshot.key
+                    && body.len() > current.body_text.len()
+                    && !inner.is_empty()
+                    && body.contains(inner)
+            })
+            .map(|(_, key)| key.clone());
+        Ok((found, extracted))
+    }
+
+    fn candidates(
+        &mut self,
+        commit: ObjectId,
+        parent: ObjectId,
+        path: &str,
+    ) -> Result<Vec<ParsedSymbol>, GitError> {
+        // Tree diff only when same-file phases failed. No file-pair scan.
+        let repo = self.repo.gix();
+        let old = repo
+            .find_commit(parent)
+            .map_err(internal)?
+            .tree()
+            .map_err(internal)?;
+        let new = repo
+            .find_commit(commit)
+            .map_err(internal)?
+            .tree()
+            .map_err(internal)?;
+        let changes = repo
+            .diff_tree_to_tree(
+                &old,
+                &new,
+                gix::diff::Options::default().with_rewrites(None),
+            )
+            .map_err(internal)?;
+        let mut paths = BTreeSet::new();
+        for change in changes {
+            use gix::object::tree::diff::ChangeDetached;
+            match change {
+                ChangeDetached::Deletion { location, .. }
+                | ChangeDetached::Modification { location, .. } => {
+                    let location = location.to_string();
+                    if location != path && lang_for_path(&location) == lang_for_path(path) {
+                        paths.insert(location);
+                    }
+                }
+                _ => {}
+            }
+        }
+        let mut candidates = Vec::new();
+        for path in paths {
+            candidates.extend(self.file(parent, &path)?.symbols);
+        }
+        Ok(candidates)
+    }
+}
+fn internal(e: impl std::fmt::Display) -> GitError {
+    GitError::Internal(e.to_string())
+}
+
+pub(super) fn choose<'a>(
+    symbols: impl Iterator<Item = &'a ParsedSymbol>,
+    current: &ParsedSymbol,
+    threshold: f64,
+) -> Option<ParsedSymbol> {
+    let mut best: Option<(&ParsedSymbol, f64)> = None;
+    for old in symbols.filter(|s| {
+        s.snapshot.kind == current.snapshot.kind
+            && s.snapshot.lang == current.snapshot.lang
+            && s.decl_only == current.decl_only
+    }) {
+        if old.body_text.is_empty() || current.body_text.is_empty() {
+            continue;
+        }
+        let similarity = strsim::jaro_winkler(&old.body_text, &current.body_text);
+        if similarity >= threshold && best.is_none_or(|(_, score)| similarity > score) {
+            best = Some((old, similarity));
+        }
+    }
+    best.map(|(symbol, _)| symbol.clone())
+}
+
+fn body_inner(body: &str) -> &str {
+    body.trim()
+        .trim_start_matches('{')
+        .trim_end_matches('}')
+        .trim()
+}
+
+fn changes(old: &ParsedSymbol, current: &ParsedSymbol) -> (Vec<EventKind>, Vec<SignatureChange>) {
+    let mut kinds = Vec::new();
+    let subtypes = signature_changes(old, current);
+    if old.snapshot.path != current.snapshot.path {
+        kinds.push(EventKind::MovedFile {
+            from_path: old.snapshot.path.clone(),
+        });
+    }
+    if old.in_extension != current.in_extension {
+        kinds.push(if current.in_extension {
+            EventKind::MovedToExtension
+        } else {
+            EventKind::SignatureChanged
+        });
+    }
+    if old.base_key != current.base_key {
+        let name = |s: &ParsedSymbol| {
+            s.base_key
+                .rsplit_once('.')
+                .map(|(_, name)| name.split('(').next().unwrap_or(name).to_string())
+        };
+        if name(old) != name(current) {
+            kinds.push(EventKind::Renamed {
+                from: old.snapshot.key.clone(),
+            });
+        } else {
+            kinds.push(EventKind::SignatureChanged);
+        }
+    }
+    if old.snapshot.signature_hash != current.snapshot.signature_hash
+        && !kinds
+            .iter()
+            .any(|k| matches!(k, EventKind::Renamed { .. } | EventKind::SignatureChanged))
+    {
+        kinds.push(EventKind::SignatureChanged);
+    }
+    if old.snapshot.body_hash != current.snapshot.body_hash {
+        kinds.push(EventKind::BodyChanged);
+    }
+    (kinds, subtypes)
+}
+
+/// Build a deterministic history from the requested revision. Cache is optional;
+/// `None` also disables the blob parse cache for cold measurements.
+pub fn history(
+    repo: &Repo,
+    start: ObjectId,
+    path: &str,
+    key: &SymbolKey,
+    cache: Option<&Cache>,
+    options: Options,
+) -> Result<SymbolHistory, GitError> {
+    if !(0.0..=1.0).contains(&options.same) || !(0.0..=1.0).contains(&options.other) {
+        return Err(internal("thresholds must be between zero and one"));
+    }
+    let cache_key = format!(
+        "{}:{}:{}:{}:{}",
+        ALGO_VERSION,
+        crate::parse::PARSER_VERSION,
+        options.same.to_bits(),
+        options.other.to_bits(),
+        crate::parse::swiftsyntax::discover().is_some(),
+    );
+    if let Some(cache) = cache
+        && let Ok(Some(h)) =
+            cache.get_symbol_history(&start.to_string(), path, key.as_str(), &cache_key)
+    {
+        return Ok(h);
+    }
+    let mut tracker = Tracker::new(repo, start, cache);
+    let h = tracker.history(path, key, options)?;
+    if let Some(cache) = cache {
+        let _ = cache.put_symbol_history(&start.to_string(), path, key.as_str(), &cache_key, &h);
+    }
+    Ok(h)
+}
+
+/// Reuses on-demand parse results and graph jumps across the training grid.
+/// Each production cold measurement constructs a fresh tracker.
+pub struct Tracker<'a> {
+    ctx: Context<'a>,
+}
+impl<'a> Tracker<'a> {
+    pub fn new(repo: &'a Repo, start: ObjectId, cache: Option<&'a Cache>) -> Self {
+        let ctx = Context {
+            repo,
+            start,
+            cross_indexes: HashMap::new(),
+            live_keys: HashMap::new(),
+            changed: HashMap::new(),
+            jumps: HashMap::new(),
+            cache,
+            parser: Parser::from_env(),
+            files: HashMap::new(),
+            warnings: BTreeSet::new(),
+        };
+        Self { ctx }
+    }
+    pub fn history(
+        &mut self,
+        path: &str,
+        key: &SymbolKey,
+        options: Options,
+    ) -> Result<SymbolHistory, GitError> {
+        let ctx = &mut self.ctx;
+        ctx.warnings.clear();
+        let start = ctx.start;
+        let repo = ctx.repo;
+        let file = ctx.file(start, path)?;
+        let current = file
+            .symbols
+            .into_iter()
+            .find(|s| s.snapshot.key == *key)
+            .ok_or_else(|| internal(format!("symbol not found: {path}:{key}")))?;
+        let mut queue = VecDeque::new();
+        for commit in ctx.advance(start, path)? {
+            queue.push_back((commit, current.clone()));
+        }
+        let mut visited = HashSet::new();
+        let mut events: BTreeMap<String, SymbolEvent> = BTreeMap::new();
+        while let Some((commit, current)) = queue.pop_front() {
+            if !visited.insert((
+                commit,
+                current.snapshot.path.clone(),
+                current.snapshot.key.clone(),
+                current.snapshot.lines,
+            )) {
+                continue;
+            }
+            let info = match repo.commit_info(commit) {
+                Ok(info) => info,
+                Err(e) => {
+                    ctx.warnings
+                        .insert(format!("revision_unreadable: {commit}: {e}"));
+                    continue;
+                }
+            };
+            let mut event = SymbolEvent {
+                commit: CommitId(commit.to_string()),
+                date: info.date(),
+                author: info.author,
+                path: current.snapshot.path.clone(),
+                key: current.snapshot.key.clone(),
+                kinds: Vec::new(),
+                signature_changes: Vec::new(),
+                extracted_from: None,
+                confidence: if current.degraded {
+                    Confidence::Low
+                } else {
+                    Confidence::High
+                },
+            };
+            let mut unchanged_parent = false;
+            if info.parents.is_empty() {
+                event.kinds.push(EventKind::Introduced);
+            }
+            for parent in info.parents {
+                let edge = (|| -> Result<_, GitError> {
+                    if repo.file_entry(commit, &current.snapshot.path)?
+                        == repo.file_entry(parent, &current.snapshot.path)?
+                    {
+                        return Ok((Some(current.clone()), Vec::new(), Vec::new(), None));
+                    }
+                    let before = ctx.file(parent, &current.snapshot.path)?;
+                    if let Some(old) = before.symbols.iter().find(|s| {
+                        s.snapshot.key == current.snapshot.key && s.decl_only == current.decl_only
+                    }) {
+                        let (kinds, subtypes) = changes(old, &current);
+                        return Ok((Some(old.clone()), kinds, subtypes, None));
+                    }
+                    let mut removed = Vec::new();
+                    for old in &before.symbols {
+                        if old.snapshot.kind == current.snapshot.kind
+                            && old.decl_only == current.decl_only
+                            && !ctx.live(commit, old)?
+                        {
+                            removed.push(old.clone());
+                        }
+                    }
+                    let mut found = choose(removed.iter(), &current, options.same);
+                    let mut cross_extraction = None;
+                    if found.is_none() {
+                        (found, cross_extraction) =
+                            ctx.cross_find(commit, parent, &current, options.other)?;
+                    }
+                    // Extraction must be checked even when similarity fell below the
+                    // rename threshold. Require a larger, still-live enclosing body.
+                    let after = ctx.file(commit, &current.snapshot.path)?;
+                    let mut extraction = cross_extraction;
+                    let inner = body_inner(&current.body_text);
+                    let candidates = before.symbols.iter();
+                    for old in candidates {
+                        if old.base_key != current.base_key
+                            && old.snapshot.kind == current.snapshot.kind
+                            && old.body_text.len() > current.body_text.len()
+                            && !inner.is_empty()
+                            && old.body_text.contains(inner)
+                        {
+                            let live = if old.snapshot.path == current.snapshot.path {
+                                after.clone()
+                            } else {
+                                ctx.file(commit, &old.snapshot.path)?
+                            };
+                            if live.symbols.iter().any(|s| s.base_key == old.base_key) {
+                                extraction = Some(old.snapshot.key.clone());
+                                break;
+                            }
+                        }
+                    }
+                    if extraction.is_some() {
+                        return Ok((None, vec![EventKind::Introduced], Vec::new(), extraction));
+                    }
+                    match found {
+                        Some(old) => {
+                            let (kinds, subtypes) = changes(&old, &current);
+                            Ok((Some(old), kinds, subtypes, None))
+                        }
+                        None => Ok((None, vec![EventKind::Introduced], Vec::new(), None)),
+                    }
+                })();
+                match edge {
+                    Ok((old, kinds, subtypes, extraction)) => {
+                        if kinds.is_empty() {
+                            unchanged_parent = true;
+                        }
+                        for kind in kinds {
+                            if !event.kinds.contains(&kind) {
+                                event.kinds.push(kind);
+                            }
+                        }
+                        for subtype in subtypes {
+                            if !event.signature_changes.contains(&subtype) {
+                                event.signature_changes.push(subtype);
+                            }
+                        }
+                        if extraction.is_some() {
+                            event.extracted_from = extraction;
+                        }
+                        if let Some(old) = old {
+                            if old.degraded {
+                                event.confidence = Confidence::Low;
+                            }
+                            for next in ctx.advance(parent, &old.snapshot.path)? {
+                                queue.push_back((next, old.clone()));
+                            }
+                        }
+                    }
+                    Err(e) => {
+                        ctx.warnings
+                            .insert(format!("revision_unreadable: {parent}: {e}"));
+                        event.confidence = Confidence::Low;
+                        if event.kinds.is_empty() {
+                            event.kinds.push(EventKind::BodyChanged);
+                        }
+                    }
+                }
+            }
+            if (!unchanged_parent || event.confidence == Confidence::Low) && !event.kinds.is_empty()
+            {
+                events
+                    .entry(commit.to_string())
+                    .and_modify(|previous| {
+                        for kind in &event.kinds {
+                            if !previous.kinds.contains(kind) {
+                                previous.kinds.push(kind.clone());
+                            }
+                        }
+                        for subtype in &event.signature_changes {
+                            if !previous.signature_changes.contains(subtype) {
+                                previous.signature_changes.push(*subtype);
+                            }
+                        }
+                        if event.confidence == Confidence::Low {
+                            previous.confidence = Confidence::Low;
+                        }
+                    })
+                    .or_insert(event);
+            }
+        }
+        let mut events: Vec<_> = events.into_values().collect();
+        events.sort_by(|a, b| (&a.date, &a.commit).cmp(&(&b.date, &b.commit)));
+        let h = SymbolHistory {
+            events,
+            warnings: ctx.warnings.iter().cloned().collect(),
+        };
+        Ok(h)
+    }
+}
