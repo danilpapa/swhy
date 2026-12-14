@@ -1,0 +1,24 @@
+   Compiling swhy-core v0.1.0 (/Users/danilzabinskij/Developer/swhy/crates/swhy-core)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 8.30s
+     Running tests/symbol_history.rs (target/debug/deps/symbol_history-dcd4f1d978d90fbb)
+
+running 1 test
+test objc_selectors_and_categories_keep_an_objc_history ... FAILED
+
+failures:
+
+---- objc_selectors_and_categories_keep_an_objc_history stdout ----
+
+thread 'objc_selectors_and_categories_keep_an_objc_history' (39941797) panicked at crates/swhy-core/tests/symbol_history.rs:348:5:
+assertion `left == right` failed
+  left: [MovedFile { from_path: "A.m" }, MovedToExtension]
+ right: [MovedFile { from_path: "A.m" }]
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+
+
+failures:
+    objc_selectors_and_categories_keep_an_objc_history
+
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 9 filtered out; finished in 0.63s
+
+error: test failed, to rerun pass `-p swhy-core --test symbol_history`

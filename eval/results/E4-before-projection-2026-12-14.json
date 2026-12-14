@@ -1,0 +1,1371 @@
+{
+  "head_sha": "d63eab2cfd980e2192fbf3a333e95d4ab05bda60",
+  "worktree_dirty": false,
+  "command": "eval/e4.sh",
+  "params": {
+    "algo_version": 1,
+    "baseline_func_driver": "^[ \t]*(.*[^A-Za-z0-9_])?func[ \t]+.*$",
+    "cold": "fresh tracker, no SQLite parse or result cache; filesystem cache not flushed",
+    "compiled_head": "d63eab2cfd980e2192fbf3a333e95d4ab05bda60",
+    "no_oracle_filtering": true,
+    "other": 0.5,
+    "repo": "Signal-iOS",
+    "same": 0.8,
+    "sha": "a690a26d2cfe1bc15f99d73d2ef2054d41ba5e45",
+    "source_exclusions": [
+      "eval/results/",
+      ".codex/agents/*.toml",
+      "docs/work/E4-status.md"
+    ],
+    "split": "test",
+    "training": "eval/results/E4-tune-2026-12-14.json",
+    "training_head_sha": "d63eab2cfd980e2192fbf3a333e95d4ab05bda60",
+    "warm": "SQLite symbol_history lookup in an on-disk database"
+  },
+  "metrics": {
+    "baseline_func": {
+      "f1": 0.7702265372168284,
+      "fn_": 53,
+      "fp": 18,
+      "precision": 0.8686131386861314,
+      "recall": 0.6918604651162791,
+      "tp": 119
+    },
+    "baseline_range": {
+      "f1": 0.8013698630136986,
+      "fn_": 55,
+      "fp": 3,
+      "precision": 0.975,
+      "recall": 0.6802325581395349,
+      "tp": 117
+    },
+    "cached_answers_identical": true,
+    "cold_median_ms": 5054.555584,
+    "criteria": {
+      "cold_ok": false,
+      "f1_ok": true,
+      "warm_ok": true
+    },
+    "results": [
+      {
+        "actual": [
+          "190c56b68bcf27c0b5947bb86dcd407f0a1c8a91",
+          "520faa95dfd17d5203bd446d92e1720d607c0e49",
+          "aebf620ef9a6f2311963849d91ffa7b5f964d094",
+          "d06babf59f8ddc22c2df4680b762b2067fe9bbf5",
+          "fdcb84d5e33e8f40e40bd5b077df0c8a687b86fb"
+        ],
+        "cold_ms": 2310.36275,
+        "error": null,
+        "expected": [
+          "190c56b68bcf27c0b5947bb86dcd407f0a1c8a91",
+          "520faa95dfd17d5203bd446d92e1720d607c0e49",
+          "72e4de0950a6f5ae53f555ebeabb7557b97c2c42",
+          "7ad5f154483640c0cab9da30d153ce1f7c8299fd",
+          "aebf620ef9a6f2311963849d91ffa7b5f964d094",
+          "c416609108047fa393775cdd1f3085487d4ad0d0",
+          "c7662b5a86d3b8003cc859fd2833f9c29bb9f524",
+          "d06babf59f8ddc22c2df4680b762b2067fe9bbf5",
+          "fdcb84d5e33e8f40e40bd5b077df0c8a687b86fb"
+        ],
+        "extra": [],
+        "func_baseline": [
+          "190c56b68bcf27c0b5947bb86dcd407f0a1c8a91",
+          "520faa95dfd17d5203bd446d92e1720d607c0e49",
+          "aebf620ef9a6f2311963849d91ffa7b5f964d094",
+          "d06babf59f8ddc22c2df4680b762b2067fe9bbf5",
+          "fdcb84d5e33e8f40e40bd5b077df0c8a687b86fb"
+        ],
+        "func_error": null,
+        "id": "signal-ios-02",
+        "missing": [
+          "72e4de0950a6f5ae53f555ebeabb7557b97c2c42",
+          "7ad5f154483640c0cab9da30d153ce1f7c8299fd",
+          "c416609108047fa393775cdd1f3085487d4ad0d0",
+          "c7662b5a86d3b8003cc859fd2833f9c29bb9f524"
+        ],
+        "objc_origin": true,
+        "range_baseline": [
+          "190c56b68bcf27c0b5947bb86dcd407f0a1c8a91",
+          "520faa95dfd17d5203bd446d92e1720d607c0e49",
+          "aebf620ef9a6f2311963849d91ffa7b5f964d094",
+          "d06babf59f8ddc22c2df4680b762b2067fe9bbf5",
+          "fdcb84d5e33e8f40e40bd5b077df0c8a687b86fb"
+        ],
+        "range_error": null,
+        "score": {
+          "f1": 0.7142857142857143,
+          "fn_": 4,
+          "fp": 0,
+          "precision": 1.0,
+          "recall": 0.5555555555555556,
+          "tp": 5
+        },
+        "warnings": []
+      },
+      {
+        "actual": [
+          "2e91c8d92c0c5f8a18f7a1d3a8a5ec6769b833ff",
+          "cccae56dc304ea1aaa5ea4e71d39cdccc87399ce",
+          "d8fc50cb424b96486e53453222f012f463faaeea"
+        ],
+        "cold_ms": 8434.67,
+        "error": null,
+        "expected": [
+          "2e91c8d92c0c5f8a18f7a1d3a8a5ec6769b833ff",
+          "720f27074ecb5fa3e54e1b24fdb5cfc9bdc1b5c0",
+          "868e49f1ff96d512353b2a430db858c5cb156916",
+          "cccae56dc304ea1aaa5ea4e71d39cdccc87399ce",
+          "d8fc50cb424b96486e53453222f012f463faaeea"
+        ],
+        "extra": [],
+        "func_baseline": [
+          "cccae56dc304ea1aaa5ea4e71d39cdccc87399ce",
+          "d8fc50cb424b96486e53453222f012f463faaeea"
+        ],
+        "func_error": null,
+        "id": "signal-ios-04",
+        "missing": [
+          "720f27074ecb5fa3e54e1b24fdb5cfc9bdc1b5c0",
+          "868e49f1ff96d512353b2a430db858c5cb156916"
+        ],
+        "objc_origin": true,
+        "range_baseline": [
+          "cccae56dc304ea1aaa5ea4e71d39cdccc87399ce",
+          "d8fc50cb424b96486e53453222f012f463faaeea"
+        ],
+        "range_error": null,
+        "score": {
+          "f1": 0.75,
+          "fn_": 2,
+          "fp": 0,
+          "precision": 1.0,
+          "recall": 0.6,
+          "tp": 3
+        },
+        "warnings": []
+      },
+      {
+        "actual": [
+          "41b1469f7a46cdce1be5398616e23b5139fac595",
+          "4f43208fdcd5110d5065b1d85b6bb8d945909051",
+          "8910fc4d5b6dd4c7a9aed4b2db0f225ac6e80f5c"
+        ],
+        "cold_ms": 2081.31075,
+        "error": null,
+        "expected": [
+          "41b1469f7a46cdce1be5398616e23b5139fac595",
+          "4f43208fdcd5110d5065b1d85b6bb8d945909051",
+          "57a810658abc43485cca6941a188a2f93e039758",
+          "8910fc4d5b6dd4c7a9aed4b2db0f225ac6e80f5c",
+          "b5ed609b4258f413c44222271281d45df0014f5a",
+          "df63a9b82717e4be4bad06b6af56ca0ecfb76532"
+        ],
+        "extra": [],
+        "func_baseline": [
+          "41b1469f7a46cdce1be5398616e23b5139fac595",
+          "4f43208fdcd5110d5065b1d85b6bb8d945909051"
+        ],
+        "func_error": null,
+        "id": "signal-ios-06",
+        "missing": [
+          "57a810658abc43485cca6941a188a2f93e039758",
+          "b5ed609b4258f413c44222271281d45df0014f5a",
+          "df63a9b82717e4be4bad06b6af56ca0ecfb76532"
+        ],
+        "objc_origin": true,
+        "range_baseline": [
+          "41b1469f7a46cdce1be5398616e23b5139fac595",
+          "4f43208fdcd5110d5065b1d85b6bb8d945909051"
+        ],
+        "range_error": null,
+        "score": {
+          "f1": 0.6666666666666666,
+          "fn_": 3,
+          "fp": 0,
+          "precision": 1.0,
+          "recall": 0.5,
+          "tp": 3
+        },
+        "warnings": []
+      },
+      {
+        "actual": [
+          "11de255279572704141167a25df6771ed3fde97f",
+          "2f71d6a2c63785505a7f58d26bbd5c2d50bf3960",
+          "6be38ecd5d4fe675a31959744fef872d8e110710"
+        ],
+        "cold_ms": 4383.177,
+        "error": null,
+        "expected": [
+          "11de255279572704141167a25df6771ed3fde97f",
+          "29d08545e21f5a6caefb836151f7649e9eecd525",
+          "2f71d6a2c63785505a7f58d26bbd5c2d50bf3960",
+          "3a50377902ee332abbfc779a363b82bdd98f6812",
+          "6be38ecd5d4fe675a31959744fef872d8e110710",
+          "7345ab2e4ea8f371a50dba3adf855474654d747c",
+          "7d0485661ddd615377e43f305c01738939f4ca17",
+          "93ba483ec5245c2f0cffe6e1ad80e29e8b12ca36",
+          "cc5a480baa0b802edcf6db932b072adea4d4f0cd",
+          "d7ae6fbbf43d2705957491c3622f7d9780805327"
+        ],
+        "extra": [],
+        "func_baseline": [
+          "2f71d6a2c63785505a7f58d26bbd5c2d50bf3960",
+          "6be38ecd5d4fe675a31959744fef872d8e110710"
+        ],
+        "func_error": null,
+        "id": "signal-ios-08",
+        "missing": [
+          "29d08545e21f5a6caefb836151f7649e9eecd525",
+          "3a50377902ee332abbfc779a363b82bdd98f6812",
+          "7345ab2e4ea8f371a50dba3adf855474654d747c",
+          "7d0485661ddd615377e43f305c01738939f4ca17",
+          "93ba483ec5245c2f0cffe6e1ad80e29e8b12ca36",
+          "cc5a480baa0b802edcf6db932b072adea4d4f0cd",
+          "d7ae6fbbf43d2705957491c3622f7d9780805327"
+        ],
+        "objc_origin": true,
+        "range_baseline": [
+          "2f71d6a2c63785505a7f58d26bbd5c2d50bf3960",
+          "6be38ecd5d4fe675a31959744fef872d8e110710"
+        ],
+        "range_error": null,
+        "score": {
+          "f1": 0.46153846153846156,
+          "fn_": 7,
+          "fp": 0,
+          "precision": 1.0,
+          "recall": 0.3,
+          "tp": 3
+        },
+        "warnings": []
+      },
+      {
+        "actual": [
+          "2e91c8d92c0c5f8a18f7a1d3a8a5ec6769b833ff",
+          "d8fc50cb424b96486e53453222f012f463faaeea"
+        ],
+        "cold_ms": 9052.089791,
+        "error": null,
+        "expected": [
+          "135d0517615e6ac32787f7dcb3e834fd9db05fb6",
+          "13a80ef8aa4466508ae468335c7d672b83f031cf",
+          "2e91c8d92c0c5f8a18f7a1d3a8a5ec6769b833ff",
+          "d8fc50cb424b96486e53453222f012f463faaeea"
+        ],
+        "extra": [],
+        "func_baseline": [
+          "d8fc50cb424b96486e53453222f012f463faaeea"
+        ],
+        "func_error": null,
+        "id": "signal-ios-10",
+        "missing": [
+          "135d0517615e6ac32787f7dcb3e834fd9db05fb6",
+          "13a80ef8aa4466508ae468335c7d672b83f031cf"
+        ],
+        "objc_origin": true,
+        "range_baseline": [
+          "d8fc50cb424b96486e53453222f012f463faaeea"
+        ],
+        "range_error": null,
+        "score": {
+          "f1": 0.6666666666666666,
+          "fn_": 2,
+          "fp": 0,
+          "precision": 1.0,
+          "recall": 0.5,
+          "tp": 2
+        },
+        "warnings": []
+      },
+      {
+        "actual": [
+          "164f6e8033462da9aba6a902f94b344666b64582",
+          "2e91c8d92c0c5f8a18f7a1d3a8a5ec6769b833ff",
+          "d8fc50cb424b96486e53453222f012f463faaeea"
+        ],
+        "cold_ms": 8222.772833,
+        "error": null,
+        "expected": [
+          "164f6e8033462da9aba6a902f94b344666b64582",
+          "2e91c8d92c0c5f8a18f7a1d3a8a5ec6769b833ff",
+          "3b3445c0fd638b4f248f55444ef657b0fa8f2159",
+          "5aeb9e205a572cee1f3548e326f96ad2daf98470",
+          "868e49f1ff96d512353b2a430db858c5cb156916",
+          "b560fc0afd15c338b1a5c639b59fb278480fca88",
+          "d8fc50cb424b96486e53453222f012f463faaeea"
+        ],
+        "extra": [],
+        "func_baseline": [
+          "164f6e8033462da9aba6a902f94b344666b64582",
+          "d8fc50cb424b96486e53453222f012f463faaeea"
+        ],
+        "func_error": null,
+        "id": "signal-ios-12",
+        "missing": [
+          "3b3445c0fd638b4f248f55444ef657b0fa8f2159",
+          "5aeb9e205a572cee1f3548e326f96ad2daf98470",
+          "868e49f1ff96d512353b2a430db858c5cb156916",
+          "b560fc0afd15c338b1a5c639b59fb278480fca88"
+        ],
+        "objc_origin": true,
+        "range_baseline": [
+          "164f6e8033462da9aba6a902f94b344666b64582",
+          "d8fc50cb424b96486e53453222f012f463faaeea"
+        ],
+        "range_error": null,
+        "score": {
+          "f1": 0.6,
+          "fn_": 4,
+          "fp": 0,
+          "precision": 1.0,
+          "recall": 0.42857142857142855,
+          "tp": 3
+        },
+        "warnings": []
+      },
+      {
+        "actual": [
+          "251409a47d477fc01d2c61c6a4257c7ccd33e133",
+          "3ba6585b7398333d1438125e82a0c6ef05961101",
+          "5973c326de4900c907accbf85e8b999cc0ca2f6d",
+          "d267ec8305d7c5799228df145d2d830659344afb",
+          "da79a53d96008fcc3050dad033a0fc277769fa99",
+          "e10faa8593108e7af87d4e8cb32e28016533fa35"
+        ],
+        "cold_ms": 8639.034416999999,
+        "error": null,
+        "expected": [
+          "251409a47d477fc01d2c61c6a4257c7ccd33e133",
+          "3ba6585b7398333d1438125e82a0c6ef05961101",
+          "5973c326de4900c907accbf85e8b999cc0ca2f6d",
+          "d267ec8305d7c5799228df145d2d830659344afb",
+          "da79a53d96008fcc3050dad033a0fc277769fa99",
+          "e10faa8593108e7af87d4e8cb32e28016533fa35"
+        ],
+        "extra": [],
+        "func_baseline": [
+          "251409a47d477fc01d2c61c6a4257c7ccd33e133",
+          "5973c326de4900c907accbf85e8b999cc0ca2f6d",
+          "9051665fcf9931921628d61f1244e49d08d74416",
+          "d267ec8305d7c5799228df145d2d830659344afb",
+          "da79a53d96008fcc3050dad033a0fc277769fa99"
+        ],
+        "func_error": null,
+        "id": "signal-ios-14",
+        "missing": [],
+        "objc_origin": false,
+        "range_baseline": [
+          "251409a47d477fc01d2c61c6a4257c7ccd33e133",
+          "5973c326de4900c907accbf85e8b999cc0ca2f6d",
+          "d267ec8305d7c5799228df145d2d830659344afb",
+          "da79a53d96008fcc3050dad033a0fc277769fa99"
+        ],
+        "range_error": null,
+        "score": {
+          "f1": 1.0,
+          "fn_": 0,
+          "fp": 0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "tp": 6
+        },
+        "warnings": []
+      },
+      {
+        "actual": [
+          "05ed931b10fe5ea97de833da7874864b4daf187d",
+          "46b5b4a9e40ef80c6c22234ce67530ea8a312db6",
+          "714a789cc5ed037d158eac8b4a4f857bb26b336b",
+          "7f41ecaa8b63180ebcc835585d3969f4321bfd46",
+          "8047472f68ee419c78cf967b0599740c8e0eee5a",
+          "a3e8141ba97d7ee72e98191a0dd9161f506c289f",
+          "baddc8556426a755d940dd3f0917137604f081cb",
+          "c89b0016f69b04ff5a06df3ac3428994abcd9db2",
+          "c9f4b83ffb1231b6b6353245f3eff4ea6b8d14eb",
+          "cc0cd24f8819baf521f0be57c3b3a5bac728f52e",
+          "fd8e2950ea0318674d91595475cdb1dcf1325d57"
+        ],
+        "cold_ms": 7264.948625,
+        "error": null,
+        "expected": [
+          "05ed931b10fe5ea97de833da7874864b4daf187d",
+          "46b5b4a9e40ef80c6c22234ce67530ea8a312db6",
+          "714a789cc5ed037d158eac8b4a4f857bb26b336b",
+          "7f41ecaa8b63180ebcc835585d3969f4321bfd46",
+          "8047472f68ee419c78cf967b0599740c8e0eee5a",
+          "a3e8141ba97d7ee72e98191a0dd9161f506c289f",
+          "baddc8556426a755d940dd3f0917137604f081cb",
+          "c89b0016f69b04ff5a06df3ac3428994abcd9db2",
+          "c9f4b83ffb1231b6b6353245f3eff4ea6b8d14eb",
+          "cc0cd24f8819baf521f0be57c3b3a5bac728f52e",
+          "fd8e2950ea0318674d91595475cdb1dcf1325d57"
+        ],
+        "extra": [],
+        "func_baseline": [
+          "05ed931b10fe5ea97de833da7874864b4daf187d",
+          "714a789cc5ed037d158eac8b4a4f857bb26b336b",
+          "7f41ecaa8b63180ebcc835585d3969f4321bfd46",
+          "a3e8141ba97d7ee72e98191a0dd9161f506c289f",
+          "baddc8556426a755d940dd3f0917137604f081cb",
+          "c89b0016f69b04ff5a06df3ac3428994abcd9db2",
+          "c9f4b83ffb1231b6b6353245f3eff4ea6b8d14eb",
+          "cc0cd24f8819baf521f0be57c3b3a5bac728f52e"
+        ],
+        "func_error": null,
+        "id": "signal-ios-16",
+        "missing": [],
+        "objc_origin": false,
+        "range_baseline": [
+          "05ed931b10fe5ea97de833da7874864b4daf187d",
+          "714a789cc5ed037d158eac8b4a4f857bb26b336b",
+          "7f41ecaa8b63180ebcc835585d3969f4321bfd46",
+          "a3e8141ba97d7ee72e98191a0dd9161f506c289f",
+          "baddc8556426a755d940dd3f0917137604f081cb",
+          "c89b0016f69b04ff5a06df3ac3428994abcd9db2",
+          "c9f4b83ffb1231b6b6353245f3eff4ea6b8d14eb",
+          "cc0cd24f8819baf521f0be57c3b3a5bac728f52e"
+        ],
+        "range_error": null,
+        "score": {
+          "f1": 1.0,
+          "fn_": 0,
+          "fp": 0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "tp": 11
+        },
+        "warnings": []
+      },
+      {
+        "actual": [
+          "2bed5d0cc3500876c1a03217c362841738949461",
+          "a23a721e583d70da33c8b027471e78fb7c730be7",
+          "a365b45522585f3e3f4286aa993057f4c8c9b06d",
+          "a689aa21d68f7945de3cdc332b5a4140783eee5b",
+          "bb048e8b59618bd7aa54b84e6afa64675a0b9eb1",
+          "e85c7c4f4081286c2dfec305811a916f69066a74"
+        ],
+        "cold_ms": 5449.165875000001,
+        "error": null,
+        "expected": [
+          "2bed5d0cc3500876c1a03217c362841738949461",
+          "a23a721e583d70da33c8b027471e78fb7c730be7",
+          "a365b45522585f3e3f4286aa993057f4c8c9b06d",
+          "a689aa21d68f7945de3cdc332b5a4140783eee5b",
+          "bb048e8b59618bd7aa54b84e6afa64675a0b9eb1",
+          "e85c7c4f4081286c2dfec305811a916f69066a74"
+        ],
+        "extra": [],
+        "func_baseline": [
+          "2bed5d0cc3500876c1a03217c362841738949461",
+          "a23a721e583d70da33c8b027471e78fb7c730be7",
+          "a365b45522585f3e3f4286aa993057f4c8c9b06d",
+          "bb048e8b59618bd7aa54b84e6afa64675a0b9eb1"
+        ],
+        "func_error": null,
+        "id": "signal-ios-18",
+        "missing": [],
+        "objc_origin": false,
+        "range_baseline": [
+          "2bed5d0cc3500876c1a03217c362841738949461",
+          "a23a721e583d70da33c8b027471e78fb7c730be7",
+          "a365b45522585f3e3f4286aa993057f4c8c9b06d",
+          "bb048e8b59618bd7aa54b84e6afa64675a0b9eb1"
+        ],
+        "range_error": null,
+        "score": {
+          "f1": 1.0,
+          "fn_": 0,
+          "fp": 0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "tp": 6
+        },
+        "warnings": []
+      },
+      {
+        "actual": [
+          "0c3b89c2edaf0c18ce735cdf77272d499a1d6855",
+          "235eb5d1191c218476fb365785f2be694b4ee4e3",
+          "4de9951ea691b704bb535b386f10c779458fd006",
+          "60593ee26f90f552118092a95c345df7c05301aa",
+          "bb048e8b59618bd7aa54b84e6afa64675a0b9eb1",
+          "d267ec8305d7c5799228df145d2d830659344afb",
+          "d2e6ebceeab0974e0ab76b7fdbe8586031f8bea0"
+        ],
+        "cold_ms": 4872.81225,
+        "error": null,
+        "expected": [
+          "0c3b89c2edaf0c18ce735cdf77272d499a1d6855",
+          "235eb5d1191c218476fb365785f2be694b4ee4e3",
+          "4de9951ea691b704bb535b386f10c779458fd006",
+          "60593ee26f90f552118092a95c345df7c05301aa",
+          "bb048e8b59618bd7aa54b84e6afa64675a0b9eb1",
+          "d267ec8305d7c5799228df145d2d830659344afb",
+          "d2e6ebceeab0974e0ab76b7fdbe8586031f8bea0"
+        ],
+        "extra": [],
+        "func_baseline": [
+          "0c3b89c2edaf0c18ce735cdf77272d499a1d6855",
+          "235eb5d1191c218476fb365785f2be694b4ee4e3",
+          "4de9951ea691b704bb535b386f10c779458fd006",
+          "bb048e8b59618bd7aa54b84e6afa64675a0b9eb1",
+          "d267ec8305d7c5799228df145d2d830659344afb",
+          "d2e6ebceeab0974e0ab76b7fdbe8586031f8bea0"
+        ],
+        "func_error": null,
+        "id": "signal-ios-20",
+        "missing": [],
+        "objc_origin": false,
+        "range_baseline": [
+          "0c3b89c2edaf0c18ce735cdf77272d499a1d6855",
+          "235eb5d1191c218476fb365785f2be694b4ee4e3",
+          "4de9951ea691b704bb535b386f10c779458fd006",
+          "bb048e8b59618bd7aa54b84e6afa64675a0b9eb1",
+          "d267ec8305d7c5799228df145d2d830659344afb",
+          "d2e6ebceeab0974e0ab76b7fdbe8586031f8bea0"
+        ],
+        "range_error": null,
+        "score": {
+          "f1": 1.0,
+          "fn_": 0,
+          "fp": 0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "tp": 7
+        },
+        "warnings": [
+          "60593ee26f90f552118092a95c345df7c05301aa:SignalUI/Environment/SUIEnvironment.swift: parse_error: the file has syntax errors"
+        ]
+      },
+      {
+        "actual": [
+          "35d45f4e74a3875a4aedc2cbaddc3a848aa1cefb",
+          "82bb803d5858399082d9d5b5fc65b83c2727db6d",
+          "9211ac8fa3563d828929faa1d27be163a2d9087c",
+          "e10faa8593108e7af87d4e8cb32e28016533fa35",
+          "eae1ab1e121761fb5058ff394ea2c089db0470a9",
+          "f245dcc2d7a254e8506a3889983d9cae48db87f9"
+        ],
+        "cold_ms": 15959.550708,
+        "error": null,
+        "expected": [
+          "35d45f4e74a3875a4aedc2cbaddc3a848aa1cefb",
+          "82bb803d5858399082d9d5b5fc65b83c2727db6d",
+          "9211ac8fa3563d828929faa1d27be163a2d9087c",
+          "e10faa8593108e7af87d4e8cb32e28016533fa35",
+          "eae1ab1e121761fb5058ff394ea2c089db0470a9",
+          "f245dcc2d7a254e8506a3889983d9cae48db87f9"
+        ],
+        "extra": [],
+        "func_baseline": [
+          "82bb803d5858399082d9d5b5fc65b83c2727db6d",
+          "9211ac8fa3563d828929faa1d27be163a2d9087c",
+          "eae1ab1e121761fb5058ff394ea2c089db0470a9",
+          "f245dcc2d7a254e8506a3889983d9cae48db87f9"
+        ],
+        "func_error": null,
+        "id": "signal-ios-22",
+        "missing": [],
+        "objc_origin": false,
+        "range_baseline": [
+          "82bb803d5858399082d9d5b5fc65b83c2727db6d",
+          "9211ac8fa3563d828929faa1d27be163a2d9087c",
+          "eae1ab1e121761fb5058ff394ea2c089db0470a9",
+          "f245dcc2d7a254e8506a3889983d9cae48db87f9"
+        ],
+        "range_error": null,
+        "score": {
+          "f1": 1.0,
+          "fn_": 0,
+          "fp": 0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "tp": 6
+        },
+        "warnings": []
+      },
+      {
+        "actual": [
+          "9d16dd49e0808c8f49b2abad956c3369598e442c",
+          "bb03be620e749555bfc2c297b475a51941141646",
+          "bb2d89e55a84cc83c19237588b7d25d72bf3ab22",
+          "d267ec8305d7c5799228df145d2d830659344afb",
+          "e10faa8593108e7af87d4e8cb32e28016533fa35",
+          "e74445bf30d48b2096d0fce0b87773ff4a640f1d",
+          "ec186539942ba94abde0968aa84635b8caf82aaa"
+        ],
+        "cold_ms": 7316.162291000001,
+        "error": null,
+        "expected": [
+          "9d16dd49e0808c8f49b2abad956c3369598e442c",
+          "bb03be620e749555bfc2c297b475a51941141646",
+          "bb2d89e55a84cc83c19237588b7d25d72bf3ab22",
+          "d267ec8305d7c5799228df145d2d830659344afb",
+          "e10faa8593108e7af87d4e8cb32e28016533fa35",
+          "e74445bf30d48b2096d0fce0b87773ff4a640f1d",
+          "ec186539942ba94abde0968aa84635b8caf82aaa"
+        ],
+        "extra": [],
+        "func_baseline": [
+          "9d16dd49e0808c8f49b2abad956c3369598e442c",
+          "bb03be620e749555bfc2c297b475a51941141646",
+          "bb2d89e55a84cc83c19237588b7d25d72bf3ab22",
+          "d267ec8305d7c5799228df145d2d830659344afb",
+          "ec186539942ba94abde0968aa84635b8caf82aaa"
+        ],
+        "func_error": null,
+        "id": "signal-ios-24",
+        "missing": [],
+        "objc_origin": false,
+        "range_baseline": [
+          "9d16dd49e0808c8f49b2abad956c3369598e442c",
+          "bb03be620e749555bfc2c297b475a51941141646",
+          "bb2d89e55a84cc83c19237588b7d25d72bf3ab22",
+          "d267ec8305d7c5799228df145d2d830659344afb",
+          "ec186539942ba94abde0968aa84635b8caf82aaa"
+        ],
+        "range_error": null,
+        "score": {
+          "f1": 1.0,
+          "fn_": 0,
+          "fp": 0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "tp": 7
+        },
+        "warnings": []
+      },
+      {
+        "actual": [
+          "3a6d34d73df820202e834dee887fc350da27364a",
+          "6285fbe222cc67440927c0b04531e5f488c07967",
+          "6481ce9c7d286e564bd07b35a51d50f28257b949",
+          "6b5ce3690f0f3a3d20e07fb10afbca1cbc5d76ab",
+          "8d3a76e4a01681e1e543b115e1baf2534db1364c"
+        ],
+        "cold_ms": 1833.862209,
+        "error": null,
+        "expected": [
+          "1398e335a0d6a4bbd89cd9f641b3556892593575",
+          "3a6d34d73df820202e834dee887fc350da27364a",
+          "6285fbe222cc67440927c0b04531e5f488c07967",
+          "6481ce9c7d286e564bd07b35a51d50f28257b949",
+          "6b5ce3690f0f3a3d20e07fb10afbca1cbc5d76ab",
+          "8d3a76e4a01681e1e543b115e1baf2534db1364c",
+          "a3f12e3f5512112491cf2f49bd8b852b5a17c852"
+        ],
+        "extra": [],
+        "func_baseline": [
+          "3a6d34d73df820202e834dee887fc350da27364a",
+          "6285fbe222cc67440927c0b04531e5f488c07967",
+          "6481ce9c7d286e564bd07b35a51d50f28257b949",
+          "a3f12e3f5512112491cf2f49bd8b852b5a17c852",
+          "d267ec8305d7c5799228df145d2d830659344afb"
+        ],
+        "func_error": null,
+        "id": "signal-ios-26",
+        "missing": [
+          "1398e335a0d6a4bbd89cd9f641b3556892593575",
+          "a3f12e3f5512112491cf2f49bd8b852b5a17c852"
+        ],
+        "objc_origin": false,
+        "range_baseline": [
+          "3a6d34d73df820202e834dee887fc350da27364a",
+          "6285fbe222cc67440927c0b04531e5f488c07967",
+          "6481ce9c7d286e564bd07b35a51d50f28257b949",
+          "a3f12e3f5512112491cf2f49bd8b852b5a17c852",
+          "d267ec8305d7c5799228df145d2d830659344afb"
+        ],
+        "range_error": null,
+        "score": {
+          "f1": 0.8333333333333334,
+          "fn_": 2,
+          "fp": 0,
+          "precision": 1.0,
+          "recall": 0.7142857142857143,
+          "tp": 5
+        },
+        "warnings": []
+      },
+      {
+        "actual": [
+          "42bc89e92ddb6b6c3e1869a4fd6e3a2279863942",
+          "54c1ee60a8d0abba461231655c32ed0810500bbf",
+          "7deb825af8fd3ce552cf256377633c155d29b4de",
+          "d267ec8305d7c5799228df145d2d830659344afb"
+        ],
+        "cold_ms": 750.214,
+        "error": null,
+        "expected": [
+          "42bc89e92ddb6b6c3e1869a4fd6e3a2279863942",
+          "54c1ee60a8d0abba461231655c32ed0810500bbf",
+          "7deb825af8fd3ce552cf256377633c155d29b4de",
+          "d267ec8305d7c5799228df145d2d830659344afb"
+        ],
+        "extra": [],
+        "func_baseline": [
+          "42bc89e92ddb6b6c3e1869a4fd6e3a2279863942",
+          "54c1ee60a8d0abba461231655c32ed0810500bbf",
+          "7deb825af8fd3ce552cf256377633c155d29b4de",
+          "d267ec8305d7c5799228df145d2d830659344afb"
+        ],
+        "func_error": null,
+        "id": "signal-ios-28",
+        "missing": [],
+        "objc_origin": false,
+        "range_baseline": [
+          "42bc89e92ddb6b6c3e1869a4fd6e3a2279863942",
+          "54c1ee60a8d0abba461231655c32ed0810500bbf",
+          "7deb825af8fd3ce552cf256377633c155d29b4de",
+          "d267ec8305d7c5799228df145d2d830659344afb"
+        ],
+        "range_error": null,
+        "score": {
+          "f1": 1.0,
+          "fn_": 0,
+          "fp": 0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "tp": 4
+        },
+        "warnings": []
+      },
+      {
+        "actual": [
+          "83b37e74a3e427385d43f07d9b6761173a47e39c",
+          "88f7b13035e790d398219560553ff8ed3fe169a1",
+          "a146e18aaff423d8e1168c847296ec56cc72b8af",
+          "dd6074391eeec81611117733985a15fb501f4123",
+          "e10faa8593108e7af87d4e8cb32e28016533fa35"
+        ],
+        "cold_ms": 6986.207875,
+        "error": null,
+        "expected": [
+          "83b37e74a3e427385d43f07d9b6761173a47e39c",
+          "88f7b13035e790d398219560553ff8ed3fe169a1",
+          "a146e18aaff423d8e1168c847296ec56cc72b8af",
+          "dd6074391eeec81611117733985a15fb501f4123",
+          "e10faa8593108e7af87d4e8cb32e28016533fa35"
+        ],
+        "extra": [],
+        "func_baseline": [
+          "61c64e4c2ef7f98fcd8e7864a3bacfed50af362a",
+          "83b37e74a3e427385d43f07d9b6761173a47e39c",
+          "88f7b13035e790d398219560553ff8ed3fe169a1",
+          "8cd0b473ef9bfafafa757dbfa08f9bccb3a8fa73",
+          "9f1c8e3dd0858a0a0a0263a48fc0f1eec7c191dd",
+          "a1452aa49a2598f685b9ad15b12ba7f1a8c3ae5a",
+          "a146e18aaff423d8e1168c847296ec56cc72b8af",
+          "d267ec8305d7c5799228df145d2d830659344afb",
+          "d2f20f1229c10906678ea3b96f2e0f98e58e8a64",
+          "dd6074391eeec81611117733985a15fb501f4123",
+          "fd9c5e8c64883ce099d11f6e80f85e8020e2525a"
+        ],
+        "func_error": null,
+        "id": "signal-ios-30",
+        "missing": [],
+        "objc_origin": false,
+        "range_baseline": [
+          "88f7b13035e790d398219560553ff8ed3fe169a1",
+          "a146e18aaff423d8e1168c847296ec56cc72b8af",
+          "dd6074391eeec81611117733985a15fb501f4123"
+        ],
+        "range_error": null,
+        "score": {
+          "f1": 1.0,
+          "fn_": 0,
+          "fp": 0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "tp": 5
+        },
+        "warnings": []
+      },
+      {
+        "actual": [
+          "317226629cee447fd316eb53ba44a147957e8f1e",
+          "3aceb65513b68a5919ccff4d8d8ef1d713f111d0",
+          "94940ebf8187a1dbb62833e166f2a45b59d5382e",
+          "9d17d346f5a9fd96671132bacd734f68b7d9831b",
+          "d267ec8305d7c5799228df145d2d830659344afb"
+        ],
+        "cold_ms": 1401.334708,
+        "error": null,
+        "expected": [
+          "317226629cee447fd316eb53ba44a147957e8f1e",
+          "3aceb65513b68a5919ccff4d8d8ef1d713f111d0",
+          "94940ebf8187a1dbb62833e166f2a45b59d5382e",
+          "d267ec8305d7c5799228df145d2d830659344afb"
+        ],
+        "extra": [
+          "9d17d346f5a9fd96671132bacd734f68b7d9831b"
+        ],
+        "func_baseline": [
+          "19261dc5c4ae7214cbee806f587bc60a24e9cdc2",
+          "317226629cee447fd316eb53ba44a147957e8f1e",
+          "3aceb65513b68a5919ccff4d8d8ef1d713f111d0",
+          "94940ebf8187a1dbb62833e166f2a45b59d5382e",
+          "d267ec8305d7c5799228df145d2d830659344afb"
+        ],
+        "func_error": null,
+        "id": "signal-ios-32",
+        "missing": [],
+        "objc_origin": false,
+        "range_baseline": [
+          "317226629cee447fd316eb53ba44a147957e8f1e",
+          "3aceb65513b68a5919ccff4d8d8ef1d713f111d0",
+          "94940ebf8187a1dbb62833e166f2a45b59d5382e",
+          "d267ec8305d7c5799228df145d2d830659344afb"
+        ],
+        "range_error": null,
+        "score": {
+          "f1": 0.8888888888888888,
+          "fn_": 0,
+          "fp": 1,
+          "precision": 0.8,
+          "recall": 1.0,
+          "tp": 4
+        },
+        "warnings": []
+      },
+      {
+        "actual": [
+          "005a568df9ffaba361c403a7bef4e44d1dffb9dd",
+          "4bec528d34f76e496326c4163c572f5730056468",
+          "957075d261622c278d50e50e962bcfa8e8a8ea71",
+          "b3d9fb7854ce655a0fb8599d9ad59a274b9d0839",
+          "c25655baf0ed9e1e8140248b063272424f8bdbc9",
+          "c623b435d8744b3d3a28b1412978771f5833769b",
+          "cb3d5fd1be0eda69b6cc37af99ff7d1cc49e0672",
+          "d267ec8305d7c5799228df145d2d830659344afb",
+          "f3423d64f8aca8ded0068165c615cafd87f1cb6c",
+          "fd8fe4ca36203ff51e81e724942bdc5e23f1f97e"
+        ],
+        "cold_ms": 4937.00325,
+        "error": null,
+        "expected": [
+          "005a568df9ffaba361c403a7bef4e44d1dffb9dd",
+          "4bec528d34f76e496326c4163c572f5730056468",
+          "957075d261622c278d50e50e962bcfa8e8a8ea71",
+          "b3d9fb7854ce655a0fb8599d9ad59a274b9d0839",
+          "c25655baf0ed9e1e8140248b063272424f8bdbc9",
+          "c623b435d8744b3d3a28b1412978771f5833769b",
+          "cb3d5fd1be0eda69b6cc37af99ff7d1cc49e0672",
+          "d267ec8305d7c5799228df145d2d830659344afb",
+          "f3423d64f8aca8ded0068165c615cafd87f1cb6c",
+          "fd8fe4ca36203ff51e81e724942bdc5e23f1f97e"
+        ],
+        "extra": [],
+        "func_baseline": [
+          "005a568df9ffaba361c403a7bef4e44d1dffb9dd",
+          "4bec528d34f76e496326c4163c572f5730056468",
+          "957075d261622c278d50e50e962bcfa8e8a8ea71",
+          "b3d9fb7854ce655a0fb8599d9ad59a274b9d0839",
+          "c25655baf0ed9e1e8140248b063272424f8bdbc9",
+          "c623b435d8744b3d3a28b1412978771f5833769b",
+          "cb3d5fd1be0eda69b6cc37af99ff7d1cc49e0672",
+          "d267ec8305d7c5799228df145d2d830659344afb",
+          "ed6ec5362d0420d12e85efbd7b10bd857f2c51f6",
+          "f3423d64f8aca8ded0068165c615cafd87f1cb6c",
+          "fd8fe4ca36203ff51e81e724942bdc5e23f1f97e"
+        ],
+        "func_error": null,
+        "id": "signal-ios-34",
+        "missing": [],
+        "objc_origin": false,
+        "range_baseline": [
+          "005a568df9ffaba361c403a7bef4e44d1dffb9dd",
+          "4bec528d34f76e496326c4163c572f5730056468",
+          "957075d261622c278d50e50e962bcfa8e8a8ea71",
+          "b3d9fb7854ce655a0fb8599d9ad59a274b9d0839",
+          "c25655baf0ed9e1e8140248b063272424f8bdbc9",
+          "c623b435d8744b3d3a28b1412978771f5833769b",
+          "cb3d5fd1be0eda69b6cc37af99ff7d1cc49e0672",
+          "d267ec8305d7c5799228df145d2d830659344afb",
+          "ed6ec5362d0420d12e85efbd7b10bd857f2c51f6",
+          "f3423d64f8aca8ded0068165c615cafd87f1cb6c",
+          "fd8fe4ca36203ff51e81e724942bdc5e23f1f97e"
+        ],
+        "range_error": null,
+        "score": {
+          "f1": 1.0,
+          "fn_": 0,
+          "fp": 0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "tp": 10
+        },
+        "warnings": []
+      },
+      {
+        "actual": [
+          "34a8cf2bdaefa455fecd1ac514bd6dc903514687",
+          "853bf45b8a51579faa84227043db52924ae3edbc",
+          "aac8b1f636a3f94d16415b2d44e805b18a6a1e14",
+          "c8f200865ee070b1af14aad48af84b9a6e3e022e",
+          "ce4959062c9fd0b496e3c24cbcc835e62d1a80de",
+          "d267ec8305d7c5799228df145d2d830659344afb",
+          "e10faa8593108e7af87d4e8cb32e28016533fa35",
+          "e862daf61d637b1071c4e1d61850ab3ed5ca5561"
+        ],
+        "cold_ms": 6503.428459000001,
+        "error": null,
+        "expected": [
+          "34a8cf2bdaefa455fecd1ac514bd6dc903514687",
+          "853bf45b8a51579faa84227043db52924ae3edbc",
+          "aac8b1f636a3f94d16415b2d44e805b18a6a1e14",
+          "c8f200865ee070b1af14aad48af84b9a6e3e022e",
+          "ce4959062c9fd0b496e3c24cbcc835e62d1a80de",
+          "d267ec8305d7c5799228df145d2d830659344afb",
+          "e10faa8593108e7af87d4e8cb32e28016533fa35",
+          "e862daf61d637b1071c4e1d61850ab3ed5ca5561"
+        ],
+        "extra": [],
+        "func_baseline": [
+          "853bf45b8a51579faa84227043db52924ae3edbc",
+          "aac8b1f636a3f94d16415b2d44e805b18a6a1e14",
+          "c8f200865ee070b1af14aad48af84b9a6e3e022e",
+          "d267ec8305d7c5799228df145d2d830659344afb"
+        ],
+        "func_error": null,
+        "id": "signal-ios-36",
+        "missing": [],
+        "objc_origin": false,
+        "range_baseline": [
+          "853bf45b8a51579faa84227043db52924ae3edbc",
+          "aac8b1f636a3f94d16415b2d44e805b18a6a1e14",
+          "c8f200865ee070b1af14aad48af84b9a6e3e022e",
+          "d267ec8305d7c5799228df145d2d830659344afb"
+        ],
+        "range_error": null,
+        "score": {
+          "f1": 1.0,
+          "fn_": 0,
+          "fp": 0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "tp": 8
+        },
+        "warnings": []
+      },
+      {
+        "actual": [
+          "0485b291ad168dc9ee0263b2028725c2d1d84b36",
+          "7cda68a53fd9c7e15da7c7858b7566d53dfdbf31",
+          "cffc4aed509a68b5b8f285ae90dbb26d780bdf4a"
+        ],
+        "cold_ms": 1260.1063749999998,
+        "error": null,
+        "expected": [
+          "0485b291ad168dc9ee0263b2028725c2d1d84b36",
+          "5da1187707b140f50c94ffa2bfb682e0678a0fac",
+          "7cda68a53fd9c7e15da7c7858b7566d53dfdbf31",
+          "cffc4aed509a68b5b8f285ae90dbb26d780bdf4a"
+        ],
+        "extra": [],
+        "func_baseline": [
+          "0485b291ad168dc9ee0263b2028725c2d1d84b36",
+          "128972e16088976b66c35cd3d73f400175270288",
+          "612d873fac133780412d7877decfcddee634fe4d",
+          "7cda68a53fd9c7e15da7c7858b7566d53dfdbf31",
+          "8f6c4df2a938574b88e3f5bef3b12edbe2f72810",
+          "cffc4aed509a68b5b8f285ae90dbb26d780bdf4a",
+          "d267ec8305d7c5799228df145d2d830659344afb"
+        ],
+        "func_error": null,
+        "id": "signal-ios-38",
+        "missing": [
+          "5da1187707b140f50c94ffa2bfb682e0678a0fac"
+        ],
+        "objc_origin": false,
+        "range_baseline": [
+          "7cda68a53fd9c7e15da7c7858b7566d53dfdbf31",
+          "cffc4aed509a68b5b8f285ae90dbb26d780bdf4a"
+        ],
+        "range_error": null,
+        "score": {
+          "f1": 0.8571428571428571,
+          "fn_": 1,
+          "fp": 0,
+          "precision": 1.0,
+          "recall": 0.75,
+          "tp": 3
+        },
+        "warnings": []
+      },
+      {
+        "actual": [
+          "05e57bfa7d432d79cca952c631a278feacacb53f",
+          "0762b710982a6cf76ee97e4cd39ecabc6d4f8b83",
+          "185035784c973642430da46cbb22a6385396d6d8",
+          "221043a99851acc29c5e295c7b908b38f6468553",
+          "6905ea8e4118421f486e772871f2b6d68716ca04",
+          "6e7d048e9f6610e2b7bca113a53caf054f8c67fa",
+          "9f29ee802207215c1acb63d860e06d5bef650b24",
+          "b4c777db160eed01ab4dac29bb5c8cb6af048e6b",
+          "c23eaa6bfc2f72cefebd098a12535821841db8db",
+          "d267ec8305d7c5799228df145d2d830659344afb",
+          "d5dca601a60dfb2f54068bd6f8ede08fc66931dc",
+          "e5529f2d896873afa48356f7286b005ff7a62a66",
+          "ec972806cbcd640827ef09ce760bbea001ae53c3"
+        ],
+        "cold_ms": 3364.471,
+        "error": null,
+        "expected": [
+          "05e57bfa7d432d79cca952c631a278feacacb53f",
+          "0762b710982a6cf76ee97e4cd39ecabc6d4f8b83",
+          "185035784c973642430da46cbb22a6385396d6d8",
+          "221043a99851acc29c5e295c7b908b38f6468553",
+          "6905ea8e4118421f486e772871f2b6d68716ca04",
+          "6e7d048e9f6610e2b7bca113a53caf054f8c67fa",
+          "9f29ee802207215c1acb63d860e06d5bef650b24",
+          "b4c777db160eed01ab4dac29bb5c8cb6af048e6b",
+          "c23eaa6bfc2f72cefebd098a12535821841db8db",
+          "d267ec8305d7c5799228df145d2d830659344afb",
+          "d5dca601a60dfb2f54068bd6f8ede08fc66931dc",
+          "e5529f2d896873afa48356f7286b005ff7a62a66",
+          "ec972806cbcd640827ef09ce760bbea001ae53c3"
+        ],
+        "extra": [],
+        "func_baseline": [
+          "05e57bfa7d432d79cca952c631a278feacacb53f",
+          "0762b710982a6cf76ee97e4cd39ecabc6d4f8b83",
+          "1255e661198713aa0c53577d175912159d96c0a7",
+          "185035784c973642430da46cbb22a6385396d6d8",
+          "221043a99851acc29c5e295c7b908b38f6468553",
+          "6905ea8e4118421f486e772871f2b6d68716ca04",
+          "6e7d048e9f6610e2b7bca113a53caf054f8c67fa",
+          "9f29ee802207215c1acb63d860e06d5bef650b24",
+          "b4c777db160eed01ab4dac29bb5c8cb6af048e6b",
+          "c23eaa6bfc2f72cefebd098a12535821841db8db",
+          "d267ec8305d7c5799228df145d2d830659344afb",
+          "d5dca601a60dfb2f54068bd6f8ede08fc66931dc",
+          "e362725136b3d3847325b0baf534dc7f3cdb170c",
+          "e5529f2d896873afa48356f7286b005ff7a62a66",
+          "ec972806cbcd640827ef09ce760bbea001ae53c3"
+        ],
+        "func_error": null,
+        "id": "signal-ios-40",
+        "missing": [],
+        "objc_origin": false,
+        "range_baseline": [
+          "05e57bfa7d432d79cca952c631a278feacacb53f",
+          "0762b710982a6cf76ee97e4cd39ecabc6d4f8b83",
+          "185035784c973642430da46cbb22a6385396d6d8",
+          "221043a99851acc29c5e295c7b908b38f6468553",
+          "6905ea8e4118421f486e772871f2b6d68716ca04",
+          "6e7d048e9f6610e2b7bca113a53caf054f8c67fa",
+          "9f29ee802207215c1acb63d860e06d5bef650b24",
+          "b4c777db160eed01ab4dac29bb5c8cb6af048e6b",
+          "c23eaa6bfc2f72cefebd098a12535821841db8db",
+          "d267ec8305d7c5799228df145d2d830659344afb",
+          "d5dca601a60dfb2f54068bd6f8ede08fc66931dc",
+          "e5529f2d896873afa48356f7286b005ff7a62a66",
+          "ec972806cbcd640827ef09ce760bbea001ae53c3"
+        ],
+        "range_error": null,
+        "score": {
+          "f1": 1.0,
+          "fn_": 0,
+          "fp": 0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "tp": 13
+        },
+        "warnings": []
+      },
+      {
+        "actual": [
+          "5bc53062c6f92fc1ffb17bc5a60ef1eefc2ce7e4",
+          "7d6edb64124ae0604517c18cb47b27082ccb6cab",
+          "95c18efb2daf75cf97c10df2c865b00195acc977",
+          "a819bb4daca3483a7563a4b266c92cb1e4a01e68",
+          "d267ec8305d7c5799228df145d2d830659344afb",
+          "f4f4696650bd4ecfca50d05c870bf5ed8bee15c3"
+        ],
+        "cold_ms": 3027.638167,
+        "error": null,
+        "expected": [
+          "5bc53062c6f92fc1ffb17bc5a60ef1eefc2ce7e4",
+          "7d6edb64124ae0604517c18cb47b27082ccb6cab",
+          "95c18efb2daf75cf97c10df2c865b00195acc977",
+          "a819bb4daca3483a7563a4b266c92cb1e4a01e68",
+          "d267ec8305d7c5799228df145d2d830659344afb",
+          "f4f4696650bd4ecfca50d05c870bf5ed8bee15c3"
+        ],
+        "extra": [],
+        "func_baseline": [
+          "5bc53062c6f92fc1ffb17bc5a60ef1eefc2ce7e4",
+          "7d6edb64124ae0604517c18cb47b27082ccb6cab",
+          "95c18efb2daf75cf97c10df2c865b00195acc977",
+          "a819bb4daca3483a7563a4b266c92cb1e4a01e68",
+          "d267ec8305d7c5799228df145d2d830659344afb",
+          "f4f4696650bd4ecfca50d05c870bf5ed8bee15c3"
+        ],
+        "func_error": null,
+        "id": "signal-ios-42",
+        "missing": [],
+        "objc_origin": false,
+        "range_baseline": [
+          "5bc53062c6f92fc1ffb17bc5a60ef1eefc2ce7e4",
+          "7d6edb64124ae0604517c18cb47b27082ccb6cab",
+          "95c18efb2daf75cf97c10df2c865b00195acc977",
+          "a819bb4daca3483a7563a4b266c92cb1e4a01e68",
+          "d267ec8305d7c5799228df145d2d830659344afb",
+          "f4f4696650bd4ecfca50d05c870bf5ed8bee15c3"
+        ],
+        "range_error": null,
+        "score": {
+          "f1": 1.0,
+          "fn_": 0,
+          "fp": 0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "tp": 6
+        },
+        "warnings": []
+      },
+      {
+        "actual": [
+          "14237a873f7d5cf9abd24d23c9c771652f9aae8d",
+          "2e91c8d92c0c5f8a18f7a1d3a8a5ec6769b833ff",
+          "3bfcae77f1135c09f84532ba7adc848fa98edd35",
+          "41700623df2efe734504c834ae11965d59e67cf6",
+          "4ef5211825ccb3d3a98d072d997a067c00d7b981",
+          "70afcddc55528ddb5fcbceb6ccc5c462293c657c",
+          "9b5c37d652d15b73f9bc0e0396988347a092ffa5",
+          "d267ec8305d7c5799228df145d2d830659344afb",
+          "f7f9d1ef82cc296bf34173bc74cd180bd69816f4"
+        ],
+        "cold_ms": 5483.777667,
+        "error": null,
+        "expected": [
+          "14237a873f7d5cf9abd24d23c9c771652f9aae8d",
+          "2e91c8d92c0c5f8a18f7a1d3a8a5ec6769b833ff",
+          "3bfcae77f1135c09f84532ba7adc848fa98edd35",
+          "41700623df2efe734504c834ae11965d59e67cf6",
+          "4ef5211825ccb3d3a98d072d997a067c00d7b981",
+          "70afcddc55528ddb5fcbceb6ccc5c462293c657c",
+          "9b5c37d652d15b73f9bc0e0396988347a092ffa5",
+          "b567e9add94e5aacb04d31f5922b6f782ee53ff5",
+          "d267ec8305d7c5799228df145d2d830659344afb",
+          "f7f9d1ef82cc296bf34173bc74cd180bd69816f4"
+        ],
+        "extra": [],
+        "func_baseline": [
+          "14237a873f7d5cf9abd24d23c9c771652f9aae8d",
+          "3bfcae77f1135c09f84532ba7adc848fa98edd35",
+          "41700623df2efe734504c834ae11965d59e67cf6",
+          "4ef5211825ccb3d3a98d072d997a067c00d7b981",
+          "70afcddc55528ddb5fcbceb6ccc5c462293c657c",
+          "9b5c37d652d15b73f9bc0e0396988347a092ffa5",
+          "b567e9add94e5aacb04d31f5922b6f782ee53ff5",
+          "d267ec8305d7c5799228df145d2d830659344afb",
+          "f7f9d1ef82cc296bf34173bc74cd180bd69816f4"
+        ],
+        "func_error": null,
+        "id": "signal-ios-44",
+        "missing": [
+          "b567e9add94e5aacb04d31f5922b6f782ee53ff5"
+        ],
+        "objc_origin": false,
+        "range_baseline": [
+          "14237a873f7d5cf9abd24d23c9c771652f9aae8d",
+          "3bfcae77f1135c09f84532ba7adc848fa98edd35",
+          "41700623df2efe734504c834ae11965d59e67cf6",
+          "4ef5211825ccb3d3a98d072d997a067c00d7b981",
+          "70afcddc55528ddb5fcbceb6ccc5c462293c657c",
+          "9b5c37d652d15b73f9bc0e0396988347a092ffa5",
+          "b567e9add94e5aacb04d31f5922b6f782ee53ff5",
+          "d267ec8305d7c5799228df145d2d830659344afb",
+          "f7f9d1ef82cc296bf34173bc74cd180bd69816f4"
+        ],
+        "range_error": null,
+        "score": {
+          "f1": 0.9473684210526315,
+          "fn_": 1,
+          "fp": 0,
+          "precision": 1.0,
+          "recall": 0.9,
+          "tp": 9
+        },
+        "warnings": []
+      },
+      {
+        "actual": [
+          "65dccf9f42517cbce1aec152610130013cfec833",
+          "695a8c916d3f322ad4cc6896e39aeb3fb4582b5f",
+          "7d25c4ec12c906e1f38108888e09ef25a75c967c",
+          "9eb567136cbc1ce3b6ccba0c973fcc64bf8e4d09",
+          "aa2e38a6a03bad1deafce6582bd4020c1c116e43",
+          "d267ec8305d7c5799228df145d2d830659344afb"
+        ],
+        "cold_ms": 1097.4441669999999,
+        "error": null,
+        "expected": [
+          "65dccf9f42517cbce1aec152610130013cfec833",
+          "695a8c916d3f322ad4cc6896e39aeb3fb4582b5f",
+          "7d25c4ec12c906e1f38108888e09ef25a75c967c",
+          "9eb567136cbc1ce3b6ccba0c973fcc64bf8e4d09",
+          "d267ec8305d7c5799228df145d2d830659344afb"
+        ],
+        "extra": [
+          "aa2e38a6a03bad1deafce6582bd4020c1c116e43"
+        ],
+        "func_baseline": [
+          "3d7d0729137ec084623e497fa14bd1edf2cb9474",
+          "65dccf9f42517cbce1aec152610130013cfec833",
+          "695a8c916d3f322ad4cc6896e39aeb3fb4582b5f",
+          "7d25c4ec12c906e1f38108888e09ef25a75c967c",
+          "9eb567136cbc1ce3b6ccba0c973fcc64bf8e4d09",
+          "d267ec8305d7c5799228df145d2d830659344afb"
+        ],
+        "func_error": null,
+        "id": "signal-ios-46",
+        "missing": [],
+        "objc_origin": false,
+        "range_baseline": [
+          "3d7d0729137ec084623e497fa14bd1edf2cb9474",
+          "65dccf9f42517cbce1aec152610130013cfec833",
+          "695a8c916d3f322ad4cc6896e39aeb3fb4582b5f",
+          "7d25c4ec12c906e1f38108888e09ef25a75c967c",
+          "9eb567136cbc1ce3b6ccba0c973fcc64bf8e4d09",
+          "d267ec8305d7c5799228df145d2d830659344afb"
+        ],
+        "range_error": null,
+        "score": {
+          "f1": 0.9090909090909091,
+          "fn_": 0,
+          "fp": 1,
+          "precision": 0.8333333333333334,
+          "recall": 1.0,
+          "tp": 5
+        },
+        "warnings": []
+      },
+      {
+        "actual": [
+          "5c2c48a75c4923b5bc32c755a3b8b81d8bfbf11a",
+          "9024f2f244873e824f6e41e1fa03f280577e5fa0",
+          "d267ec8305d7c5799228df145d2d830659344afb",
+          "f383d4efbb722992a0ef84be57d21aea6b70e248"
+        ],
+        "cold_ms": 10436.509833,
+        "error": null,
+        "expected": [
+          "5c2c48a75c4923b5bc32c755a3b8b81d8bfbf11a",
+          "9024f2f244873e824f6e41e1fa03f280577e5fa0",
+          "96f51dd552bbb939c5174fd623b6e2dd267e85bb",
+          "d267ec8305d7c5799228df145d2d830659344afb",
+          "f383d4efbb722992a0ef84be57d21aea6b70e248"
+        ],
+        "extra": [],
+        "func_baseline": [
+          "9024f2f244873e824f6e41e1fa03f280577e5fa0",
+          "96f51dd552bbb939c5174fd623b6e2dd267e85bb",
+          "d267ec8305d7c5799228df145d2d830659344afb",
+          "f383d4efbb722992a0ef84be57d21aea6b70e248"
+        ],
+        "func_error": null,
+        "id": "signal-ios-48",
+        "missing": [
+          "96f51dd552bbb939c5174fd623b6e2dd267e85bb"
+        ],
+        "objc_origin": false,
+        "range_baseline": [
+          "9024f2f244873e824f6e41e1fa03f280577e5fa0",
+          "96f51dd552bbb939c5174fd623b6e2dd267e85bb",
+          "d267ec8305d7c5799228df145d2d830659344afb",
+          "f383d4efbb722992a0ef84be57d21aea6b70e248"
+        ],
+        "range_error": null,
+        "score": {
+          "f1": 0.8888888888888888,
+          "fn_": 1,
+          "fp": 0,
+          "precision": 1.0,
+          "recall": 0.8,
+          "tp": 4
+        },
+        "warnings": []
+      },
+      {
+        "actual": [
+          "06518f578aa77deeabf50ee2ad18138cc2937bed",
+          "111338b59dea9d9604441b45f1ec9236cfe6f27b",
+          "2e91c8d92c0c5f8a18f7a1d3a8a5ec6769b833ff",
+          "40fa336cd201790b511fb578a702489bde5a0d14",
+          "4eec4232b20c3c07ea40e49567c548fe4057c88c",
+          "d267ec8305d7c5799228df145d2d830659344afb",
+          "e4fec6082bf5dd57179a740ac0607eee29a3a75c"
+        ],
+        "cold_ms": 5054.555584,
+        "error": null,
+        "expected": [
+          "06518f578aa77deeabf50ee2ad18138cc2937bed",
+          "111338b59dea9d9604441b45f1ec9236cfe6f27b",
+          "2e91c8d92c0c5f8a18f7a1d3a8a5ec6769b833ff",
+          "40fa336cd201790b511fb578a702489bde5a0d14",
+          "4eec4232b20c3c07ea40e49567c548fe4057c88c",
+          "d267ec8305d7c5799228df145d2d830659344afb",
+          "e4fec6082bf5dd57179a740ac0607eee29a3a75c"
+        ],
+        "extra": [],
+        "func_baseline": [
+          "06518f578aa77deeabf50ee2ad18138cc2937bed",
+          "111338b59dea9d9604441b45f1ec9236cfe6f27b",
+          "4eec4232b20c3c07ea40e49567c548fe4057c88c",
+          "d267ec8305d7c5799228df145d2d830659344afb"
+        ],
+        "func_error": null,
+        "id": "signal-ios-50",
+        "missing": [],
+        "objc_origin": false,
+        "range_baseline": [
+          "06518f578aa77deeabf50ee2ad18138cc2937bed",
+          "111338b59dea9d9604441b45f1ec9236cfe6f27b",
+          "4eec4232b20c3c07ea40e49567c548fe4057c88c",
+          "d267ec8305d7c5799228df145d2d830659344afb"
+        ],
+        "range_error": null,
+        "score": {
+          "f1": 1.0,
+          "fn_": 0,
+          "fp": 0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "tp": 7
+        },
+        "warnings": []
+      }
+    ],
+    "test": {
+      "f1": 0.9090909090909091,
+      "fn_": 27,
+      "fp": 2,
+      "precision": 0.9863945578231292,
+      "recall": 0.8430232558139535,
+      "tp": 145
+    },
+    "warm_median_ms": 0.12108300000000001,
+    "with_objc_origin": {
+      "f1": 0.6333333333333333,
+      "fn_": 22,
+      "fp": 0,
+      "precision": 1.0,
+      "recall": 0.4634146341463415,
+      "tp": 19
+    },
+    "without_objc_origin": {
+      "f1": 0.972972972972973,
+      "fn_": 5,
+      "fp": 2,
+      "precision": 0.984375,
+      "recall": 0.9618320610687023,
+      "tp": 126
+    }
+  }
+}

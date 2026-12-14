@@ -1,0 +1,326 @@
+$ cargo fmt --check
+$ cargo clippy --all-targets -- -D warnings
+    Finished `dev` profile [unoptimized + debuginfo] target(s) in 0.56s
+$ cargo test --workspace
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 0.27s
+     Running unittests src/lib.rs (target/debug/deps/swhy_app-a57775f1d33a1e2a)
+
+running 1 test
+test tests::app_is_built_on_swhy_core ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running unittests src/main.rs (target/debug/deps/swhy-dca403c32f08d30c)
+
+running 1 test
+test tests::ranges ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests/cli.rs (target/debug/deps/cli-c1e70413d9c2bd1f)
+
+running 6 tests
+test version_prints_name_and_version ... ok
+test unknown_command_is_a_usage_error ... ok
+test help_lists_the_mcp_command ... ok
+test mcp_calling_a_tool_that_does_not_exist_is_an_error ... ok
+test mcp_initialize_then_tools_list_is_empty ... ok
+test mcp_stateless_2026_07_28_tools_list_is_empty ... ok
+
+test result: ok. 6 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 1.48s
+
+     Running tests/history.rs (target/debug/deps/history-162a1777e2f0f49c)
+
+running 7 tests
+test help_lists_the_history_and_cache_commands ... ok
+test errors_use_the_codes_of_the_specification ... ok
+test rev_and_relative_paths ... ok
+test history_of_lines_is_a_swhy_1_answer ... ok
+test the_cache_lives_in_the_git_common_dir_and_is_managed_by_swhy_cache ... ok
+test an_event_that_rests_on_an_unreadable_revision_has_low_confidence ... ok
+test the_same_request_twice_gives_the_same_bytes ... ok
+
+test result: ok. 7 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 1.86s
+
+     Running unittests src/lib.rs (target/debug/deps/swhy_core-f32ddde0d4d8f5d1)
+
+running 56 tests
+test git::diff::tests::line_count_matches_git ... ok
+test git::diff::tests::a_pure_insertion_ends_the_lines_it_added ... ok
+test git::diff::tests::a_touched_hunk_brings_its_whole_old_side ... ok
+test git::diff::tests::a_hunk_from_the_end_of_one_range_into_the_next_is_not_touched_as_in_git ... ok
+test git::diff::tests::a_deletion_touches_only_strictly_inside_a_range ... ok
+test git::diff::tests::untouched_lines_move_by_the_hunks_above ... ok
+test git::diff::tests::hunks_are_zero_based_line_ranges ... ok
+test git::repo::tests::dates_in_the_authors_time_zone ... ok
+test git::diff::tests::an_inserted_function_is_one_hunk_in_both_modes ... ok
+test git::diff::tests::a_deletion_inside_the_set_is_attributed_to_its_neighbours ... ok
+test git::diff::tests::union_merges_origins_of_shared_lines ... ok
+test git::diff::tests::tracked_lines_keep_their_origin ... ok
+test model::tests::every_model_type_is_serde_eq_and_hash ... ok
+test model::tests::event_round_trips_with_fields_in_declaration_order ... ok
+test model::tests::anchor_path_matches_the_example_of_the_specification ... ok
+test model::tests::enums_use_the_spelling_of_the_response ... ok
+test model::tests::every_path_step_round_trips ... ok
+test model::tests::event_kinds_round_trip ... ok
+test model::tests::lang_matches_the_key_prefix ... ok
+test model::tests::symbol_key_is_a_plain_string ... ok
+test parse::canon::tests::objc_literals_and_words ... ok
+test parse::canon::tests::swift_block_comments_nest_objc_ones_do_not ... ok
+test parse::canon::tests::swift_string_forms ... ok
+test parse::canon::tests::numbers_ranges_and_attributes ... ok
+test parse::canon::tests::unterminated_input_does_not_panic ... ok
+test parse::canon::tests::whitespace_and_comments_do_not_change_the_normal_form ... ok
+test parse::canon::tests::whitespace_inside_strings_matters ... ok
+test parse::objc_prepass::tests::attribute_with_nested_parentheses_across_lines ... ok
+test parse::objc_prepass::tests::listed_macros_become_spaces ... ok
+test parse::objc_prepass::tests::macros_in_comments_strings_and_longer_words_stay ... ok
+test parse::objc_prepass::tests::malformed_input_is_left_alone ... ok
+test parse::objc_prepass::tests::ns_enum_and_ns_options_become_enums ... ok
+test parse::canon::tests::ranges_are_respected_and_hash_is_blake3 ... ok
+test model::tests::nested_structures_round_trip ... ok
+test parse::skeleton::tests::no_body_keeps_only_the_parameter_count ... ok
+test git::repo::tests::paths_relative_to_the_work_tree ... ok
+test parse::skeleton::tests::camel_case_words ... ok
+test parse::symbols::tests::key_shapes ... ok
+test parse::skeleton::tests::swift_skeleton ... ok
+test parse::swiftsyntax::tests::converts_the_helper_json ... ok
+test parse::tests::languages_by_extension ... ok
+test parse::tests::line_index ... ok
+test parse::skeleton::tests::objc_skeleton ... ok
+test response::tests::an_error_has_the_shape_of_the_specification ... ok
+test schema::tests::a_schema_keyword_the_validator_does_not_know_is_an_error ... ok
+test response::tests::top_level_keys_in_the_order_of_the_specification ... ok
+test parse::swiftsyntax::tests::a_missing_helper_is_an_error_not_a_panic ... ok
+test parse::swiftsyntax::tests::rejects_ranges_outside_the_source_and_bad_json ... ok
+test schema::tests::answers_of_every_shape_match_the_schema ... ok
+test schema::tests::the_example_of_the_specification_matches_the_schema ... ok
+test schema::tests::the_schema_file_is_the_schema_of_the_response_types ... ok
+test query::tests::symbols_are_the_innermost_ones_that_overlap_the_lines ... ok
+test schema::tests::answers_outside_the_schema_are_rejected ... ok
+test track::moves::tests::index_finds_exact_key_body_and_lsh_candidate_with_a_changed_body ... ok
+test parse::history_projection_tests::history_projection_preserves_every_field_except_unused_statement_anchors ... ok
+test git::diff::tests::tracked_gives_the_same_lines_as_the_port_of_git ... ok
+
+test result: ok. 56 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.34s
+
+     Running tests/history.rs (target/debug/deps/history-d7b9702e4f392adc)
+
+running 12 tests
+test blob_at_without_a_file_is_none_and_a_bad_revision_is_an_error ... ok
+test merges_are_compared_with_each_parent ... ok
+test blob_at_reads_the_file_of_a_revision ... ok
+test the_history_of_reload ... ok
+test a_missing_blob_ends_the_branch_with_an_event_of_low_confidence ... ok
+test the_new_name_of_a_file_is_found_when_the_path_disappears ... ok
+test a_clean_merge_follows_the_parent_that_has_the_lines ... ok
+test the_list_of_commits_of_a_file_is_cached_by_start_sha ... ok
+test an_unreadable_revision_does_not_fail_the_request ... ok
+test the_fast_path_and_the_gix_walk_list_the_same_commits ... ok
+test the_gix_walk_gives_the_same_history_as_the_fast_path ... ok
+test v0_gives_the_commits_of_git_log_l_on_every_range_of_every_file ... ok
+
+test result: ok. 12 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 9.52s
+
+     Running tests/parse.rs (target/debug/deps/parse-08919915412be5cd)
+
+running 23 tests
+test conditional_compilation_marks ... ok
+test hashes_ignore_whitespace_and_comments_until_e6 ... ok
+test degraded_symbols_and_their_neighbours ... ok
+test name_field_on_result_and_parameter_types ... ok
+test every_swift_declaration_kind ... ok
+test namesake_suffixes_are_counted_per_revision ... ok
+test objc_conditional_members_and_c_functions ... ok
+test garbage_does_not_panic ... ok
+test objc_selectors ... ok
+test objc_prepass_is_required_and_keeps_offsets ... ok
+test objc_statement_paths ... ok
+test every_symbol_of_the_swift_file_and_nothing_else ... ok
+test key_table ... ok
+test statements_tree_sitter_splits_or_drops ... ok
+test statement_paths_of_every_compound_statement ... ok
+test skeleton_of_a_fixture_method ... ok
+test statement_anchors ... ok
+test the_parse_table_is_keyed_by_parser_version ... ok
+test the_same_blob_gives_the_same_bytes ... ok
+test key_does_not_depend_on_file_or_module ... ok
+test clean_files_do_not_call_the_helper_and_a_failing_helper_is_a_warning ... ok
+test parse_cache_by_blob_oid ... ok
+test files_with_errors_go_through_the_helper ... ok
+
+test result: ok. 23 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.61s
+
+     Running tests/symbol_history.rs (target/debug/deps/symbol_history-2782489d661aa9e9)
+
+running 10 tests
+test objc_selectors_and_categories_keep_an_objc_history ... ok
+test swift_signature_subtypes_use_lexical_tokens ... ok
+test an_unreadable_historical_tree_does_not_fail_the_symbol_query ... ok
+test both_merge_parents_are_traced_and_move_can_also_rename ... ok
+test a_surviving_method_is_not_a_rename_predecessor ... ok
+test labels_and_overloads_are_separate_histories ... ok
+test extraction_is_an_introduction_and_namesakes_follow_source_order ... ok
+test rename_move_extension_and_merge_have_exact_events ... ok
+test cache_is_identical_and_keyed_by_start_path_key_and_options ... ok
+test unreadable_parent_is_low_confidence_with_a_warning ... ok
+
+test result: ok. 10 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.84s
+
+     Running unittests src/lib.rs (target/debug/deps/swhy_eval-7c8ce2a6034fe8fd)
+
+running 26 tests
+test oracle::tests::excluded_paths ... ok
+test linelog::tests::source_files_by_extension ... ok
+test linelog::tests::hunk_headers ... ok
+test oracle::tests::kappa_of_a_two_by_two_table ... ok
+test oracle::tests::kappa_of_three_classes ... ok
+test oracle::tests::kappa_edge_cases ... ok
+test oracle::tests::labels_file_is_parsed_and_validated ... ok
+test parsing::tests::time_stats_median_and_p90 ... ok
+test oracle::tests::selection_takes_the_first_eligible_of_each_stratum_and_alternates_splits ... ok
+test rng::tests::sample_of_everything_is_the_whole_range ... ok
+test rng::tests::splitmix64_matches_the_reference_values ... ok
+test rng::tests::sample_is_distinct_stable_and_depends_on_the_seed ... ok
+test scan::tests::language_is_taken_from_the_extension ... ok
+test repos::tests::repos_toml_pins_only_signal_ios ... ok
+test scan::tests::mask_keeps_length_and_newlines ... ok
+test repos::tests::a_short_or_symbolic_sha_is_rejected ... ok
+test scan::tests::objc_keys_use_the_selector_and_drop_the_category ... ok
+test scan::tests::objc_header_declarations_have_no_body ... ok
+test scan::tests::swift_keys_follow_the_format_of_the_spec ... ok
+test scan::tests::swift_ranges_include_doc_comments_and_attributes ... ok
+test tests::result_file_has_the_four_required_fields_and_no_time ... ok
+test linelog::tests::git_xdiff_hunks_are_the_hunks_of_imara_myers_on_simple_input ... ok
+test parsing::tests::measure_on_the_parse_fixture ... ok
+test linelog::tests::steps_of_git_log_l_and_no_divergence_on_simple_edits ... ok
+test linelog::tests::ranges_lie_inside_their_files_and_repeat_with_the_seed ... ok
+test tests::every_fixture_is_identical_over_three_builds ... ok
+
+test result: ok. 26 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 8.80s
+
+     Running unittests src/bin/swhy-e4.rs (target/debug/deps/swhy_e4-d10c286b503d26a0)
+
+running 1 test
+test tests::commit_f1_counts_false_positives_and_missing_commits ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running unittests src/main.rs (target/debug/deps/swhy_eval-e3a7b320fa85a507)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests/measure.rs (target/debug/deps/measure-a7027847fac36d11)
+
+running 11 tests
+test item_3_stock_git_cannot_address_an_indented_swift_method ... ok
+test item_1_counts_objc_files_while_they_exist ... ok
+test keywords_match_at_the_start_of_a_word_ignoring_case ... ok
+test item_2_blame_origins_and_whitespace_only_commits ... ok
+test a_sample_smaller_than_the_population_has_the_requested_size ... ok
+test item_3_end_of_single_histories ... ok
+test item_2_blame_noise ... ok
+test item_3_history_breaks ... ok
+test item_1_repository_statistics ... ok
+test item_4_bugfix_share ... ok
+test the_measurement_is_deterministic_and_reports_its_parameters ... ok
+
+test result: ok. 11 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 1.01s
+
+     Running tests/oracle.rs (target/debug/deps/oracle-8f2fddad951bcbe7)
+
+running 7 tests
+test whitespace_only_change_gets_a_hint ... ok
+test check_reports_violations_and_kappa ... ok
+test trace_goes_through_a_file_move_that_git_does_not_detect ... ok
+test oracle_file_is_built_from_trace_and_labels ... ok
+test trace_continues_into_the_objc_method ... ok
+test trace_of_fx_rename_goes_through_extension_move_and_rename ... ok
+test every_step_needs_exactly_one_label ... ok
+
+test result: ok. 7 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.41s
+
+     Running tests/oracle_files.rs (target/debug/deps/oracle_files-8f2a8a97b464a173)
+
+running 5 tests
+test split_is_25_for_tuning_and_25_for_verification ... ok
+test at_least_10_methods_with_a_module_move_and_10_with_objc_origin ... ok
+test every_method_has_at_least_3_changing_commits_and_one_introduction ... ok
+test check_passes_everything_but_the_second_annotator ... ok
+test fifty_methods_of_signal_ios_at_the_pinned_revision ... ok
+
+test result: ok. 5 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.03s
+
+     Running unittests src/lib.rs (target/debug/deps/fixtures-566b0f6a1897d28a)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running unittests src/main.rs (target/debug/deps/swhy_fixtures-2f3de2d4b7ee72d0)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests/framework.rs (target/debug/deps/framework-fd6b9f3baecbb3d1)
+
+running 15 tests
+test fx_rename_has_the_history_shape_listed_for_e4 ... ok
+test fixture_name_cannot_be_a_path - should panic ... ok
+test build_runs_the_script_at_most_once_in_a_process ... ok
+test build_puts_the_repository_under_target_fixtures ... ok
+test build_twice_gives_the_same_sha ... ok
+test author_email_and_dates_are_fixed ... ok
+test fx_smoke_exercises_write_move_remove_and_merge ... ok
+test unknown_fixture_panics_with_its_name - should panic ... ok
+test lib_sh_three_functions_make_a_commit ... ok
+test lib_sh_commit_without_changes_fails ... ok
+test lib_sh_rejects_input_that_would_break_determinism ... ok
+test machine_git_environment_does_not_change_shas ... ok
+test fresh_build_matches_the_pinned_shas ... ok
+test build_runs_the_script_once_per_test_run_across_processes ... ok
+test independent_builds_give_identical_repositories ... ok
+
+test result: ok. 15 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 5.45s
+
+     Running unittests src/lib.rs (target/debug/deps/swhy_mcp-6fe7efbc84c8f4e9)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+   Doc-tests swhy_app
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+   Doc-tests swhy_core
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+   Doc-tests swhy_eval
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+   Doc-tests fixtures
+
+running 1 test
+test fixtures/src/lib.rs - (line 7) - compile ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+all doctests ran in 2.51s; merged doctests compilation took 2.16s
+   Doc-tests swhy_mcp
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+

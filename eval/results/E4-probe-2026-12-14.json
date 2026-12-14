@@ -1,0 +1,123 @@
+{
+  "head_sha": "3638587b44a465c2cd525364cf6f7de59546d440",
+  "worktree_dirty": true,
+  "command": "eval/e4.sh probe",
+  "params": {
+    "id": "signal-ios-01",
+    "other": 0.75,
+    "same": 0.7
+  },
+  "metrics": {
+    "cold_ms": 3536.039084,
+    "history": {
+      "events": [
+        {
+          "author": "Nora Trapp",
+          "commit": "6e360bf637b9e0c9ea4a9065303a1c3bfd9afc93",
+          "confidence": "high",
+          "date": "2021-05-04",
+          "extracted_from": null,
+          "key": "swift:VoiceMessageDraftView.setAudioProgress(_:duration:)",
+          "kinds": [
+            "introduced"
+          ],
+          "path": "Signal/src/views/VoiceMessageDraftView.swift",
+          "signature_changes": []
+        },
+        {
+          "author": "harry-signal",
+          "commit": "f305b4a2aa62507a5142c877b22d0fabd986cf90",
+          "confidence": "high",
+          "date": "2022-08-04",
+          "extracted_from": null,
+          "key": "swift:VoiceMessageDraftView.setAudioProgress(_:duration:playbackRate:)",
+          "kinds": [
+            "signature_changed"
+          ],
+          "path": "Signal/src/views/VoiceMessageDraftView.swift",
+          "signature_changes": [
+            "labels"
+          ]
+        },
+        {
+          "author": "Igor Solomennikov",
+          "commit": "cb785269ecb8e13f61f1bd79cb0e670ec2e043f7",
+          "confidence": "high",
+          "date": "2022-11-14",
+          "extracted_from": null,
+          "key": "swift:VoiceMessageDraftView.setAudioProgress(_:duration:playbackRate:)",
+          "kinds": [
+            "moved_to_extension"
+          ],
+          "path": "Signal/src/views/VoiceMessageDraftView.swift",
+          "signature_changes": [
+            "container"
+          ]
+        },
+        {
+          "author": "Igor Solomennikov",
+          "commit": "41b1469f7a46cdce1be5398616e23b5139fac595",
+          "confidence": "high",
+          "date": "2022-12-06",
+          "extracted_from": null,
+          "key": "swift:AudioPlayer.applicationDidEnterBackground()",
+          "kinds": [
+            {
+              "moved_file": {
+                "from_path": "Signal/src/views/VoiceMessageDraftView.swift"
+              }
+            },
+            "moved_to_extension",
+            {
+              "renamed": {
+                "from": "swift:VoiceMessageDraftView.setAudioProgress(_:duration:playbackRate:)"
+              }
+            },
+            "body_changed"
+          ],
+          "path": "SignalUI/Utils/AudioPlayer.swift",
+          "signature_changes": [
+            "labels",
+            "attributes",
+            "access",
+            "container"
+          ]
+        },
+        {
+          "author": "Max Radermacher",
+          "commit": "8910fc4d5b6dd4c7a9aed4b2db0f225ac6e80f5c",
+          "confidence": "high",
+          "date": "2024-03-25",
+          "extracted_from": null,
+          "key": "swift:AudioPlayer.applicationDidEnterBackground()",
+          "kinds": [
+            {
+              "moved_file": {
+                "from_path": "SignalUI/Utils/AudioPlayer.swift"
+              }
+            }
+          ],
+          "path": "SignalUI/AV/AudioPlayer.swift",
+          "signature_changes": []
+        }
+      ],
+      "warnings": [
+        "2e91c8d92c0c5f8a18f7a1d3a8a5ec6769b833ff:SignalUI/Context Menus/DeleteSystemContactViewController.swift: parse_error: the file has syntax errors",
+        "2e91c8d92c0c5f8a18f7a1d3a8a5ec6769b833ff:SignalUI/Context Menus/RecipientContextMenuHelper.swift: parse_error: the file has syntax errors",
+        "2e91c8d92c0c5f8a18f7a1d3a8a5ec6769b833ff:SignalUI/Utils/StorySharing.swift: parse_error: the file has syntax errors",
+        "2e91c8d92c0c5f8a18f7a1d3a8a5ec6769b833ff:SignalUI/ViewControllers/Member Picker/BaseMemberViewController.swift: parse_error: the file has syntax errors",
+        "2e91c8d92c0c5f8a18f7a1d3a8a5ec6769b833ff:SignalUI/ViewControllers/Recipient Picker/RecipientPickerDelegate.swift: parse_error: the file has syntax errors",
+        "2e91c8d92c0c5f8a18f7a1d3a8a5ec6769b833ff:SignalUI/ViewControllers/Stories/NewPrivateStoryRecipientsViewController.swift: parse_error: the file has syntax errors",
+        "2e91c8d92c0c5f8a18f7a1d3a8a5ec6769b833ff:SignalUI/ViewControllers/Stories/SelectMyStoryRecipientsViewController.swift: parse_error: the file has syntax errors"
+      ]
+    },
+    "score": {
+      "f1": 0.3333333333333333,
+      "fn_": 5,
+      "fp": 3,
+      "precision": 0.4,
+      "recall": 0.2857142857142857,
+      "tp": 2
+    }
+  }
+}
