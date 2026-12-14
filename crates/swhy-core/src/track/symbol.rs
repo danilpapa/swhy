@@ -18,10 +18,10 @@ use crate::{
 
 /// Increment on any change of the history algorithm or stored result.
 pub const ALGO_VERSION: u32 = 1;
-/// Initial values prescribed by E4. Replaced only by the training grid;
-/// eval/e4.sh records every grid point and the selected thresholds (ADR-28).
-pub const T_SAME: f64 = 0.70;
-pub const T_OTHER: f64 = 0.75;
+/// Selected by the E4 10x10 train-only commit-F1 grid (25 methods).
+/// See eval/results/E4-calibration-2026-12-14.json and ADR-30.
+pub const T_SAME: f64 = 0.80;
+pub const T_OTHER: f64 = 0.50;
 
 #[derive(Debug, Clone, Copy)]
 pub struct Options {
