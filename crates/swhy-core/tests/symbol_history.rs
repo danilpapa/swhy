@@ -356,3 +356,34 @@ fn objc_selectors_and_categories_keep_an_objc_history() {
         "Swift-specific subtypes must not be assigned to ObjC categories"
     );
 }
+
+#[test]
+fn cross_file_different_keys_always_include_renamed() {
+    let repo = Repo::open(&fixtures::build("fx-e4-review")).unwrap();
+    for (new, old) in [("same()", "same()"), ("load(for:)", "load(id:)")] {
+        let h = symbol::history(
+            &repo,
+            repo.resolve("HEAD").unwrap(),
+            "New.swift",
+            &SymbolKey(format!("swift:New.{new}")),
+            None,
+            Options::default(),
+        )
+        .unwrap();
+        assert_eq!(
+            h.events.iter().map(|e| e.date.as_str()).collect::<Vec<_>>(),
+            ["2024-03-01", "2024-03-02"]
+        );
+        assert_eq!(
+            h.events[1].kinds,
+            [
+                EventKind::MovedFile {
+                    from_path: "Old.swift".into()
+                },
+                EventKind::Renamed {
+                    from: SymbolKey(format!("swift:Old.{old}"))
+                },
+            ]
+        );
+    }
+}

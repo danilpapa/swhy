@@ -680,3 +680,23 @@ impl<'a> Tracker<'a> {
         Ok(h)
     }
 }
+
+#[cfg(test)]
+mod review_tests {
+    use super::*;
+
+    #[test]
+    fn similarity_uses_text_without_token_separators_or_comments() {
+        let a = crate::parse::parse_source("A.swift", b"func a() { return a + 1 /* note */ }")
+            .symbols
+            .remove(0);
+        let b = crate::parse::parse_source("A.swift", b"func b() { return b + 2 }")
+            .symbols
+            .remove(0);
+        let expected = strsim::jaro_winkler("{returna+1}", "{returnb+2}");
+        // Separating spaces increase the score; they must not affect matching.
+        assert!(strsim::jaro_winkler(&a.body_text, &b.body_text) > expected);
+        assert!(choose(std::iter::once(&a), &b, expected + 0.000001).is_none());
+        assert_eq!(choose(std::iter::once(&a), &b, expected), Some(a));
+    }
+}
