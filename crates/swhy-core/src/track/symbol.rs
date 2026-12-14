@@ -17,11 +17,11 @@ use crate::{
 };
 
 /// Increment on any change of the history algorithm or stored result.
-pub const ALGO_VERSION: u32 = 4;
+pub const ALGO_VERSION: u32 = 5;
 /// Selected by the E4 10x10 train-only commit-F1 grid (25 methods).
-/// See eval/results/E4-round2-calibration-2026-12-14.json and ADR-33.
+/// See eval/results/E4-tune-2026-12-14.json and ADR-35/ADR-36.
 pub const T_SAME: f64 = 0.75;
-pub const T_OTHER: f64 = 0.50;
+pub const T_OTHER: f64 = 0.90;
 
 #[derive(Debug, Clone, Copy)]
 pub struct Options {
@@ -110,7 +110,7 @@ pub fn signature_changes(before: &ParsedSymbol, after: &ParsedSymbol) -> Vec<Sig
             out.push(kind);
         }
     }
-    if before.in_extension != after.in_extension {
+    if !before.in_extension && after.in_extension {
         out.push(SignatureChange::Container);
     }
     out
@@ -418,7 +418,7 @@ fn body_inner(body: &str) -> &str {
 fn changes(old: &ParsedSymbol, current: &ParsedSymbol) -> (Vec<EventKind>, Vec<SignatureChange>) {
     let mut kinds = Vec::new();
     let subtypes = if old.snapshot.signature_hash != current.snapshot.signature_hash
-        || old.in_extension != current.in_extension
+        || (!old.in_extension && current.in_extension)
     {
         signature_changes(old, current)
     } else {
@@ -429,12 +429,8 @@ fn changes(old: &ParsedSymbol, current: &ParsedSymbol) -> (Vec<EventKind>, Vec<S
             from_path: old.snapshot.path.clone(),
         });
     }
-    if current.snapshot.lang == Lang::Swift && old.in_extension != current.in_extension {
-        kinds.push(if current.in_extension {
-            EventKind::MovedToExtension
-        } else {
-            EventKind::SignatureChanged
-        });
+    if current.snapshot.lang == Lang::Swift && !old.in_extension && current.in_extension {
+        kinds.push(EventKind::MovedToExtension);
     }
     if old.snapshot.key != current.snapshot.key {
         let name = |s: &ParsedSymbol| {

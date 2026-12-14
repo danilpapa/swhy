@@ -397,7 +397,10 @@ fn short_changed_method_moves_across_containers_without_shared_token_trigrams() 
         "New.swift",
         &SymbolKey("swift:New.share(_:)".into()),
         None,
-        Options::default(),
+        Options {
+            same: 0.75,
+            other: 0.50,
+        },
     )
     .unwrap();
     assert!(h.warnings.is_empty());
@@ -417,5 +420,50 @@ fn short_changed_method_moves_across_containers_without_shared_token_trigrams() 
             },
             EventKind::BodyChanged
         ]
+    );
+}
+
+#[test]
+fn identical_hashes_on_return_from_extension_do_not_invent_a_signature_change() {
+    let repo = Repo::open(&fixtures::build("fx-symbol-extension-return")).unwrap();
+    let run = |name| {
+        symbol::history(
+            &repo,
+            repo.resolve("HEAD").unwrap(),
+            "A.swift",
+            &SymbolKey(format!("swift:Worker.{name}()")),
+            None,
+            Options::default(),
+        )
+        .unwrap()
+    };
+    let unchanged = run("unchanged");
+    assert!(unchanged.warnings.is_empty());
+    assert_eq!(
+        unchanged
+            .events
+            .iter()
+            .map(|e| e.date.as_str())
+            .collect::<Vec<_>>(),
+        ["2024-05-01", "2024-05-02"]
+    );
+    assert_eq!(unchanged.events[0].kinds, [EventKind::Introduced]);
+    assert_eq!(unchanged.events[1].kinds, [EventKind::MovedToExtension]);
+    assert_eq!(
+        unchanged.events[1].signature_changes,
+        [SignatureChange::Container]
+    );
+    let changed = run("changed");
+    assert_eq!(changed.events.len(), 3);
+    assert_eq!(changed.events[2].date, "2024-05-03");
+    assert_eq!(changed.events[2].kinds, [EventKind::BodyChanged]);
+    assert!(changed.events[2].signature_changes.is_empty());
+    let signature = run("signature");
+    assert_eq!(signature.events.len(), 3);
+    assert_eq!(signature.events[2].date, "2024-05-03");
+    assert_eq!(signature.events[2].kinds, [EventKind::SignatureChanged]);
+    assert_eq!(
+        signature.events[2].signature_changes,
+        [SignatureChange::Access]
     );
 }
