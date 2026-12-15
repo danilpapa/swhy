@@ -164,3 +164,14 @@
 | `crates/swhy-core/src/track/symbol.rs` | MR #1, заглушка | MR #5 — история; затем правило равных хешей при extension→класс, версия 5 | история символа без ложного события обратного переноса |
 | `crates/swhy-eval/src/bin/swhy-e4.rs` | MR #5 | cold_ok <4000 и граничный тест | замер по обновлённому ТЗ |
 | `docs/TZ.md` | MR #1 | MR #5 — cold median <4 с вместо ≤3 с, решение пользователя 2026-12-14 | требование производительности; F1 ≥0.90 не менялся |
+
+## [MR #6 · E5](MR-06-E5-moves.md)
+
+| Файл | Изменение |
+|---|---|
+| `crates/swhy-core/src/track/edge.rs` | Добавлены OID-пары и параллельный разбор изменённых файлов |
+| `crates/swhy-core/src/track/modules.rs` | Добавлены правила путей и поиск маркеров в историческом дереве |
+| `crates/swhy-core/src/track/{moves,symbol}.rs` | Индекс пары коммитов и ограниченный обратный поиск назначений |
+| `crates/swhy-core/src/{model,query}.rs` | Сведения о разбиении файла и вывод смены модуля |
+| `crates/swhy-core/tests/giant_moves.rs`, `fixtures/fx-{modularize,module-rules,split}.sh` | Добавлены тесты массовых переездов, конфигурации и разделения файла |
+| `eval/e5.sh`, `crates/swhy-eval/src/bin/swhy-e5.rs` | Добавлен замер E5 на fixture и наборе E1 |
