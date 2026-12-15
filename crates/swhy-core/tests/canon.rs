@@ -91,3 +91,19 @@ fn concurrency_is_never_technical() {
         assert!(c.concurrency);
     }
 }
+
+#[test]
+fn recursive_symbol_and_nonadjacent_single_use() {
+    assert_eq!(
+        classify_swift("func f() { f() }", "func g() { g() }").class,
+        RenameOnly
+    );
+    assert_eq!(
+        classify_swift(
+            "func f() { log(); use(a + b) }",
+            "func f() { let t = a + b; log(); use(t) }"
+        )
+        .class,
+        Refactoring
+    );
+}

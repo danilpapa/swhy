@@ -26,7 +26,7 @@ pub use symbols::disambiguate;
 
 /// Version of the parser output. Part of the key of the `parse` cache table:
 /// any change of what [`Parser::parse`] returns must increase it.
-pub const PARSER_VERSION: u32 = 1;
+pub const PARSER_VERSION: u32 = 2;
 
 /// Language of a path by its extension: `.swift` — Swift; `.m`, `.h`, `.mm`
 /// — Objective-C (docs/TZ.md: «`.mm` — только как ObjC», «`.h` разбирать
@@ -80,6 +80,8 @@ pub struct ParsedSymbol {
     pub bytes: (u32, u32),
     /// Normalised signature text (the input of `signature_hash`).
     pub signature_text: String,
+    /// Original spelling for E6 comparison, including inline comments.
+    pub declaration: String,
     /// Normalised body text (the input of `body_hash`).
     pub body_text: String,
     /// Anchors of the statements of the body, in source order.
@@ -237,9 +239,11 @@ impl Parser {
     fn parse_impl(&mut self, path: &str, src: &[u8], statements: bool) -> ParsedFile {
         let lang = lang_for_path(path).unwrap_or(Lang::Swift);
         let mut warnings = Vec::new();
+        let mut syntax = None;
         let (mut raw, tree_sitter_error, frontend, has_error) = match lang {
             Lang::Swift => {
-                let (raw, error) = swift::parse(&mut self.swift, src, statements);
+                let (raw, error, tree) = swift::parse(&mut self.swift, src, statements);
+                syntax = tree;
                 match (&self.fallback, error) {
                     (Some(helper), true) => match swiftsyntax::run(helper, src) {
                         Ok(out) => (out.symbols, true, Frontend::SwiftSyntax, out.has_error),
@@ -265,7 +269,7 @@ impl Parser {
                 symbol.statements.clear();
             }
         }
-        let symbols = symbols::build(lang, path, src, raw);
+        let symbols = symbols::build(lang, path, src, raw, syntax.as_ref());
         let mut file = ParsedFile {
             path: path.to_string(),
             lang,
@@ -286,7 +290,7 @@ impl Parser {
     pub fn parse_with_helper(&self, path: &str, src: &[u8]) -> Result<ParsedFile, String> {
         let helper = self.fallback.as_ref().ok_or("no SwiftSyntax helper")?;
         let out = swiftsyntax::run(helper, src)?;
-        let symbols = symbols::build(Lang::Swift, path, src, out.symbols);
+        let symbols = symbols::build(Lang::Swift, path, src, out.symbols, Some(&canon::tree(src)));
         let mut file = ParsedFile {
             path: path.to_string(),
             lang: Lang::Swift,

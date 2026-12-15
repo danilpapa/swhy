@@ -17,7 +17,7 @@ use crate::{
 };
 
 /// Increment on any change of the history algorithm or stored result.
-pub const ALGO_VERSION: u32 = 7;
+pub const ALGO_VERSION: u32 = 8;
 /// Selected by the E4 10x10 train-only commit-F1 grid (25 methods).
 /// See eval/results/E4-tune-2026-12-14.json and ADR-35/ADR-36.
 pub const T_SAME: f64 = 0.75;
@@ -423,7 +423,7 @@ pub(super) fn best_match<'a, T: Copy>(
     best.map(|(id, _)| id)
 }
 
-/// E4 compares lexical text without inter-token whitespace or comments.
+/// Compare canonical tokens without inter-token whitespace.
 /// Keep literal contents and the E2 token-delimited hashes intact.
 fn comparison_text(symbol: &ParsedSymbol) -> String {
     let src = symbol.body_text.as_bytes();
@@ -736,13 +736,13 @@ mod review_tests {
         let b = crate::parse::parse_source("A.swift", b"func b() { return b + 2 }")
             .symbols
             .remove(0);
-        assert_eq!(comparison_text(&a), "{returna+1}");
+        assert_eq!(comparison_text(&a), "{a+1}");
         let literal =
             crate::parse::parse_source("A.swift", br#"func a() { return "a b // c" /* note */ }"#)
                 .symbols
                 .remove(0);
-        assert_eq!(comparison_text(&literal), "{return\"a b // c\"}");
-        let expected = strsim::jaro_winkler("{returna+1}", "{returnb+2}");
+        assert_eq!(comparison_text(&literal), "{\"a b // c\"}");
+        let expected = strsim::jaro_winkler("{a+1}", "{b+2}");
         // Separating spaces increase the score; they must not affect matching.
         assert!(strsim::jaro_winkler(&a.body_text, &b.body_text) > expected);
         assert!(choose(std::iter::once(&a), &b, expected + 0.000001).is_none());

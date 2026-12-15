@@ -39,15 +39,53 @@ fn raw_text(src: &[u8], range: &std::ops::Range<usize>, compound: bool) -> Strin
     }
 }
 
+fn declaration(src: &[u8], range: std::ops::Range<usize>) -> String {
+    let start = src[..range.start]
+        .iter()
+        .rposition(|b| *b == b'\n')
+        .map_or(0, |p| p + 1);
+    let start = if src[start..range.start].iter().all(u8::is_ascii_whitespace) {
+        start
+    } else {
+        range.start
+    };
+    let rest = src[range.end..]
+        .split(|b| *b == b'\n')
+        .next()
+        .unwrap_or_default();
+    let trimmed = rest.trim_ascii_start();
+    let end = if trimmed.is_empty() || trimmed.starts_with(b"//") {
+        range.end + rest.len()
+    } else {
+        range.end
+    };
+    String::from_utf8_lossy(&src[start..end]).into_owned()
+}
+
 /// Builds the symbols of one file. Keys have no `#n` suffix yet.
-pub fn build(lang: Lang, path: &str, src: &[u8], raw: Vec<RawSymbol>) -> Vec<ParsedSymbol> {
+pub fn build(
+    lang: Lang,
+    path: &str,
+    src: &[u8],
+    raw: Vec<RawSymbol>,
+    tree: Option<&tree_sitter::Tree>,
+) -> Vec<ParsedSymbol> {
     let lines = LineIndex::new(src);
+    let form = canon::Form::new(src);
+    let normalize = |ranges: &[std::ops::Range<usize>]| match tree {
+        Some(tree) => ranges
+            .iter()
+            .map(|r| form.range(tree.root_node(), r))
+            .collect::<Vec<_>>()
+            .join(" "),
+        None => canon::normalize(lang, src, ranges),
+    };
     raw.into_iter()
         .map(|r| {
             let key = base_key(lang, &r.container, &r.name, r.kind);
-            let signature_text = canon::normalize(lang, src, &r.signature);
+            let signature_text = normalize(&r.signature);
             let body_text = match &r.body {
-                Some(body) => canon::normalize(lang, src, std::slice::from_ref(body)),
+                Some(body) => normalize(std::slice::from_ref(body)),
                 None => String::new(),
             };
             let skeleton = skeleton::build(lang, src, r.body.clone(), &r.params);
@@ -58,11 +96,7 @@ pub fn build(lang: Lang, path: &str, src: &[u8], raw: Vec<RawSymbol>) -> Vec<Par
                     anchor: Anchor {
                         symbol: SymbolKey(key.clone()),
                         tree_path: s.path.clone(),
-                        canon_hash: canon::hash(&canon::normalize(
-                            lang,
-                            src,
-                            std::slice::from_ref(&s.range),
-                        )),
+                        canon_hash: canon::hash(&normalize(std::slice::from_ref(&s.range))),
                         raw_text: raw_text(src, &s.range, s.compound),
                     },
                     lines: lines.lines(&s.range),
@@ -88,6 +122,7 @@ pub fn build(lang: Lang, path: &str, src: &[u8], raw: Vec<RawSymbol>) -> Vec<Par
                     u32::try_from(r.range.start).unwrap_or(u32::MAX),
                     u32::try_from(r.range.end).unwrap_or(u32::MAX),
                 ),
+                declaration: declaration(src, r.range),
                 signature_text,
                 body_text,
                 anchors,

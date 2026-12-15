@@ -693,3 +693,24 @@ pub struct FileSplit {
     pub from_path: String,
     pub into: Vec<String>,
 }
+
+/// Strength order for multiple parent edges of the same symbol.
+#[derive(Debug, Clone, Copy, PartialEq, Eq, PartialOrd, Ord, Hash, Serialize, Deserialize)]
+pub enum ChangeClass {
+    FormatOnly,
+    RenameOnly,
+    Refactoring,
+    Semantic,
+}
+
+impl ChangeClass {
+    pub fn technical(self) -> bool {
+        matches!(self, Self::FormatOnly | Self::RenameOnly)
+    }
+}
+
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Hash, Serialize, Deserialize)]
+pub struct Classification {
+    pub class: ChangeClass,
+    pub concurrency: bool,
+}
