@@ -1,0 +1,91 @@
+{
+  "head_sha": "c4a51168cf9571291a38c0a3b71a94a4b5518222",
+  "worktree_dirty": false,
+  "command": "eval/e5.sh",
+  "params": {
+    "cache": false,
+    "edited": 20,
+    "files": 3000,
+    "fixture": "fx-modularize",
+    "modules": 12,
+    "population": "all definitions in changed post-image files, including new symbols; first-parent edges with >1000 paths, no rename detection",
+    "success": "tracker found a predecessor on this edge; no identity oracle"
+  },
+  "metrics": {
+    "fixture": {
+      "cold_ms": [
+        237.78054200000003,
+        166.194208,
+        151.111083,
+        154.379042,
+        151.588333,
+        152.50108400000002,
+        152.139625,
+        152.907458,
+        151.601709,
+        152.745417,
+        154.822959,
+        153.454875,
+        152.26654100000002,
+        155.554917,
+        152.609834,
+        153.630833,
+        152.526625,
+        160.823459,
+        153.506,
+        154.41987500000002
+      ],
+      "correct": 20,
+      "head": "77181b5cd8d03208439db2ca7f8180b0a955e212",
+      "max_ms": 237.78054200000003,
+      "pass": true
+    },
+    "repositories": [
+      {
+        "commits": [
+          {
+            "changed_paths": 2056,
+            "commit": "d267ec8305d7c5799228df145d2d830659344afb",
+            "continued": 51560,
+            "files_with_parse_errors": 0,
+            "parent": "d5dca601a60dfb2f54068bd6f8ede08fc66931dc",
+            "rate": 1.0,
+            "symbols": 51560
+          },
+          {
+            "changed_paths": 1882,
+            "commit": "e10faa8593108e7af87d4e8cb32e28016533fa35",
+            "continued": 30417,
+            "files_with_parse_errors": 10,
+            "parent": "c21511e52fde89b0a1607ffad040ab84a7e3fa7e",
+            "rate": 1.0,
+            "symbols": 30417
+          },
+          {
+            "changed_paths": 1847,
+            "commit": "52f0015dfe74e670d827d49e443261d14e0b6186",
+            "continued": 7664,
+            "files_with_parse_errors": 0,
+            "parent": "d7dd813a68fa3e30d63358895c384f1578da5133",
+            "rate": 0.9994783515910276,
+            "symbols": 7668
+          },
+          {
+            "changed_paths": 1843,
+            "commit": "370ff654e714eca24e78117f47534a75eba2dac0",
+            "continued": 46529,
+            "files_with_parse_errors": 28,
+            "parent": "e12f696beafa2d0ab41e0335c999c3ed4709e04b",
+            "rate": 1.0,
+            "symbols": 46529
+          }
+        ],
+        "continued": 136170,
+        "head": "a690a26d2cfe1bc15f99d73d2ef2054d41ba5e45",
+        "name": "Signal-iOS",
+        "rate": 0.9999706258169695,
+        "symbols": 136174
+      }
+    ]
+  }
+}
