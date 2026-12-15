@@ -666,6 +666,7 @@ pub enum SignatureChange {
 /// One commit of a symbol history. A move and a rename can coexist.
 #[derive(Debug, Clone, PartialEq, Eq, Hash, Serialize, Deserialize)]
 pub struct SymbolEvent {
+    pub module: Option<String>,
     pub commit: CommitId,
     pub date: String,
     pub author: String,
@@ -680,6 +681,15 @@ pub struct SymbolEvent {
 /// Internal E4 result, before line attribution (E7) and response assembly (E14).
 #[derive(Debug, Clone, PartialEq, Eq, Hash, Serialize, Deserialize)]
 pub struct SymbolHistory {
+    pub splits: Vec<FileSplit>,
     pub events: Vec<SymbolEvent>,
     pub warnings: Vec<String>,
+}
+
+/// File-level move, separate from the per-symbol MovedFile events.
+#[derive(Debug, Clone, PartialEq, Eq, Hash, Serialize, Deserialize)]
+pub struct FileSplit {
+    pub commit: CommitId,
+    pub from_path: String,
+    pub into: Vec<String>,
 }

@@ -10,14 +10,14 @@ use crate::{
     cache::{Cache, parse_blob},
     git::repo::{GitError, Repo},
     model::{
-        CommitId, Confidence, EventKind, Lang, SignatureChange, SymbolEvent, SymbolHistory,
-        SymbolKey, SymbolKind,
+        CommitId, Confidence, EventKind, FileSplit, Lang, SignatureChange, SymbolEvent,
+        SymbolHistory, SymbolKey,
     },
-    parse::{ParsedFile, ParsedSymbol, Parser, lang_for_path},
+    parse::{ParsedFile, ParsedSymbol, Parser},
 };
 
 /// Increment on any change of the history algorithm or stored result.
-pub const ALGO_VERSION: u32 = 5;
+pub const ALGO_VERSION: u32 = 6;
 /// Selected by the E4 10x10 train-only commit-F1 grid (25 methods).
 /// See eval/results/E4-tune-2026-12-14.json and ADR-35/ADR-36.
 pub const T_SAME: f64 = 0.75;
@@ -116,16 +116,12 @@ pub fn signature_changes(before: &ParsedSymbol, after: &ParsedSymbol) -> Vec<Sig
     out
 }
 
-struct CrossIndex {
-    index: super::moves::SymbolIndex,
-    live_sources: Vec<(String, SymbolKey)>,
-}
-
-type CrossKey = (ObjectId, ObjectId, String, SymbolKind, bool);
+type CrossKey = (ObjectId, ObjectId, Lang);
 struct Context<'a> {
     repo: &'a Repo,
     start: ObjectId,
-    cross_indexes: HashMap<CrossKey, CrossIndex>,
+    cross_indexes: HashMap<CrossKey, super::edge::Edge>,
+    rules: super::modules::Rules,
     live_keys: HashMap<(ObjectId, String), HashSet<(SymbolKey, bool)>>,
     changed: HashMap<String, HashSet<ObjectId>>,
     graph_roots: HashMap<String, ObjectId>,
@@ -137,7 +133,85 @@ struct Context<'a> {
     files: HashMap<(ObjectId, String), Arc<ParsedFile>>,
     warnings: BTreeSet<String>,
 }
+type Match = (
+    Option<ParsedSymbol>,
+    Vec<EventKind>,
+    Vec<SignatureChange>,
+    Option<SymbolKey>,
+);
 impl Context<'_> {
+    fn predecessor(
+        &mut self,
+        commit: ObjectId,
+        parent: ObjectId,
+        current: &ParsedSymbol,
+        options: Options,
+    ) -> Result<Match, GitError> {
+        let repo = self.repo;
+        let ctx = self;
+        if repo.file_entry(commit, &current.snapshot.path)?
+            == repo.file_entry(parent, &current.snapshot.path)?
+        {
+            return Ok((Some(current.clone()), Vec::new(), Vec::new(), None));
+        }
+        let before = ctx.file(parent, &current.snapshot.path)?;
+        if let Some(old) = before
+            .symbols
+            .iter()
+            .find(|s| s.snapshot.key == current.snapshot.key && s.decl_only == current.decl_only)
+        {
+            let (kinds, subtypes) = changes(old, current);
+            return Ok((Some(old.clone()), kinds, subtypes, None));
+        }
+        let mut removed = Vec::new();
+        for old in &before.symbols {
+            if old.snapshot.kind == current.snapshot.kind
+                && old.decl_only == current.decl_only
+                && !ctx.live(commit, old)?
+            {
+                removed.push(old.clone());
+            }
+        }
+        let mut found = choose(removed.iter(), current, options.same);
+        let mut cross_extraction = None;
+        if found.is_none() {
+            (found, cross_extraction) = ctx.cross_find(commit, parent, current, options.other)?;
+        }
+        // Extraction must be checked even when similarity fell below the
+        // rename threshold. Require a larger, still-live enclosing body.
+        let after = ctx.file(commit, &current.snapshot.path)?;
+        let mut extraction = cross_extraction;
+        let inner = body_inner(&current.body_text);
+        let candidates = before.symbols.iter();
+        for old in candidates {
+            if old.base_key != current.base_key
+                && old.snapshot.kind == current.snapshot.kind
+                && old.body_text.len() > current.body_text.len()
+                && !inner.is_empty()
+                && old.body_text.contains(inner)
+            {
+                let live = if old.snapshot.path == current.snapshot.path {
+                    after.clone()
+                } else {
+                    ctx.file(commit, &old.snapshot.path)?
+                };
+                if live.symbols.iter().any(|s| s.base_key == old.base_key) {
+                    extraction = Some(old.snapshot.key.clone());
+                    break;
+                }
+            }
+        }
+        if extraction.is_some() {
+            return Ok((None, vec![EventKind::Introduced], Vec::new(), extraction));
+        }
+        match found {
+            Some(old) => {
+                let (kinds, subtypes) = changes(&old, current);
+                Ok((Some(old), kinds, subtypes, None))
+            }
+            None => Ok((None, vec![EventKind::Introduced], Vec::new(), None)),
+        }
+    }
     fn advance(&mut self, start: ObjectId, path: &str) -> Result<Vec<ObjectId>, GitError> {
         if let Some(warnings) = self.path_warnings.get(path) {
             self.warnings.extend(warnings.iter().cloned());
@@ -280,95 +354,38 @@ impl Context<'_> {
         current: &ParsedSymbol,
         threshold: f64,
     ) -> Result<(Option<ParsedSymbol>, Option<SymbolKey>), GitError> {
-        let lookup = (
-            commit,
-            parent,
-            current.snapshot.path.clone(),
-            current.snapshot.kind,
-            current.decl_only,
-        );
-        if !self.cross_indexes.contains_key(&lookup) {
-            let mut removed = Vec::new();
-            let mut live_sources = Vec::new();
-            for old in self.candidates(commit, parent, &current.snapshot.path)? {
-                if old.snapshot.kind != current.snapshot.kind || old.decl_only != current.decl_only
-                {
-                    continue;
-                }
-                if self.live(commit, &old)? {
-                    live_sources.push((old.body_text, old.snapshot.key));
-                } else {
-                    removed.push(old);
-                }
-            }
-            self.cross_indexes.insert(
-                lookup.clone(),
-                CrossIndex {
-                    index: super::moves::SymbolIndex::new(removed),
-                    live_sources,
-                },
-            );
+        let lookup = (commit, parent, current.snapshot.lang);
+        if let std::collections::hash_map::Entry::Vacant(slot) = self.cross_indexes.entry(lookup) {
+            slot.insert(super::edge::Edge::build(
+                self.repo,
+                self.cache,
+                commit,
+                parent,
+                current.snapshot.lang,
+            )?);
         }
         let index = &self.cross_indexes[&lookup];
-        let found = index.index.find(current, threshold);
+        self.warnings.extend(index.warnings.iter().cloned());
+        if let Some(from) = index.pure.get(&current.snapshot.path) {
+            let mut old = current.clone();
+            old.snapshot.path = from.clone();
+            return Ok((Some(old), None));
+        }
+        let found = index.removed.find(current, threshold);
         let inner = body_inner(&current.body_text);
         let extracted = index
-            .live_sources
+            .live
             .iter()
-            .find(|(body, key)| {
-                *key != current.snapshot.key
+            .find(|(kind, decl, body, key)| {
+                *kind == current.snapshot.kind
+                    && *decl == current.decl_only
+                    && *key != current.snapshot.key
                     && body.len() > current.body_text.len()
                     && !inner.is_empty()
                     && body.contains(inner)
             })
-            .map(|(_, key)| key.clone());
+            .map(|(_, _, _, key)| key.clone());
         Ok((found, extracted))
-    }
-
-    fn candidates(
-        &mut self,
-        commit: ObjectId,
-        parent: ObjectId,
-        path: &str,
-    ) -> Result<Vec<ParsedSymbol>, GitError> {
-        // Tree diff only when same-file phases failed. No file-pair scan.
-        let repo = self.repo.gix();
-        let old = repo
-            .find_commit(parent)
-            .map_err(internal)?
-            .tree()
-            .map_err(internal)?;
-        let new = repo
-            .find_commit(commit)
-            .map_err(internal)?
-            .tree()
-            .map_err(internal)?;
-        let changes = repo
-            .diff_tree_to_tree(
-                &old,
-                &new,
-                gix::diff::Options::default().with_rewrites(None),
-            )
-            .map_err(internal)?;
-        let mut paths = BTreeSet::new();
-        for change in changes {
-            use gix::object::tree::diff::ChangeDetached;
-            match change {
-                ChangeDetached::Deletion { location, .. }
-                | ChangeDetached::Modification { location, .. } => {
-                    let location = location.to_string();
-                    if location != path && lang_for_path(&location) == lang_for_path(path) {
-                        paths.insert(location);
-                    }
-                }
-                _ => {}
-            }
-        }
-        let mut candidates = Vec::new();
-        for path in paths {
-            candidates.extend(self.file(parent, &path)?.symbols.iter().cloned());
-        }
-        Ok(candidates)
     }
 }
 fn internal(e: impl std::fmt::Display) -> GitError {
@@ -473,7 +490,8 @@ pub fn history(
         return Err(internal("thresholds must be between zero and one"));
     }
     let cache_key = format!(
-        "{}:{}:{}:{}:{}",
+        "{}:{}:{}:{}:{}:{}",
+        super::modules::Rules::load(repo).1,
         ALGO_VERSION,
         crate::parse::PARSER_VERSION,
         options.same.to_bits(),
@@ -505,6 +523,7 @@ impl<'a> Tracker<'a> {
             repo,
             start,
             cross_indexes: HashMap::new(),
+            rules: super::modules::Rules::load(repo).0,
             live_keys: HashMap::new(),
             changed: HashMap::new(),
             graph_roots: HashMap::new(),
@@ -517,6 +536,26 @@ impl<'a> Tracker<'a> {
             warnings: BTreeSet::new(),
         };
         Self { ctx }
+    }
+    /// Follow one parent edge using the same matching phases as the BFS.
+    pub fn crossing(
+        &mut self,
+        commit: ObjectId,
+        parent: ObjectId,
+        path: &str,
+        key: &SymbolKey,
+    ) -> Result<Option<String>, GitError> {
+        let file = self.ctx.file(commit, path)?;
+        let current = file
+            .symbols
+            .iter()
+            .find(|s| s.snapshot.key == *key)
+            .ok_or_else(|| internal("symbol not found"))?;
+        Ok(self
+            .ctx
+            .predecessor(commit, parent, current, Options::default())?
+            .0
+            .map(|s| s.snapshot.path))
     }
     pub fn history(
         &mut self,
@@ -540,6 +579,7 @@ impl<'a> Tracker<'a> {
             queue.push_back((commit, current.clone()));
         }
         let mut visited = HashSet::new();
+        let mut splits = Vec::new();
         let mut events: BTreeMap<String, SymbolEvent> = BTreeMap::new();
         while let Some((commit, current)) = queue.pop_front() {
             if !visited.insert((
@@ -559,6 +599,7 @@ impl<'a> Tracker<'a> {
                 }
             };
             let mut event = SymbolEvent {
+                module: None,
                 commit: CommitId(commit.to_string()),
                 date: info.date(),
                 author: info.author,
@@ -578,75 +619,39 @@ impl<'a> Tracker<'a> {
                 event.kinds.push(EventKind::Introduced);
             }
             for parent in info.parents {
-                let edge = (|| -> Result<_, GitError> {
-                    if repo.file_entry(commit, &current.snapshot.path)?
-                        == repo.file_entry(parent, &current.snapshot.path)?
-                    {
-                        return Ok((Some(current.clone()), Vec::new(), Vec::new(), None));
-                    }
-                    let before = ctx.file(parent, &current.snapshot.path)?;
-                    if let Some(old) = before.symbols.iter().find(|s| {
-                        s.snapshot.key == current.snapshot.key && s.decl_only == current.decl_only
-                    }) {
-                        let (kinds, subtypes) = changes(old, &current);
-                        return Ok((Some(old.clone()), kinds, subtypes, None));
-                    }
-                    let mut removed = Vec::new();
-                    for old in &before.symbols {
-                        if old.snapshot.kind == current.snapshot.kind
-                            && old.decl_only == current.decl_only
-                            && !ctx.live(commit, old)?
-                        {
-                            removed.push(old.clone());
-                        }
-                    }
-                    let mut found = choose(removed.iter(), &current, options.same);
-                    let mut cross_extraction = None;
-                    if found.is_none() {
-                        (found, cross_extraction) =
-                            ctx.cross_find(commit, parent, &current, options.other)?;
-                    }
-                    // Extraction must be checked even when similarity fell below the
-                    // rename threshold. Require a larger, still-live enclosing body.
-                    let after = ctx.file(commit, &current.snapshot.path)?;
-                    let mut extraction = cross_extraction;
-                    let inner = body_inner(&current.body_text);
-                    let candidates = before.symbols.iter();
-                    for old in candidates {
-                        if old.base_key != current.base_key
-                            && old.snapshot.kind == current.snapshot.kind
-                            && old.body_text.len() > current.body_text.len()
-                            && !inner.is_empty()
-                            && old.body_text.contains(inner)
-                        {
-                            let live = if old.snapshot.path == current.snapshot.path {
-                                after.clone()
-                            } else {
-                                ctx.file(commit, &old.snapshot.path)?
-                            };
-                            if live.symbols.iter().any(|s| s.base_key == old.base_key) {
-                                extraction = Some(old.snapshot.key.clone());
-                                break;
-                            }
-                        }
-                    }
-                    if extraction.is_some() {
-                        return Ok((None, vec![EventKind::Introduced], Vec::new(), extraction));
-                    }
-                    match found {
-                        Some(old) => {
-                            let (kinds, subtypes) = changes(&old, &current);
-                            Ok((Some(old), kinds, subtypes, None))
-                        }
-                        None => Ok((None, vec![EventKind::Introduced], Vec::new(), None)),
-                    }
-                })();
+                let edge = ctx.predecessor(commit, parent, &current, options);
                 match edge {
                     Ok((old, kinds, subtypes, extraction)) => {
                         if kinds.is_empty() {
                             unchanged_parent = true;
                         }
-                        for kind in kinds {
+                        for mut kind in kinds {
+                            if let EventKind::MovedFile { from_path } = &kind {
+                                let index =
+                                    &ctx.cross_indexes[&(commit, parent, current.snapshot.lang)];
+                                let pure = index.pure.contains_key(&current.snapshot.path);
+                                let into = if pure {
+                                    Vec::new()
+                                } else {
+                                    let source = ctx.file(parent, from_path)?;
+                                    ctx.cross_indexes[&(commit, parent, current.snapshot.lang)]
+                                        .destinations(&source.symbols, options.other)
+                                };
+                                if into.len() > 1 && into.contains(&current.snapshot.path) {
+                                    splits.push(FileSplit {
+                                        commit: event.commit.clone(),
+                                        from_path: from_path.clone(),
+                                        into,
+                                    });
+                                } else if let (Ok(Some(from_module)), Ok(Some(to))) = (
+                                    ctx.rules.resolve(repo, parent, from_path),
+                                    ctx.rules.resolve(repo, commit, &current.snapshot.path),
+                                ) && from_module != to
+                                {
+                                    event.module = Some(to);
+                                    kind = EventKind::MovedModule { from_module };
+                                }
+                            }
                             if !event.kinds.contains(&kind) {
                                 event.kinds.push(kind);
                             }
@@ -703,6 +708,7 @@ impl<'a> Tracker<'a> {
         let mut events: Vec<_> = events.into_values().collect();
         events.sort_by(|a, b| (&a.date, &a.commit).cmp(&(&b.date, &b.commit)));
         let h = SymbolHistory {
+            splits,
             events,
             warnings: ctx.warnings.iter().cloned().collect(),
         };

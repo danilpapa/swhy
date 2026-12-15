@@ -1,5 +1,4 @@
-//! On-demand changed-symbol candidate index required by E4 phase 3.
-//! E5 adds module rules, file splits and giant-commit scheduling.
+//! E5 changed-symbol index shared by all lookups on one parent edge.
 use std::{
     cell::OnceCell,
     collections::{BTreeSet, HashMap},
@@ -95,17 +94,22 @@ impl SymbolIndex {
     }
     pub fn find(&self, current: &ParsedSymbol, threshold: f64) -> Option<ParsedSymbol> {
         let compatible = |s: &&ParsedSymbol| {
-            s.snapshot.kind == current.snapshot.kind
+            s.snapshot.path != current.snapshot.path
+                && s.snapshot.kind == current.snapshot.kind
                 && s.snapshot.lang == current.snapshot.lang
                 && s.decl_only == current.decl_only
         };
-        if let Some(ids) = self.keys.get(&current.snapshot.key)
-            && let Some(old) = ids.iter().map(|i| &self.symbols[*i]).find(compatible)
+        if !current.body_text.is_empty()
+            && let Some(ids) = self.bodies.get(&current.snapshot.body_hash)
+            && let Some(old) = ids
+                .iter()
+                .map(|i| &self.symbols[*i])
+                .filter(compatible)
+                .max_by_key(|s| s.snapshot.key == current.snapshot.key)
         {
             return Some(old.clone());
         }
-        if !current.body_text.is_empty()
-            && let Some(ids) = self.bodies.get(&current.snapshot.body_hash)
+        if let Some(ids) = self.keys.get(&current.snapshot.key)
             && let Some(old) = ids.iter().map(|i| &self.symbols[*i]).find(compatible)
         {
             return Some(old.clone());
@@ -146,7 +150,9 @@ impl SymbolIndex {
             }
         }
         super::symbol::choose(
-            ids.into_iter().map(|i: &usize| &self.symbols[*i]),
+            ids.into_iter()
+                .map(|i: &usize| &self.symbols[*i])
+                .filter(compatible),
             current,
             threshold,
         )

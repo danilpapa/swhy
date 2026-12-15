@@ -53,3 +53,31 @@ fn split() {
         assert_eq!(h.splits[0].into, ["One.swift", "Two.swift"]);
     }
 }
+
+#[test]
+fn markers_and_config_override_invalidate_cached_history() {
+    use serde_json::json;
+    use swhy_core::query::{Request, query};
+    let dir = fixtures::build("fx-module-rules");
+    let request = Request::new(&dir, "Root/Next/F.swift", (1, 1));
+    let moves = || serde_json::to_value(query(&request)).unwrap()["moves"].clone();
+    assert_eq!(
+        moves(),
+        json!([
+        {"date":"2024-02-01","kind":"moved_module","from":"Old","to":"App"},
+        {"date":"2024-03-01","kind":"moved_module","from":"App","to":"Next"}
+        ])
+    );
+    std::fs::write(
+        dir.join(".swhy.toml"),
+        "[modules]\n'Root/Old/**'='Source'\n'Root/App'='Target'\n'Root/Next'='Target'\n",
+    )
+    .unwrap();
+    assert_eq!(
+        moves(),
+        json!([
+        {"date":"2024-02-01","kind":"moved_module","from":"Source","to":"Target"},
+        {"date":"2024-03-01","kind":"moved_file","from":"Root/App/F.swift","to":"Root/Next/F.swift"}
+        ])
+    );
+}

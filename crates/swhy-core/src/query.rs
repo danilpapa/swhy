@@ -301,7 +301,7 @@ fn symbol_response(req: &Request, out: &HistoryOutput) -> Result<History, QueryE
         EventKindOut::BodyChanged => 4,
         EventKindOut::SignatureChanged => 3,
         EventKindOut::Renamed => 2,
-        EventKindOut::MovedFile => 1,
+        EventKindOut::MovedFile | EventKindOut::MovedModule => 1,
         _ => 0,
     };
     let mut events = std::collections::BTreeMap::new();
@@ -331,6 +331,16 @@ fn symbol_response(req: &Request, out: &HistoryOutput) -> Result<History, QueryE
             let mut kind = EventKindOut::Introduced;
             for change in &event.kinds {
                 match change {
+                    EventKind::MovedModule { from_module } => {
+                        moves.push(MoveOut {
+                            date: event.date.clone(),
+                            kind: MoveKind::MovedModule,
+                            from: from_module.clone(),
+                            to: event.module.clone(),
+                            confidence,
+                        });
+                        kind = EventKindOut::MovedModule;
+                    }
                     EventKind::MovedFile { from_path } => {
                         moves.push(MoveOut {
                             date: event.date.clone(),
