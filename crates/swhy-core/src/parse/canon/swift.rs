@@ -68,6 +68,82 @@ impl<'a> Form<'a> {
             .join(" ")
     }
 
+    // Directives are flat siblings in tree-sitter-swift. Group each
+    // conditional into one sortable unit and order its branches separately.
+    // Imports are collected across intervening top-level declarations.
+    fn declarations(&self, kids: &[Node<'_>], members: bool, internal: bool) -> String {
+        let mut imports = Vec::new();
+        let mut regular = Vec::new();
+        let mut i = 0;
+        while i < kids.len() {
+            let node = kids[i];
+            i += 1;
+            let mut value = self.render(node);
+            if node.kind() == "directive" && value.starts_with("#if") {
+                let mut depth = 1;
+                let mut start = i;
+                while i < kids.len() && depth > 0 {
+                    let child = kids[i];
+                    i += 1;
+                    if child.kind() != "directive" {
+                        continue;
+                    }
+                    let directive = self.render(child);
+                    if directive.starts_with("#if") {
+                        depth += 1;
+                        continue;
+                    }
+                    if directive.starts_with("#endif") {
+                        depth -= 1;
+                    } else if depth != 1 || !directive.starts_with("#else") {
+                        continue;
+                    }
+                    if depth > 0 && directive.starts_with("#endif") {
+                        continue;
+                    }
+                    value.push(' ');
+                    value.push_str(&self.declarations(&kids[start..i - 1], members, internal));
+                    value.push(' ');
+                    value.push_str(&directive);
+                    start = i;
+                }
+                if depth > 0 {
+                    value.push_str(&self.join(&kids[start..]));
+                }
+            }
+            if node.kind() == "import_declaration" {
+                imports.push(value);
+            } else if internal && let Some(s) = value.strip_prefix("public ") {
+                // SwiftFormat removes redundant public inside internal types.
+                regular.push(s.to_owned());
+            } else if !value.is_empty() {
+                regular.push(value);
+            }
+        }
+        imports.sort();
+        if members {
+            regular.sort();
+        }
+        imports.extend(regular);
+        imports.join(" ")
+    }
+
+    fn mentions(&self, body: Node<'_>, name: &str) -> bool {
+        let mut pending = vec![body];
+        while let Some(node) = pending.pop() {
+            if node.kind() == "simple_identifier"
+                && text(node, self.src) == name
+                && !node.parent().is_some_and(|p| {
+                    matches!(p.kind(), "navigation_suffix" | "value_argument_label")
+                })
+            {
+                return true;
+            }
+            pending.extend(children(node));
+        }
+        false
+    }
+
     pub fn render(&self, n: Node<'_>) -> String {
         if let Some(v) = self.replacements.get(&n.id()) {
             return v.clone();
@@ -95,23 +171,8 @@ impl<'a> Form<'a> {
             kids.remove(kids.len() - 2);
         }
         match kind {
-            "source_file" => {
-                // Never hoist imports out of a conditional compilation branch.
-                let mut out = Vec::new();
-                for run in kids.chunk_by(|a, b| {
-                    a.kind() == "import_declaration" && b.kind() == "import_declaration"
-                }) {
-                    let mut entries = run.iter().map(|n| self.render(*n)).collect::<Vec<_>>();
-                    if entries.len() > 1 {
-                        entries.sort();
-                    }
-                    out.extend(entries);
-                }
-                return out.join(" ");
-            }
-            "class_body" | "protocol_body" | "enum_class_body"
-                if !kids.iter().any(|c| c.kind() == "directive") =>
-            {
+            "source_file" => return self.declarations(&kids, false, false),
+            "class_body" | "protocol_body" | "enum_class_body" => {
                 let internal = n.parent().is_some_and(|p| {
                     p.child_by_field_name("declaration_kind")
                         .is_some_and(|k| k.kind() != "extension")
@@ -122,23 +183,12 @@ impl<'a> Form<'a> {
                                     .any(|t| matches!(t, "public" | "open" | "package"))
                         })
                 });
-                let mut members = kids
-                    .iter()
-                    .filter(|c| c.is_named())
-                    .map(|c| {
-                        let s = self.render(*c);
-                        // SwiftFormat removes redundant public inside internal types.
-                        if internal && let Some(s) = s.strip_prefix("public ") {
-                            return s.to_owned();
-                        }
-                        s
-                    })
-                    .collect::<Vec<_>>();
-                members.sort();
+                kids.retain(Node::is_named);
+                let members = self.declarations(&kids, true, internal);
                 return if members.is_empty() {
                     "{ }".into()
                 } else {
-                    format!("{{ {} }}", members.join(" "))
+                    format!("{{ {members} }}")
                 };
             }
             "attribute" if kids.first().is_some_and(|k| k.kind() == "@") => {
@@ -227,7 +277,7 @@ impl<'a> Form<'a> {
                 if let Some(name) = n.child_by_field_name("name")
                     && !self.replacements.contains_key(&name.id())
                     && let Some(body) = n.parent().and_then(|p| p.child_by_field_name("body"))
-                    && !text(body, self.src).contains(text(name, self.src))
+                    && !self.mentions(body, text(name, self.src))
                 {
                     return kids
                         .iter()

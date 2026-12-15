@@ -38,7 +38,17 @@ pub fn classify_swift(before: &str, after: &str) -> Classification {
     let class = if concurrency {
         Semantic
     } else if left == right {
-        FormatOnly
+        let old_tokens = canon::tokens(Lang::Swift, a, 0..a.len());
+        let new_tokens = canon::tokens(Lang::Swift, b, 0..b.len());
+        if old_tokens
+            .iter()
+            .map(|t| t.text(a))
+            .eq(new_tokens.iter().map(|t| t.text(b)))
+        {
+            FormatOnly
+        } else {
+            Refactoring
+        }
     } else if old.has_error() || new.has_error() {
         Semantic
     } else if alpha(a, old) == alpha(b, new) {
@@ -56,6 +66,12 @@ fn alpha(src: &[u8], root: Node<'_>) -> String {
     let mut names = Vec::new();
     bind(src, root, &mut names, &mut form);
     form.render(root)
+}
+
+fn declare<'a>(src: &'a [u8], name: Node<'_>, names: &mut Vec<&'a str>, form: &mut Form<'_>) {
+    names.push(text(name, src));
+    form.replacements
+        .insert(name.id(), format!("${}", names.len()));
 }
 
 // A binding becomes visible after its initializer. The scope stack is
@@ -90,6 +106,61 @@ fn bind<'a>(src: &'a [u8], n: Node<'_>, names: &mut Vec<&'a str>, form: &mut For
         }
         return;
     }
+    if kind == "for_statement" {
+        if let Some(collection) = n.child_by_field_name("collection") {
+            bind(src, collection, names, form);
+        }
+        if let Some(item) = n.child_by_field_name("item") {
+            let mut stack = vec![item];
+            while let Some(pattern) = stack.pop() {
+                if pattern.kind() == "simple_identifier" && text(pattern, src) != "_" {
+                    declare(src, pattern, names, form);
+                } else if pattern.kind() == "pattern" {
+                    stack.extend(children(pattern).into_iter().rev());
+                }
+            }
+        }
+        for child in children(n)
+            .into_iter()
+            .filter(|c| matches!(c.kind(), "where_clause" | "statements"))
+        {
+            bind(src, child, names, form);
+        }
+        names.truncate(outer);
+        return;
+    }
+    if matches!(kind, "if_statement" | "while_statement" | "guard_statement") {
+        let mut pending = None;
+        let kids = children(n);
+        let mut success = Vec::new();
+        for (i, &child) in kids.iter().enumerate() {
+            // The initializer sees the old scope. A subsequent condition
+            // or the success block can use the new binding.
+            if matches!(child.kind(), "," | "{" | "else")
+                && let Some(name) = pending.take()
+            {
+                declare(src, name, names, form);
+            }
+            if child.kind() == "else" {
+                if kind == "guard_statement" {
+                    success = names[outer..].to_vec();
+                }
+                names.truncate(outer);
+            }
+            if child.kind() == "simple_identifier"
+                && i > 0
+                && kids[i - 1].kind() == "value_binding_pattern"
+                && kids.get(i + 1).is_some_and(|k| k.kind() == "=")
+            {
+                pending = Some(child);
+            } else {
+                bind(src, child, names, form);
+            }
+        }
+        names.truncate(outer);
+        names.extend(success);
+        return;
+    }
     let top = parent == Some("source_file") && children(n.parent().unwrap()).len() == 1;
     let declaration = match kind {
         "function_declaration" | "class_declaration" if top => n.child_by_field_name("name"),
@@ -102,9 +173,7 @@ fn bind<'a>(src: &'a [u8], n: Node<'_>, names: &mut Vec<&'a str>, form: &mut For
     if kind == "function_declaration"
         && let Some(name) = declaration
     {
-        names.push(text(name, src));
-        form.replacements
-            .insert(name.id(), format!("${}", names.len()));
+        declare(src, name, names, form);
     }
     for child in children(n) {
         if Some(child) != declaration {
@@ -114,9 +183,7 @@ fn bind<'a>(src: &'a [u8], n: Node<'_>, names: &mut Vec<&'a str>, form: &mut For
     if kind != "function_declaration"
         && let Some(name) = declaration
     {
-        names.push(text(name, src));
-        form.replacements
-            .insert(name.id(), format!("${}", names.len()));
+        declare(src, name, names, form);
     }
     if scope {
         names.truncate(outer);

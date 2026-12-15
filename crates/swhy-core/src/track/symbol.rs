@@ -17,7 +17,7 @@ use crate::{
 };
 
 /// Increment on any change of the history algorithm or stored result.
-pub const ALGO_VERSION: u32 = 8;
+pub const ALGO_VERSION: u32 = 9;
 /// Selected by the E4 10x10 train-only commit-F1 grid (25 methods).
 /// See eval/results/E4-tune-2026-12-14.json and ADR-35/ADR-36.
 pub const T_SAME: f64 = 0.75;
@@ -637,11 +637,19 @@ impl<'a> Tracker<'a> {
             for parent in info.parents {
                 let edge = ctx.predecessor(commit, parent, &current, options);
                 match edge {
-                    Ok((old, kinds, subtypes, extraction)) => {
+                    Ok((old, mut kinds, subtypes, extraction)) => {
                         if kinds.is_empty() {
                             unchanged_parent = true;
                         } else if let Some(before) = old.as_ref() {
                             let c = crate::classify::symbols(before, &current);
+                            if c.class == ChangeClass::Refactoring
+                                && before.in_extension == current.in_extension
+                                && before.snapshot.body_hash == current.snapshot.body_hash
+                                && before.snapshot.signature_hash == current.snapshot.signature_hash
+                            {
+                                kinds.retain(|k| *k != EventKind::FormatOnly);
+                                kinds.push(EventKind::BodyChanged);
+                            }
                             event.classification.class = event.classification.class.max(c.class);
                             event.classification.concurrency |= c.concurrency;
                         } else {
