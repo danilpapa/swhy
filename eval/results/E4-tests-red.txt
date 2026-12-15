@@ -1,0 +1,112 @@
+   Compiling swhy-core v0.1.0 (/Users/danilzabinskij/Developer/swhy/crates/swhy-core)
+error[E0432]: unresolved imports `swhy_core::model::SignatureChange`, `swhy_core::track::symbol::Options`
+ --> crates/swhy-core/tests/symbol_history.rs:4:24
+  |
+4 |     model::{EventKind, SignatureChange, SymbolKey},
+  |                        ^^^^^^^^^^^^^^^ no `SignatureChange` in `model`
+5 |     parse::parse_source,
+6 |     track::symbol::{self, Options},
+  |                           ^^^^^^^ no `Options` in `track::symbol`
+  |
+  = help: consider importing one of these structs instead:
+          gix::commit::sign::Options
+          gix::config::file::includes::Options
+          gix::config::file::init::Options
+          gix::config::format::Options
+          gix::create::Options
+          gix::diff::Options
+          gix::diff::blob::pipeline::Options
+          gix::diff::blob::platform::Options
+          gix::diff::tree_with_rewrites::Options
+          gix::discover::upwards::Options
+          gix::open::Options
+          gix::repository::blame_file::Options
+          gix::revision::spec::parse::Options
+
+error[E0425]: cannot find type `SymbolHistory` in module `swhy_core::model`
+ --> crates/swhy-core/tests/symbol_history.rs:9:56
+  |
+9 | fn history(path: &str, key: &str) -> swhy_core::model::SymbolHistory {
+  |                                                        ^^^^^^^^^^^^^ not found in `swhy_core::model`
+
+error[E0425]: cannot find function `history` in module `symbol`
+  --> crates/swhy-core/tests/symbol_history.rs:11:13
+   |
+11 |     symbol::history(&repo, repo.resolve("HEAD").unwrap(), path, &SymbolKey(key.into()), None, Options::default()).unwrap()
+   |             ^^^^^^^ not found in `symbol`
+
+error[E0425]: cannot find function `signature_changes` in module `symbol`
+  --> crates/swhy-core/tests/symbol_history.rs:50:25
+   |
+50 |         assert!(symbol::signature_changes(&a.symbols[0], &b.symbols[0]).contains(&expected), "{before} -> {after}");
+   |                         ^^^^^^^^^^^^^^^^^ not found in `symbol`
+
+error[E0425]: cannot find function `history` in module `symbol`
+  --> crates/swhy-core/tests/symbol_history.rs:60:40
+   |
+60 |     let run = |start, options| symbol::history(&repo, start, "Cards/CardViewModel.swift", &key, Some(&cache), options).unwrap();
+   |                                        ^^^^^^^ not found in `symbol`
+   |
+help: consider importing this function
+   |
+ 1 + use crate::history;
+   |
+help: if you import `history`, refer to it directly
+   |
+60 -     let run = |start, options| symbol::history(&repo, start, "Cards/CardViewModel.swift", &key, Some(&cache), options).unwrap();
+60 +     let run = |start, options| history(&repo, start, "Cards/CardViewModel.swift", &key, Some(&cache), options).unwrap();
+   |
+
+error[E0425]: cannot find function `history` in module `symbol`
+  --> crates/swhy-core/tests/symbol_history.rs:73:21
+   |
+73 |     let h = symbol::history(&repo, start, "A.swift", &SymbolKey("swift:<global>.helper()".into()), None, Options::default()).unwrap();
+   |                     ^^^^^^^ not found in `symbol`
+   |
+help: consider importing this function
+   |
+ 1 + use crate::history;
+   |
+help: if you import `history`, refer to it directly
+   |
+73 -     let h = symbol::history(&repo, start, "A.swift", &SymbolKey("swift:<global>.helper()".into()), None, Options::default()).unwrap();
+73 +     let h = history(&repo, start, "A.swift", &SymbolKey("swift:<global>.helper()".into()), None, Options::default()).unwrap();
+   |
+
+error[E0425]: cannot find function `history` in module `symbol`
+  --> crates/swhy-core/tests/symbol_history.rs:77:21
+   |
+77 |     let h = symbol::history(&repo, start, "A.swift", &SymbolKey("swift:<global>.same()#2".into()), None, Options::default()).unwrap();
+   |                     ^^^^^^^ not found in `symbol`
+   |
+help: consider importing this function
+   |
+ 1 + use crate::history;
+   |
+help: if you import `history`, refer to it directly
+   |
+77 -     let h = symbol::history(&repo, start, "A.swift", &SymbolKey("swift:<global>.same()#2".into()), None, Options::default()).unwrap();
+77 +     let h = history(&repo, start, "A.swift", &SymbolKey("swift:<global>.same()#2".into()), None, Options::default()).unwrap();
+   |
+
+error[E0599]: no variant or associated item named `MovedToExtension` found for enum `EventKind` in the current scope
+  --> crates/swhy-core/tests/symbol_history.rs:21:119
+   |
+21 | ...l.swift".into() }, EventKind::MovedToExtension]);
+   |                                  ^^^^^^^^^^^^^^^^ variant or associated item not found in `EventKind`
+
+error[E0282]: type annotations needed
+  --> crates/swhy-core/tests/symbol_history.rs:48:41
+   |
+48 |         let a = parse_source("A.swift", before.as_bytes());
+   |                                         ^^^^^^ cannot infer type
+
+error[E0282]: type annotations needed
+  --> crates/swhy-core/tests/symbol_history.rs:49:41
+   |
+49 |         let b = parse_source("A.swift", after.as_bytes());
+   |                                         ^^^^^ cannot infer type
+
+Some errors have detailed explanations: E0282, E0425, E0432, E0599.
+For more information about an error, try `rustc --explain E0282`.
+error: could not compile `swhy-core` (test "symbol_history") due to 10 previous errors

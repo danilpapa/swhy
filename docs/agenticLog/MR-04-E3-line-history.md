@@ -1,4 +1,4 @@
-[← MR #3](MR-03-E2-parsing.md) · [Все MR](README.md) · [Для человека](../changelog/MR-04-E3-line-history.md)
+[← MR #3](MR-03-E2-parsing.md) · [Все MR](README.md) · [Для человека](../changelog/MR-04-E3-line-history.md) · [MR #5 →](MR-05-E4-symbol-history.md)
 
 # MR #4 · E3 — Слой git и история строк v0
 
@@ -203,4 +203,4 @@ flowchart TD
 
 ---
 
-[← MR #3](MR-03-E2-parsing.md) · [Все MR](README.md) · [Для человека](../changelog/MR-04-E3-line-history.md)
+[← MR #3](MR-03-E2-parsing.md) · [Все MR](README.md) · [Для человека](../changelog/MR-04-E3-line-history.md) · [MR #5 →](MR-05-E4-symbol-history.md)

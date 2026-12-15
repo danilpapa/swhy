@@ -23,7 +23,7 @@ use rusqlite::{Connection, OptionalExtension, params};
 
 use crate::{
     git::walk::{FileGraph, StoredHistory, WALK_VERSION},
-    model::Lang,
+    model::{Lang, SymbolHistory},
     parse::{PARSER_VERSION, ParsedFile, Parser},
 };
 
@@ -51,6 +51,10 @@ impl From<rusqlite::Error> for CacheError {
 }
 
 const SCHEMA: &str = "
+CREATE TABLE IF NOT EXISTS symbol_history (
+ start TEXT NOT NULL, path TEXT NOT NULL, symbol_key TEXT NOT NULL, algo_version TEXT NOT NULL,
+ data BLOB NOT NULL, PRIMARY KEY (start, path, symbol_key, algo_version)
+) WITHOUT ROWID;
 CREATE TABLE IF NOT EXISTS parse (
     oid            TEXT    NOT NULL,
     lang           TEXT    NOT NULL,
@@ -79,7 +83,7 @@ CREATE TABLE IF NOT EXISTS line_history (
 ";
 
 /// Tables of the cache, for `swhy cache stats`.
-pub const TABLES: [&str; 3] = ["parse", "file_commits", "line_history"];
+pub const TABLES: [&str; 4] = ["parse", "file_commits", "line_history", "symbol_history"];
 
 /// Path of the cache for a repository: `<git-common-dir>/swhy/cache.sqlite`.
 pub fn cache_path(git_common_dir: &Path) -> PathBuf {
@@ -96,6 +100,37 @@ fn bincode_config() -> bincode::config::Configuration {
 }
 
 impl Cache {
+    pub fn get_symbol_history(
+        &self,
+        start: &str,
+        path: &str,
+        key: &str,
+        version: &str,
+    ) -> Result<Option<SymbolHistory>, CacheError> {
+        let bytes: Option<Vec<u8>> = self.conn.query_row("SELECT data FROM symbol_history WHERE start=?1 AND path=?2 AND symbol_key=?3 AND algo_version=?4", params![start, path, key, version], |r| r.get(0)).optional()?;
+        Ok(bytes.and_then(|b| {
+            bincode::serde::decode_from_slice(&b, bincode_config())
+                .ok()
+                .map(|(h, _)| h)
+        }))
+    }
+    pub fn put_symbol_history(
+        &self,
+        start: &str,
+        path: &str,
+        key: &str,
+        version: &str,
+        history: &SymbolHistory,
+    ) -> Result<(), CacheError> {
+        let bytes = bincode::serde::encode_to_vec(history, bincode_config())
+            .map_err(|e| CacheError(e.to_string()))?;
+        self.conn.execute(
+            "INSERT OR REPLACE INTO symbol_history VALUES (?1,?2,?3,?4,?5)",
+            params![start, path, key, version, bytes],
+        )?;
+        Ok(())
+    }
+
     /// Opens (and creates) the cache file at `path`.
     pub fn open(path: &Path) -> Result<Self, CacheError> {
         if let Some(dir) = path.parent() {

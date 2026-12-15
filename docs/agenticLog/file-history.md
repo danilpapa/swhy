@@ -8,8 +8,8 @@
 
 | Файл | MR появления | Последующие изменения | Текущее назначение |
 |---|---|---|---|
-| `Cargo.toml` | [MR #1](MR-01-E0-workspace.md) | [MR #2](MR-02-E1-dataset.md) — `toml`; [MR #3](MR-03-E2-parsing.md) — `rust-version` 1.89 → 1.90, зависимости разбора и кеша; [MR #4](MR-04-E3-line-history.md) — `gix`, `imara-diff`, `schemars`, `insta` | workspace, общие метаданные, закреплённые версии зависимостей |
-| `Cargo.lock` | [MR #1](MR-01-E0-workspace.md) | [MR #2](MR-02-E1-dataset.md), [MR #3](MR-03-E2-parsing.md), [MR #4](MR-04-E3-line-history.md) — вместе с зависимостями | точные версии зависимостей |
+| `Cargo.toml` | [MR #1](MR-01-E0-workspace.md) | [MR #2](MR-02-E1-dataset.md) — `toml`; [MR #3](MR-03-E2-parsing.md) — `rust-version` 1.89 → 1.90, зависимости разбора и кеша; [MR #4](MR-04-E3-line-history.md) — `gix`, `imara-diff`, `schemars`, `insta`; [MR #5](MR-05-E4-symbol-history.md), в ветке — прямая зависимость strsim для сопоставления | workspace, общие метаданные, закреплённые версии зависимостей |
+| `Cargo.lock` | [MR #1](MR-01-E0-workspace.md) | [MR #2](MR-02-E1-dataset.md), [MR #3](MR-03-E2-parsing.md), [MR #4](MR-04-E3-line-history.md) — вместе с зависимостями; [MR #5](MR-05-E4-symbol-history.md), в ветке — strsim отражён в зависимостях ядра | точные версии зависимостей |
 | `rust-toolchain.toml` | [MR #1](MR-01-E0-workspace.md) | — | Rust 1.94.1 с `rustfmt` и `clippy` |
 | `.gitignore` | до [MR #1](MR-01-E0-workspace.md) | [MR #1](MR-01-E0-workspace.md) — `target/`, `data/repos/`, артефакты UI; [MR #3](MR-03-E2-parsing.md) — `tools/swhy-swiftsyntax/.build/` | исключения git |
 | `.github/workflows/ci.yml` | [MR #1](MR-01-E0-workspace.md) | — | CI: fmt, clippy, test на `macos-latest` |
@@ -22,26 +22,28 @@
 
 | Файл | MR появления | Последующие изменения | Текущее назначение |
 |---|---|---|---|
-| `Cargo.toml` | [MR #1](MR-01-E0-workspace.md) | [MR #3](MR-03-E2-parsing.md) — `tree-sitter`, грамматики, `rusqlite`, `blake3`, `bincode`; `serde_json` из dev в обычные; dev `swhy-fixtures` | манифест ядра |
+| `Cargo.toml` | [MR #1](MR-01-E0-workspace.md) | [MR #3](MR-03-E2-parsing.md) — `tree-sitter`, грамматики, `rusqlite`, `blake3`, `bincode`; `serde_json` из dev в обычные; dev `swhy-fixtures`; [MR #5](MR-05-E4-symbol-history.md), в ветке — прямая зависимость strsim для сопоставления | манифест ядра |
 | `src/lib.rs` | [MR #1](MR-01-E0-workspace.md) | [MR #3](MR-03-E2-parsing.md) — `allow(clippy::single_range_in_vec_init)` на `parse` | объявление модулей, `VERSION` |
-| `src/model.rs` | [MR #1](MR-01-E0-workspace.md) | [MR #3](MR-03-E2-parsing.md) — 11 новых вариантов `PathStep` и тест на них; [MR #4](MR-04-E3-line-history.md) — `derive(JsonSchema)` | модель данных из ТЗ |
-| `src/parse/mod.rs` | [MR #1](MR-01-E0-workspace.md) (заглушка) | [MR #3](MR-03-E2-parsing.md) — реализация | `Parser`, `ParsedFile`, `ParsedSymbol`, `PARSER_VERSION` |
-| `src/parse/swift.rs` | [MR #1](MR-01-E0-workspace.md) (заглушка) | [MR #3](MR-03-E2-parsing.md) — реализация | фронтенд tree-sitter-swift |
+| `src/model.rs` | [MR #1](MR-01-E0-workspace.md) | [MR #3](MR-03-E2-parsing.md) — 11 новых вариантов `PathStep` и тест на них; [MR #4](MR-04-E3-line-history.md) — `derive(JsonSchema)`; [MR #5](MR-05-E4-symbol-history.md), в ветке — SymbolHistory, SymbolEvent, SignatureChange, MovedToExtension | модель данных из ТЗ |
+| `src/parse/mod.rs` | [MR #1](MR-01-E0-workspace.md) (заглушка) | [MR #3](MR-03-E2-parsing.md) — реализация; [MR #5](MR-05-E4-symbol-history.md), в ветке — parse_for_history без якорей и тест эквивалентности | `Parser`, `ParsedFile`, `ParsedSymbol`, `PARSER_VERSION` |
+| `src/parse/swift.rs` | [MR #1](MR-01-E0-workspace.md) (заглушка) | [MR #3](MR-03-E2-parsing.md) — реализация; [MR #5](MR-05-E4-symbol-history.md), в ветке — режим разбора без якорей | фронтенд tree-sitter-swift |
 | `src/parse/objc.rs` | [MR #1](MR-01-E0-workspace.md) (заглушка) | [MR #3](MR-03-E2-parsing.md) — реализация | фронтенд tree-sitter-objc |
 | `src/parse/objc_prepass.rs` | [MR #1](MR-01-E0-workspace.md) (заглушка) | [MR #3](MR-03-E2-parsing.md) — реализация | предобработка ObjC с сохранением смещений |
 | `src/parse/symbols.rs` | [MR #1](MR-01-E0-workspace.md) (заглушка) | [MR #3](MR-03-E2-parsing.md) — реализация | ключи, хеши, якоря, суффиксы `#n` |
 | `src/parse/canon.rs` | [MR #1](MR-01-E0-workspace.md) (заглушка) | [MR #3](MR-03-E2-parsing.md) — реализация до E6 (без пробелов и комментариев) | нормализация текста и blake3; в E6 станет канонической формой |
 | `src/parse/skeleton.rs` | [MR #1](MR-01-E0-workspace.md) (заглушка) | [MR #3](MR-03-E2-parsing.md) — сбор элементов скелета | скелет метода для E9 |
 | `src/parse/swiftsyntax.rs` | [MR #3](MR-03-E2-parsing.md) | — | вызов утилиты `swhy-swiftsyntax` |
-| `src/cache.rs` | [MR #1](MR-01-E0-workspace.md) (заглушка) | [MR #3](MR-03-E2-parsing.md) — таблица `parse`; [MR #4](MR-04-E3-line-history.md) — таблицы `file_commits`, `line_history` | кеш в `<git-common-dir>/swhy/cache.sqlite` |
+| `src/cache.rs` | [MR #1](MR-01-E0-workspace.md) (заглушка) | [MR #3](MR-03-E2-parsing.md) — таблица `parse`; [MR #4](MR-04-E3-line-history.md) — таблицы `file_commits`, `line_history`; [MR #5](MR-05-E4-symbol-history.md), в ветке — таблица symbol_history и stats четырёх таблиц | кеш в `<git-common-dir>/swhy/cache.sqlite` |
 | `src/git/mod.rs`, `repo.rs` | [MR #1](MR-01-E0-workspace.md) (заглушки) | [MR #4](MR-04-E3-line-history.md) — реализация | `Repo` на `gix::ThreadSafeRepository`, `blob_at`, `commit_info` |
 | `src/git/walk.rs` | [MR #1](MR-01-E0-workspace.md) (заглушка) | [MR #4](MR-04-E3-line-history.md) — реализация | список коммитов файла, поиск старого имени, граф файла, история строк v0 |
 | `src/git/diff.rs` | [MR #1](MR-01-E0-workspace.md) (заглушка) | [MR #4](MR-04-E3-line-history.md) — реализация | ханки imara-diff и перенос строк по правилам `line-log.c` |
 | `src/git/blame.rs` | [MR #1](MR-01-E0-workspace.md) (заглушка) | — | `git blame` |
-| `src/track/{mod,symbol,moves,lines,lhdiff,crosslang}.rs` | [MR #1](MR-01-E0-workspace.md) (заглушки) | — | отслеживание, этапы E4, E5, E7, E9 |
+| `src/track/symbol.rs` | [MR #1](MR-01-E0-workspace.md) (заглушка) | [MR #5](MR-05-E4-symbol-history.md), в ветке — BFS, сравнение, события, кеш | история символа |
+| `src/track/moves.rs` | [MR #1](MR-01-E0-workspace.md) (заглушка) | [MR #5](MR-05-E4-symbol-history.md), в ветке — ключи, тела, MinHash/LSH | индекс кандидатов изменённых файлов |
+| `src/track/{mod,lines,lhdiff,crosslang}.rs` | [MR #1](MR-01-E0-workspace.md) (заглушки) | — | объявления модулей; оставшиеся механизмы этапов E7, E9 |
 | `src/tracker/{mod,jira,github}.rs` | [MR #1](MR-01-E0-workspace.md) (заглушки) | — | трекеры задач, этап E8 |
 | `src/tests/{mod,discover,coverage,guarding,history}.rs` | [MR #1](MR-01-E0-workspace.md) (заглушки) | — | связь с тестами, этап E12 |
-| `src/query.rs` | [MR #1](MR-01-E0-workspace.md) (заглушка) | [MR #4](MR-04-E3-line-history.md) — реализация | `query(Request) -> Response`, `run_history`, `warm` |
+| `src/query.rs` | [MR #1](MR-01-E0-workspace.md) (заглушка) | [MR #4](MR-04-E3-line-history.md) — реализация; [MR #5](MR-05-E4-symbol-history.md), в ветке — symbol_response проецирует E4 в swhy/1, E3 остаётся fallback | `query(Request) -> Response`, `run_history`, `warm` |
 | `src/response.rs` | [MR #1](MR-01-E0-workspace.md) (заглушка) | [MR #4](MR-04-E3-line-history.md) — реализация | типы ответа `swhy/1` и ошибок |
 | `src/schema.rs` | [MR #4](MR-04-E3-line-history.md) | — | генерация JSON-схемы ответа и валидатор |
 | `src/classify.rs`, `protect.rs`, `chains.rs`, `guard.rs` | [MR #1](MR-01-E0-workspace.md) (заглушки) | — | этапы E6, E10, E11, E13 |
@@ -118,8 +120,8 @@
 |---|---|---|---|
 | `docs/guide.md` | служебный merge `feature/project-guide` | — | путеводитель: структура, данные, скрипты, как проверить |
 | `docs/TZ.md` | [MR #1](MR-01-E0-workspace.md) | [MR #2](MR-02-E1-dataset.md) — сужение E1 до Signal-iOS; [MR #3](MR-03-E2-parsing.md) — уточнение шага 7 E2, `rust-version` 1.89 → 1.90; [MR #4](MR-04-E3-line-history.md) — критерии E3 на Signal-iOS | техническое задание |
-| `docs/decisions.md` | [MR #1](MR-01-E0-workspace.md) | [MR #2](MR-02-E1-dataset.md) — ADR-8…13; [MR #3](MR-03-E2-parsing.md) — ADR-14…19; [MR #4](MR-04-E3-line-history.md) — ADR-20…27 | решения вне ТЗ |
-| `docs/progress.md` | [MR #1](MR-01-E0-workspace.md) | [MR #2](MR-02-E1-dataset.md), [MR #3](MR-03-E2-parsing.md), [MR #4](MR-04-E3-line-history.md) — запись этапа; [MR #3](MR-03-E2-parsing.md) — путь к отчётам | журнал этапов от исполнителя |
+| `docs/decisions.md` | [MR #1](MR-01-E0-workspace.md) | [MR #2](MR-02-E1-dataset.md) — ADR-8…13; [MR #3](MR-03-E2-parsing.md) — ADR-14…19; [MR #4](MR-04-E3-line-history.md) — ADR-20…27; [MR #5](MR-05-E4-symbol-history.md), в ветке — ADR-28…36 | решения вне ТЗ |
+| `docs/progress.md` | [MR #1](MR-01-E0-workspace.md) | [MR #2](MR-02-E1-dataset.md), [MR #3](MR-03-E2-parsing.md), [MR #4](MR-04-E3-line-history.md) — запись этапа; [MR #3](MR-03-E2-parsing.md) — путь к отчётам; [MR #5](MR-05-E4-symbol-history.md), в ветке — записи E4 и открытые критерии | журнал этапов от исполнителя |
 | `docs/oracle-guide.md` | [MR #1](MR-01-E0-workspace.md) (заготовка) | [MR #2](MR-02-E1-dataset.md) — правила разметки эталона | правила разметки эталонов |
 | `docs/stages/E0.md` | [MR #1](MR-01-E0-workspace.md) (`3ffa9d0`) | [MR #3](MR-03-E2-parsing.md) — путь к отчёту | обзор этапа E0; дальше вместо таких обзоров — файлы MR в `docs/changelog/` и `docs/agenticLog/` |
 | `docs/work/E<n>-checklist.md` | [MR #1](MR-01-E0-workspace.md), [MR #2](MR-02-E1-dataset.md), [MR #3](MR-03-E2-parsing.md), [MR #4](MR-04-E3-line-history.md) | — | рабочие чек-листы исполнителя |
@@ -132,3 +134,33 @@
 | `docs/agenticLog/file-history.md` | [MR #3](MR-03-E2-parsing.md) (`bfc91ed`) как `docs/file-history.md` | `feature/changelog-per-merge` — в `docs/changelog/`; `feature/human-changelog` — в `docs/agenticLog/` | этот индекс |
 | `docs/changelog/README.md`, `MR-*.md`, `_template.md` | служебный merge `feature/human-changelog` (новые) | — | человеческая версия: какое требование ТЗ закрыто и как это работает, без путей |
 | `docs/changelog.md` | [MR #3](MR-03-E2-parsing.md) (`bfc91ed`) | **удалён** в служебном merge `feature/changelog-per-merge`: разбит на файлы `docs/changelog/MR-*.md` | — |
+
+## E4 — новые файлы и дополнительные изменения в ветке
+
+Этот раздел относится к невлитому [MR #5](MR-05-E4-symbol-history.md), а не к текущему `main`. Прежние строки выше сохраняют историю появления файлов.
+
+| Файл | MR появления | Последующие изменения | Текущее назначение |
+|---|---|---|---|
+| `crates/swhy-core/tests/symbol_history.rs` | MR #5 | раунд 2 — разные ключи при переносе | 13 сценариев истории символа |
+| `crates/swhy-cli/tests/symbol_history.rs` | MR #5 | — | публичные события E4 через CLI |
+| `crates/swhy-cli/tests/history.rs`, `snapshots/history__fx_history_reload_14_18.snap` | MR #4 | MR #5 — stats и проекция E4 | проверки публичного ответа |
+| `crates/swhy-eval/Cargo.toml` | MR #1 | MR #5 — default-run при втором бинаре | прежний запуск измерителя остаётся совместимым |
+| `crates/swhy-eval/src/bin/swhy-e4.rs` | MR #5 | — | train-сетка, test, baselines, cold/warm, проверка SHA |
+| `fixtures/fx-symbol-{edges,merge,objc}.sh`, `fixtures/fx-e4-review.sh` | MR #5 | — | извлечение/копирование, merge, ObjC и регрессии |
+| `eval/e4.sh`, `eval/e4-check.sh` | MR #5 | — | воспроизводимые замер и проверки |
+| `eval/results/E4-*` | MR #5 | калибровки и результаты двух раундов | история измерений; итог — E4-2026-12-14.json, head 4dc2de4 |
+| `docs/work/E4-checklist.md`, `docs/work/reviews/E4.md` | MR #5 | свежий независимый отчёт на 95626d4 | план исполнителя и независимый REJECTED |
+| `docs/{changelog,agenticLog}/MR-05-E4-symbol-history.md` | MR #5 | — | человеческий и технический срез реализации без отметки о приёмке |
+
+В E4 файлов не удаляли. `fixtures/fx-rename.sh` не создан этим этапом: он существует с MR #1.
+
+### Исправления E4 после первого черновика
+
+| Файл | MR появления | Последующие изменения | Текущее назначение |
+|---|---|---|---|
+| `fixtures/fx-symbol-short-move.sh` | MR #5 | — | короткий перенос с другим контейнером и изменённым телом |
+| `fixtures/fx-symbol-extension-return.sh` | MR #5 | — | обратный перенос без ложного события, реальные body/access изменения |
+| `crates/swhy-core/src/track/moves.rs` | MR #1, заглушка | MR #5 — индекс; затем local_keys дополняет LSH | выдача кандидатов для Jaro–Winkler |
+| `crates/swhy-core/src/track/symbol.rs` | MR #1, заглушка | MR #5 — история; затем правило равных хешей при extension→класс, версия 5 | история символа без ложного события обратного переноса |
+| `crates/swhy-eval/src/bin/swhy-e4.rs` | MR #5 | cold_ok <4000 и граничный тест | замер по обновлённому ТЗ |
+| `docs/TZ.md` | MR #1 | MR #5 — cold median <4 с вместо ≤3 с, решение пользователя 2026-12-14 | требование производительности; F1 ≥0.90 не менялся |

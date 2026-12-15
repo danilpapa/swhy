@@ -1,0 +1,44 @@
+   Compiling swhy-core v0.1.0 (/Users/danilzabinskij/Developer/swhy/crates/swhy-core)
+   Compiling swhy-mcp v0.1.0 (/Users/danilzabinskij/Developer/swhy/crates/swhy-mcp)
+   Compiling swhy-cli v0.1.0 (/Users/danilzabinskij/Developer/swhy/crates/swhy-cli)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 6.29s
+     Running unittests src/main.rs (target/debug/deps/swhy-dca403c32f08d30c)
+
+running 1 test
+test tests::ranges ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests/cli.rs (target/debug/deps/cli-c1e70413d9c2bd1f)
+
+running 6 tests
+test version_prints_name_and_version ... ok
+test unknown_command_is_a_usage_error ... ok
+test help_lists_the_mcp_command ... ok
+test mcp_stateless_2026_07_28_tools_list_is_empty ... ok
+test mcp_initialize_then_tools_list_is_empty ... ok
+test mcp_calling_a_tool_that_does_not_exist_is_an_error ... ok
+
+test result: ok. 6 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 1.12s
+
+     Running tests/history.rs (target/debug/deps/history-162a1777e2f0f49c)
+
+running 7 tests
+test help_lists_the_history_and_cache_commands ... ok
+test errors_use_the_codes_of_the_specification ... ok
+test rev_and_relative_paths ... ok
+updated snapshot /Users/danilzabinskij/Developer/swhy/crates/swhy-cli/tests/snapshots/history__fx_history_reload_14_18.snap
+test history_of_lines_is_a_swhy_1_answer ... ok
+test the_cache_lives_in_the_git_common_dir_and_is_managed_by_swhy_cache ... ok
+test an_event_that_rests_on_an_unreadable_revision_has_low_confidence ... ok
+test the_same_request_twice_gives_the_same_bytes ... ok
+
+test result: ok. 7 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 1.95s
+
+     Running tests/symbol_history.rs (target/debug/deps/symbol_history-0de365575dc3c29e)
+
+running 1 test
+test fx_rename_cli_returns_symbol_history_for_ranges ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.48s
+

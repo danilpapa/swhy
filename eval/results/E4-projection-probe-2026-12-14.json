@@ -1,0 +1,56 @@
+{
+  "head_sha": "d63eab2cfd980e2192fbf3a333e95d4ab05bda60",
+  "worktree_dirty": true,
+  "command": "diagnostic train probe, uncommitted anchor projection",
+  "params": {
+    "id": "signal-ios-01",
+    "other": 0.5,
+    "same": 0.8
+  },
+  "metrics": {
+    "cold_ms": 1707.9565420000001,
+    "history": {
+      "events": [
+        {
+          "author": "Igor Solomennikov",
+          "commit": "41b1469f7a46cdce1be5398616e23b5139fac595",
+          "confidence": "high",
+          "date": "2022-12-06",
+          "extracted_from": null,
+          "key": "swift:AudioPlayer.applicationDidEnterBackground()",
+          "kinds": [
+            "introduced"
+          ],
+          "path": "SignalUI/Utils/AudioPlayer.swift",
+          "signature_changes": []
+        },
+        {
+          "author": "Max Radermacher",
+          "commit": "8910fc4d5b6dd4c7a9aed4b2db0f225ac6e80f5c",
+          "confidence": "high",
+          "date": "2024-03-25",
+          "extracted_from": null,
+          "key": "swift:AudioPlayer.applicationDidEnterBackground()",
+          "kinds": [
+            {
+              "moved_file": {
+                "from_path": "SignalUI/Utils/AudioPlayer.swift"
+              }
+            }
+          ],
+          "path": "SignalUI/AV/AudioPlayer.swift",
+          "signature_changes": []
+        }
+      ],
+      "warnings": []
+    },
+    "score": {
+      "f1": 0.4444444444444444,
+      "fn_": 5,
+      "fp": 0,
+      "precision": 1.0,
+      "recall": 0.2857142857142857,
+      "tp": 2
+    }
+  }
+}

@@ -1,0 +1,24 @@
+   Compiling swhy-core v0.1.0 (/Users/danilzabinskij/Developer/swhy/crates/swhy-core)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 4.06s
+     Running tests/symbol_history.rs (target/debug/deps/symbol_history-dcd4f1d978d90fbb)
+
+running 1 test
+test identical_hashes_on_return_from_extension_do_not_invent_a_signature_change ... FAILED
+
+failures:
+
+---- identical_hashes_on_return_from_extension_do_not_invent_a_signature_change stdout ----
+
+thread 'identical_hashes_on_return_from_extension_do_not_invent_a_signature_change' (40619739) panicked at crates/swhy-core/tests/symbol_history.rs:442:5:
+assertion `left == right` failed
+  left: ["2024-05-01", "2024-05-02", "2024-05-03"]
+ right: ["2024-05-01", "2024-05-02"]
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+
+
+failures:
+    identical_hashes_on_return_from_extension_do_not_invent_a_signature_change
+
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 12 filtered out; finished in 0.33s
+
+error: test failed, to rerun pass `-p swhy-core --test symbol_history`

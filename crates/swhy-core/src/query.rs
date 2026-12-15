@@ -16,7 +16,7 @@ use crate::{
         repo::{GitError, Repo, repo_relative},
         walk::{LineHistory, TextChange, WalkOptions, line_history},
     },
-    model::{CommitType, Confidence},
+    model::{CommitType, Confidence, EventKind, SymbolKey},
     parse::{self, ParsedFile, Parser},
     response::{
         ErrorCode, ErrorResponse, EventKindOut, EventOut, History, MoveKind, MoveOut, Response,
@@ -269,9 +269,132 @@ pub fn history_response(out: &HistoryOutput) -> History {
 /// History of a range of lines: the one function behind every entry point.
 pub fn query(req: &Request) -> Response {
     match run_history(req, WalkOptions::default()) {
-        Ok(out) => Response::History(history_response(&out)),
+        Ok(out) => match symbol_response(req, &out) {
+            Ok(answer) => Response::History(answer),
+            Err(e) => Response::Error(ErrorResponse::new(e.code, e.message)),
+        },
         Err(e) => Response::Error(ErrorResponse::new(e.code, e.message)),
     }
+}
+
+/// E4 exposes the history of the innermost symbols selected by the range.
+/// The E3 text walk stays available through `run_history` for its baseline.
+fn symbol_response(req: &Request, out: &HistoryOutput) -> Result<History, QueryError> {
+    let mut answer = history_response(out);
+    if out.symbols.is_empty() || !out.history.warnings.is_empty() {
+        return Ok(answer);
+    }
+    let repo = Repo::discover(&req.cwd)?;
+    let start = repo.resolve(&req.rev)?;
+    let cache = open_cache(&repo, &req.cache, &mut answer.warnings);
+    let blob = repo
+        .blob_at(&start.to_string(), &out.file)?
+        .ok_or_else(|| QueryError::new(ErrorCode::NotTracked, "start file disappeared"))?;
+    let (parsed, _) = cache::parse_blob(
+        &mut Parser::from_env(),
+        &cache,
+        &blob.oid.to_string(),
+        &out.file,
+        &blob.data,
+    );
+    let rank = |kind: EventKindOut| match kind {
+        EventKindOut::BodyChanged => 4,
+        EventKindOut::SignatureChanged => 3,
+        EventKindOut::Renamed => 2,
+        EventKindOut::MovedFile => 1,
+        _ => 0,
+    };
+    let mut events = std::collections::BTreeMap::new();
+    let mut moves = Vec::new();
+    for key in &out.symbols {
+        let selected = parsed
+            .symbols
+            .iter()
+            .find(|s| s.snapshot.key.as_str() == key)
+            .expect("the selected symbol comes from this parse");
+        let selected_lines: Vec<_> = (req.lines.0.max(selected.snapshot.lines.0)
+            ..=req.lines.1.min(selected.snapshot.lines.1))
+            .collect();
+        let history = crate::track::symbol::history(
+            &repo,
+            start,
+            &out.file,
+            &SymbolKey(key.clone()),
+            Some(&cache),
+            crate::track::symbol::Options::default(),
+        )?;
+        answer.warnings.extend(history.warnings);
+        for event in history.events {
+            let id = gix::ObjectId::from_hex(event.commit.0.as_bytes())
+                .map_err(|e| QueryError::new(ErrorCode::Internal, e.to_string()))?;
+            let confidence = confidence_out(event.confidence);
+            let mut kind = EventKindOut::Introduced;
+            for change in &event.kinds {
+                match change {
+                    EventKind::MovedFile { from_path } => {
+                        moves.push(MoveOut {
+                            date: event.date.clone(),
+                            kind: MoveKind::MovedFile,
+                            from: from_path.clone(),
+                            to: Some(event.path.clone()),
+                            confidence,
+                        });
+                        kind = EventKindOut::MovedFile;
+                    }
+                    EventKind::Renamed { .. } => kind = EventKindOut::Renamed,
+                    EventKind::SignatureChanged => kind = EventKindOut::SignatureChanged,
+                    EventKind::BodyChanged => kind = EventKindOut::BodyChanged,
+                    EventKind::MovedToExtension if event.kinds.len() == 1 => {
+                        kind = EventKindOut::SignatureChanged;
+                    }
+                    _ => {}
+                }
+            }
+            let lines = out
+                .history
+                .events
+                .iter()
+                .find(|e| e.info.id == id)
+                .map(|e| {
+                    e.head_lines
+                        .iter()
+                        .copied()
+                        .filter(|line| selected_lines.contains(line))
+                        .collect()
+                })
+                .unwrap_or_else(|| selected_lines.clone());
+            let entry = events
+                .entry((event.date.clone(), event.commit.0))
+                .or_insert_with(|| EventOut {
+                    date: event.date,
+                    commit: repo.short_id(id),
+                    commit_type: CommitType::Unknown,
+                    kind,
+                    task: None,
+                    title: None,
+                    summary: None,
+                    lines: Vec::new(),
+                    caused: Vec::new(),
+                    confidence,
+                });
+            if rank(kind) > rank(entry.kind) {
+                entry.kind = kind;
+            }
+            entry.lines.extend(lines);
+            entry.lines.sort_unstable();
+            entry.lines.dedup();
+            if confidence.is_some() {
+                entry.confidence = confidence;
+            }
+        }
+    }
+    moves.sort_by(|a, b| (&a.date, &a.from, &a.to).cmp(&(&b.date, &b.from, &b.to)));
+    moves.dedup();
+    answer.events = events.into_values().collect();
+    answer.moves = moves;
+    answer.warnings.sort();
+    answer.warnings.dedup();
+    Ok(answer)
 }
 
 /// What `swhy cache warm` computed.

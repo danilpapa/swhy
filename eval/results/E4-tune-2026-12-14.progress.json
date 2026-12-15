@@ -1,0 +1,25 @@
+{
+  "head_sha": "4dc2de4749c2c3923c6a65e46e41fe923bafe6a4",
+  "worktree_dirty": false,
+  "command": "eval/e4.sh",
+  "params": {
+    "compiled_head": "4dc2de4749c2c3923c6a65e46e41fe923bafe6a4",
+    "complete": false,
+    "source_exclusions": [
+      "eval/results/",
+      ".codex/agents/*.toml",
+      "docs/work/E4-status.md"
+    ],
+    "split": "train"
+  },
+  "metrics": {
+    "completed_evaluations": 2500,
+    "completed_grid_pairs": 100,
+    "completed_methods": 25,
+    "elapsed_seconds": 357.343907708,
+    "last_method": "signal-ios-49",
+    "last_method_seconds": 2.239818375,
+    "total_evaluations": 2500,
+    "total_methods": 25
+  }
+}

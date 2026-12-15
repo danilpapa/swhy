@@ -1,0 +1,24 @@
+   Compiling swhy-core v0.1.0 (/Users/danilzabinskij/Developer/swhy/crates/swhy-core)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 3.11s
+     Running tests/symbol_history.rs (target/debug/deps/symbol_history-dcd4f1d978d90fbb)
+
+running 1 test
+test short_changed_method_moves_across_containers_without_shared_token_trigrams ... FAILED
+
+failures:
+
+---- short_changed_method_moves_across_containers_without_shared_token_trigrams stdout ----
+
+thread 'short_changed_method_moves_across_containers_without_shared_token_trigrams' (40539065) panicked at crates/swhy-core/tests/symbol_history.rs:404:5:
+assertion `left == right` failed
+  left: ["2024-04-02"]
+ right: ["2024-04-01", "2024-04-02"]
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+
+
+failures:
+    short_changed_method_moves_across_containers_without_shared_token_trigrams
+
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 11 filtered out; finished in 0.20s
+
+error: test failed, to rerun pass `-p swhy-core --test symbol_history`

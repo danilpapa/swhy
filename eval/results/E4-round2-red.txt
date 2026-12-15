@@ -1,0 +1,71 @@
+   Compiling swhy-core v0.1.0 (/Users/danilzabinskij/Developer/swhy/crates/swhy-core)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 4.51s
+     Running unittests src/lib.rs (target/debug/deps/swhy_core-c20093489047fbf2)
+
+running 1 test
+test track::symbol::review_tests::similarity_uses_text_without_token_separators_or_comments ... FAILED
+
+failures:
+
+---- track::symbol::review_tests::similarity_uses_text_without_token_separators_or_comments stdout ----
+
+thread 'track::symbol::review_tests::similarity_uses_text_without_token_separators_or_comments' (40300296) panicked at crates/swhy-core/src/track/symbol.rs:695:9:
+assertion failed: choose(std::iter::once(&a), &b, expected + 0.000001).is_none()
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+
+
+failures:
+    track::symbol::review_tests::similarity_uses_text_without_token_separators_or_comments
+
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 56 filtered out; finished in 0.00s
+
+error: test failed, to rerun pass `-p swhy-core --lib`
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 0.36s
+     Running tests/symbol_history.rs (target/debug/deps/symbol_history-dcd4f1d978d90fbb)
+
+running 1 test
+test cross_file_different_keys_always_include_renamed ... FAILED
+
+failures:
+
+---- cross_file_different_keys_always_include_renamed stdout ----
+
+thread 'cross_file_different_keys_always_include_renamed' (40300538) panicked at crates/swhy-core/tests/symbol_history.rs:373:9:
+assertion `left == right` failed
+  left: [MovedFile { from_path: "Old.swift" }, SignatureChanged]
+ right: [MovedFile { from_path: "Old.swift" }, Renamed { from: SymbolKey("swift:Old.same()") }]
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+
+
+failures:
+    cross_file_different_keys_always_include_renamed
+
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 10 filtered out; finished in 0.16s
+
+error: test failed, to rerun pass `-p swhy-core --test symbol_history`
+   Compiling swhy-core v0.1.0 (/Users/danilzabinskij/Developer/swhy/crates/swhy-core)
+   Compiling swhy-mcp v0.1.0 (/Users/danilzabinskij/Developer/swhy/crates/swhy-mcp)
+   Compiling swhy-cli v0.1.0 (/Users/danilzabinskij/Developer/swhy/crates/swhy-cli)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 6.14s
+     Running tests/symbol_history.rs (target/debug/deps/symbol_history-0de365575dc3c29e)
+
+running 1 test
+test fx_rename_cli_returns_symbol_history_for_ranges ... FAILED
+
+failures:
+
+---- fx_rename_cli_returns_symbol_history_for_ranges stdout ----
+
+thread 'fx_rename_cli_returns_symbol_history_for_ranges' (40301484) panicked at crates/swhy-cli/tests/symbol_history.rs:20:5:
+assertion `left == right` failed
+  left: [Array [String("2024-02-01"), String("introduced")], Array [String("2024-02-15"), String("body_changed")]]
+ right: [Array [String("2024-01-10"), String("introduced")], Array [String("2024-01-17"), String("renamed")], Array [String("2024-02-01"), String("moved_file")], Array [String("2024-02-15"), String("body_changed")]]
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+
+
+failures:
+    fx_rename_cli_returns_symbol_history_for_ranges
+
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 0 filtered out; finished in 1.41s
+
+error: test failed, to rerun pass `-p swhy-cli --test symbol_history`

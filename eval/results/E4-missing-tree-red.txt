@@ -1,0 +1,22 @@
+   Compiling swhy-core v0.1.0 (/Users/danilzabinskij/Developer/swhy/crates/swhy-core)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 10.75s
+     Running tests/symbol_history.rs (target/debug/deps/symbol_history-dcd4f1d978d90fbb)
+
+running 1 test
+test an_unreadable_historical_tree_does_not_fail_the_symbol_query ... FAILED
+
+failures:
+
+---- an_unreadable_historical_tree_does_not_fail_the_symbol_query stdout ----
+
+thread 'an_unreadable_historical_tree_does_not_fail_the_symbol_query' (39920418) panicked at crates/swhy-core/tests/symbol_history.rs:308:6:
+called `Result::unwrap()` on an `Err` value: Internal("An object with id cb9ad3c2a174dbd76c57bf35ddcf75bfe91c6edb could not be found")
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+
+
+failures:
+    an_unreadable_historical_tree_does_not_fail_the_symbol_query
+
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 8 filtered out; finished in 0.34s
+
+error: test failed, to rerun pass `-p swhy-core --test symbol_history`

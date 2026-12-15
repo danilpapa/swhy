@@ -1,0 +1,67 @@
+{
+  "head_sha": "4dc2de4749c2c3923c6a65e46e41fe923bafe6a4",
+  "command": "eval/e4-check.sh",
+  "params": {
+    "commands": [
+      [
+        "cargo",
+        "fmt",
+        "--check"
+      ],
+      [
+        "cargo",
+        "clippy",
+        "--all-targets",
+        "--",
+        "-D",
+        "warnings"
+      ],
+      [
+        "cargo",
+        "test",
+        "--workspace"
+      ]
+    ],
+    "source_exclusions": [
+      "eval/results/",
+      ".codex/agents/*.toml",
+      "docs/work/E4-status.md"
+    ]
+  },
+  "metrics": {
+    "commands": [
+      {
+        "command": [
+          "cargo",
+          "fmt",
+          "--check"
+        ],
+        "exit_code": 0
+      },
+      {
+        "command": [
+          "cargo",
+          "clippy",
+          "--all-targets",
+          "--",
+          "-D",
+          "warnings"
+        ],
+        "exit_code": 0
+      },
+      {
+        "command": [
+          "cargo",
+          "test",
+          "--workspace"
+        ],
+        "exit_code": 0
+      }
+    ],
+    "tests_passed": 190,
+    "tests_failed": 0,
+    "source_unchanged": true,
+    "ok": true,
+    "log": "eval/results/E4-check-2026-12-14.txt"
+  }
+}

@@ -225,11 +225,21 @@ impl Parser {
     /// Files whose language [`lang_for_path`] does not know are parsed as
     /// Swift.
     pub fn parse(&mut self, path: &str, src: &[u8]) -> ParsedFile {
+        self.parse_impl(path, src, true)
+    }
+
+    /// E4 needs declarations, hashes and signatures, but never statement anchors.
+    /// This projection is not written to the E2 parse cache.
+    pub(crate) fn parse_for_history(&mut self, path: &str, src: &[u8]) -> ParsedFile {
+        self.parse_impl(path, src, false)
+    }
+
+    fn parse_impl(&mut self, path: &str, src: &[u8], statements: bool) -> ParsedFile {
         let lang = lang_for_path(path).unwrap_or(Lang::Swift);
         let mut warnings = Vec::new();
-        let (raw, tree_sitter_error, frontend, has_error) = match lang {
+        let (mut raw, tree_sitter_error, frontend, has_error) = match lang {
             Lang::Swift => {
-                let (raw, error) = swift::parse(&mut self.swift, src);
+                let (raw, error) = swift::parse(&mut self.swift, src, statements);
                 match (&self.fallback, error) {
                     (Some(helper), true) => match swiftsyntax::run(helper, src) {
                         Ok(out) => (out.symbols, true, Frontend::SwiftSyntax, out.has_error),
@@ -249,6 +259,11 @@ impl Parser {
         };
         if has_error {
             warnings.push("parse_error: the file has syntax errors".to_string());
+        }
+        if !statements {
+            for symbol in &mut raw {
+                symbol.statements.clear();
+            }
         }
         let symbols = symbols::build(lang, path, src, raw);
         let mut file = ParsedFile {
@@ -354,5 +369,28 @@ mod tests {
         assert_eq!(idx.line(7), 4);
         assert_eq!(idx.lines(&(0..6)), (1, 2));
         assert_eq!(idx.lines(&(3..5)), (2, 2));
+    }
+}
+
+#[cfg(test)]
+mod history_projection_tests {
+    use super::*;
+
+    #[test]
+    fn history_projection_preserves_every_field_except_unused_statement_anchors() {
+        let root = fixtures::build("fx-parse");
+        let files = fixtures::git(&root, &["ls-files"]);
+        let mut anchors = 0;
+        for path in files.lines().filter(|p| lang_for_path(p).is_some()) {
+            let src = std::fs::read(root.join(path)).unwrap();
+            let mut parser = Parser::new();
+            let mut full = parser.parse(path, &src);
+            for symbol in &mut full.symbols {
+                anchors += symbol.anchors.len();
+                symbol.anchors.clear();
+            }
+            assert_eq!(parser.parse_for_history(path, &src), full, "{path}");
+        }
+        assert!(anchors > 0);
     }
 }
