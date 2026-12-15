@@ -4,9 +4,26 @@ use swhy_core::{
     track::symbol::Tracker,
 };
 
+// Measurement and tests may run concurrently. A shared fixture is rebuilt
+// between cargo runs and must never be edited by a test.
+struct Fixture(std::path::PathBuf);
+impl Fixture {
+    fn new(name: &str) -> Self {
+        let path = fixtures::root().join(format!("e5-{name}-{}", std::process::id()));
+        fixtures::build_fresh(name, &path);
+        Self(path)
+    }
+}
+impl Drop for Fixture {
+    fn drop(&mut self) {
+        let _ = std::fs::remove_dir_all(&self.0);
+    }
+}
+
 #[test]
 fn modularize() {
-    let repo = Repo::open(&fixtures::build("fx-modularize")).unwrap();
+    let fixture = Fixture::new("fx-modularize");
+    let repo = Repo::open(&fixture.0).unwrap();
     let start = repo.resolve("HEAD").unwrap();
     let mut tracker = Tracker::new(&repo, start, None);
     for i in (0..20).chain([2999]) {
@@ -58,8 +75,9 @@ fn split() {
 fn markers_and_config_override_invalidate_cached_history() {
     use serde_json::json;
     use swhy_core::query::{Request, query};
-    let dir = fixtures::build("fx-module-rules");
-    let request = Request::new(&dir, "Root/Next/F.swift", (1, 1));
+    let fixture = Fixture::new("fx-module-rules");
+    let dir = &fixture.0;
+    let request = Request::new(dir, "Root/Next/F.swift", (1, 1));
     let moves = || serde_json::to_value(query(&request)).unwrap()["moves"].clone();
     assert_eq!(
         moves(),
