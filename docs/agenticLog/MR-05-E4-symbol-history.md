@@ -6,7 +6,7 @@
 
 | | |
 |---|---|
-| Статус | Принят пользователем и влит в main через [PR #4](https://github.com/danilpapa/swhy/pull/4) |
+| Статус | Принят пользователем и влит в main через [PR #3](https://github.com/danilpapa/swhy/pull/3) |
 | Ветка | `feature/symbol-history` |
 | База | `8ed2fd7` |
 | Срез ветки до обновления журналов | `3638587..b80afbc`, 23 коммита от базы `8ed2fd7`; влияющий на метрику код — `4dc2de4` |
