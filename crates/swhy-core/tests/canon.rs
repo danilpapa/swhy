@@ -131,3 +131,104 @@ fn extension_move_and_concurrency_survive_tracking() {
     assert!(actor.classification.concurrency);
     assert_eq!(actor.classification.class, Semantic);
 }
+
+#[test]
+fn comment_does_not_make_an_unused_parameter_live() {
+    let a = "func f(_ unused: Int) {}";
+    let b = "func f(_ unused: Int) { /* unused */ }";
+    assert_eq!(swift(a), swift(b));
+    assert_eq!(classify_swift(a, b).class, FormatOnly);
+    assert_ne!(
+        swift("func f(_ unused: Int) { print(unused) }"),
+        swift("func f(_ _: Int) { print(unused) }")
+    );
+}
+
+#[test]
+fn members_and_imports_are_sorted_within_their_compilation_branch() {
+    let a = "struct T {\nfunc a() {}\nfunc b() {}\n#if DEBUG\nfunc c() {}\n#endif\n}";
+    let b = "struct T {\nfunc b() {}\nfunc a() {}\n#if DEBUG\nfunc c() {}\n#endif\n}";
+    let c = "struct T {\nfunc c() {}\nfunc b() {}\n#if DEBUG\nfunc a() {}\n#endif\n}";
+    let d = "struct T {\nfunc b() {}\n#if DEBUG\nfunc c() {}\n#endif\nfunc a() {}\n}";
+    assert_eq!(swift(a), swift(b));
+    assert_eq!(swift(a), swift(d));
+    assert_ne!(swift(a), swift(c));
+    assert_eq!(
+        swift("import B\nstruct T {}\nimport A"),
+        swift("import A\nstruct T {}\nimport B")
+    );
+    assert_ne!(
+        swift("import B\n#if X\nimport A\n#endif"),
+        swift("import A\n#if X\nimport B\n#endif")
+    );
+}
+
+#[test]
+fn structural_equivalence_is_not_trivia() {
+    for (a, b) in [
+        ("self.items", "items"),
+        ("if (x) {}", "if x {}"),
+        ("let a = 1;", "let a = 1"),
+        ("func f(){ return 1 }", "func f(){ 1 }"),
+    ] {
+        assert_eq!(swift(a), swift(b));
+        assert_eq!(classify_swift(a, b).class, Refactoring);
+    }
+}
+
+#[test]
+fn alpha_respects_loop_conditional_and_guard_scopes() {
+    for (a, b) in [
+        (
+            "for item in items { print(item) }",
+            "for value in items { print(value) }",
+        ),
+        (
+            "for (x,y) in items where x > 0 { print(x,y) }",
+            "for (a,b) in items where a > 0 { print(a,b) }",
+        ),
+        (
+            "if let x = source { print(x) }",
+            "if let y = source { print(y) }",
+        ),
+        (
+            "guard let x = source else { return }; p(x)",
+            "guard let y = source else { return }; p(y)",
+        ),
+        (
+            "if let item = source { use(item) } else { use(item) }",
+            "if let y = source { use(y) } else { use(item) }",
+        ),
+    ] {
+        assert_eq!(
+            classify_swift(
+                &format!("func f() {{ {a} }}"),
+                &format!("func f() {{ {b} }}")
+            )
+            .class,
+            RenameOnly,
+            "{a}"
+        );
+    }
+    for (a, b) in [
+        (
+            "for item in items { print(item) }; p(item)",
+            "for value in items { print(value) }; p(value)",
+        ),
+        (
+            "if let x = source { print(x) }",
+            "if let y = other { print(y) }",
+        ),
+        ("if let x { print(x) }", "if let y { print(y) }"),
+    ] {
+        assert_eq!(
+            classify_swift(
+                &format!("func f() {{ {a} }}"),
+                &format!("func f() {{ {b} }}")
+            )
+            .class,
+            Semantic,
+            "{a}"
+        );
+    }
+}
