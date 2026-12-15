@@ -107,3 +107,27 @@ fn recursive_symbol_and_nonadjacent_single_use() {
         Refactoring
     );
 }
+
+#[test]
+fn extension_move_and_concurrency_survive_tracking() {
+    use swhy_core::{
+        classify::symbols, git::repo::Repo, model::SymbolKey, parse::parse_source,
+        track::symbol::history,
+    };
+    let old = parse_source("A.swift", b"class C { func f() {} }");
+    let new = parse_source("B.swift", b"extension C { func f() {} }");
+    assert_eq!(symbols(&old.symbols[1], &new.symbols[0]).class, Refactoring);
+    let repo = Repo::open(&fixtures::build("fx-canon")).unwrap();
+    let h = history(
+        &repo,
+        repo.resolve("HEAD").unwrap(),
+        "B.swift",
+        &SymbolKey("swift:<global>.g()".into()),
+        None,
+        Default::default(),
+    )
+    .unwrap();
+    let actor = h.events.iter().find(|e| e.date == "2024-01-04").unwrap();
+    assert!(actor.classification.concurrency);
+    assert_eq!(actor.classification.class, Semantic);
+}

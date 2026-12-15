@@ -10,8 +10,8 @@ use crate::{
     cache::{Cache, parse_blob},
     git::repo::{GitError, Repo},
     model::{
-        CommitId, Confidence, EventKind, FileSplit, Lang, SignatureChange, SymbolEvent,
-        SymbolHistory, SymbolKey,
+        ChangeClass, Classification, CommitId, Confidence, EventKind, FileSplit, Lang,
+        SignatureChange, SymbolEvent, SymbolHistory, SymbolKey,
     },
     parse::{ParsedFile, ParsedSymbol, Parser},
 };
@@ -481,6 +481,9 @@ fn changes(old: &ParsedSymbol, current: &ParsedSymbol) -> (Vec<EventKind>, Vec<S
     if old.snapshot.body_hash != current.snapshot.body_hash {
         kinds.push(EventKind::BodyChanged);
     }
+    if kinds.is_empty() && old.declaration != current.declaration {
+        kinds.push(EventKind::FormatOnly);
+    }
     (kinds, subtypes)
 }
 
@@ -607,6 +610,10 @@ impl<'a> Tracker<'a> {
                 }
             };
             let mut event = SymbolEvent {
+                classification: Classification {
+                    class: ChangeClass::FormatOnly,
+                    concurrency: false,
+                },
                 module: None,
                 commit: CommitId(commit.to_string()),
                 date: info.date(),
@@ -624,6 +631,7 @@ impl<'a> Tracker<'a> {
             };
             let mut unchanged_parent = false;
             if info.parents.is_empty() {
+                event.classification.class = ChangeClass::Semantic;
                 event.kinds.push(EventKind::Introduced);
             }
             for parent in info.parents {
@@ -632,6 +640,12 @@ impl<'a> Tracker<'a> {
                     Ok((old, kinds, subtypes, extraction)) => {
                         if kinds.is_empty() {
                             unchanged_parent = true;
+                        } else if let Some(before) = old.as_ref() {
+                            let c = crate::classify::symbols(before, &current);
+                            event.classification.class = event.classification.class.max(c.class);
+                            event.classification.concurrency |= c.concurrency;
+                        } else {
+                            event.classification.class = ChangeClass::Semantic;
                         }
                         for mut kind in kinds {
                             if let EventKind::MovedFile { from_path } = &kind {
@@ -693,9 +707,17 @@ impl<'a> Tracker<'a> {
             }
             if (!unchanged_parent || event.confidence == Confidence::Low) && !event.kinds.is_empty()
             {
+                if event.confidence == Confidence::Low {
+                    event.classification.class = ChangeClass::Semantic;
+                }
                 events
                     .entry(commit.to_string())
                     .and_modify(|previous| {
+                        previous.classification.class = previous
+                            .classification
+                            .class
+                            .max(event.classification.class);
+                        previous.classification.concurrency |= event.classification.concurrency;
                         for kind in &event.kinds {
                             if !previous.kinds.contains(kind) {
                                 previous.kinds.push(kind.clone());

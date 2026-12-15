@@ -211,3 +211,25 @@ fn structural(src: &[u8], root: Node<'_>, target: &str) -> bool {
     }
     false
 }
+
+/// Matching and location are supplied by E4/E5. An extension migration
+/// alone is a refactoring, but an accompanying semantic edit takes priority.
+pub fn symbols(
+    old: &crate::parse::ParsedSymbol,
+    new: &crate::parse::ParsedSymbol,
+) -> Classification {
+    let mut result = if old.snapshot.lang == Lang::Swift {
+        classify_swift(&old.declaration, &new.declaration)
+    } else {
+        let same = old.snapshot.signature_hash == new.snapshot.signature_hash
+            && old.snapshot.body_hash == new.snapshot.body_hash;
+        Classification {
+            class: if same { FormatOnly } else { Semantic },
+            concurrency: false,
+        }
+    };
+    if old.in_extension != new.in_extension && new.snapshot.lang == Lang::Swift {
+        result.class = result.class.max(Refactoring);
+    }
+    result
+}

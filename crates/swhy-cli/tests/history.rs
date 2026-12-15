@@ -106,11 +106,6 @@ fn history_of_lines_is_a_swhy_1_answer() {
             event("Add CardList", "introduced", json!([14, 15, 16, 18])),
             event("Edit reload guard", "body_changed", json!([15])),
             event(
-                "Rename CardList.swift to CardListModel.swift",
-                "moved_file",
-                json!([14, 15, 16, 17, 18])
-            ),
-            event(
                 "Move to Feature and sort cards",
                 "body_changed",
                 json!([15, 16])
@@ -127,6 +122,7 @@ fn history_of_lines_is_a_swhy_1_answer() {
         json!(fixtures::head_sha(repo.path())[..7].to_string())
     );
     assert_eq!(body["symbols"], json!(["swift:CardList.reload()"]));
+    assert_eq!(body["skipped"]["moves"], 1);
     // The keys of the moves of the specification: no `commit`.
     assert_eq!(
         body["moves"],

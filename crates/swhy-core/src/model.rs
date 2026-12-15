@@ -666,6 +666,7 @@ pub enum SignatureChange {
 /// One commit of a symbol history. A move and a rename can coexist.
 #[derive(Debug, Clone, PartialEq, Eq, Hash, Serialize, Deserialize)]
 pub struct SymbolEvent {
+    pub classification: Classification,
     pub module: Option<String>,
     pub commit: CommitId,
     pub date: String,
