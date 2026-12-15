@@ -120,7 +120,7 @@
 |---|---|---|---|
 | `docs/guide.md` | служебный merge `feature/project-guide` | — | путеводитель: структура, данные, скрипты, как проверить |
 | `docs/TZ.md` | [MR #1](MR-01-E0-workspace.md) | [MR #2](MR-02-E1-dataset.md) — сужение E1 до Signal-iOS; [MR #3](MR-03-E2-parsing.md) — уточнение шага 7 E2, `rust-version` 1.89 → 1.90; [MR #4](MR-04-E3-line-history.md) — критерии E3 на Signal-iOS | техническое задание |
-| `docs/decisions.md` | [MR #1](MR-01-E0-workspace.md) | [MR #2](MR-02-E1-dataset.md) — ADR-8…13; [MR #3](MR-03-E2-parsing.md) — ADR-14…19; [MR #4](MR-04-E3-line-history.md) — ADR-20…27; [MR #5](MR-05-E4-symbol-history.md), в ветке — ADR-28…33 | решения вне ТЗ |
+| `docs/decisions.md` | [MR #1](MR-01-E0-workspace.md) | [MR #2](MR-02-E1-dataset.md) — ADR-8…13; [MR #3](MR-03-E2-parsing.md) — ADR-14…19; [MR #4](MR-04-E3-line-history.md) — ADR-20…27; [MR #5](MR-05-E4-symbol-history.md), в ветке — ADR-28…36 | решения вне ТЗ |
 | `docs/progress.md` | [MR #1](MR-01-E0-workspace.md) | [MR #2](MR-02-E1-dataset.md), [MR #3](MR-03-E2-parsing.md), [MR #4](MR-04-E3-line-history.md) — запись этапа; [MR #3](MR-03-E2-parsing.md) — путь к отчётам; [MR #5](MR-05-E4-symbol-history.md), в ветке — записи E4 и открытые критерии | журнал этапов от исполнителя |
 | `docs/oracle-guide.md` | [MR #1](MR-01-E0-workspace.md) (заготовка) | [MR #2](MR-02-E1-dataset.md) — правила разметки эталона | правила разметки эталонов |
 | `docs/stages/E0.md` | [MR #1](MR-01-E0-workspace.md) (`3ffa9d0`) | [MR #3](MR-03-E2-parsing.md) — путь к отчёту | обзор этапа E0; дальше вместо таких обзоров — файлы MR в `docs/changelog/` и `docs/agenticLog/` |
@@ -141,15 +141,26 @@
 
 | Файл | MR появления | Последующие изменения | Текущее назначение |
 |---|---|---|---|
-| `crates/swhy-core/tests/symbol_history.rs` | MR #5 | раунд 2 — разные ключи при переносе | 11 сценариев истории символа |
+| `crates/swhy-core/tests/symbol_history.rs` | MR #5 | раунд 2 — разные ключи при переносе | 13 сценариев истории символа |
 | `crates/swhy-cli/tests/symbol_history.rs` | MR #5 | — | публичные события E4 через CLI |
 | `crates/swhy-cli/tests/history.rs`, `snapshots/history__fx_history_reload_14_18.snap` | MR #4 | MR #5 — stats и проекция E4 | проверки публичного ответа |
 | `crates/swhy-eval/Cargo.toml` | MR #1 | MR #5 — default-run при втором бинаре | прежний запуск измерителя остаётся совместимым |
 | `crates/swhy-eval/src/bin/swhy-e4.rs` | MR #5 | — | train-сетка, test, baselines, cold/warm, проверка SHA |
 | `fixtures/fx-symbol-{edges,merge,objc}.sh`, `fixtures/fx-e4-review.sh` | MR #5 | — | извлечение/копирование, merge, ObjC и регрессии |
 | `eval/e4.sh`, `eval/e4-check.sh` | MR #5 | — | воспроизводимые замер и проверки |
-| `eval/results/E4-*` | MR #5 | калибровки и результаты двух раундов | история измерений; итог — E4-2026-12-14.json, head ae77a4c |
-| `docs/work/E4-checklist.md`, `docs/work/reviews/E4.md` | MR #5 | отчёт только раунда 1 | план исполнителя и независимый REJECTED |
+| `eval/results/E4-*` | MR #5 | калибровки и результаты двух раундов | история измерений; итог — E4-2026-12-14.json, head 4dc2de4 |
+| `docs/work/E4-checklist.md`, `docs/work/reviews/E4.md` | MR #5 | свежий независимый отчёт на 95626d4 | план исполнителя и независимый REJECTED |
 | `docs/{changelog,agenticLog}/MR-05-E4-symbol-history.md` | MR #5 | — | человеческий и технический срез реализации без отметки о приёмке |
 
 В E4 файлов не удаляли. `fixtures/fx-rename.sh` не создан этим этапом: он существует с MR #1.
+
+### Исправления E4 после первого черновика
+
+| Файл | MR появления | Последующие изменения | Текущее назначение |
+|---|---|---|---|
+| `fixtures/fx-symbol-short-move.sh` | MR #5 | — | короткий перенос с другим контейнером и изменённым телом |
+| `fixtures/fx-symbol-extension-return.sh` | MR #5 | — | обратный перенос без ложного события, реальные body/access изменения |
+| `crates/swhy-core/src/track/moves.rs` | MR #1, заглушка | MR #5 — индекс; затем local_keys дополняет LSH | выдача кандидатов для Jaro–Winkler |
+| `crates/swhy-core/src/track/symbol.rs` | MR #1, заглушка | MR #5 — история; затем правило равных хешей при extension→класс, версия 5 | история символа без ложного события обратного переноса |
+| `crates/swhy-eval/src/bin/swhy-e4.rs` | MR #5 | cold_ok <4000 и граничный тест | замер по обновлённому ТЗ |
+| `docs/TZ.md` | MR #1 | MR #5 — cold median <4 с вместо ≤3 с, решение пользователя 2026-12-14 | требование производительности; F1 ≥0.90 не менялся |
