@@ -17,7 +17,7 @@ use crate::{
 };
 
 /// Increment on any change of the history algorithm or stored result.
-pub const ALGO_VERSION: u32 = 6;
+pub const ALGO_VERSION: u32 = 7;
 /// Selected by the E4 10x10 train-only commit-F1 grid (25 methods).
 /// See eval/results/E4-tune-2026-12-14.json and ADR-35/ADR-36.
 pub const T_SAME: f64 = 0.75;
@@ -397,9 +397,17 @@ pub(super) fn choose<'a>(
     current: &ParsedSymbol,
     threshold: f64,
 ) -> Option<ParsedSymbol> {
+    best_match(symbols.map(|s| (s, s)), current, threshold).cloned()
+}
+
+pub(super) fn best_match<'a, T: Copy>(
+    symbols: impl Iterator<Item = (T, &'a ParsedSymbol)>,
+    current: &ParsedSymbol,
+    threshold: f64,
+) -> Option<T> {
     let current_body = comparison_text(current);
-    let mut best: Option<(&ParsedSymbol, f64)> = None;
-    for old in symbols.filter(|s| {
+    let mut best: Option<(T, f64)> = None;
+    for (id, old) in symbols.filter(|(_, s)| {
         s.snapshot.kind == current.snapshot.kind
             && s.snapshot.lang == current.snapshot.lang
             && s.decl_only == current.decl_only
@@ -409,10 +417,10 @@ pub(super) fn choose<'a>(
         }
         let similarity = strsim::jaro_winkler(&comparison_text(old), &current_body);
         if similarity >= threshold && best.is_none_or(|(_, score)| similarity > score) {
-            best = Some((old, similarity));
+            best = Some((id, similarity));
         }
     }
-    best.map(|(symbol, _)| symbol.clone())
+    best.map(|(id, _)| id)
 }
 
 /// E4 compares lexical text without inter-token whitespace or comments.

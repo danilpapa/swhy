@@ -8,7 +8,7 @@ use crate::{
 };
 use gix::{ObjectId, object::tree::diff::ChangeDetached};
 use rayon::prelude::*;
-use std::collections::{BTreeSet, HashMap, HashSet};
+use std::collections::{HashMap, HashSet};
 
 pub(super) struct Edge {
     pub pure: HashMap<String, String>,
@@ -20,12 +20,7 @@ pub(super) struct Edge {
 
 impl Edge {
     pub fn destinations(&self, old: &[ParsedSymbol], threshold: f64) -> Vec<String> {
-        old.iter()
-            .filter_map(|s| self.added.find(s, threshold))
-            .map(|s| s.snapshot.path)
-            .collect::<BTreeSet<_>>()
-            .into_iter()
-            .collect()
+        self.added.destinations(old.iter(), threshold)
     }
 
     pub fn build(
