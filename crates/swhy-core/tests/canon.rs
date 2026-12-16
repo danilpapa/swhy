@@ -293,6 +293,16 @@ fn tuple_and_multiple_bindings_follow_declaration_order() {
 fn nested_functions_are_visible_in_their_body_and_enclosing_block() {
     for (before, after, class) in [
         (
+            "func f(){ func inner() {} ; inner() }",
+            "func f(){ func local() {} ; local() }",
+            RenameOnly,
+        ),
+        (
+            "func f(){ func inner() {} ; inner() }",
+            "func f(){ func local() {}; local() }",
+            RenameOnly,
+        ),
+        (
             "func f(){ func inner() {}; inner() }",
             "func f(){ func local() {}; local() }",
             RenameOnly,
