@@ -51,6 +51,10 @@ impl From<rusqlite::Error> for CacheError {
 }
 
 const SCHEMA: &str = "
+CREATE TABLE IF NOT EXISTS line_origin (
+ start TEXT NOT NULL, path TEXT NOT NULL, anchor BLOB NOT NULL,
+ data BLOB NOT NULL, PRIMARY KEY (start, path, anchor)
+) WITHOUT ROWID;
 CREATE TABLE IF NOT EXISTS symbol_history (
  start TEXT NOT NULL, path TEXT NOT NULL, symbol_key TEXT NOT NULL, algo_version TEXT NOT NULL,
  data BLOB NOT NULL, PRIMARY KEY (start, path, symbol_key, algo_version)
@@ -83,7 +87,13 @@ CREATE TABLE IF NOT EXISTS line_history (
 ";
 
 /// Tables of the cache, for `swhy cache stats`.
-pub const TABLES: [&str; 4] = ["parse", "file_commits", "line_history", "symbol_history"];
+pub const TABLES: [&str; 5] = [
+    "line_origin",
+    "parse",
+    "file_commits",
+    "line_history",
+    "symbol_history",
+];
 
 /// Path of the cache for a repository: `<git-common-dir>/swhy/cache.sqlite`.
 pub fn cache_path(git_common_dir: &Path) -> PathBuf {
@@ -100,6 +110,40 @@ fn bincode_config() -> bincode::config::Configuration {
 }
 
 impl Cache {
+    pub(crate) fn origins(
+        &self,
+        start: &str,
+        path: &str,
+        hash: &[u8],
+    ) -> Option<Vec<crate::model::LineHistory>> {
+        let bytes: Vec<u8> = self
+            .conn
+            .query_row(
+                "SELECT data FROM line_origin WHERE start=?1 AND path=?2 AND anchor=?3",
+                params![start, path, hash],
+                |r| r.get(0),
+            )
+            .ok()?;
+        bincode::serde::decode_from_slice(&bytes, bincode_config())
+            .ok()
+            .map(|(h, _)| h)
+    }
+
+    pub(crate) fn save_origins(
+        &self,
+        start: &str,
+        path: &str,
+        hash: &[u8],
+        rows: &[crate::model::LineHistory],
+    ) {
+        if let Ok(bytes) = bincode::serde::encode_to_vec(rows, bincode_config()) {
+            let _ = self.conn.execute(
+                "INSERT OR REPLACE INTO line_origin VALUES (?1,?2,?3,?4)",
+                params![start, path, hash, bytes],
+            );
+        }
+    }
+
     pub fn get_symbol_history(
         &self,
         start: &str,

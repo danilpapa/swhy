@@ -715,3 +715,20 @@ pub struct Classification {
     pub class: ChangeClass,
     pub concurrency: bool,
 }
+
+/// E7. Versions are ordered from the selected revision back to introduction.
+#[derive(Debug, Clone, PartialEq, Eq, Hash, Serialize, Deserialize)]
+pub struct LineHistory {
+    pub line: u32,
+    pub origin: CommitId,
+    pub versions: Vec<Version>,
+}
+
+#[derive(Debug, Clone, PartialEq, Eq, Hash, Serialize, Deserialize)]
+pub struct Version {
+    pub commit: CommitId,
+    pub path: String,
+    pub line: u32,
+    pub class: ChangeClass,
+    pub confidence: Confidence,
+}
