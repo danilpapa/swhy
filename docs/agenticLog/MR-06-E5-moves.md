@@ -1,4 +1,4 @@
-[← MR #5](MR-05-E4-symbol-history.md) · [PR #4](https://github.com/danilpapa/swhy/pull/4) · [Все MR](README.md) · [Для человека](../changelog/MR-06-E5-moves.md)
+[← MR #5](MR-05-E4-symbol-history.md) · [PR #4](https://github.com/danilpapa/swhy/pull/4) · [Все MR](README.md) · [Для человека](../changelog/MR-06-E5-moves.md) · [MR #7 →](MR-07-E6-canon.md)
 
 # MR #6 · E5 — Переезды и гигантские коммиты
 
