@@ -1,0 +1,38 @@
+{
+  "schema": "swhy-oracle-lines/1",
+  "id": "signal-ios-22",
+  "rev": "a690a26d2cfe1bc15f99d73d2ef2054d41ba5e45",
+  "annotator": "agent:codex",
+  "lines": [
+    {
+      "line": 25,
+      "text": "        do {",
+      "commit": "f245dcc2d7a254e8506a3889983d9cae48db87f9"
+    },
+    {
+      "line": 26,
+      "text": "            _ = try External_PublicAddress(serializedBytes: addressData)",
+      "commit": "eae1ab1e121761fb5058ff394ea2c089db0470a9"
+    },
+    {
+      "line": 27,
+      "text": "            return true",
+      "commit": "82bb803d5858399082d9d5b5fc65b83c2727db6d"
+    },
+    {
+      "line": 28,
+      "text": "        } catch {",
+      "commit": "f245dcc2d7a254e8506a3889983d9cae48db87f9"
+    },
+    {
+      "line": 29,
+      "text": "            Logger.warn(\"Couldn't decode MobileCoin public address: \\(error)\")",
+      "commit": "f245dcc2d7a254e8506a3889983d9cae48db87f9"
+    },
+    {
+      "line": 30,
+      "text": "            return false",
+      "commit": "82bb803d5858399082d9d5b5fc65b83c2727db6d"
+    }
+  ]
+}

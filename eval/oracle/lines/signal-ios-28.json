@@ -1,0 +1,128 @@
+{
+  "schema": "swhy-oracle-lines/1",
+  "id": "signal-ios-28",
+  "rev": "a690a26d2cfe1bc15f99d73d2ef2054d41ba5e45",
+  "annotator": "agent:codex",
+  "lines": [
+    {
+      "line": 651,
+      "text": "        guard",
+      "commit": "42bc89e92ddb6b6c3e1869a4fd6e3a2279863942"
+    },
+    {
+      "line": 652,
+      "text": "            let token = token as? BackupAttachmentDownloadQueueStatusTokenImpl,",
+      "commit": "42bc89e92ddb6b6c3e1869a4fd6e3a2279863942"
+    },
+    {
+      "line": 653,
+      "text": "            state.lastNetworkOr5xxErrorTime == token.lastNetworkOr5xxErrorTime",
+      "commit": "42bc89e92ddb6b6c3e1869a4fd6e3a2279863942"
+    },
+    {
+      "line": 654,
+      "text": "        else {",
+      "commit": "42bc89e92ddb6b6c3e1869a4fd6e3a2279863942"
+    },
+    {
+      "line": 655,
+      "text": "            return state.asQueueStatus(mode: mode, dateProvider: dateProvider)",
+      "commit": "54c1ee60a8d0abba461231655c32ed0810500bbf"
+    },
+    {
+      "line": 657,
+      "text": "        let failureCount = state.networkOr5xxErrorCount",
+      "commit": "42bc89e92ddb6b6c3e1869a4fd6e3a2279863942"
+    },
+    {
+      "line": 658,
+      "text": "        let errorDate = dateProvider()",
+      "commit": "42bc89e92ddb6b6c3e1869a4fd6e3a2279863942"
+    },
+    {
+      "line": 659,
+      "text": "        let restartDate = Self.queueRestartTimeAfterNetworkError(",
+      "commit": "42bc89e92ddb6b6c3e1869a4fd6e3a2279863942"
+    },
+    {
+      "line": 660,
+      "text": "            at: errorDate,",
+      "commit": "42bc89e92ddb6b6c3e1869a4fd6e3a2279863942"
+    },
+    {
+      "line": 661,
+      "text": "            failureCount: failureCount,",
+      "commit": "42bc89e92ddb6b6c3e1869a4fd6e3a2279863942"
+    },
+    {
+      "line": 663,
+      "text": "        state.networkOr5xxErrorCount = failureCount + 1",
+      "commit": "42bc89e92ddb6b6c3e1869a4fd6e3a2279863942"
+    },
+    {
+      "line": 664,
+      "text": "        state.lastNetworkOr5xxErrorTime = errorDate",
+      "commit": "42bc89e92ddb6b6c3e1869a4fd6e3a2279863942"
+    },
+    {
+      "line": 665,
+      "text": "        if restartDate > dateProvider() {",
+      "commit": "42bc89e92ddb6b6c3e1869a4fd6e3a2279863942"
+    },
+    {
+      "line": 666,
+      "text": "            Task { [weak self, dateProvider] in",
+      "commit": "42bc89e92ddb6b6c3e1869a4fd6e3a2279863942"
+    },
+    {
+      "line": 667,
+      "text": "                let now = dateProvider()",
+      "commit": "42bc89e92ddb6b6c3e1869a4fd6e3a2279863942"
+    },
+    {
+      "line": 668,
+      "text": "                if restartDate > now {",
+      "commit": "42bc89e92ddb6b6c3e1869a4fd6e3a2279863942"
+    },
+    {
+      "line": 669,
+      "text": "                    do {",
+      "commit": "7deb825af8fd3ce552cf256377633c155d29b4de"
+    },
+    {
+      "line": 670,
+      "text": "                        try await Task.sleep(nanoseconds: NSEC_PER_SEC * UInt64(restartDate.timeIntervalSince(now)))",
+      "commit": "42bc89e92ddb6b6c3e1869a4fd6e3a2279863942"
+    },
+    {
+      "line": 671,
+      "text": "                    } catch is CancellationError {",
+      "commit": "7deb825af8fd3ce552cf256377633c155d29b4de"
+    },
+    {
+      "line": 672,
+      "text": "                        return",
+      "commit": "7deb825af8fd3ce552cf256377633c155d29b4de"
+    },
+    {
+      "line": 673,
+      "text": "                    } catch {",
+      "commit": "7deb825af8fd3ce552cf256377633c155d29b4de"
+    },
+    {
+      "line": 674,
+      "text": "                        Logger.error(\"Unexpected error while sleeping: \\(error)\")",
+      "commit": "7deb825af8fd3ce552cf256377633c155d29b4de"
+    },
+    {
+      "line": 677,
+      "text": "                self?.didReachNetworkErrorRetryTime(token: BackupAttachmentDownloadQueueStatusTokenImpl(lastNetworkOr5xxErrorTime: errorDate))",
+      "commit": "42bc89e92ddb6b6c3e1869a4fd6e3a2279863942"
+    },
+    {
+      "line": 680,
+      "text": "        return state.asQueueStatus(mode: mode, dateProvider: dateProvider)",
+      "commit": "54c1ee60a8d0abba461231655c32ed0810500bbf"
+    }
+  ]
+}

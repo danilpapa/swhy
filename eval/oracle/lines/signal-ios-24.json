@@ -1,0 +1,133 @@
+{
+  "schema": "swhy-oracle-lines/1",
+  "id": "signal-ios-24",
+  "rev": "a690a26d2cfe1bc15f99d73d2ef2054d41ba5e45",
+  "annotator": "agent:codex",
+  "lines": [
+    {
+      "line": 742,
+      "text": "        if",
+      "commit": "bb03be620e749555bfc2c297b475a51941141646"
+    },
+    {
+      "line": 743,
+      "text": "            let aciCiphertext = userID,",
+      "commit": "bb03be620e749555bfc2c297b475a51941141646"
+    },
+    {
+      "line": 744,
+      "text": "            let profileKeyCiphertextData = profileKey",
+      "commit": "9d16dd49e0808c8f49b2abad956c3369598e442c"
+    },
+    {
+      "line": 746,
+      "text": "            let aci = try groupV2Params.aci(for: aciCiphertext)",
+      "commit": "ec186539942ba94abde0968aa84635b8caf82aaa"
+    },
+    {
+      "line": 748,
+      "text": "            let profileKeyCiphertext = try ProfileKeyCiphertext(contents: profileKeyCiphertextData)",
+      "commit": "bb2d89e55a84cc83c19237588b7d25d72bf3ab22"
+    },
+    {
+      "line": 749,
+      "text": "            let profileKey = try groupV2Params.profileKey(forProfileKeyCiphertext: profileKeyCiphertext, aci: aci)",
+      "commit": "ec186539942ba94abde0968aa84635b8caf82aaa"
+    },
+    {
+      "line": 751,
+      "text": "            return AciProperties(",
+      "commit": "9d16dd49e0808c8f49b2abad956c3369598e442c"
+    },
+    {
+      "line": 752,
+      "text": "                aci: aci,",
+      "commit": "bb03be620e749555bfc2c297b475a51941141646"
+    },
+    {
+      "line": 753,
+      "text": "                aciCiphertext: aciCiphertext,",
+      "commit": "bb03be620e749555bfc2c297b475a51941141646"
+    },
+    {
+      "line": 754,
+      "text": "                profileKey: profileKey,",
+      "commit": "bb03be620e749555bfc2c297b475a51941141646"
+    },
+    {
+      "line": 756,
+      "text": "        } else if let presentationData = presentation {",
+      "commit": "bb03be620e749555bfc2c297b475a51941141646"
+    },
+    {
+      "line": 757,
+      "text": "            // We should only ever fall back to presentation data if a client",
+      "commit": "bb03be620e749555bfc2c297b475a51941141646"
+    },
+    {
+      "line": 758,
+      "text": "            // is parsing *old* group history, since the server has been writing",
+      "commit": "bb03be620e749555bfc2c297b475a51941141646"
+    },
+    {
+      "line": 759,
+      "text": "            // the properties required for the block above for a long time.",
+      "commit": "bb03be620e749555bfc2c297b475a51941141646"
+    },
+    {
+      "line": 761,
+      "text": "            let presentation = try ProfileKeyCredentialPresentation(contents: presentationData)",
+      "commit": "bb2d89e55a84cc83c19237588b7d25d72bf3ab22"
+    },
+    {
+      "line": 762,
+      "text": "            let aciCiphertext = try presentation.getUuidCiphertext()",
+      "commit": "bb03be620e749555bfc2c297b475a51941141646"
+    },
+    {
+      "line": 763,
+      "text": "            let aci = try groupV2Params.aci(for: aciCiphertext)",
+      "commit": "ec186539942ba94abde0968aa84635b8caf82aaa"
+    },
+    {
+      "line": 765,
+      "text": "            let profileKeyCiphertext = try presentation.getProfileKeyCiphertext()",
+      "commit": "bb03be620e749555bfc2c297b475a51941141646"
+    },
+    {
+      "line": 766,
+      "text": "            let profileKey = try groupV2Params.profileKey(forProfileKeyCiphertext: profileKeyCiphertext, aci: aci)",
+      "commit": "ec186539942ba94abde0968aa84635b8caf82aaa"
+    },
+    {
+      "line": 768,
+      "text": "            return AciProperties(",
+      "commit": "9d16dd49e0808c8f49b2abad956c3369598e442c"
+    },
+    {
+      "line": 769,
+      "text": "                aci: aci,",
+      "commit": "bb03be620e749555bfc2c297b475a51941141646"
+    },
+    {
+      "line": 770,
+      "text": "                aciCiphertext: aciCiphertext.serialize(),",
+      "commit": "bb2d89e55a84cc83c19237588b7d25d72bf3ab22"
+    },
+    {
+      "line": 771,
+      "text": "                profileKey: profileKey,",
+      "commit": "bb03be620e749555bfc2c297b475a51941141646"
+    },
+    {
+      "line": 773,
+      "text": "        } else {",
+      "commit": "bb03be620e749555bfc2c297b475a51941141646"
+    },
+    {
+      "line": 774,
+      "text": "            throw OWSAssertionError(\"Malformed proto!\")",
+      "commit": "bb03be620e749555bfc2c297b475a51941141646"
+    }
+  ]
+}

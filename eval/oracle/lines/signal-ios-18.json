@@ -1,0 +1,18 @@
+{
+  "schema": "swhy-oracle-lines/1",
+  "id": "signal-ios-18",
+  "rev": "a690a26d2cfe1bc15f99d73d2ef2054d41ba5e45",
+  "annotator": "agent:codex",
+  "lines": [
+    {
+      "line": 242,
+      "text": "        failIfThrows {",
+      "commit": "a23a721e583d70da33c8b027471e78fb7c730be7"
+    },
+    {
+      "line": 243,
+      "text": "            try PendingReadReceiptRecord.deleteAll(transaction.database, keys: pendingReadReceipts.compactMap { $0.id })",
+      "commit": "2bed5d0cc3500876c1a03217c362841738949461"
+    }
+  ]
+}

@@ -1,0 +1,43 @@
+{
+  "schema": "swhy-oracle-lines/1",
+  "id": "signal-ios-06",
+  "rev": "a690a26d2cfe1bc15f99d73d2ef2054d41ba5e45",
+  "annotator": "agent:codex",
+  "lines": [
+    {
+      "line": 381,
+      "text": "        // If there's nothing left that wants background playback, disable lockscreen / control center controls",
+      "commit": "41b1469f7a46cdce1be5398616e23b5139fac595"
+    },
+    {
+      "line": 382,
+      "text": "        guard !SUIEnvironment.shared.audioSessionRef.wantsBackgroundPlayback else { return }",
+      "commit": "4f43208fdcd5110d5065b1d85b6bb8d945909051"
+    },
+    {
+      "line": 384,
+      "text": "        let commandCenter = MPRemoteCommandCenter.shared()",
+      "commit": "41b1469f7a46cdce1be5398616e23b5139fac595"
+    },
+    {
+      "line": 385,
+      "text": "        commandCenter.playCommand.isEnabled = false",
+      "commit": "41b1469f7a46cdce1be5398616e23b5139fac595"
+    },
+    {
+      "line": 386,
+      "text": "        commandCenter.pauseCommand.isEnabled = false",
+      "commit": "41b1469f7a46cdce1be5398616e23b5139fac595"
+    },
+    {
+      "line": 387,
+      "text": "        commandCenter.changePlaybackPositionCommand.isEnabled = false",
+      "commit": "41b1469f7a46cdce1be5398616e23b5139fac595"
+    },
+    {
+      "line": 389,
+      "text": "        MPNowPlayingInfoCenter.default().nowPlayingInfo = nil",
+      "commit": "41b1469f7a46cdce1be5398616e23b5139fac595"
+    }
+  ]
+}

@@ -1,0 +1,43 @@
+{
+  "schema": "swhy-oracle-lines/1",
+  "id": "signal-ios-42",
+  "rev": "a690a26d2cfe1bc15f99d73d2ef2054d41ba5e45",
+  "annotator": "agent:codex",
+  "lines": [
+    {
+      "line": 47,
+      "text": "        var request = TSRequest(",
+      "commit": "a819bb4daca3483a7563a4b266c92cb1e4a01e68"
+    },
+    {
+      "line": 48,
+      "text": "            url: URL(string: \"v1/archives\")!,",
+      "commit": "5bc53062c6f92fc1ffb17bc5a60ef1eefc2ce7e4"
+    },
+    {
+      "line": 49,
+      "text": "            method: \"PUT\",",
+      "commit": "5bc53062c6f92fc1ffb17bc5a60ef1eefc2ce7e4"
+    },
+    {
+      "line": 50,
+      "text": "            parameters: nil,",
+      "commit": "5bc53062c6f92fc1ffb17bc5a60ef1eefc2ce7e4"
+    },
+    {
+      "line": 51,
+      "text": "            logger: logger,",
+      "commit": "f4f4696650bd4ecfca50d05c870bf5ed8bee15c3"
+    },
+    {
+      "line": 53,
+      "text": "        request.auth = .backup(auth)",
+      "commit": "7d6edb64124ae0604517c18cb47b27082ccb6cab"
+    },
+    {
+      "line": 54,
+      "text": "        return request",
+      "commit": "5bc53062c6f92fc1ffb17bc5a60ef1eefc2ce7e4"
+    }
+  ]
+}

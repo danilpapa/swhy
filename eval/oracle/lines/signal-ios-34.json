@@ -1,0 +1,73 @@
+{
+  "schema": "swhy-oracle-lines/1",
+  "id": "signal-ios-34",
+  "rev": "a690a26d2cfe1bc15f99d73d2ef2054d41ba5e45",
+  "annotator": "agent:codex",
+  "lines": [
+    {
+      "line": 366,
+      "text": "        guard let navigationController = fromViewController.navigationController else {",
+      "commit": "fd8fe4ca36203ff51e81e724942bdc5e23f1f97e"
+    },
+    {
+      "line": 367,
+      "text": "            owsFailDebug(\"Missing navigationController.\")",
+      "commit": "c25655baf0ed9e1e8140248b063272424f8bdbc9"
+    },
+    {
+      "line": 368,
+      "text": "            return",
+      "commit": "c25655baf0ed9e1e8140248b063272424f8bdbc9"
+    },
+    {
+      "line": 370,
+      "text": "        let messageBody = MessageBody(text: groupInviteLinkUrl.absoluteString, ranges: .empty)",
+      "commit": "957075d261622c278d50e50e962bcfa8e8a8ea71"
+    },
+    {
+      "line": 371,
+      "text": "        guard let unapprovedContent = SendMessageUnapprovedContent(messageBody: messageBody) else {",
+      "commit": "cb3d5fd1be0eda69b6cc37af99ff7d1cc49e0672"
+    },
+    {
+      "line": 372,
+      "text": "            owsFailDebug(\"Missing messageBody.\")",
+      "commit": "cb3d5fd1be0eda69b6cc37af99ff7d1cc49e0672"
+    },
+    {
+      "line": 373,
+      "text": "            return",
+      "commit": "cb3d5fd1be0eda69b6cc37af99ff7d1cc49e0672"
+    },
+    {
+      "line": 375,
+      "text": "        let sendMessageFlow = SendMessageFlow(",
+      "commit": "cb3d5fd1be0eda69b6cc37af99ff7d1cc49e0672"
+    },
+    {
+      "line": 376,
+      "text": "            unapprovedContent: unapprovedContent,",
+      "commit": "c25655baf0ed9e1e8140248b063272424f8bdbc9"
+    },
+    {
+      "line": 377,
+      "text": "            presentationStyle: .pushOnto(navigationController),",
+      "commit": "005a568df9ffaba361c403a7bef4e44d1dffb9dd"
+    },
+    {
+      "line": 378,
+      "text": "            delegate: sendMessageController,",
+      "commit": "4bec528d34f76e496326c4163c572f5730056468"
+    },
+    {
+      "line": 380,
+      "text": "        // Retain the flow until it is complete.",
+      "commit": "fd8fe4ca36203ff51e81e724942bdc5e23f1f97e"
+    },
+    {
+      "line": 381,
+      "text": "        sendMessageController.sendMessageFlow.set(sendMessageFlow)",
+      "commit": "4bec528d34f76e496326c4163c572f5730056468"
+    }
+  ]
+}

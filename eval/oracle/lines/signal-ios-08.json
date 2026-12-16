@@ -1,0 +1,28 @@
+{
+  "schema": "swhy-oracle-lines/1",
+  "id": "signal-ios-08",
+  "rev": "a690a26d2cfe1bc15f99d73d2ef2054d41ba5e45",
+  "annotator": "agent:codex",
+  "lines": [
+    {
+      "line": 376,
+      "text": "        AssertIsOnMainThread()",
+      "commit": "2f71d6a2c63785505a7f58d26bbd5c2d50bf3960"
+    },
+    {
+      "line": 378,
+      "text": "        guard !windows.callView.isHidden else { return }",
+      "commit": "6be38ecd5d4fe675a31959744fef872d8e110710"
+    },
+    {
+      "line": 380,
+      "text": "        Logger.info(\"hiding call window.\")",
+      "commit": "2f71d6a2c63785505a7f58d26bbd5c2d50bf3960"
+    },
+    {
+      "line": 381,
+      "text": "        windows.callView.isHidden = true",
+      "commit": "6be38ecd5d4fe675a31959744fef872d8e110710"
+    }
+  ]
+}

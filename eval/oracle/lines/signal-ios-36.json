@@ -1,0 +1,103 @@
+{
+  "schema": "swhy-oracle-lines/1",
+  "id": "signal-ios-36",
+  "rev": "a690a26d2cfe1bc15f99d73d2ef2054d41ba5e45",
+  "annotator": "agent:codex",
+  "lines": [
+    {
+      "line": 32,
+      "text": "        owsPrecondition(!updateItems.isEmpty)",
+      "commit": "34a8cf2bdaefa455fecd1ac514bd6dc903514687"
+    },
+    {
+      "line": 34,
+      "text": "        var userInfoForNewMessage: [InfoMessageUserInfoKey: Any] = [:]",
+      "commit": "ce4959062c9fd0b496e3c24cbcc835e62d1a80de"
+    },
+    {
+      "line": 36,
+      "text": "        userInfoForNewMessage[.groupUpdateItems] = PersistableGroupUpdateItemsWrapper(updateItems)",
+      "commit": "ce4959062c9fd0b496e3c24cbcc835e62d1a80de"
+    },
+    {
+      "line": 38,
+      "text": "        let spamReportingServerGuid: String? = {",
+      "commit": "e862daf61d637b1071c4e1d61850ab3ed5ca5561"
+    },
+    {
+      "line": 39,
+      "text": "            switch spamReportingMetadata {",
+      "commit": "e862daf61d637b1071c4e1d61850ab3ed5ca5561"
+    },
+    {
+      "line": 40,
+      "text": "            case .reportable(serverGuid: let serverGuid):",
+      "commit": "e862daf61d637b1071c4e1d61850ab3ed5ca5561"
+    },
+    {
+      "line": 41,
+      "text": "                return serverGuid",
+      "commit": "e862daf61d637b1071c4e1d61850ab3ed5ca5561"
+    },
+    {
+      "line": 42,
+      "text": "            case .unreportable, .createdByLocalAction, .learnedByLocallyInitatedRefresh:",
+      "commit": "e862daf61d637b1071c4e1d61850ab3ed5ca5561"
+    },
+    {
+      "line": 43,
+      "text": "                return nil",
+      "commit": "e862daf61d637b1071c4e1d61850ab3ed5ca5561"
+    },
+    {
+      "line": 47,
+      "text": "        let infoMessage = TSInfoMessage(",
+      "commit": "ce4959062c9fd0b496e3c24cbcc835e62d1a80de"
+    },
+    {
+      "line": 48,
+      "text": "            thread: groupThread,",
+      "commit": "ce4959062c9fd0b496e3c24cbcc835e62d1a80de"
+    },
+    {
+      "line": 49,
+      "text": "            timestamp: timestamp,",
+      "commit": "ce4959062c9fd0b496e3c24cbcc835e62d1a80de"
+    },
+    {
+      "line": 50,
+      "text": "            serverGuid: spamReportingServerGuid,",
+      "commit": "e862daf61d637b1071c4e1d61850ab3ed5ca5561"
+    },
+    {
+      "line": 51,
+      "text": "            messageType: .typeGroupUpdate,",
+      "commit": "ce4959062c9fd0b496e3c24cbcc835e62d1a80de"
+    },
+    {
+      "line": 52,
+      "text": "            expireTimerVersion: nil,",
+      "commit": "aac8b1f636a3f94d16415b2d44e805b18a6a1e14"
+    },
+    {
+      "line": 53,
+      "text": "            expiresInSeconds: 0,",
+      "commit": "aac8b1f636a3f94d16415b2d44e805b18a6a1e14"
+    },
+    {
+      "line": 54,
+      "text": "            expireStartedAt: 0,",
+      "commit": "c8f200865ee070b1af14aad48af84b9a6e3e022e"
+    },
+    {
+      "line": 55,
+      "text": "            infoMessageUserInfo: userInfoForNewMessage,",
+      "commit": "ce4959062c9fd0b496e3c24cbcc835e62d1a80de"
+    },
+    {
+      "line": 57,
+      "text": "        return infoMessage",
+      "commit": "ce4959062c9fd0b496e3c24cbcc835e62d1a80de"
+    }
+  ]
+}
