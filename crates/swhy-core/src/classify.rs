@@ -1,1 +1,415 @@
-//! Change classes (E6) and commit type (E8).
+//! Swift change classes, independent of commit messages.
+use crate::{
+    model::{ChangeClass::*, Classification, Lang},
+    parse::canon::{self, Form, children, text, tree},
+};
+use tree_sitter::Node;
+
+fn added_concurrency(a: &[u8], b: &[u8]) -> bool {
+    let count = |src: &[u8]| {
+        let mut totals = [0; 5];
+        for t in canon::tokens(Lang::Swift, src, 0..src.len()) {
+            if let Some(i) = [
+                "@MainActor",
+                "Sendable",
+                "@Sendable",
+                "nonisolated",
+                "async",
+            ]
+            .iter()
+            .position(|v| *v == t.text(src))
+            {
+                totals[i] += 1;
+            }
+        }
+        totals
+    };
+    count(b).iter().zip(count(a)).any(|(x, y)| *x > y)
+}
+
+// tree-sitter-swift can report a stray ERROR for "} ;" after a local
+// declaration. Retry only with horizontal trivia removed at this token
+// boundary. The original source is retained if any syntax error remains.
+fn declaration_tree(src: &[u8]) -> (std::borrow::Cow<'_, [u8]>, tree_sitter::Tree) {
+    let original = tree(src);
+    if original.root_node().has_error() && src.contains(&b';') {
+        let tokens = canon::tokens(Lang::Swift, src, 0..src.len());
+        let mut compact = Vec::new();
+        let mut start = 0;
+        for pair in tokens.windows(2) {
+            let gap = pair[0].range.end..pair[1].range.start;
+            if pair[0].text(src) == "}"
+                && pair[1].text(src) == ";"
+                && !gap.is_empty()
+                && src[gap.clone()].iter().all(|b| matches!(b, b' ' | b'\t'))
+            {
+                compact.extend_from_slice(&src[start..gap.start]);
+                start = gap.end;
+            }
+        }
+        if start > 0 {
+            compact.extend_from_slice(&src[start..]);
+            let parsed = tree(&compact);
+            if !parsed.root_node().has_error() {
+                return (compact.into(), parsed);
+            }
+        }
+    }
+    (src.into(), original)
+}
+
+/// Compare two Swift declarations or snippets. No type resolution is assumed.
+pub fn classify_swift(before: &str, after: &str) -> Classification {
+    let (a, ta) = declaration_tree(before.as_bytes());
+    let (b, tb) = declaration_tree(after.as_bytes());
+    let (a, b) = (a.as_ref(), b.as_ref());
+    let concurrency = added_concurrency(a, b);
+    let (old, new) = (ta.root_node(), tb.root_node());
+    let (left, right) = (Form::new(a).render(old), Form::new(b).render(new));
+    let class = if concurrency {
+        Semantic
+    } else if left == right {
+        if canon::swift_tokens(old, a) == canon::swift_tokens(new, b) {
+            FormatOnly
+        } else {
+            Refactoring
+        }
+    } else if old.has_error() || new.has_error() {
+        Semantic
+    } else if alpha(a, old) == alpha(b, new) {
+        RenameOnly
+    } else if structural(a, old, &right) || structural(b, new, &left) {
+        Refactoring
+    } else {
+        Semantic
+    };
+    Classification { class, concurrency }
+}
+
+fn alpha(src: &[u8], root: Node<'_>) -> String {
+    let mut form = Form::new(src);
+    let mut names = Vec::new();
+    bind(src, root, &mut names, &mut form);
+    form.render(root)
+}
+
+fn declare<'a>(src: &'a [u8], name: Node<'_>, names: &mut Vec<&'a str>, form: &mut Form<'_>) {
+    names.push(text(name, src));
+    form.replacements
+        .insert(name.id(), format!("${}", names.len()));
+}
+
+// A leading let/var applies to the whole pattern, while a nested
+// let/var only introduces names in its own payload. Enum cases and
+// associated-value labels are references, never new local names.
+fn declare_pattern<'a>(
+    src: &'a [u8],
+    parts: &[Node<'_>],
+    mut binding: bool,
+    names: &mut Vec<&'a str>,
+    form: &mut Form<'_>,
+) {
+    for (i, &part) in parts.iter().enumerate() {
+        match part.kind() {
+            "value_binding_pattern" => binding = true,
+            "pattern" | "switch_pattern" => {
+                declare_pattern(src, &children(part), binding, names, form)
+            }
+            "simple_identifier"
+                if binding
+                    && text(part, src) != "_"
+                    && !(i > 0 && parts[i - 1].kind() == ".")
+                    && !parts.get(i + 1).is_some_and(|p| {
+                        p.kind() == ":" && i > 0 && matches!(parts[i - 1].kind(), "(" | ",")
+                    }) =>
+            {
+                declare(src, part, names, form)
+            }
+            _ => {}
+        }
+    }
+}
+
+// A binding becomes visible after its initializer. The scope stack is
+// truncated on exit, preserving references to a shadowed outer binding.
+fn bind<'a>(src: &'a [u8], n: Node<'_>, names: &mut Vec<&'a str>, form: &mut Form<'_>) {
+    let kind = n.kind();
+    let outer = names.len();
+    let parent = n.parent().map(|p| p.kind());
+    let scope = matches!(
+        kind,
+        "source_file"
+            | "statements"
+            | "function_declaration"
+            | "lambda_literal"
+            | "init_declaration"
+            | "subscript_declaration"
+    );
+    if kind == "simple_identifier"
+        && !matches!(
+            parent,
+            Some(
+                "navigation_suffix"
+                    | "value_argument_label"
+                    | "pattern"
+                    | "parameter"
+                    | "lambda_parameter"
+            )
+        )
+    {
+        if let Some(i) = names.iter().rposition(|v| *v == text(n, src)) {
+            form.replacements.insert(n.id(), format!("${}", i + 1));
+        }
+        return;
+    }
+    if kind == "for_statement" {
+        if let Some(collection) = n.child_by_field_name("collection") {
+            bind(src, collection, names, form);
+        }
+        if let Some(item) = n.child_by_field_name("item") {
+            declare_pattern(src, &[item], true, names, form);
+        }
+        for child in children(n)
+            .into_iter()
+            .filter(|c| matches!(c.kind(), "where_clause" | "statements"))
+        {
+            bind(src, child, names, form);
+        }
+        names.truncate(outer);
+        return;
+    }
+    if matches!(kind, "switch_entry" | "catch_block") {
+        for child in children(n) {
+            if matches!(child.kind(), "switch_pattern" | "pattern") {
+                declare_pattern(src, &[child], false, names, form);
+            } else {
+                bind(src, child, names, form);
+            }
+        }
+        names.truncate(outer);
+        return;
+    }
+    if matches!(kind, "if_statement" | "while_statement" | "guard_statement") {
+        let kids = children(n);
+        let mut success = Vec::new();
+        // Swift's grammar flattens the outer pattern into condition
+        // siblings. A comma in a tuple is not a condition separator.
+        let mut i = 0;
+        while i < kids.len() {
+            let child = kids[i];
+            if matches!(child.kind(), "case" | "value_binding_pattern") {
+                let start = i;
+                let mut depth = 0;
+                while i < kids.len() {
+                    match kids[i].kind() {
+                        "(" => depth += 1,
+                        ")" => depth -= 1,
+                        "=" | "," | "{" | "else" if depth == 0 => break,
+                        _ => {}
+                    }
+                    i += 1;
+                }
+                let pattern = &kids[start..i];
+                if kids.get(i).is_some_and(|k| k.kind() == "=") {
+                    i += 1;
+                    while i < kids.len() && !matches!(kids[i].kind(), "," | "{" | "else") {
+                        bind(src, kids[i], names, form);
+                        i += 1;
+                    }
+                    declare_pattern(src, pattern, false, names, form);
+                } else {
+                    // A shorthand binding uses the incoming name too.
+                    for &part in pattern {
+                        bind(src, part, names, form);
+                    }
+                }
+                continue;
+            }
+            if child.kind() == "else" {
+                if kind == "guard_statement" {
+                    success = names[outer..].to_vec();
+                }
+                names.truncate(outer);
+            }
+            bind(src, child, names, form);
+            i += 1;
+        }
+        names.truncate(outer);
+        names.extend(success);
+        return;
+    }
+    if kind == "property_declaration" && matches!(parent, Some("statements" | "source_file")) {
+        // A tuple is bound as a unit. Comma-separated declarations see
+        // earlier initializers but cannot refer to their own new names.
+        let mut pending = None;
+        for child in children(n) {
+            if child.kind() == ","
+                && let Some(pattern) = pending.take()
+            {
+                declare_pattern(src, &[pattern], true, names, form);
+            }
+            if child.kind() == "pattern" {
+                pending = Some(child);
+            } else {
+                bind(src, child, names, form);
+            }
+        }
+        if let Some(pattern) = pending {
+            declare_pattern(src, &[pattern], true, names, form);
+        }
+        return;
+    }
+    let top = parent == Some("source_file") && children(n.parent().unwrap()).len() == 1;
+    // Local functions are in scope throughout the block, even for
+    // calls before their definition and mutually recursive calls.
+    if kind == "statements" {
+        for child in children(n) {
+            if child.kind() == "function_declaration"
+                && let Some(name) = child.child_by_field_name("name")
+            {
+                declare(src, name, names, form);
+            }
+        }
+    }
+    let local_function = kind == "function_declaration" && parent == Some("statements");
+    let declaration = match kind {
+        "function_declaration" | "class_declaration" if top || local_function => {
+            n.child_by_field_name("name")
+        }
+        "capture_list_item" if n.child_by_field_name("value").is_some() => {
+            n.child_by_field_name("name")
+        }
+        "parameter" | "lambda_parameter" => n.child_by_field_name("name"),
+        _ => None,
+    };
+    if kind == "function_declaration"
+        && !local_function
+        && let Some(name) = declaration
+    {
+        declare(src, name, names, form);
+    }
+    for child in children(n) {
+        if Some(child) != declaration {
+            bind(src, child, names, form);
+        }
+    }
+    if kind != "function_declaration"
+        && let Some(name) = declaration
+    {
+        declare(src, name, names, form);
+    }
+    if scope {
+        names.truncate(outer);
+    }
+}
+
+fn structural(src: &[u8], root: Node<'_>, target: &str) -> bool {
+    let mut pending = vec![root];
+    while let Some(node) = pending.pop() {
+        let kids = children(node);
+        pending.extend(kids.iter().copied());
+        if !matches!(node.kind(), "statements" | "source_file") {
+            continue;
+        }
+        for (i, k) in kids.iter().enumerate() {
+            let tail = &kids[i + 1..];
+            if tail.is_empty() {
+                continue;
+            }
+            let mut form = Form::new(src);
+            match k.kind() {
+                "guard_statement" => {
+                    let parts = children(*k);
+                    let Some(pos) = parts.iter().position(|n| n.kind() == "else") else {
+                        continue;
+                    };
+                    if pos < 3 || text(parts[1], src) != "let" {
+                        continue;
+                    }
+                    let cond = form.render(*k);
+                    let Some((cond, fail)) = cond
+                        .strip_prefix("guard ")
+                        .and_then(|s| s.split_once(" else "))
+                    else {
+                        continue;
+                    };
+                    let body = tail
+                        .iter()
+                        .map(|n| form.render(*n))
+                        .collect::<Vec<_>>()
+                        .join(" ");
+                    let success = format!("if {cond} {{ {body} }}");
+                    for n in tail {
+                        form.replacements.insert(n.id(), String::new());
+                    }
+                    form.replacements
+                        .insert(k.id(), format!("{success} else {fail}"));
+                    if form.render(root) == target {
+                        return true;
+                    }
+                    if fail != "{ return }" {
+                        continue;
+                    }
+                    form.replacements.insert(k.id(), success);
+                }
+                "property_declaration" => {
+                    let parts = children(*k);
+                    if parts.len() != 4 || text(parts[0], src) != "let" || parts[2].kind() != "=" {
+                        continue;
+                    }
+                    let Some(name) = parts[1].child_by_field_name("bound_identifier") else {
+                        continue;
+                    };
+                    let mut search = tail.to_vec();
+                    let mut uses = Vec::new();
+                    while let Some(n) = search.pop() {
+                        if n.kind() == "simple_identifier" && text(n, src) == text(name, src) {
+                            uses.push(n)
+                        }
+                        search.extend(children(n));
+                    }
+                    if uses.len() != 1
+                        || uses[0].parent().is_some_and(|p| {
+                            matches!(
+                                p.kind(),
+                                "navigation_suffix" | "value_argument_label" | "pattern"
+                            )
+                        })
+                    {
+                        continue;
+                    }
+                    form.replacements.insert(k.id(), String::new());
+                    form.replacements
+                        .insert(uses[0].id(), form.render(parts[3]));
+                }
+                _ => continue,
+            }
+            if form.render(root) == target {
+                return true;
+            }
+        }
+    }
+    false
+}
+
+/// Matching and location are supplied by E4/E5. An extension migration
+/// alone is a refactoring, but an accompanying semantic edit takes priority.
+pub fn symbols(
+    old: &crate::parse::ParsedSymbol,
+    new: &crate::parse::ParsedSymbol,
+) -> Classification {
+    let mut result = if old.snapshot.lang == Lang::Swift {
+        classify_swift(&old.declaration, &new.declaration)
+    } else {
+        let same = old.snapshot.signature_hash == new.snapshot.signature_hash
+            && old.snapshot.body_hash == new.snapshot.body_hash;
+        Classification {
+            class: if same { FormatOnly } else { Semantic },
+            concurrency: false,
+        }
+    };
+    if old.in_extension != new.in_extension && new.snapshot.lang == Lang::Swift {
+        result.class = result.class.max(Refactoring);
+    }
+    result
+}

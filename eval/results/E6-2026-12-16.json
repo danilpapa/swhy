@@ -1,0 +1,33 @@
+{
+  "command": "eval/e6.sh",
+  "head_sha": "80436d90ad5349d48594d6cf4ee0c9303be49b2a",
+  "metrics": {
+    "concurrency": 6,
+    "concurrency_technical": 0,
+    "fn": 3,
+    "fn_pairs": [
+      65,
+      66,
+      67
+    ],
+    "formatters": {
+      "file_versions": 6144,
+      "swift-format": 3092,
+      "swiftformat": 3092,
+      "unique_blobs": 3092
+    },
+    "fp": 0,
+    "fp_pairs": [],
+    "precision": 1.0,
+    "recall": 0.961038961038961,
+    "tn": 123,
+    "total": 200,
+    "tp": 74
+  },
+  "params": {
+    "labels": "eval/e6.tsv",
+    "repo": "data/repos/Signal-iOS",
+    "swift-format": "6.2.0",
+    "swiftformat": "0.64.8"
+  }
+}

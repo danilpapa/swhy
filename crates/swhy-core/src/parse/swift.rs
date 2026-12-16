@@ -70,9 +70,9 @@ pub fn parse(
     parser: &mut tree_sitter::Parser,
     src: &[u8],
     statements: bool,
-) -> (Vec<RawSymbol>, bool) {
+) -> (Vec<RawSymbol>, bool, Option<tree_sitter::Tree>) {
     let Some(tree) = parser.parse(src, None) else {
-        return (Vec::new(), true);
+        return (Vec::new(), true, None);
     };
     let root = tree.root_node();
     let mut out = Vec::new();
@@ -85,7 +85,7 @@ pub fn parse(
         },
         &mut out,
     );
-    (out, root.has_error())
+    (out, root.has_error(), Some(tree))
 }
 
 fn named_children(node: Node<'_>) -> Vec<Node<'_>> {

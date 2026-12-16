@@ -33,8 +33,6 @@ fn fx_rename_cli_returns_symbol_history_for_ranges() {
         events(&reload),
         vec![
             json!(["2024-01-10", "introduced"]),
-            json!(["2024-01-17", "renamed"]),
-            json!(["2024-02-01", "moved_file"]),
             json!(["2024-02-15", "body_changed"]),
         ]
     );
@@ -42,6 +40,7 @@ fn fx_rename_cli_returns_symbol_history_for_ranges() {
         reload["moves"],
         json!([{"date":"2024-02-01", "kind":"moved_file", "from":"Cards/CardViewModel.swift", "to":"Cards/CardViewModel+Reload.swift"}])
     );
+    assert_eq!(reload["skipped"], json!({"formatting":1,"moves":1}));
     assert_eq!(bytes, run("Cards/CardViewModel+Reload.swift", "4-8").1);
     let (labels, _) = run("Cards/CardViewModel.swift", "11-14");
     assert_eq!(

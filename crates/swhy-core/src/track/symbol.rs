@@ -10,14 +10,14 @@ use crate::{
     cache::{Cache, parse_blob},
     git::repo::{GitError, Repo},
     model::{
-        CommitId, Confidence, EventKind, FileSplit, Lang, SignatureChange, SymbolEvent,
-        SymbolHistory, SymbolKey,
+        ChangeClass, Classification, CommitId, Confidence, EventKind, FileSplit, Lang,
+        SignatureChange, SymbolEvent, SymbolHistory, SymbolKey,
     },
     parse::{ParsedFile, ParsedSymbol, Parser},
 };
 
 /// Increment on any change of the history algorithm or stored result.
-pub const ALGO_VERSION: u32 = 7;
+pub const ALGO_VERSION: u32 = 12;
 /// Selected by the E4 10x10 train-only commit-F1 grid (25 methods).
 /// See eval/results/E4-tune-2026-12-14.json and ADR-35/ADR-36.
 pub const T_SAME: f64 = 0.75;
@@ -423,7 +423,7 @@ pub(super) fn best_match<'a, T: Copy>(
     best.map(|(id, _)| id)
 }
 
-/// E4 compares lexical text without inter-token whitespace or comments.
+/// Compare canonical tokens without inter-token whitespace.
 /// Keep literal contents and the E2 token-delimited hashes intact.
 fn comparison_text(symbol: &ParsedSymbol) -> String {
     let src = symbol.body_text.as_bytes();
@@ -480,6 +480,9 @@ fn changes(old: &ParsedSymbol, current: &ParsedSymbol) -> (Vec<EventKind>, Vec<S
     }
     if old.snapshot.body_hash != current.snapshot.body_hash {
         kinds.push(EventKind::BodyChanged);
+    }
+    if kinds.is_empty() && old.declaration != current.declaration {
+        kinds.push(EventKind::FormatOnly);
     }
     (kinds, subtypes)
 }
@@ -607,6 +610,10 @@ impl<'a> Tracker<'a> {
                 }
             };
             let mut event = SymbolEvent {
+                classification: Classification {
+                    class: ChangeClass::FormatOnly,
+                    concurrency: false,
+                },
                 module: None,
                 commit: CommitId(commit.to_string()),
                 date: info.date(),
@@ -624,14 +631,29 @@ impl<'a> Tracker<'a> {
             };
             let mut unchanged_parent = false;
             if info.parents.is_empty() {
+                event.classification.class = ChangeClass::Semantic;
                 event.kinds.push(EventKind::Introduced);
             }
             for parent in info.parents {
                 let edge = ctx.predecessor(commit, parent, &current, options);
                 match edge {
-                    Ok((old, kinds, subtypes, extraction)) => {
+                    Ok((old, mut kinds, subtypes, extraction)) => {
                         if kinds.is_empty() {
                             unchanged_parent = true;
+                        } else if let Some(before) = old.as_ref() {
+                            let c = crate::classify::symbols(before, &current);
+                            if c.class == ChangeClass::Refactoring
+                                && before.in_extension == current.in_extension
+                                && before.snapshot.body_hash == current.snapshot.body_hash
+                                && before.snapshot.signature_hash == current.snapshot.signature_hash
+                            {
+                                kinds.retain(|k| *k != EventKind::FormatOnly);
+                                kinds.push(EventKind::BodyChanged);
+                            }
+                            event.classification.class = event.classification.class.max(c.class);
+                            event.classification.concurrency |= c.concurrency;
+                        } else {
+                            event.classification.class = ChangeClass::Semantic;
                         }
                         for mut kind in kinds {
                             if let EventKind::MovedFile { from_path } = &kind {
@@ -693,9 +715,17 @@ impl<'a> Tracker<'a> {
             }
             if (!unchanged_parent || event.confidence == Confidence::Low) && !event.kinds.is_empty()
             {
+                if event.confidence == Confidence::Low {
+                    event.classification.class = ChangeClass::Semantic;
+                }
                 events
                     .entry(commit.to_string())
                     .and_modify(|previous| {
+                        previous.classification.class = previous
+                            .classification
+                            .class
+                            .max(event.classification.class);
+                        previous.classification.concurrency |= event.classification.concurrency;
                         for kind in &event.kinds {
                             if !previous.kinds.contains(kind) {
                                 previous.kinds.push(kind.clone());
@@ -736,13 +766,13 @@ mod review_tests {
         let b = crate::parse::parse_source("A.swift", b"func b() { return b + 2 }")
             .symbols
             .remove(0);
-        assert_eq!(comparison_text(&a), "{returna+1}");
+        assert_eq!(comparison_text(&a), "{a+1}");
         let literal =
             crate::parse::parse_source("A.swift", br#"func a() { return "a b // c" /* note */ }"#)
                 .symbols
                 .remove(0);
-        assert_eq!(comparison_text(&literal), "{return\"a b // c\"}");
-        let expected = strsim::jaro_winkler("{returna+1}", "{returnb+2}");
+        assert_eq!(comparison_text(&literal), "{\"a b // c\"}");
+        let expected = strsim::jaro_winkler("{a+1}", "{b+2}");
         // Separating spaces increase the score; they must not affect matching.
         assert!(strsim::jaro_winkler(&a.body_text, &b.body_text) > expected);
         assert!(choose(std::iter::once(&a), &b, expected + 0.000001).is_none());

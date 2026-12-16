@@ -599,7 +599,7 @@ fn garbage_does_not_panic() {
 }
 
 #[test]
-fn hashes_ignore_whitespace_and_comments_until_e6() {
+fn hashes_ignore_whitespace_comments_and_implicit_return() {
     let base = parse_source(
         "H.swift",
         b"class H {\n    @discardableResult\n    func f(a: Int) -> Int {\n        return a + 1\n    }\n}\n",
@@ -630,11 +630,8 @@ fn hashes_ignore_whitespace_and_comments_until_e6() {
         s.signature_text,
         "@discardableResult func f ( a : Int ) -> Int"
     );
-    assert_eq!(s.body_text, "{ return a + 1 }");
-    assert_eq!(
-        s.snapshot.body_hash,
-        *blake3::hash(b"{ return a + 1 }").as_bytes()
-    );
+    assert_eq!(s.body_text, "{ a + 1 }");
+    assert_eq!(s.snapshot.body_hash, *blake3::hash(b"{ a + 1 }").as_bytes());
     assert_eq!(
         s.snapshot.signature_hash,
         canon::hash("@discardableResult func f ( a : Int ) -> Int")
@@ -1065,7 +1062,7 @@ fn the_parse_table_is_keyed_by_parser_version() {
         Some(file)
     );
     assert_eq!(cache.get_parse("abc", Lang::ObjC, false).unwrap(), None);
-    assert_eq!(parse::PARSER_VERSION, 1);
+    assert_eq!(parse::PARSER_VERSION, 4);
 }
 
 // ---------------------------------------------------------------------------

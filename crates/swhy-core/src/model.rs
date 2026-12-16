@@ -666,6 +666,7 @@ pub enum SignatureChange {
 /// One commit of a symbol history. A move and a rename can coexist.
 #[derive(Debug, Clone, PartialEq, Eq, Hash, Serialize, Deserialize)]
 pub struct SymbolEvent {
+    pub classification: Classification,
     pub module: Option<String>,
     pub commit: CommitId,
     pub date: String,
@@ -692,4 +693,25 @@ pub struct FileSplit {
     pub commit: CommitId,
     pub from_path: String,
     pub into: Vec<String>,
+}
+
+/// Strength order for multiple parent edges of the same symbol.
+#[derive(Debug, Clone, Copy, PartialEq, Eq, PartialOrd, Ord, Hash, Serialize, Deserialize)]
+pub enum ChangeClass {
+    FormatOnly,
+    RenameOnly,
+    Refactoring,
+    Semantic,
+}
+
+impl ChangeClass {
+    pub fn technical(self) -> bool {
+        matches!(self, Self::FormatOnly | Self::RenameOnly)
+    }
+}
+
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Hash, Serialize, Deserialize)]
+pub struct Classification {
+    pub class: ChangeClass,
+    pub concurrency: bool,
 }

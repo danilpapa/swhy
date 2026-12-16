@@ -1,11 +1,9 @@
-//! Text normalisation used for hashes and similarity.
-//!
-//! Until E6 the «canonical form» of docs/TZ.md is the text without whitespace
-//! and comments (E2, step 5: «до E6 — по тексту без пробелов и комментариев»).
-//! It is computed by a small lexer over a byte range of the source, so it does
-//! not depend on which parser found the range (tree-sitter or the SwiftSyntax
-//! fallback, docs/decisions.md ADR-15). E6 replaces [`normalize`] with the
-//! canonical form built from the syntax tree.
+//! Swift syntax canonicalisation and the shared lexical scanner for ObjC,
+//! skeletons, similarity, and fallback ranges.
+
+mod swift;
+pub use swift::swift;
+pub(crate) use swift::{Form, children, swift_tokens, text, tree};
 
 use std::ops::Range;
 

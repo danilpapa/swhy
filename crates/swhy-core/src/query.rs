@@ -306,6 +306,7 @@ fn symbol_response(req: &Request, out: &HistoryOutput) -> Result<History, QueryE
     };
     let mut events = std::collections::BTreeMap::new();
     let mut moves = Vec::new();
+    let mut skipped = std::collections::BTreeMap::new();
     for key in &out.symbols {
         let selected = parsed
             .symbols
@@ -360,6 +361,31 @@ fn symbol_response(req: &Request, out: &HistoryOutput) -> Result<History, QueryE
                     _ => {}
                 }
             }
+            let moving = event.kinds.iter().any(|k| {
+                matches!(
+                    k,
+                    EventKind::MovedFile { .. } | EventKind::MovedModule { .. }
+                )
+            });
+            let technical = event.classification.class.technical()
+                || (moving
+                    && event.kinds.iter().all(|k| {
+                        matches!(
+                            k,
+                            EventKind::MovedFile { .. }
+                                | EventKind::MovedModule { .. }
+                                | EventKind::MovedToExtension
+                        )
+                    }));
+            let state = skipped
+                .entry(event.commit.0.clone())
+                .or_insert((true, false));
+            state.1 |= moving;
+            if technical && !event.classification.concurrency && event.confidence != Confidence::Low
+            {
+                continue;
+            }
+            state.0 = false;
             let lines = out
                 .history
                 .events
@@ -400,6 +426,17 @@ fn symbol_response(req: &Request, out: &HistoryOutput) -> Result<History, QueryE
     }
     moves.sort_by(|a, b| (&a.date, &a.from, &a.to).cmp(&(&b.date, &b.from, &b.to)));
     moves.dedup();
+    for (technical, moving) in skipped.into_values() {
+        if technical {
+            // swhy/1 has just two counters. A rename without a path move
+            // counts with other technical edits to the source spelling.
+            if moving {
+                answer.skipped.moves += 1;
+            } else {
+                answer.skipped.formatting += 1;
+            }
+        }
+    }
     answer.events = events.into_values().collect();
     answer.moves = moves;
     answer.warnings.sort();

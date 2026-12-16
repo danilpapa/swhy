@@ -54,6 +54,8 @@ struct HistoryArgs {
 
 #[derive(Debug, Subcommand)]
 enum Command {
+    /// Print repository-wide formatting commits for .git-blame-ignore-revs
+    IgnoreRevs,
     /// Run the MCP server on stdin/stdout
     Mcp,
     /// Manage the cache in <git-common-dir>/swhy/cache.sqlite
@@ -184,6 +186,21 @@ fn main() -> ExitCode {
                 ExitCode::from(EXIT_ERROR)
             }
         },
+        Some(Command::IgnoreRevs) => {
+            let repo = match Repo::discover(&cwd()) {
+                Ok(repo) => repo,
+                Err(e) => return error(ErrorCode::NotARepo, e.to_string()),
+            };
+            match swhy_core::git::ignore::ignore_revs(&repo) {
+                Ok(revs) => {
+                    for rev in revs {
+                        println!("{rev}");
+                    }
+                    ExitCode::SUCCESS
+                }
+                Err(e) => error(ErrorCode::Internal, e.to_string()),
+            }
+        }
         Some(Command::Cache { action }) => cache_command(action),
         None => history(cli.history),
     }
