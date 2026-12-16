@@ -288,3 +288,133 @@ fn tuple_and_multiple_bindings_follow_declaration_order() {
         RenameOnly
     );
 }
+
+#[test]
+fn nested_functions_are_visible_in_their_body_and_enclosing_block() {
+    for (before, after, class) in [
+        (
+            "func f(){ func inner() {}; inner() }",
+            "func f(){ func local() {}; local() }",
+            RenameOnly,
+        ),
+        (
+            "func f(){ func inner(_ x:Int){ inner(x) }; inner(0) }",
+            "func f(){ func local(_ y:Int){ local(y) }; local(0) }",
+            RenameOnly,
+        ),
+        (
+            "func f(){ func inner() {}; inner() }",
+            "func f(){ func local() {}; inner() }",
+            Semantic,
+        ),
+        (
+            "func f(){ if ok { func inner() {}; inner() }; inner() }",
+            "func f(){ if ok { func local() {}; local() }; local() }",
+            Semantic,
+        ),
+    ] {
+        assert_eq!(classify_swift(before, after).class, class, "{after}");
+    }
+}
+
+#[test]
+fn conditional_patterns_bind_after_the_initializer() {
+    for (before, after, class) in [
+        (
+            "if let (x,y) = p { print(x,y) }",
+            "if let (a,b) = p { print(a,b) }",
+            RenameOnly,
+        ),
+        (
+            "guard let (x,y) = p else { return }; print(x,y)",
+            "guard let (a,b) = p else { return }; print(a,b)",
+            RenameOnly,
+        ),
+        (
+            "if let (x,y) = p, x > 0 { print(x,y) }",
+            "if let (a,b) = p, a > 0 { print(a,b) }",
+            RenameOnly,
+        ),
+        (
+            "guard case .some(let x) = p else { return }; print(x)",
+            "guard case .some(let y) = p else { return }; print(y)",
+            RenameOnly,
+        ),
+        (
+            "if case let .some(x) = p { print(x) }",
+            "if case let .some(y) = p { print(y) }",
+            RenameOnly,
+        ),
+        (
+            "if let (x,y) = x { print(x,y) }",
+            "if let (a,b) = a { print(a,b) }",
+            Semantic,
+        ),
+        (
+            "guard let (x,y) = p else { print(x); return }; print(x)",
+            "guard let (a,b) = p else { print(a); return }; print(a)",
+            Semantic,
+        ),
+        (
+            "if case let .one(x) = p { print(x) }",
+            "if case let .two(y) = p { print(y) }",
+            Semantic,
+        ),
+    ] {
+        assert_eq!(
+            classify_swift(
+                &format!("func f(){{ {before} }}"),
+                &format!("func f(){{ {after} }}")
+            )
+            .class,
+            class,
+            "{after}"
+        );
+    }
+}
+
+#[test]
+fn switch_and_catch_bind_only_payload_names_within_one_branch() {
+    for (before, after, class) in [
+        (
+            "switch p { case let .some(x): print(x); case .none: break }",
+            "switch p { case let .some(y): print(y); case .none: break }",
+            RenameOnly,
+        ),
+        (
+            "switch p { case .some(let x) where x > 0: print(x); default: break }",
+            "switch p { case .some(let y) where y > 0: print(y); default: break }",
+            RenameOnly,
+        ),
+        (
+            "switch p { case let .one(x): print(x); default: print(x) }",
+            "switch p { case let .one(y): print(y); default: print(y) }",
+            Semantic,
+        ),
+        (
+            "switch p { case let .one(x): print(x); default: break }",
+            "switch p { case let .two(y): print(y); default: break }",
+            Semantic,
+        ),
+        (
+            "do { try work() } catch let x { print(x) }",
+            "do { try work() } catch let y { print(y) }",
+            RenameOnly,
+        ),
+        (
+            "do { try work() } catch Failure.code(let x) where x > 1 { print(x) }",
+            "do { try work() } catch Failure.code(let y) where y > 1 { print(y) }",
+            RenameOnly,
+        ),
+    ] {
+        assert_eq!(
+            classify_swift(
+                &format!("func f(){{ {before} }}"),
+                &format!("func f(){{ {after} }}")
+            )
+            .class,
+            class,
+            "{after}"
+        );
+    }
+}
