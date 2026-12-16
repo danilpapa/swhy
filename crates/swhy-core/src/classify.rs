@@ -68,20 +68,34 @@ fn declare<'a>(src: &'a [u8], name: Node<'_>, names: &mut Vec<&'a str>, form: &m
         .insert(name.id(), format!("${}", names.len()));
 }
 
+// A leading let/var applies to the whole pattern, while a nested
+// let/var only introduces names in its own payload. Enum cases and
+// associated-value labels are references, never new local names.
 fn declare_pattern<'a>(
     src: &'a [u8],
-    pattern: Node<'_>,
+    parts: &[Node<'_>],
+    mut binding: bool,
     names: &mut Vec<&'a str>,
     form: &mut Form<'_>,
 ) {
-    match pattern.kind() {
-        "simple_identifier" if text(pattern, src) != "_" => declare(src, pattern, names, form),
-        "pattern" => {
-            for child in children(pattern) {
-                declare_pattern(src, child, names, form);
+    for (i, &part) in parts.iter().enumerate() {
+        match part.kind() {
+            "value_binding_pattern" => binding = true,
+            "pattern" | "switch_pattern" => {
+                declare_pattern(src, &children(part), binding, names, form)
             }
+            "simple_identifier"
+                if binding
+                    && text(part, src) != "_"
+                    && !(i > 0 && parts[i - 1].kind() == ".")
+                    && !parts.get(i + 1).is_some_and(|p| {
+                        p.kind() == ":" && i > 0 && matches!(parts[i - 1].kind(), "(" | ",")
+                    }) =>
+            {
+                declare(src, part, names, form)
+            }
+            _ => {}
         }
-        _ => {}
     }
 }
 
@@ -122,7 +136,7 @@ fn bind<'a>(src: &'a [u8], n: Node<'_>, names: &mut Vec<&'a str>, form: &mut For
             bind(src, collection, names, form);
         }
         if let Some(item) = n.child_by_field_name("item") {
-            declare_pattern(src, item, names, form);
+            declare_pattern(src, &[item], true, names, form);
         }
         for child in children(n)
             .into_iter()
@@ -133,17 +147,52 @@ fn bind<'a>(src: &'a [u8], n: Node<'_>, names: &mut Vec<&'a str>, form: &mut For
         names.truncate(outer);
         return;
     }
+    if matches!(kind, "switch_entry" | "catch_block") {
+        for child in children(n) {
+            if matches!(child.kind(), "switch_pattern" | "pattern") {
+                declare_pattern(src, &[child], false, names, form);
+            } else {
+                bind(src, child, names, form);
+            }
+        }
+        names.truncate(outer);
+        return;
+    }
     if matches!(kind, "if_statement" | "while_statement" | "guard_statement") {
-        let mut pending = None;
         let kids = children(n);
         let mut success = Vec::new();
-        for (i, &child) in kids.iter().enumerate() {
-            // The initializer sees the old scope. A subsequent condition
-            // or the success block can use the new binding.
-            if matches!(child.kind(), "," | "{" | "else")
-                && let Some(name) = pending.take()
-            {
-                declare(src, name, names, form);
+        // Swift's grammar flattens the outer pattern into condition
+        // siblings. A comma in a tuple is not a condition separator.
+        let mut i = 0;
+        while i < kids.len() {
+            let child = kids[i];
+            if matches!(child.kind(), "case" | "value_binding_pattern") {
+                let start = i;
+                let mut depth = 0;
+                while i < kids.len() {
+                    match kids[i].kind() {
+                        "(" => depth += 1,
+                        ")" => depth -= 1,
+                        "=" | "," | "{" | "else" if depth == 0 => break,
+                        _ => {}
+                    }
+                    i += 1;
+                }
+                let pattern = &kids[start..i];
+                if kids.get(i).is_some_and(|k| k.kind() == "=") {
+                    i += 1;
+                    while i < kids.len() && !matches!(kids[i].kind(), "," | "{" | "else") {
+                        bind(src, kids[i], names, form);
+                        i += 1;
+                    }
+                    declare_pattern(src, pattern, false, names, form);
+                } else {
+                    // A shorthand binding uses the incoming name too.
+                    for &part in pattern {
+                        bind(src, part, names, form);
+                    }
+                }
+                continue;
             }
             if child.kind() == "else" {
                 if kind == "guard_statement" {
@@ -151,15 +200,8 @@ fn bind<'a>(src: &'a [u8], n: Node<'_>, names: &mut Vec<&'a str>, form: &mut For
                 }
                 names.truncate(outer);
             }
-            if child.kind() == "simple_identifier"
-                && i > 0
-                && kids[i - 1].kind() == "value_binding_pattern"
-                && kids.get(i + 1).is_some_and(|k| k.kind() == "=")
-            {
-                pending = Some(child);
-            } else {
-                bind(src, child, names, form);
-            }
+            bind(src, child, names, form);
+            i += 1;
         }
         names.truncate(outer);
         names.extend(success);
@@ -173,7 +215,7 @@ fn bind<'a>(src: &'a [u8], n: Node<'_>, names: &mut Vec<&'a str>, form: &mut For
             if child.kind() == ","
                 && let Some(pattern) = pending.take()
             {
-                declare_pattern(src, pattern, names, form);
+                declare_pattern(src, &[pattern], true, names, form);
             }
             if child.kind() == "pattern" {
                 pending = Some(child);
@@ -182,17 +224,35 @@ fn bind<'a>(src: &'a [u8], n: Node<'_>, names: &mut Vec<&'a str>, form: &mut For
             }
         }
         if let Some(pattern) = pending {
-            declare_pattern(src, pattern, names, form);
+            declare_pattern(src, &[pattern], true, names, form);
         }
         return;
     }
     let top = parent == Some("source_file") && children(n.parent().unwrap()).len() == 1;
+    // Local functions are in scope throughout the block, even for
+    // calls before their definition and mutually recursive calls.
+    if kind == "statements" {
+        for child in children(n) {
+            if child.kind() == "function_declaration"
+                && let Some(name) = child.child_by_field_name("name")
+            {
+                declare(src, name, names, form);
+            }
+        }
+    }
+    let local_function = kind == "function_declaration" && parent == Some("statements");
     let declaration = match kind {
-        "function_declaration" | "class_declaration" if top => n.child_by_field_name("name"),
+        "function_declaration" | "class_declaration" if top || local_function => {
+            n.child_by_field_name("name")
+        }
+        "capture_list_item" if n.child_by_field_name("value").is_some() => {
+            n.child_by_field_name("name")
+        }
         "parameter" | "lambda_parameter" => n.child_by_field_name("name"),
         _ => None,
     };
     if kind == "function_declaration"
+        && !local_function
         && let Some(name) = declaration
     {
         declare(src, name, names, form);
