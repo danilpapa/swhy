@@ -180,8 +180,8 @@
 
 | Файл | Изменение |
 |---|---|
-| `crates/swhy-core/src/parse/{canon/swift,symbols,swift,mod}.rs` | Каноническая форма Swift, текст объявления и хеши, версия кеша разбора 3 |
-| `crates/swhy-core/src/{classify,model,track/symbol,query}.rs` | Четыре класса, признак concurrency и подсчёт пропущенных коммитов, версия истории 9 |
+| `crates/swhy-core/src/parse/{canon/swift,symbols,swift,mod}.rs` | Каноническая форма Swift, текст объявления и хеши, версия кеша разбора 4 |
+| `crates/swhy-core/src/{classify,model,track/symbol,query}.rs` | Четыре класса, признак concurrency и подсчёт пропущенных коммитов, версия истории 10 |
 | `crates/swhy-core/src/git/ignore.rs`, `crates/swhy-cli/src/main.rs` | Проверка всех изменённых путей для команды ignore-revs |
 | `fixtures/fx-canon.sh`, `crates/swhy-{core,cli}/tests/canon.rs` | Канонизация, классификация и фильтрация истории |
 | `eval/e6.sh`, `eval/e6.py`, `eval/e6-format.py`, `eval/e6.tsv`, `crates/swhy-eval/src/bin/e6.rs` | Замеры на 200 парах из E1 и проверка двух форматтеров |

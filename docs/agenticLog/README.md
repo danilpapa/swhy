@@ -14,7 +14,7 @@
 | [MR #4](MR-04-E3-line-history.md) | E3 · История строк v0 | 2026-11-29 | слой git на gix, `swhy <file> <a>-<b>` = порт `git log -L`, кеш графа и ответа, ответ `swhy/1` с JSON-схемой | 169 |
 | [MR #5](MR-05-E4-symbol-history.md) | E4 · История символа | 2026-12-14 | BFS, сопоставление символов, CLI, кеш и train/test; принят пользователем | 190 |
 | [MR #6](MR-06-E5-moves.md) | E5 · Переезды | 2026-12-15 | OID, Rayon, модули и разбиения | 196 |
-| [MR #7](MR-07-E6-canon.md) | E6 · Изменения Swift | 2026-12-16 | канонизация Swift, классификация и ignore-revs | 206 |
+| [MR #7](MR-07-E6-canon.md) | E6 · Изменения Swift | 2026-12-16 | канонизация Swift, классификация и ignore-revs | 208 |
 
 ```mermaid
 flowchart LR
