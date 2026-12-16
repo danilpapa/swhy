@@ -26,7 +26,7 @@ pub use symbols::disambiguate;
 
 /// Version of the parser output. Part of the key of the `parse` cache table:
 /// any change of what [`Parser::parse`] returns must increase it.
-pub const PARSER_VERSION: u32 = 3;
+pub const PARSER_VERSION: u32 = 4;
 
 /// Language of a path by its extension: `.swift` — Swift; `.m`, `.h`, `.mm`
 /// — Objective-C (docs/TZ.md: «`.mm` — только как ObjC», «`.h` разбирать

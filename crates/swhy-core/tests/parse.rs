@@ -1062,7 +1062,7 @@ fn the_parse_table_is_keyed_by_parser_version() {
         Some(file)
     );
     assert_eq!(cache.get_parse("abc", Lang::ObjC, false).unwrap(), None);
-    assert_eq!(parse::PARSER_VERSION, 3);
+    assert_eq!(parse::PARSER_VERSION, 4);
 }
 
 // ---------------------------------------------------------------------------

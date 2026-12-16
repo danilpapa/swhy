@@ -38,13 +38,7 @@ pub fn classify_swift(before: &str, after: &str) -> Classification {
     let class = if concurrency {
         Semantic
     } else if left == right {
-        let old_tokens = canon::tokens(Lang::Swift, a, 0..a.len());
-        let new_tokens = canon::tokens(Lang::Swift, b, 0..b.len());
-        if old_tokens
-            .iter()
-            .map(|t| t.text(a))
-            .eq(new_tokens.iter().map(|t| t.text(b)))
-        {
+        if canon::swift_tokens(old, a) == canon::swift_tokens(new, b) {
             FormatOnly
         } else {
             Refactoring
@@ -72,6 +66,23 @@ fn declare<'a>(src: &'a [u8], name: Node<'_>, names: &mut Vec<&'a str>, form: &m
     names.push(text(name, src));
     form.replacements
         .insert(name.id(), format!("${}", names.len()));
+}
+
+fn declare_pattern<'a>(
+    src: &'a [u8],
+    pattern: Node<'_>,
+    names: &mut Vec<&'a str>,
+    form: &mut Form<'_>,
+) {
+    match pattern.kind() {
+        "simple_identifier" if text(pattern, src) != "_" => declare(src, pattern, names, form),
+        "pattern" => {
+            for child in children(pattern) {
+                declare_pattern(src, child, names, form);
+            }
+        }
+        _ => {}
+    }
 }
 
 // A binding becomes visible after its initializer. The scope stack is
@@ -111,14 +122,7 @@ fn bind<'a>(src: &'a [u8], n: Node<'_>, names: &mut Vec<&'a str>, form: &mut For
             bind(src, collection, names, form);
         }
         if let Some(item) = n.child_by_field_name("item") {
-            let mut stack = vec![item];
-            while let Some(pattern) = stack.pop() {
-                if pattern.kind() == "simple_identifier" && text(pattern, src) != "_" {
-                    declare(src, pattern, names, form);
-                } else if pattern.kind() == "pattern" {
-                    stack.extend(children(pattern).into_iter().rev());
-                }
-            }
+            declare_pattern(src, item, names, form);
         }
         for child in children(n)
             .into_iter()
@@ -161,12 +165,30 @@ fn bind<'a>(src: &'a [u8], n: Node<'_>, names: &mut Vec<&'a str>, form: &mut For
         names.extend(success);
         return;
     }
+    if kind == "property_declaration" && matches!(parent, Some("statements" | "source_file")) {
+        // A tuple is bound as a unit. Comma-separated declarations see
+        // earlier initializers but cannot refer to their own new names.
+        let mut pending = None;
+        for child in children(n) {
+            if child.kind() == ","
+                && let Some(pattern) = pending.take()
+            {
+                declare_pattern(src, pattern, names, form);
+            }
+            if child.kind() == "pattern" {
+                pending = Some(child);
+            } else {
+                bind(src, child, names, form);
+            }
+        }
+        if let Some(pattern) = pending {
+            declare_pattern(src, pattern, names, form);
+        }
+        return;
+    }
     let top = parent == Some("source_file") && children(n.parent().unwrap()).len() == 1;
     let declaration = match kind {
         "function_declaration" | "class_declaration" if top => n.child_by_field_name("name"),
-        "property_declaration" if matches!(parent, Some("statements" | "source_file")) => n
-            .child_by_field_name("name")
-            .and_then(|p| p.child_by_field_name("bound_identifier")),
         "parameter" | "lambda_parameter" => n.child_by_field_name("name"),
         _ => None,
     };

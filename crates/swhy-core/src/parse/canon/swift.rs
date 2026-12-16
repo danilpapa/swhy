@@ -21,6 +21,33 @@ pub(crate) fn text<'a>(n: Node<'_>, src: &'a [u8]) -> &'a str {
     n.utf8_text(src).unwrap_or_default()
 }
 
+// Keep the scanner's punctuation (including semicolons). Only open a
+// string token when it contains Swift expressions. The grammar exposes
+// literal segments as leaves, so spaces in the string itself survive.
+pub(crate) fn swift_tokens<'a>(root: Node<'_>, src: &'a [u8]) -> Vec<&'a str> {
+    let mut out = Vec::new();
+    for token in super::tokens(crate::model::Lang::Swift, src, 0..src.len()) {
+        if token.kind == super::TokenKind::Str
+            && let Some(literal) =
+                root.descendant_for_byte_range(token.range.start, token.range.end)
+            && literal.byte_range() == token.range
+            && literal.child_by_field_name("interpolation").is_some()
+        {
+            let mut pending = vec![literal];
+            while let Some(node) = pending.pop() {
+                if node.child_count() == 0 {
+                    out.push(text(node, src));
+                } else {
+                    pending.extend(children(node).into_iter().rev());
+                }
+            }
+        } else {
+            out.push(token.text(src));
+        }
+    }
+    out
+}
+
 pub fn swift(source: &str) -> String {
     let src = source.as_bytes();
     Form::new(src).render(tree(src).root_node())
@@ -152,16 +179,22 @@ impl<'a> Form<'a> {
         if matches!(kind, "comment" | "multiline_comment" | ";") {
             return String::new();
         }
-        if n.child_count() == 0
-            || matches!(
-                kind,
-                "line_string_literal"
-                    | "multi_line_string_literal"
-                    | "raw_string_literal"
-                    | "regex_literal"
-            )
-        {
+        if n.child_count() == 0 || kind == "regex_literal" {
             return text(n, self.src).to_owned();
+        }
+        if matches!(
+            kind,
+            "line_string_literal"
+                | "multi_line_string_literal"
+                | "raw_string_literal"
+                | "raw_str_interpolation"
+        ) {
+            // Preserve literal segments byte-for-byte, including whitespace
+            // around (but not inside) each interpolation.
+            return children(n)
+                .into_iter()
+                .map(|child| self.render(child))
+                .collect();
         }
         let mut kids = children(n);
         if kids.len() >= 2

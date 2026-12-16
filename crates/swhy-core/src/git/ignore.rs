@@ -12,22 +12,19 @@ fn formatting(lang: Lang, before: &[u8], after: &[u8]) -> bool {
     if std::str::from_utf8(before).is_err() || std::str::from_utf8(after).is_err() {
         return false;
     }
-    let left = canon::tokens(lang, before, 0..before.len());
-    let right = canon::tokens(lang, after, 0..after.len());
-    if !left
-        .iter()
-        .map(|t| t.text(before))
-        .eq(right.iter().map(|t| t.text(after)))
-    {
-        return false;
-    }
     if lang != Lang::Swift {
-        return true;
+        return canon::tokens(lang, before, 0..before.len())
+            .iter()
+            .map(|t| t.text(before))
+            .eq(canon::tokens(lang, after, 0..after.len())
+                .iter()
+                .map(|t| t.text(after)));
     }
     let a = canon::tree(before);
     let b = canon::tree(after);
     !a.root_node().has_error()
         && !b.root_node().has_error()
+        && canon::swift_tokens(a.root_node(), before) == canon::swift_tokens(b.root_node(), after)
         && canon::Form::new(before).render(a.root_node())
             == canon::Form::new(after).render(b.root_node())
 }

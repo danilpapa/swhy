@@ -3,7 +3,7 @@
 
 mod swift;
 pub use swift::swift;
-pub(crate) use swift::{Form, children, text, tree};
+pub(crate) use swift::{Form, children, swift_tokens, text, tree};
 
 use std::ops::Range;
 
