@@ -217,7 +217,8 @@ fn match_anchors(old: &ParsedSymbol, new: &ParsedSymbol, links: &mut [Option<(u3
             pairs[j] = Some((i, c));
         }
     }
-    // Children have priority over enclosing blocks spanning the same lines.
+    // A physical line can hold several statements. A changed guard
+    // condition must not be hidden by an unchanged inline return.
     for (j, pair) in pairs.into_iter().enumerate().rev() {
         let Some((i, c)) = pair else { continue };
         let (start, end) = a[i].source.lines;
@@ -229,7 +230,7 @@ fn match_anchors(old: &ParsedSymbol, new: &ParsedSymbol, links: &mut [Option<(u3
         };
         for n in first..=last {
             let slot = &mut links[(n - new.snapshot.lines.0) as usize];
-            if slot.is_none() || (c == Refactoring && slot.is_some_and(|(_, v)| v == FormatOnly)) {
+            if slot.is_none_or(|(_, v)| c > v) {
                 *slot = Some(((start + (n - first)).min(end), c));
             }
         }
@@ -398,5 +399,16 @@ mod tests {
         let mut links = vec![None];
         fill(&a, &b, &mut links);
         assert_eq!(links[0], Some((1, Semantic)));
+    }
+
+    #[test]
+    fn inline_return_does_not_hide_a_new_condition() {
+        assert_eq!(
+            classify(
+                "guard ok else { return }",
+                "guard ok, ready else { return }"
+            )[1],
+            Some((2, Semantic))
+        );
     }
 }

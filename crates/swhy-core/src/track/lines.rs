@@ -14,7 +14,7 @@ use gix::ObjectId;
 use std::{collections::VecDeque, ops::RangeInclusive};
 mod statements;
 
-pub const LINE_VERSION: u32 = 2;
+pub const LINE_VERSION: u32 = 3;
 
 struct Edge {
     parent: ObjectId,

@@ -60,3 +60,26 @@ fn fx_rename_cli_returns_symbol_history_for_ranges() {
     );
     std::fs::remove_dir_all(dir).unwrap();
 }
+
+#[test]
+fn single_line_omits_edits_to_its_neighbour() {
+    let dir = fixtures::root().join(format!(".e7-cli-{}", std::process::id()));
+    fixtures::build_fresh("fx-lines", &dir);
+    for range in ["4-4", "5-5"] {
+        let out = Command::new(env!("CARGO_BIN_EXE_swhy"))
+            .current_dir(&dir)
+            .args(["A.swift", range])
+            .output()
+            .unwrap();
+        let body: Value = serde_json::from_slice(&out.stdout).unwrap();
+        swhy_core::schema::validate_response(&body).unwrap();
+        let events = body["events"].as_array().unwrap();
+        assert_eq!(
+            events.iter().any(|e| e["date"] == "2024-01-06"),
+            range == "5-5",
+            "{body}"
+        );
+        assert!(events.iter().any(|e| e["date"] == "2024-01-01"), "{body}");
+    }
+    std::fs::remove_dir_all(dir).unwrap();
+}
