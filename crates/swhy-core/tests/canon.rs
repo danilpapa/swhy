@@ -232,3 +232,59 @@ fn alpha_respects_loop_conditional_and_guard_scopes() {
         );
     }
 }
+
+#[test]
+fn interpolation_separates_swift_expressions_from_literal_text() {
+    let source = r#"func f(){ let x = 1; print("x \(x)") }"#;
+    let commented = r#"func f(){ let x = 1; print("x \(x /* comment */)") }"#;
+    assert_eq!(swift(source), swift(commented));
+    assert_eq!(classify_swift(source, commented).class, FormatOnly);
+    for (after, class) in [
+        (r#"func f(){ let y = 1; print("x \(y)") }"#, RenameOnly),
+        (r#"func f(){ let y = 1; print("x \(x)") }"#, Semantic),
+        (r#"func f(){ let x = 1; print("x  \(x)") }"#, Semantic),
+        (
+            r#"func f(){ let x = 1; print("x /* comment */\(x)") }"#,
+            Semantic,
+        ),
+    ] {
+        assert_eq!(classify_swift(source, after).class, class, "{after}");
+    }
+    assert_eq!(
+        classify_swift(
+            r##"let x = 1; print(#"\#(x)"#)"##,
+            r##"let a = 1; print(#"\#(a)"#)"##
+        )
+        .class,
+        RenameOnly
+    );
+}
+
+#[test]
+fn tuple_and_multiple_bindings_follow_declaration_order() {
+    let source = "func f(){ let (x,y) = (1,2); print(x,y) }";
+    assert_eq!(
+        classify_swift(source, "func f(){ let (a,b) = (1,2); print(a,b) }").class,
+        RenameOnly
+    );
+    assert_eq!(
+        classify_swift(source, "func f(){ let (a,b) = (1,2); print(b,a) }").class,
+        Semantic
+    );
+    assert_eq!(
+        classify_swift(
+            "func f(){ let x=1,y=x; print(x,y) }",
+            "func f(){ let a=1,b=a; print(a,b) }"
+        )
+        .class,
+        RenameOnly
+    );
+    assert_eq!(
+        classify_swift(
+            "func f(){ let (x,(_,y))=pair; print(x,y) }",
+            "func f(){ let (a,(_,b))=pair; print(a,b) }"
+        )
+        .class,
+        RenameOnly
+    );
+}
