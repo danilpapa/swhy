@@ -418,3 +418,31 @@ fn switch_and_catch_bind_only_payload_names_within_one_branch() {
         );
     }
 }
+
+#[test]
+fn forward_calls_and_named_captures_are_local() {
+    for (before, after, class) in [
+        (
+            "func f(){ inner(); func inner() {} }",
+            "func f(){ local(); func local() {} }",
+            RenameOnly,
+        ),
+        (
+            "func f(){ use { [x = source] in print(x) } }",
+            "func f(){ use { [y = source] in print(y) } }",
+            RenameOnly,
+        ),
+        (
+            "func f(){ use { [x = source] in print(x) }; print(x) }",
+            "func f(){ use { [y = source] in print(y) }; print(y) }",
+            Semantic,
+        ),
+        (
+            "func f(){ use { [x] in print(x) } }",
+            "func f(){ use { [y] in print(y) } }",
+            Semantic,
+        ),
+    ] {
+        assert_eq!(classify_swift(before, after).class, class, "{after}");
+    }
+}
