@@ -17,7 +17,7 @@ use crate::{
 };
 
 /// Increment on any change of the history algorithm or stored result.
-pub const ALGO_VERSION: u32 = 11;
+pub const ALGO_VERSION: u32 = 12;
 /// Selected by the E4 10x10 train-only commit-F1 grid (25 methods).
 /// See eval/results/E4-tune-2026-12-14.json and ADR-35/ADR-36.
 pub const T_SAME: f64 = 0.75;

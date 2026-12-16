@@ -27,12 +27,43 @@ fn added_concurrency(a: &[u8], b: &[u8]) -> bool {
     count(b).iter().zip(count(a)).any(|(x, y)| *x > y)
 }
 
+// tree-sitter-swift can report a stray ERROR for "} ;" after a local
+// declaration. Retry only with horizontal trivia removed at this token
+// boundary. The original source is retained if any syntax error remains.
+fn declaration_tree(src: &[u8]) -> (std::borrow::Cow<'_, [u8]>, tree_sitter::Tree) {
+    let original = tree(src);
+    if original.root_node().has_error() && src.contains(&b';') {
+        let tokens = canon::tokens(Lang::Swift, src, 0..src.len());
+        let mut compact = Vec::new();
+        let mut start = 0;
+        for pair in tokens.windows(2) {
+            let gap = pair[0].range.end..pair[1].range.start;
+            if pair[0].text(src) == "}"
+                && pair[1].text(src) == ";"
+                && !gap.is_empty()
+                && src[gap.clone()].iter().all(|b| matches!(b, b' ' | b'\t'))
+            {
+                compact.extend_from_slice(&src[start..gap.start]);
+                start = gap.end;
+            }
+        }
+        if start > 0 {
+            compact.extend_from_slice(&src[start..]);
+            let parsed = tree(&compact);
+            if !parsed.root_node().has_error() {
+                return (compact.into(), parsed);
+            }
+        }
+    }
+    (src.into(), original)
+}
+
 /// Compare two Swift declarations or snippets. No type resolution is assumed.
 pub fn classify_swift(before: &str, after: &str) -> Classification {
-    let (a, b) = (before.as_bytes(), after.as_bytes());
+    let (a, ta) = declaration_tree(before.as_bytes());
+    let (b, tb) = declaration_tree(after.as_bytes());
+    let (a, b) = (a.as_ref(), b.as_ref());
     let concurrency = added_concurrency(a, b);
-    let ta = tree(a);
-    let tb = tree(b);
     let (old, new) = (ta.root_node(), tb.root_node());
     let (left, right) = (Form::new(a).render(old), Form::new(b).render(new));
     let class = if concurrency {
