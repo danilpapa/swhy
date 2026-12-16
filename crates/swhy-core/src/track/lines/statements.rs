@@ -99,44 +99,42 @@ fn replacements<'a>(a: &Statement<'a>, b: &Statement<'a>, names: &Names<'a>) -> 
 }
 
 fn migration(a: &Statement<'_>, b: &Statement<'_>) -> bool {
-    let x = a
-        .source
-        .anchor
-        .raw_text
-        .split_whitespace()
-        .collect::<String>();
-    let y = b
-        .source
-        .anchor
-        .raw_text
-        .split_whitespace()
-        .collect::<String>();
-    let matches = |x: &str, y: &str| {
-        if let (Some((cond, _)), Some((check, _))) = (
-            x.strip_prefix("iflet").and_then(|s| s.split_once('{')),
-            y.strip_prefix("guardlet")
-                .and_then(|s| s.split_once("else{")),
-        ) {
-            return cond == check;
-        }
-        if a.kind == "for" || b.kind == "for" {
-            if let Some((_, seq)) = x.strip_prefix("for").and_then(|s| s.split_once("in")) {
-                let seq = seq.split('{').next().unwrap_or("");
-                return [".forEach", ".map"]
-                    .iter()
-                    .any(|m| y.contains(&format!("{seq}{m}")));
+    fn header<'a>(s: &Statement<'a>) -> Vec<&'a str> {
+        s.tokens
+            .iter()
+            .map(|t| t.1)
+            .take_while(|t| *t != "{")
+            .collect()
+    }
+    fn forward(x: &[&str], y: &[&str]) -> bool {
+        match (x, y) {
+            (["if", "let", condition @ ..], ["guard", "let", check @ .., "else"]) => {
+                condition == check
+            }
+            (["for", _, "in", seq @ ..], _) => {
+                let Some(pos) = y.iter().position(|&s| matches!(s, "forEach" | "map")) else {
+                    return false;
+                };
+                pos > 0 && y[pos - 1] == "." && &y[..pos - 1] == seq
+            }
+            (["if", condition @ ..], ["switch", value @ ..]) => condition
+                .strip_prefix(value)
+                .is_some_and(|tail| tail.first() == Some(&"==")),
+            _ => {
+                let Some(wait) = y.iter().position(|&s| s == "await") else {
+                    return false;
+                };
+                let call = &y[wait + 1..];
+                let call = call
+                    .strip_suffix(&[")"])
+                    .and_then(|v| v.strip_suffix(&["("]))
+                    .unwrap_or(call);
+                !x.is_empty() && x == call
             }
         }
-        if let Some((value, _)) = y.strip_prefix("switch").and_then(|s| s.split_once('{')) {
-            return x.starts_with("if") && !value.is_empty() && x.contains(value);
-        }
-        if x.contains('{') && y.contains("await") {
-            let callee = x.split(['(', '{']).next().unwrap_or("");
-            return !callee.is_empty() && y.contains(callee);
-        }
-        false
-    };
-    matches(&x, &y) || matches(&y, &x)
+    }
+    let (x, y) = (header(a), header(b));
+    (!a.descendants.is_empty() && forward(&x, &y)) || (!b.descendants.is_empty() && forward(&y, &x))
 }
 
 fn match_anchors(old: &ParsedSymbol, new: &ParsedSymbol, links: &mut [Option<(u32, ChangeClass)>]) {
@@ -168,7 +166,11 @@ fn match_anchors(old: &ParsedSymbol, new: &ParsedSymbol, links: &mut [Option<(u3
                 if !exact {
                     names.extend(replacements(s, t, &names).unwrap());
                 }
-                let c = if !exact {
+                let c = if !exact
+                    || (class == Semantic
+                        && t.source.lines.0 == new.snapshot.lines.0
+                        && new.snapshot.lines.0 == new.snapshot.lines.1)
+                {
                     class
                 } else if s.path != t.path {
                     Refactoring
@@ -290,5 +292,111 @@ pub(super) fn fill(
             }
             used[i..i + left].fill(true);
         }
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+    fn classify(a: &str, b: &str) -> Vec<Option<(u32, ChangeClass)>> {
+        let parse = |body: &str| {
+            crate::parse::parse_source(
+                "A.swift",
+                format!("func f() async {{\n{body}\n}}").as_bytes(),
+            )
+            .symbols
+            .remove(0)
+        };
+        let (old, new) = (parse(a), parse(b));
+        let mut map = vec![None; new.declaration.lines().count()];
+        fill(&old, &new, &mut map);
+        map
+    }
+    #[test]
+    fn migrations_work_in_both_directions() {
+        for (x, y) in [
+            (
+                "if let x = value {\n print(x)\n}",
+                "guard let x = value else { return }\nprint(x)",
+            ),
+            (
+                "for x in values {\n print(x)\n}",
+                "values.forEach { x in\n print(x)\n}",
+            ),
+            (
+                "for x in values {\n print(x)\n}",
+                "values.map { x in\n print(x)\n}",
+            ),
+            (
+                "if x == 1 {\n print(x)\n} else {\n print(0)\n}",
+                "switch x {\ncase 1:\n print(x)\ndefault:\n print(0)\n}",
+            ),
+            (
+                "load { value in\n print(value)\n}",
+                "let value = await load()\nprint(value)",
+            ),
+        ] {
+            for (a, b) in [(x, y), (y, x)] {
+                let map = classify(a, b);
+                assert_eq!(map[1], Some((2, Refactoring)), "{a} -> {b}: {map:?}");
+                let print = |s: &str| s.lines().position(|l| l.contains("print")).unwrap() + 1;
+                assert_eq!(map[print(b)].unwrap().0, print(a) as u32 + 1);
+            }
+        }
+    }
+    #[test]
+    fn substring_is_not_a_migration() {
+        for (a, b) in [
+            (
+                "load { value in\n print(value)\n}",
+                "let value = await reload()\nprint(value)",
+            ),
+            (
+                "if index == 1 {\n print(1)\n}",
+                "switch x {\ncase 1:\n print(1)\ndefault: break\n}",
+            ),
+            (
+                "for x in values {\n print(x)\n}",
+                "other.values.map { x in\n print(x)\n}",
+            ),
+        ] {
+            assert!(classify(a, b)[1].is_none_or(|(_, c)| c == Semantic));
+        }
+    }
+    #[test]
+    fn rename_differs_from_literal_edit() {
+        let a = "let x = 1\nprint(x)";
+        assert_eq!(classify(a, "let y = 1\nprint(y)")[2], Some((3, RenameOnly)));
+        assert_eq!(classify(a, "let y = 2\nprint(y)")[1], Some((2, Semantic)));
+    }
+
+    #[test]
+    fn degraded_symbols_use_text_instead_of_stale_anchors() {
+        let parse = |s: &str| {
+            crate::parse::parse_source("A.swift", s.as_bytes())
+                .symbols
+                .remove(0)
+        };
+        let mut a = parse("func f() {\n run(1)\n}");
+        let mut b = parse("func f() {\n run(2)\n}");
+        a.degraded = true;
+        b.anchors.clone_from(&a.anchors);
+        let mut links = vec![None; 3];
+        fill(&a, &b, &mut links);
+        assert_eq!(links[1], Some((2, Semantic)));
+    }
+
+    #[test]
+    fn edits_on_a_shared_line_are_semantic() {
+        let parse = |s: &str| {
+            crate::parse::parse_source("A.swift", s.as_bytes())
+                .symbols
+                .remove(0)
+        };
+        let a = parse("func f() { let x = 1; print(0); print(x) }");
+        let b = parse("func f() { let y = 2; print(0); print(y) }");
+        let mut links = vec![None];
+        fill(&a, &b, &mut links);
+        assert_eq!(links[0], Some((1, Semantic)));
     }
 }

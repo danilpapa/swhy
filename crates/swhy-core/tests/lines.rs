@@ -55,3 +55,25 @@ fn every_head_line_survives_shift_reorder_format_guard_and_fix() {
     );
     assert!(cache.rows("line_origin").unwrap() > 0);
 }
+
+#[test]
+fn objc_versions_use_the_path_of_each_revision() {
+    let dir = fixtures::build("fx-symbol-objc");
+    let repo = Repo::open(&dir).unwrap();
+    let rows = lines::history(
+        &repo,
+        repo.resolve("HEAD").unwrap(),
+        "B.m",
+        &SymbolKey("objc:Cards.-fetch:".into()),
+        2..=2,
+        None,
+    )
+    .unwrap();
+    let versions = &rows[0].versions;
+    assert_eq!(
+        versions.iter().map(|v| v.path.as_str()).collect::<Vec<_>>(),
+        ["B.m", "A.m", "A.m"]
+    );
+    assert_eq!(versions[0].class, ChangeClass::FormatOnly);
+    assert_eq!(versions.last().unwrap().class, ChangeClass::Semantic);
+}

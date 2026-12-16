@@ -14,7 +14,7 @@ use gix::ObjectId;
 use std::{collections::VecDeque, ops::RangeInclusive};
 mod statements;
 
-pub const LINE_VERSION: u32 = 1;
+pub const LINE_VERSION: u32 = 2;
 
 struct Edge {
     parent: ObjectId,
@@ -124,10 +124,25 @@ pub fn history(
         let id = ctx.advance(at, path)?.first().copied().unwrap_or(at);
         let mut edges = Vec::new();
         for parent in repo.parents(id)? {
-            if let Some(old) = ctx
+            if let Some(mut old) = ctx
                 .predecessor(id, parent, &new, symbol::Options::default())?
                 .0
             {
+                // The cross-file index deliberately stores no E2 anchors.
+                // Restore only the winning symbol, even on a giant split.
+                if old.snapshot.path != new.snapshot.path
+                    && old.anchors.is_empty()
+                    && let Some(full) =
+                        ctx.file(parent, &old.snapshot.path)?
+                            .symbols
+                            .iter()
+                            .find(|s| {
+                                s.snapshot.key == old.snapshot.key
+                                    && s.snapshot.lines == old.snapshot.lines
+                            })
+                {
+                    old.anchors.clone_from(&full.anchors);
+                }
                 let links = compare(repo, id, &new, parent, &old)?;
                 edges.push(Edge { parent, old, links });
             }
