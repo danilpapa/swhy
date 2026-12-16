@@ -10,7 +10,7 @@
 | Первая проверка | [Замечания на fac08b5](https://github.com/danilpapa/swhy/blob/9fde8b6/docs/work/reviews/E6.md) |
 | Вторая проверка | [Замечания на ea08fe8](https://github.com/danilpapa/swhy/blob/da97420/docs/work/reviews/E6.md) |
 | Третья проверка | [Замечания на b3574db](https://github.com/danilpapa/swhy/blob/f7f0ad4/docs/work/reviews/E6.md) |
-| Итоговая проверка | [Отчёт](../work/reviews/E6.md) |
+| Итоговая проверка | [REJECTED на b6f964a, пройдено 38 из 39 пунктов. Открыта ручная разметка №26](../work/reviews/E6.md) |
 
 ## Коротко
 
