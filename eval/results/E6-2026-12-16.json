@@ -1,6 +1,6 @@
 {
   "command": "eval/e6.sh",
-  "head_sha": "abc93ab7fd46f4aa1b3cf4eba28dbc8aae93e52a",
+  "head_sha": "42aa05f5c87549c014c9f98b6a0b04a86a76779e",
   "metrics": {
     "concurrency": 6,
     "concurrency_technical": 0,
@@ -19,10 +19,10 @@
     "fp": 0,
     "fp_pairs": [],
     "precision": 1.0,
-    "recall": 0.9615384615384616,
-    "tn": 122,
+    "recall": 0.961038961038961,
+    "tn": 123,
     "total": 200,
-    "tp": 75
+    "tp": 74
   },
   "params": {
     "labels": "eval/e6.tsv",
