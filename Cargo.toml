@@ -30,6 +30,10 @@ clap = { version = "=4.6.7", features = ["derive"] }
 gix = { version = "=0.90.0", default-features = false, features = ["blame", "blob-diff", "revision", "max-performance", "sha1"] }
 imara-diff = "=0.2.0"
 insta = { version = "1.49.0", features = ["json"] }
+regex = "1"
+httpdate = "1"
+reqwest = {version = "=0.13.5", default-features = false, features = ["blocking", "json", "rustls"]}
+wiremock = "0.6"
 rayon = "=1.12.0"
 rmcp = { version = "=3.9.0", features = ["server", "macros", "transport-io", "schemars"] }
 serde = { version = "=1.0.229", features = ["derive"] }
