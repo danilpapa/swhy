@@ -413,3 +413,169 @@ pub fn symbols(
     }
     result
 }
+
+use crate::{
+    git::repo::Repo,
+    model::{CommitClassification, CommitType, Confidence, Task},
+};
+use gix::{ObjectId, object::tree::diff::ChangeDetached};
+use regex::Regex;
+use std::sync::LazyLock;
+
+pub const CLASSIFIER_VERSION: i64 = 1;
+
+/// E8 baseline, shared with the last rule in the classifier.
+pub fn bug_keywords(message: &str) -> bool {
+    static PATTERN: LazyLock<Regex> = LazyLock::new(|| {
+        Regex::new(r"(?i)\b(fix(es|ed|ing)?|bugs?|crash(es|ed|ing)?|regressions?|hotfix(es)?|EXC_BAD_ACCESS|leaks?|retain cycle|force unwrap|main thread|deadlock|race|nil|краш\w*|баг\w*|исправ\w*|падени\w*)\b").unwrap()
+    });
+    PATTERN.is_match(message)
+}
+
+fn files(paths: &[String]) -> Option<CommitType> {
+    if paths.is_empty() {
+        return None;
+    }
+    if paths.iter().all(|p| {
+        p.split('/').any(|s| {
+            s == "Test"
+                || s.ends_with("Tests")
+                || s.rsplit_once('.')
+                    .is_some_and(|(stem, _)| stem.ends_with("Tests") || stem.ends_with("Test"))
+        })
+    }) {
+        return Some(CommitType::Test);
+    }
+    paths
+        .iter()
+        .all(|p| {
+            let file = p.rsplit('/').next().unwrap();
+            matches!(file, "Package.swift" | "Project.swift" | "Podfile")
+                || file.ends_with(".pbxproj")
+                || file.ends_with(".xcconfig")
+        })
+        .then_some(CommitType::Build)
+}
+
+fn structure(repo: &Repo, changes: &[ChangeDetached]) -> Option<CommitType> {
+    if changes.is_empty() {
+        return None;
+    }
+    let mut ty = CommitType::Formatting;
+    for change in changes {
+        let ChangeDetached::Modification {
+            location,
+            previous_id,
+            id,
+            previous_entry_mode,
+            entry_mode,
+        } = change
+        else {
+            return None;
+        };
+        if !entry_mode.is_blob() || entry_mode != previous_entry_mode {
+            return None;
+        }
+        let lang = crate::parse::lang_for_path(&location.to_string())?;
+        let a = repo.blob(*previous_id).ok()?;
+        let b = repo.blob(*id).ok()?;
+        if lang == Lang::Swift {
+            match classify_swift(std::str::from_utf8(&a).ok()?, std::str::from_utf8(&b).ok()?).class
+            {
+                FormatOnly => (),
+                RenameOnly | Refactoring => ty = CommitType::Refactoring,
+                Semantic => return None,
+            }
+        } else if !crate::git::ignore::formatting(lang, &a, &b) {
+            return None;
+        }
+    }
+    Some(ty)
+}
+
+pub(crate) fn strong_signal(
+    repo: &Repo,
+    id: ObjectId,
+    parents: &[ObjectId],
+) -> Result<Option<CommitType>, Box<dyn std::error::Error>> {
+    let git = repo.gix();
+    let before = match parents.first() {
+        Some(p) => git.find_commit(*p)?.tree()?,
+        None => git.empty_tree(),
+    };
+    let after = git.find_commit(id)?.tree()?;
+    let changes = git.diff_tree_to_tree(
+        &before,
+        &after,
+        gix::diff::Options::default().with_rewrites(None),
+    )?;
+    let paths = changes
+        .iter()
+        .map(|c| c.location().to_string())
+        .collect::<Vec<_>>();
+    Ok(structure(repo, &changes).or_else(|| files(&paths)))
+}
+
+pub(crate) fn decide(
+    message: &str,
+    merge: bool,
+    strong: Option<CommitType>,
+    branches: &[String],
+    tasks: Vec<Task>,
+) -> CommitClassification {
+    use CommitType::*;
+    use Confidence::*;
+    static PREFIX: LazyLock<Regex> = LazyLock::new(|| {
+        Regex::new(r"(?i)^(fix|hotfix|feat|refactor|test|build|chore)(?:\([^)]+\))?!?:").unwrap()
+    });
+    static BRANCH: LazyLock<Regex> =
+        LazyLock::new(|| Regex::new(r"(?i)\b(bugfix|hotfix|fix)/").unwrap());
+    let mut warnings = Vec::new();
+    let bug = tasks.iter().find(|t| {
+        matches!(
+            t.kind.to_lowercase().as_str(),
+            "bug" | "defect" | "incident" | "regression"
+        )
+    });
+    let (commit_type, confidence) = if let Some(t @ (Formatting | Refactoring)) = strong {
+        if let Some(task) = bug {
+            warnings.push(format!(
+                "tracker_conflict: {} {} overridden by {t:?}",
+                task.key.as_str(),
+                task.kind
+            ));
+        }
+        (t, High)
+    } else if bug.is_some() {
+        (Bugfix, High)
+    } else if let Some(t) = strong {
+        (t, High)
+    } else if let Some(c) = PREFIX.captures(message) {
+        (
+            match c[1].to_lowercase().as_str() {
+                "fix" | "hotfix" => Bugfix,
+                "feat" => Feature,
+                "refactor" => Refactoring,
+                "test" => Test,
+                _ => Build,
+            },
+            Medium,
+        )
+    } else if (merge || message.starts_with("Merge ")) && BRANCH.is_match(message)
+        || branches.iter().any(|b| BRANCH.is_match(b))
+    {
+        (Bugfix, Medium)
+    } else if bug_keywords(message) {
+        (Bugfix, Low)
+    } else if merge {
+        (Merge, High)
+    } else {
+        (Unknown, Low)
+    };
+    CommitClassification {
+        commit_type,
+        confidence,
+        tasks,
+        warnings,
+    }
+}

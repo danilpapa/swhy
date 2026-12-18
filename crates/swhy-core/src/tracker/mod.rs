@@ -1,4 +1,227 @@
-//! Issue trackers: Jira and GitHub. Filled in at E8.
+//! On-demand issue lookup. No client is opened without an enabled tracker.
+mod github;
+mod http;
+mod jira;
 
-pub mod github;
-pub mod jira;
+use crate::{
+    cache::Cache,
+    classify,
+    git::repo::Repo,
+    model::{CommitClassification, CommitType, Confidence, Task, TaskKey},
+};
+use regex::Regex;
+use serde::Deserialize;
+use std::collections::BTreeSet;
+
+#[derive(Default, Deserialize)]
+#[serde(default)]
+struct Config {
+    tracker: Settings,
+    summary: Summary,
+}
+#[derive(Default, Deserialize)]
+#[serde(default)]
+struct Summary {
+    llm: bool,
+}
+#[derive(Default, Deserialize)]
+#[serde(default)]
+struct Settings {
+    kind: String,
+    base_url: String,
+    key_pattern: Option<String>,
+    repo: String,
+    api_version: Option<u8>,
+    email: Option<String>,
+}
+
+pub struct Tracker {
+    settings: Settings,
+    pattern: Regex,
+    scope: String,
+    llm: bool,
+}
+
+impl Default for Tracker {
+    fn default() -> Self {
+        Self::from_toml("").unwrap()
+    }
+}
+
+fn summary(description: &str, title: &str) -> String {
+    let desc = description.trim();
+    let text = if desc.is_empty() {
+        title
+    } else {
+        desc.split_inclusive(['.', '!', '?', '。', '！', '？'])
+            .next()
+            .unwrap_or(title)
+    };
+    text.chars().take(160).collect()
+}
+
+fn placeholder(key: String) -> Task {
+    Task {
+        key: TaskKey(key),
+        title: String::new(),
+        kind: String::new(),
+        summary: String::new(),
+        url: String::new(),
+    }
+}
+
+impl Tracker {
+    pub fn from_toml(text: &str) -> Result<Self, &'static str> {
+        let cfg: Config = toml::from_str(text).map_err(|_| "invalid_swhy_toml")?;
+        let mut settings = cfg.tracker;
+        match settings.kind.as_str() {
+            "github" if settings.base_url.is_empty() => {
+                settings.base_url = "https://api.github.com".into()
+            }
+            "github" | "none" | "" => (),
+            "jira"
+                if !settings.base_url.is_empty()
+                    && matches!(settings.api_version, None | Some(2 | 3)) =>
+            {
+                ()
+            }
+            _ => return Err("invalid_tracker"),
+        }
+        settings.base_url = settings.base_url.trim_end_matches('/').to_owned();
+        let pattern = Regex::new(
+            settings
+                .key_pattern
+                .as_deref()
+                .unwrap_or(r"[A-Z][A-Z0-9]+-\d+"),
+        )
+        .map_err(|_| "invalid_key_pattern")?;
+        Ok(Self {
+            settings,
+            pattern,
+            scope: blake3::hash(text.as_bytes()).to_string(),
+            llm: cfg.summary.llm,
+        })
+    }
+
+    pub fn for_repo(repo: &Repo) -> Result<Self, &'static str> {
+        let Some(dir) = repo.workdir() else {
+            return Ok(Self::default());
+        };
+        match std::fs::read_to_string(dir.join(".swhy.toml")) {
+            Ok(text) => Self::from_toml(&text),
+            Err(e) if e.kind() == std::io::ErrorKind::NotFound => Ok(Self::default()),
+            _ => Err("invalid_swhy_toml"),
+        }
+    }
+
+    pub fn classify(&self, repo: &Repo, cache: &Cache, id: gix::ObjectId) -> CommitClassification {
+        let sha = id.to_string();
+        let gh = self.settings.kind == "github";
+        let online = gh || self.settings.kind == "jira";
+        let project = if gh {
+            self.project(repo)
+        } else {
+            String::new()
+        };
+        let scope = format!("{}:{project}", self.scope);
+        let old = cache.classification(&sha, &scope);
+        if let Some((v, fresh)) = &old
+            && (!online
+                || (*fresh
+                    && v.tasks.iter().all(|t| {
+                        t.title.is_empty()
+                            || cache
+                                .task(&scope, t.key.as_str())
+                                .is_some_and(|(_, fresh)| fresh)
+                    })))
+        {
+            return v.clone();
+        }
+        let unknown = || CommitClassification {
+            commit_type: CommitType::Unknown,
+            confidence: Confidence::Low,
+            tasks: vec![],
+            warnings: vec![format!("classification_unreadable: {sha}")],
+        };
+        let (Ok(commit), Ok(parents)) = (repo.gix().find_commit(id), repo.parents(id)) else {
+            return unknown();
+        };
+        let Ok(raw) = commit.message_raw() else {
+            return unknown();
+        };
+        let message = raw.to_string();
+        let mut keys = BTreeSet::new();
+        let mut branches = Vec::new();
+        let mut offline = false;
+        for m in self.pattern.find_iter(&message) {
+            keys.insert(m.as_str().to_string());
+        }
+        if gh
+            && self
+                .pulls(&project, &sha, &mut keys, &mut branches)
+                .is_none()
+        {
+            offline = true;
+            if let Some((mut v, _)) = old {
+                v.warnings.push("tracker_offline".into());
+                return v;
+            }
+        }
+        let mut tasks = Vec::new();
+        for key in keys {
+            if !online || (gh && !key.contains('#')) {
+                tasks.push(placeholder(key));
+                continue;
+            }
+            let cached = cache.task(&scope, &key);
+            if let Some((t, true)) = cached {
+                tasks.push(t);
+                continue;
+            }
+            let task = if gh {
+                self.issue(&project, &key)
+            } else {
+                self.jira(&key)
+            };
+            if let Some(t) = task {
+                cache.save_task(&scope, &t);
+                tasks.push(t);
+            } else {
+                offline = true;
+                tasks.push(cached.map(|(t, _)| t).unwrap_or_else(|| placeholder(key)));
+            }
+        }
+        tasks.sort_by_key(|t| {
+            !matches!(
+                t.kind.to_lowercase().as_str(),
+                "bug" | "regression" | "defect" | "incident"
+            )
+        });
+        let signal = classify::strong_signal(repo, id, &parents);
+        let mut v = classify::decide(
+            &message,
+            parents.len() > 1,
+            signal.as_ref().ok().copied().flatten(),
+            &branches,
+            tasks,
+        );
+        if self.llm && v.commit_type == CommitType::Unknown {
+            if let Some(t) = self.local_model(repo, &sha, &message) {
+                v.commit_type = t;
+            } else {
+                v.warnings.push("llm_unavailable".into());
+            }
+        }
+        if signal.is_err() {
+            v.confidence = Confidence::Low;
+            v.warnings.extend(unknown().warnings);
+        }
+        if offline {
+            v.warnings.push("tracker_offline".into());
+        }
+        if !offline && signal.is_ok() && !v.warnings.iter().any(|w| w == "llm_unavailable") {
+            cache.save_classification(&sha, &scope, &v);
+        }
+        v
+    }
+}
