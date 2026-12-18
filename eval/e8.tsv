@@ -1,0 +1,200 @@
+a690a26d2cfe1bc15f99d73d2ef2054d41ba5e45	Other	Update translations
+35e24c2095a5cb058d7a465308cf5d4dceff19e5	Other	Update release notes
+65bfb8952e446d1f8e947d02de5135b63921f768	Other	Clean up registration activity indicator code
+f549b0ae33ca9051500ed0de4eba9cccbe917010	Other	Update to RingRTC v2.75.0
+b40add57049fca871fbc967225b92891eabb2347	Other	Update story viewer layout to better work on various screens.
+394195ac9ade8689d019d4de2425d7709cf20f2f	Other	Update to LibSignal v0.107.0
+5681adc2b9d2d9c74183ca8a6ee3373b2de622f6	Other	Remove “Signal Login” debug ui item
+0177b7908eb69371227f43767f3376567e6350a2	Other	Support re-registration for numberless accounts
+465cb4c973e0235243fad81ce70df22c0ab04cb8	Other	Don’t confirm before starting re-registration
+86e23bbc8c64291fa5f33d43bcc151cbe69a6085	Other	Throw errors out of nextStepForSessionPath
+9a7a11536bf0fad5964569e6aa8c09d7aa50dab2	Other	Add rudimentary support for existing Signal Logins
+9fa8236a83af63b306f37808f5a5be8c93354e5a	Other	Pass recoveryPassword to registration explicitly
+4872c1bffcdb7790d689c593acc2b020416dd5b0	Other	Avoid redundant “get pre key count” requests
+eb3cf3d871e80119be3876c109e207d128f24a37	Other	Only check acknowledgements on CI when the inputs change
+fe734eb0d6d579fafce2a1deb904f1185b192054	Other	updated UI for no sticker packs installed
+b1f0a72d28971d8c7f6181625235c8c106629621	Bugfix	CVCell assertion
+ff758e483aabcc16cfe65dc401a5a9203dfd8680	Other	Remove custom sizing logic from OWSTableViewController2.
+08d72b9af6528722bf7569900fc955f6b6c5bb11	Other	Use typed APIs for currency conversions
+2d450153a36d7236a314b2ba458b81a47dd41850	Other	Update to SwiftProtobuf v1.39.0
+4221f0101ecefef2fa728cbe66f3db5b15cf3e4a	Other	Opt internal builds into the Screenshot Blocking remote config
+4552a34e9b514c6e6d27c55f1bf848907b182c17	Other	Update to LibSignal v0.106.2
+3c864889203adab0f0f4195a1bc12608f9acbd62	Other	Make XCTest+Thenable try, not try!
+bca0068504d03bf0f34bdbd356ed657bdf675b33	Other	sticker favorites to beta
+7d7e533ed9aa365276d9ac6a11944f1fef396432	Other	Chat folders settings list
+5bc23e218f1b74427729eccdc918314dc11dbe78	Other	Support reordering sticker packs
+a48081cc1ee44f010022b7a7a39347d30e95c96c	Other	Update sticker data limits to 1 MiB.
+b6e5c3cc3ef36b59ed97e374162eedd89a6861f1	Other	remove internal remote fetch path
+1f83b92da789a8e273b6295cf29b1bc3a8db5c70	Other	better ax support for sticker keyboard
+3c95389d380f0bdb07e05765750b90e8c3837458	Other	Rename accountEntropyPool → aep in some places
+a79d943d9d034b0ac060be6d7e0c67853b69500c	Other	Add selection mode to pack management
+c70f94e1ba26cf325a148b7c931f7d11069b2f79	Other	sticker keyboard context menus
+c6e5733505df61a7232902d676d1d09fb63ea946	Other	Remove unused checkPreKeysImmediately method
+8d3a76e4a01681e1e543b115e1baf2534db1364c	Other	Rename MockUsernamesService file
+7d7af612310eccab9b704d56eaa8a1a5988dd713	Other	Add & use RecipientMergeApplier
+6564025b10c5fb8e881c5a21d54fa059fdd71680	Other	Start hooking up the Signal Login review flow
+d5fa15dd3ad217625605659530d2fdbab7e1dc0a	Bugfix	lost account entropy during purchase
+9bbf5ef2c8e3ba2f84942e008c6726a1f4a25614	Other	Ensure all SignalLoginState cases produce a result
+aaf1aeadbf7054aec4b404e0eefcc0e6ec577e26	Other	Allow errors to be thrown all the way to nextStep
+83900f85e07e1aed88ca36c69e21a79287504226	Other	Don’t persist every SignalLoginState
+a7b77716d37af892618894b8a72f450103c7d3a1	Bugfix	spinner hides confirmation
+b965facad1d1b0953e130f39bf35101888a22874	Other	Generate thumbnails for the video-trimmer strip asynchronously
+336603bb9502e772c94bf69cb92e47375db90ebe	Bugfix	video controls and clipping
+69ed1009244113a3824571a6d837af1dc5c95a13	Other	Transcode videos after previewing, before enqueuing for send
+8a5a93354c54763dc40b34d66df2c77ae66ff9aa	Other	Tweak string for context-menu Donate button
+7de87fdf97c7e5e24bd722cf9b9a8e638773f955	Bugfix	media viewer unavailable
+3843d3db53d6afaaf437dfecbc011f9fd398f9ae	Bugfix	calls database race
+a0c12cbf9df8047ee4676955621a73778c72a453	Other	check favorites folder when adding a sticker to image editor
+848f4a71d5321116f87091e10a0272ccb01eb23a	Bugfix	wrong confirmation flow
+838e419acde5aa811a127f5d0adfa681d65ac73d	Other	Show toast after "Delete for Me", offer "for Everyone" if applicable
+33cd6b84e808b541c02c8ecacb1d39ef4fb3fdb4	Bugfix	blank settings
+a110f38b3adc97210a2670527a5dbe11ac762661	Bugfix	purchase on staging
+fa9d5eaf503745669be81b47371469a55b159950	Other	Smaller horizontal margins for message input field when keyboard is up.
+838a7fe7f04d31a26d62d21577c499362ea07e28	Other	Add chat folder picker to the chat list
+304ed0502d4aeee2b5a113389c7b366bf0dac2df	Other	Add chat folders filter query to chat list
+de8b288facfe855fb35742d5cf08e8da09ece11f	Other	Add Storage Service sync to chat folders
+902e56d886b1409913e3672366c5aaa301c4d918	Other	Add Chat Folders database and store
+30f535bb691b85059330e6ffcfd4230afb2878bb	Other	Improved layout for message input field in conversation.
+81efe2f9ca2e8f39d12563a61428680b4b59d234	Bugfix	header color
+dada05cb38b0a446ffbdb6e002a3ce14047101a7	Other	Add two-factor authentication authenticator code screen
+b447f4922d9e1844cbf396ac8d0734dc9d609f6b	Other	Split apart some registration/change number types
+a7323fdebec2140982aeb102ce6c588bb0e315aa	Other	Remove AccountResponse type
+a9d18ebb5553733b7d39f4ba92f5227b800ec40d	Other	Split apart makeRegisterOrChangeNumberRequest
+22ad913818c7cb5779e27f457f977f6a530a6628	Other	Don’t wrap errors when fetching push tokens
+266ca0ee3d8b92171cc1bf41d685ff09ef568a32	Other	More strictly match link previews against body text
+676d3b510df06b4211341c432d66b0e166825da7	Bugfix	stale installed sticker record
+0a90960e6269d19d2745dc4272f50c71460b0323	Bugfix	stuck selection
+6aec8fb0cd70fca4cde1593d421d309bd769a9c8	Bugfix	pack management crash
+a703652ce4014cf30a586493a02e30e698ae1a66	Other	Remove /v1/keepalive
+3a1e9dae91335c1b90f7aa72070ae872c2e0f481	Other	Rename cached{Video,Media}* properties on Attachment
+a7423679ab3e241ba20328a639bc66056072248b	Other	Use "OK" instead of "Okay" in action sheets and dialogs
+2530276d79d3941ce994865b727b26094ac856a0	Other	backups for favorited stickers
+4f4de18ffb6b8bc091ceff3e169acd73847cbf21	Bugfix	zoom geometry
+f1958632f2e1e4957ef549543b030eeb3283a1c7	Bugfix	rapid navigation
+95c64c395cee9ad580ea24b2a0aa9fe45f6ffc7b	Bugfix	sticker validation
+8f549295cf4acfff274a039cc3e19194ff2987f2	Other	Set shouldOptimizeForNetworkUsage for in-app recording AVAssetWriter
+df70772c250ba069057ec9d4c77933900f888525	Other	Bump version to 8.38
+32b101abe2c8b6b5ac3a941ba6729a1fc40a1f19	Other	Update translations
+05c2804f253ccdb1becb6e27aaa40882cdcf34e3	Other	Improved selection background for calls list and stories.
+039f7778b4d19bf0413f48005e08405a7491e5de	Other	Accessibility improvements to Group Details and Settings
+5fcd034eee4fee39667c0d882f8d872bc5995c1d	Other	Pull out unread reminders title string
+dc83a2ecc21927cf7131512af282120444a24ab0	Other	sticker favorites to internal
+445e791b259facece30f961e1b18cbe94df0fc25	Other	pass sticker metadata to send instead of stickerInfo
+f83fd4d6b5d5cedec5d8c7bb3127035983ebc04e	Bugfix	missing challenge date
+c2cb85977179067fd61d70cf1af4f42516d42206	Other	sticker keyboard favorites
+726b31fae29b8b0000e2c592fd23ae15be081b8c	Bugfix	inaccessible message details
+576555b86834683c1b28f84614d70092fcc821c0	Other	Consolidate showErrorSheet cases
+8ab8683e4e38f311b5214e03e50431df3dc8792c	Other	Bump the active enclave count down to one
+d53403afe9225e0838e66b65ccccd7cb8b50921e	Other	sticker favorites in storage service
+21ee635fbbcb57b5d8a848d3869b7e5c1e3cbca4	Other	Sticker favorites DB schema & initial UI
+c72509df4a728601e77f6b705d1b9d9a49b3f412	Other	Add Learn More link to Screenshot Blocking
+76483bc08b19057d6f7b39d966e2d4578aaf97ed	Other	Add unit test to EditManager for edits with wonky DM timers
+a84baf204d2fea8d70115421caf614b8a7587ad3	Other	Convert Signal to an Xcode folder reference
+2de3cc7bc82932a2cde246c4a699ecc64adafb4b	Other	Remove unused SyncPushTokensResult
+53fffc8b7f066aea96e46b35dba37d73facacf64	Other	Allow building against a local RingRTC checkout
+35e223d25a90ff9ab6300834739103dff2616859	Other	Annotate reg coordinator as main actor
+427f985cc79d0967f40385691a09e36c0f132d96	Other	Migrate SignalTests to an Xcode folder reference
+c28bf96f43268a89a05e755d8f641461d256cb31	Other	Migrate extensions to Xcode folder references
+c9864321e827d58134a6cf1595a499c6bc4fd25c	Other	Convert SignalUI and SignalUITests to Xcode folder references
+5fc9c3f82d5956d31053b489fa040527d3aad891	Bugfix	cancelled swipe loses view
+4d8ecdc37f46e2451ce063f8ad36756a30b54a03	Other	Move _startSession to the main actor
+51294966c50466f362eec81f0ce376020c8f00c2	Other	Update order of 'home view' context menu items
+15de75fc72d9fd2235e72cdb469bda71a35099cb	Bugfix	reply indicator size
+bb852e166aee3eadcdf2c8afc121ff5929a3c2ee	Other	Block sleep for at most 5m via CLVBackupDownloadProgressView
+bab94576baedbd6697ac785f49951bca0f8ecce9	Other	Make chat list progress views and CLVLoadCoordinator @MainActor
+4a392b40a46fa33280fee6e99db0ebe6f2e777a6	Bugfix	unstable avatar size
+1610ef421f73027e51c3fb1952a0f5d7c23ac163	Other	Attempt direct connections more aggressively for CDNs
+509e59c1f1e0103f50a10b3c11cd520ff7081a4b	Other	Don’t drop first revision to get GSEs
+a517f21745256021eb702eae9c1674bfa701e86d	Other	Always show Archive in settings menu in chat list.
+3107b88c3a1005ae7f7d587b1197fbe01f06e881	Bugfix	split view expansion
+bea22888b79482bf4964a16a502fc4ea28de0e96	Bugfix	unread reset
+c21b264a9a5de753b011c03b3f873133883e5974	Other	Convert SignalServiceKit to a folder reference
+5617e21f1898272029e4e9e0ecf06b35f2e43f30	Bugfix	scroll to top regression
+5ed2dab2ce1e343cc3467f5930bc6c53d08becbe	Other	Don’t wrap errors for restoreKeys
+01032cf6f0f3caf39d8a7141ffa400f980b1a3c3	Other	Don’t wrap errors for fetchSession
+488cf9da45b3a15329696087e47c8fa4b7026627	Other	Don’t wrap errors for submitVerificationCode
+2207a784ba644972e25ab31f010d5ee2c200eb65	Other	Make PrivacySettingsVC responsive to Screenshot Blocking pref change
+86e162274651383ce78810b74b28b0549883a526	Other	Add remote-config killswitch for Screenshot Blocking
+119f06be06fc48e0a9a2f5b7107704e50001ed04	Other	Lock Screen Security setting when Block Siri AI is enabled
+9256c95833a12c84578e4062ef0129ae2467f8cb	Other	Add 'Block Siri AI' setting to Settings > Privacy
+2d14600d1183b0431053a7309e3ad03cea9c2370	Other	Add Donate button to top-level Settings context menu
+23d495570914b68ea0e5427be649d238a64a8d9e	Other	Don’t wrap errors for requestVerificationCode
+9c3730e135f46d993f1bfd288219ab614fada0ee	Bugfix	false enclave assertion
+a6e6bbc7f5fd7efdf5b6f36704429be44fed7aaa	Other	Reset before every registration attempt
+5869bdb6a3897a7c094f40624017b90261b29412	Other	Remove reregistering/relinking states entirely
+8429f8ff0c17afbec612e671f9a52a83fab71b5b	Other	Allow URL-safe base64 in transfer/linking URLs
+07e4cb95b3d430b634124e0c3ce5d92b3e9ed180	Other	Increase CI timeout
+f44d202c60334da1bb29c366dec513bea28ef246	Other	Use an Xcode folder reference for SignalServiceKitTests
+2e6383cd8036346c0b73a64c5dedb445f97bb2f7	Other	Update strings for Delete confirmation sheets
+8e057d26f52014ac0bdfcb83ab93a8f9176b7d7b	Other	Cut-paste TSMessage "Delete For Everyone" methods for organization
+07b58edc44eec29079f55d4ea563c245575f3134	Other	Consolidate delete-for-everyone eligibility, sending
+833c11a8484d0b160711b8e431dcfefd1a7e9422	Other	Add ability to search sticker packs
+bc707b2f9cf39df8ae9f2efe3870362cbf95e760	Other	Add context menus to pack management.
+1125f0a236aa30a77e8555c03262888aa6f8ebd1	Other	Fix project file
+a2a9be7a78080b7765bf50561dcf9a3943f1ec07	Other	Re-enable SWIFT_ENABLE_EXPLICIT_MODULES
+ff5593b9026a9abc9122abb708bff172531bd994	Other	Migrate RingRTC to SwiftPM and remove CocoaPods
+a1a21228d3bb6a0d6ec76517a4dbe15ec7cbd0d9	Other	Migrate Backups integration tests to SPM
+b0d9aa68e1dded1455bc8dc210e150a360f1d1f7	Other	Remove unused ProgressPoller type
+4dd754a133a7d4129c131995cba0a0cf03f0b014	Other	Remove PhotoLibraryError, throw directly
+05b987b59d00e4b2cac6859a3a586f42cac5c1e0	Other	Black tint for floating tabbar on iPad / iPhone Duo.
+5fb829ce1982e40707c64056c01e5ad5988f9f79	Other	Better errors (network, charge-failure) from more Donations flows
+7b074b04def9c6084714f20246a63f7e06f54337	Other	Nicer selection background in chat list when in split view.
+762f5065f189d2d63c56acc816ef90851ffb8928	Bugfix	ignored photo preference
+076bf5b11c68e69caf91871513cdea4cf7982f06	Other	Fix project file
+6dacc1b96aab1e4e9dd25d18451f39e75c62a670	Bugfix	duplicate payment handling
+b602a299bac3bf4f3dacc6316475f615f411f172	Other	Remove `public` modifiers from chat list view classes.
+b4de3f189ceb3e68bab2442b2bcc36b1118002b1	Other	Compress video by copying samples via AVAssetWriter
+bb1612542a836bab38c640883512d9e314b550ec	Bugfix	SQLite lock released
+ee4b2300dd291c0a54553333b876c8c27463a9b3	Other	Use recently added `topMostPresentedViewController` in group call VC.
+460041c1604f50b2a6adfd679fe9117cfcdfbe68	Other	Remove unnecessary timeout on CDN uploads
+5e872c191f613a960b7f7f481ce704fd56a80479	Bugfix	collapsed navigation
+d813eb5c06cf16af54df8ca4f1084d38f8def1ee	Bugfix	delete regression
+16e2c75006c0b41f42f69c2e31c1c12c546453b0	Other	Use URLComponents for linking/transfer URLs
+c2037c3f50dd98b417d6716418f84d952506181a	Other	Bump version to 8.37
+b6beaf01029a239df6b9b300c3524389a1b8bca3	Other	Update translations
+e79c6dc2c3928a1304e9c1de0e43c2d8afbb9818	Other	Update release notes
+0302b9268946fa053f9672ea7b63ad85a4b26391	Other	Update CONTRIBUTING.md and related docs
+81ec95257b0ac90b02af3f58150d2eeb8b0f707f	Other	Revert "Make primary column in the split view UI 'elevated'."
+2d5d4e74560587bc5520531799e4ca3c6eee016c	Other	Use dynamic colors in OWSTableViewController2 subclasses.
+9794aeeb46c98685a5b245a9c8db6d7d7be52ad9	Other	Markdown tweaks
+34b048d44f1becbb6085629f8275ffb6aee585d3	Other	Don’t wrap errors for fulfillChallenge
+d090d3beb8d8fa6771b9635e0f3cfcd934db5430	Other	Update sticker pack management UI.
+7d37a820e4f14e4c5c24e7bbfee24db9280df298	Other	Make primary column in the split view UI 'elevated'.
+b8acb11f752598384a1fd4ebfb5390d2ddc4c8e7	Other	Localize home screen tab placeholder views.
+322e7a40e10a76c11ce4add1d0cba9c6bbd5fbde	Other	Stop building on Xcode 26
+b1fcd28abcd15c470ce5a798a19513973ae833f9	Other	Prefer infallible UTF8 method when bootstrapping
+29543c3fbe294d7ba9f2455036e6fd1b6a263084	Other	Don’t wrap errors for beginOrRestoreSession
+d61bf2a51c99d1c408bbf655d124f482836e58f2	Other	Allow linking devices to numberless accounts
+754a6a9c79b6217e190c40293c4eca8c6106459f	Other	Use Retry when communicating the restore method
+5b2e7e7e475bd4f19ae4445abd7fd525d7463592	Other	Add 2fa passkey screen
+43f29c2b51a706173257bd56d6afa5aad71e0358	Other	Add 2fa method picker screen
+78ed33e4fdbdcaedff2891f17648061a9cb51d35	Other	SVR2: Remove 2026Q2 staging
+cbed005fca05cc04de626f10d339946df49f09c0	Other	Update remote config for ios.contactSharingV2.2
+4fc65bcb8392988257feb6d4e3a31f5cbc4d0849	Bugfix	auto-download cutoff mismatch
+acdbf843881a2082ef5d8e700d8730b04dc85dce	Other	Remove deprecated migration entirely
+d4ceba54c5b0a7f97dd92015d3a941286d488bcf	Other	Remove constants from recent migrations
+df720c7886291c4ac5853e6b26a4ed9a6809debd	Other	Use recommended three UISplitVC in a UITabBarVC setup.
+33482d6c450d716094e190af94fede07c2d794f1	Other	Add SPKI HttpSecurityPolicyTests
+dfc274de7bb37920a9037b6e382337117c31e425	Other	enable sticker reply
+78a036434cdf7008f7e35c418783bfb329005b7c	Other	Use SPKI for HttpSecurityPolicy validation
+55e4c6e46aaf592131fa57587e106a3d2fce6841	Other	Improve device transfer incoming connection error handling
+8d5f0f760cd675d10149f1505b310db9a1cb74ae	Other	Migrate libsignal to Swift Package Manager
+38fe90ccb8f3507287aed04f6dd5f2ffa27056a7	Other	fixup local backup comments and kvstore
+218f96510ebd697c3e2cde249e7d128a4778f0e7	Bugfix	backup failure and accumulation
+6813d09dc8522a3fcbc49cb705ff703f4790e5a3	Other	Add some device transfer cancellation logging
+c6f9bfae46de4da7e05f35c9dc7923e01ac01a1f	Other	Handle some device transfer timeout errors better
+57ecaf846838975d91d91493836632bb7b7afaf8	Other	Better handling of errors from the WiFiAware message connection
+d2b8785e79fc2e251fda5c734c486836313f49fe	Other	Use DeferredContinuation in device transfer outgoing connection
+f259aa028755e83f8c769b4e0378437bbb405c06	Other	Switch more places to using dynamic colors.
+2e2ff241fc88973ab528c795d9d3be5237e08458	Other	Switch OWSTableViewController2 to using dynamic colors.
+06e7fe3ac35fddf02b7045d8853fac1a4ff99b64	Other	Prefer recursion for device transfer check
+6bda512f1eb5bb78b1b2a31a1f96247fc41786a3	Other	Require E164 for SVR/recovery registration flows
+44d7684a3c9a4ac942cb517c641858373cf7835a	Other	Don’t wrap SVR credential check errors
+120dc63a0afb88fa059dbbeebc416793e002a602	Other	Remove RegistrationStep’s Equatable conformance
+b3a4401067c2ac03a9a4d2d1b9ad418d508c41f2	Other	Check payment address in LocalProfileChecker
+b4dc6a4b45ffb6fbfaab1df715a87af76bce3ec1	Other	Update libPhoneNumber metadata to 9.0.41
+5aabcb8a633b202be4df9adca8616a892f4d2a33	Other	Add & use performWithMinimumBackoff
+79665cabe643833ef1dc220613576406e7ae3839	Other	Make GitHub automatically load Package.resolved diffs
+f70dd8d8c650aa3fd5d73237aab17f089a45d8a2	Other	Update to LibSignal v0.106.0
+58d759b8f57a2a04471333e176cd198a2c7abf56	Bugfix	invalid encryption session recovery
+e311c0eca8076328a806f57cfecdb4423fdf0d5d	Other	Ensure titles in the acknowledgement file are stable
