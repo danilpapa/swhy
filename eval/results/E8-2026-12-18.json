@@ -1,6 +1,6 @@
 {
   "command": "eval/e8.sh",
-  "head_sha": "2ff62791ab6488c1693e6e159d64ffc6199aba1e",
+  "head_sha": "bbc2eba0170ada66fb72bbec25e932caf91e74db",
   "metrics": {
     "commits": 200,
     "keywords": {
@@ -15,10 +15,10 @@
     "linked_share": 0.0,
     "swhy": {
       "fn": 10,
-      "fp": 2,
-      "precision": 0.92,
+      "fp": 0,
+      "precision": 1.0,
       "recall": 0.696969696969697,
-      "tn": 165,
+      "tn": 167,
       "tp": 23
     }
   },
@@ -1111,8 +1111,8 @@
       "keyword_bugfix": false,
       "sha": "c28bf96f43268a89a05e755d8f641461d256cb31",
       "swhy": {
-        "commit_type": "unknown",
-        "confidence": "low",
+        "commit_type": "build",
+        "confidence": "high",
         "tasks": [],
         "warnings": []
       }
@@ -1265,8 +1265,8 @@
       "keyword_bugfix": false,
       "sha": "c21b264a9a5de753b011c03b3f873133883e5974",
       "swhy": {
-        "commit_type": "unknown",
-        "confidence": "low",
+        "commit_type": "build",
+        "confidence": "high",
         "tasks": [],
         "warnings": []
       }
@@ -1463,8 +1463,8 @@
       "keyword_bugfix": false,
       "sha": "8e057d26f52014ac0bdfcb83ab93a8f9176b7d7b",
       "swhy": {
-        "commit_type": "unknown",
-        "confidence": "low",
+        "commit_type": "refactoring",
+        "confidence": "high",
         "tasks": [],
         "warnings": []
       }
@@ -1507,8 +1507,8 @@
       "keyword_bugfix": true,
       "sha": "1125f0a236aa30a77e8555c03262888aa6f8ebd1",
       "swhy": {
-        "commit_type": "bugfix",
-        "confidence": "low",
+        "commit_type": "build",
+        "confidence": "high",
         "tasks": [],
         "warnings": []
       }
@@ -1617,8 +1617,8 @@
       "keyword_bugfix": true,
       "sha": "076bf5b11c68e69caf91871513cdea4cf7982f06",
       "swhy": {
-        "commit_type": "bugfix",
-        "confidence": "low",
+        "commit_type": "build",
+        "confidence": "high",
         "tasks": [],
         "warnings": []
       }
@@ -1991,8 +1991,8 @@
       "keyword_bugfix": false,
       "sha": "33482d6c450d716094e190af94fede07c2d794f1",
       "swhy": {
-        "commit_type": "unknown",
-        "confidence": "low",
+        "commit_type": "test",
+        "confidence": "high",
         "tasks": [],
         "warnings": []
       }
