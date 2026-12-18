@@ -1,0 +1,10 @@
+[
+  {
+    "number": 4055,
+    "title": "avoid crash on iOS9/10",
+    "body": "fixes #4048 ",
+    "head": {
+      "ref": "fix-tap-crash-on-iOS10"
+    }
+  }
+]

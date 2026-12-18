@@ -1,0 +1,40 @@
+{
+  "key": "FRGE-1",
+  "fields": {
+    "summary": "Documented product event object is incorrect",
+    "description": {
+      "type": "doc",
+      "version": 1,
+      "content": [
+        {
+          "type": "paragraph",
+          "content": [
+            {
+              "type": "text",
+              "text": "The example on "
+            },
+            {
+              "type": "text",
+              "text": "https://developer.atlassian.com/platform/forge/product-events-reference/#example-payload",
+              "marks": [
+                {
+                  "type": "link",
+                  "attrs": {
+                    "href": "https://developer.atlassian.com/platform/forge/product-events-reference/#example-payload"
+                  }
+                }
+              ]
+            },
+            {
+              "type": "text",
+              "text": " is incorrect."
+            }
+          ]
+        }
+      ]
+    },
+    "issuetype": {
+      "name": "Bug"
+    }
+  }
+}

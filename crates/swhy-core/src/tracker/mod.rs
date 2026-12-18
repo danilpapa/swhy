@@ -53,9 +53,14 @@ fn summary(description: &str, title: &str) -> String {
     let text = if desc.is_empty() {
         title
     } else {
-        desc.split_inclusive(['.', '!', '?', '。', '！', '？'])
-            .next()
-            .unwrap_or(title)
+        // A dot inside a URL or version is not a sentence boundary.
+        desc.match_indices(['.', '!', '?', '。', '！', '？'])
+            .find_map(|(i, mark)| {
+                let end = i + mark.len();
+                (mark.len() > 1 || desc[end..].starts_with(char::is_whitespace))
+                    .then_some(&desc[..end])
+            })
+            .unwrap_or(desc)
     };
     text.chars().take(160).collect()
 }
@@ -120,7 +125,7 @@ impl Tracker {
         } else {
             String::new()
         };
-        let scope = format!("{}:{project}", self.scope);
+        let scope = format!("summary2:{}:{project}", self.scope);
         let old = cache.classification(&sha, &scope);
         if let Some((v, fresh)) = &old
             && (!online

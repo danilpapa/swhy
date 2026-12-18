@@ -255,3 +255,108 @@ fn jira_trust_boundary() {
     assert!(!calls[0].headers.contains_key("authorization"));
     assert_eq!(calls[1].headers["authorization"], format!("Bearer {dummy}"));
 }
+
+fn replay(body: &str) -> ResponseTemplate {
+    ResponseTemplate::new(200)
+        .set_body_json(serde_json::from_str::<serde_json::Value>(body).unwrap())
+}
+
+#[test]
+fn recorded_jira_issues() {
+    let rt = tokio::runtime::Runtime::new().unwrap();
+    let repo = repo();
+    let id = repo.resolve("HEAD~4").unwrap();
+    for (api, body, title, first) in [
+        (
+            2,
+            include_str!("recordings/jira2.json"),
+            "Reused Keys and Values fail with a Combiner",
+            "If the map function reuses the key or value",
+        ),
+        (
+            3,
+            include_str!("recordings/jira3.json"),
+            "Documented product event object is incorrect",
+            "The example on https://developer.atlassian.com/platform/forge/product-events-reference/#example-payload is incorrect.",
+        ),
+    ] {
+        let server = rt.block_on(MockServer::start());
+        rt.block_on(
+            Mock::given(method("GET"))
+                .and(path(format!("/rest/api/{api}/issue/FXIOS-12345")))
+                .respond_with(replay(body))
+                .expect(1)
+                .mount(&server),
+        );
+        let tracker = Tracker::from_toml(&format!(
+            "[tracker]\nkind='jira'\nbase_url='{}'\napi_version={api}",
+            server.uri()
+        ))
+        .unwrap();
+        let v = tracker.classify(&repo, &Cache::in_memory().unwrap(), id);
+        assert_eq!((v.commit_type, v.confidence), (Bugfix, High));
+        assert!(v.warnings.is_empty());
+        assert_eq!(v.tasks.len(), 1);
+        assert_eq!(v.tasks[0].title, title);
+        assert_eq!(v.tasks[0].kind, "Bug");
+        assert!(v.tasks[0].summary.starts_with(first));
+    }
+}
+
+#[test]
+fn recorded_signal_pulls_and_issue() {
+    let rt = tokio::runtime::Runtime::new().unwrap();
+    let repo = repo();
+    let id = repo.resolve("HEAD").unwrap();
+    let server = rt.block_on(MockServer::start());
+    let tracker = Tracker::from_toml(&format!(
+        "[tracker]\nkind='github'\nrepo='signalapp/Signal-iOS'\nbase_url='{}'",
+        server.uri()
+    ))
+    .unwrap();
+    let pulls = format!("/repos/signalapp/Signal-iOS/commits/{id}/pulls");
+    rt.block_on(async {
+        Mock::given(method("GET"))
+            .and(path(&pulls))
+            .respond_with(replay(include_str!("recordings/pulls.json")))
+            .up_to_n_times(1)
+            .expect(1)
+            .mount(&server)
+            .await;
+        Mock::given(method("GET"))
+            .and(path(&pulls))
+            .respond_with(replay(include_str!("recordings/pulls4055.json")))
+            .expect(1)
+            .mount(&server)
+            .await;
+        Mock::given(method("POST"))
+            .and(path("/graphql"))
+            .and(body_string_contains("4055"))
+            .respond_with(ResponseTemplate::new(401))
+            .expect(1)
+            .mount(&server)
+            .await;
+        Mock::given(method("GET"))
+            .and(path("/repos/signalapp/Signal-iOS/issues/4048"))
+            .respond_with(replay(include_str!("recordings/issue4048.json")))
+            .expect(1)
+            .mount(&server)
+            .await;
+    });
+    let empty = tracker.classify(&repo, &Cache::in_memory().unwrap(), id);
+    assert!(empty.tasks.is_empty() && empty.warnings.is_empty());
+    let v = tracker.classify(&repo, &Cache::in_memory().unwrap(), id);
+    assert_eq!(v.warnings, ["tracker_offline"]);
+    assert_eq!(v.tasks.len(), 1);
+    let task = &v.tasks[0];
+    assert_eq!(task.key.as_str(), "#4048");
+    assert_eq!(task.title, "Signal crashes when pictures are opened");
+    assert_eq!(
+        task.summary,
+        "Signal crashes when a picture is being opened."
+    );
+    assert_eq!(
+        task.url,
+        "https://github.com/signalapp/Signal-iOS/issues/4048"
+    );
+}
