@@ -1,0 +1,33 @@
+{
+  "schema": "swhy-oracle-lines/1",
+  "id": "signal-ios-50",
+  "rev": "a690a26d2cfe1bc15f99d73d2ef2054d41ba5e45",
+  "annotator": "agent:codex",
+  "lines": [
+    {
+      "line": 48,
+      "text": "        owsAssertDebug(maxWidth > 0)",
+      "commit": "111338b59dea9d9604441b45f1ec9236cfe6f27b"
+    },
+    {
+      "line": 50,
+      "text": "        return CVContactShareView.measure(",
+      "commit": "06518f578aa77deeabf50ee2ad18138cc2937bed"
+    },
+    {
+      "line": 51,
+      "text": "            maxWidth: maxWidth,",
+      "commit": "06518f578aa77deeabf50ee2ad18138cc2937bed"
+    },
+    {
+      "line": 52,
+      "text": "            measurementBuilder: measurementBuilder,",
+      "commit": "06518f578aa77deeabf50ee2ad18138cc2937bed"
+    },
+    {
+      "line": 53,
+      "text": "            state: contactShareState.state,",
+      "commit": "06518f578aa77deeabf50ee2ad18138cc2937bed"
+    }
+  ]
+}

@@ -1,0 +1,108 @@
+{
+  "schema": "swhy-oracle-lines/1",
+  "id": "signal-ios-20",
+  "rev": "a690a26d2cfe1bc15f99d73d2ef2054d41ba5e45",
+  "annotator": "agent:codex",
+  "lines": [
+    {
+      "line": 155,
+      "text": "        Self.schedulingStore.setDate(Date(), key: Self.successDateKey, transaction: transaction)",
+      "commit": "bb048e8b59618bd7aa54b84e6afa64675a0b9eb1"
+    },
+    {
+      "line": 157,
+      "text": "        let lastKnownBlockCount = transactionHistory.blockCount",
+      "commit": "235eb5d1191c218476fb365785f2be694b4ee4e3"
+    },
+    {
+      "line": 158,
+      "text": "        let spentItemsCount = transactionHistory.spentItems.count",
+      "commit": "235eb5d1191c218476fb365785f2be694b4ee4e3"
+    },
+    {
+      "line": 159,
+      "text": "        let receivedItemsCount = transactionHistory.receivedItems.count",
+      "commit": "235eb5d1191c218476fb365785f2be694b4ee4e3"
+    },
+    {
+      "line": 161,
+      "text": "        Self.schedulingStore.setUInt64(",
+      "commit": "bb048e8b59618bd7aa54b84e6afa64675a0b9eb1"
+    },
+    {
+      "line": 162,
+      "text": "            lastKnownBlockCount,",
+      "commit": "bb048e8b59618bd7aa54b84e6afa64675a0b9eb1"
+    },
+    {
+      "line": 163,
+      "text": "            key: Self.lastKnownBlockCountKey,",
+      "commit": "bb048e8b59618bd7aa54b84e6afa64675a0b9eb1"
+    },
+    {
+      "line": 164,
+      "text": "            transaction: transaction,",
+      "commit": "bb048e8b59618bd7aa54b84e6afa64675a0b9eb1"
+    },
+    {
+      "line": 166,
+      "text": "        Self.schedulingStore.setInt(",
+      "commit": "bb048e8b59618bd7aa54b84e6afa64675a0b9eb1"
+    },
+    {
+      "line": 167,
+      "text": "            spentItemsCount,",
+      "commit": "bb048e8b59618bd7aa54b84e6afa64675a0b9eb1"
+    },
+    {
+      "line": 168,
+      "text": "            key: Self.lastKnownSpentTXOCountKey,",
+      "commit": "bb048e8b59618bd7aa54b84e6afa64675a0b9eb1"
+    },
+    {
+      "line": 169,
+      "text": "            transaction: transaction,",
+      "commit": "bb048e8b59618bd7aa54b84e6afa64675a0b9eb1"
+    },
+    {
+      "line": 171,
+      "text": "        Self.schedulingStore.setInt(",
+      "commit": "bb048e8b59618bd7aa54b84e6afa64675a0b9eb1"
+    },
+    {
+      "line": 172,
+      "text": "            receivedItemsCount,",
+      "commit": "bb048e8b59618bd7aa54b84e6afa64675a0b9eb1"
+    },
+    {
+      "line": 173,
+      "text": "            key: Self.lastKnownReceivedTXOCountKey,",
+      "commit": "bb048e8b59618bd7aa54b84e6afa64675a0b9eb1"
+    },
+    {
+      "line": 174,
+      "text": "            transaction: transaction,",
+      "commit": "bb048e8b59618bd7aa54b84e6afa64675a0b9eb1"
+    },
+    {
+      "line": 176,
+      "text": "        Self.schedulingStore.setBool(",
+      "commit": "bb048e8b59618bd7aa54b84e6afa64675a0b9eb1"
+    },
+    {
+      "line": 177,
+      "text": "            true,",
+      "commit": "bb048e8b59618bd7aa54b84e6afa64675a0b9eb1"
+    },
+    {
+      "line": 178,
+      "text": "            key: Self.hasReconciledPreviously,",
+      "commit": "bb048e8b59618bd7aa54b84e6afa64675a0b9eb1"
+    },
+    {
+      "line": 179,
+      "text": "            transaction: transaction,",
+      "commit": "bb048e8b59618bd7aa54b84e6afa64675a0b9eb1"
+    }
+  ]
+}

@@ -1,0 +1,23 @@
+{
+  "schema": "swhy-oracle-lines/1",
+  "id": "signal-ios-14",
+  "rev": "a690a26d2cfe1bc15f99d73d2ef2054d41ba5e45",
+  "annotator": "agent:codex",
+  "lines": [
+    {
+      "line": 165,
+      "text": "        CGPoint(",
+      "commit": "5973c326de4900c907accbf85e8b999cc0ca2f6d"
+    },
+    {
+      "line": 166,
+      "text": "            x: x.clamp(rect.minX, rect.maxX),",
+      "commit": "5973c326de4900c907accbf85e8b999cc0ca2f6d"
+    },
+    {
+      "line": 167,
+      "text": "            y: y.clamp(rect.minY, rect.maxY),",
+      "commit": "5973c326de4900c907accbf85e8b999cc0ca2f6d"
+    }
+  ]
+}

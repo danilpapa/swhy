@@ -185,3 +185,13 @@
 | `crates/swhy-core/src/git/ignore.rs`, `crates/swhy-cli/src/main.rs` | Проверка всех изменённых путей для команды ignore-revs |
 | `fixtures/fx-canon.sh`, `crates/swhy-{core,cli}/tests/canon.rs` | Канонизация, классификация и фильтрация истории |
 | `eval/e6.sh`, `eval/e6.py`, `eval/e6-format.py`, `eval/e6.tsv`, `crates/swhy-eval/src/bin/e6.rs` | Замеры на 200 парах из E1 и проверка двух форматтеров |
+
+## [MR #8 · E7](MR-08-E7-line-origins.md)
+
+| Файл | Изменение |
+|---|---|
+| `crates/swhy-core/src/{model,cache}.rs` | Цепочки версий строк и таблица line_origin |
+| `crates/swhy-core/src/track/{symbol,lines,lhdiff}.rs`, `track/lines/statements.rs` | Переходы к родителям, сопоставление операторов и текста |
+| `crates/swhy-core/src/query.rs` | Отбор событий для строк HEAD с учётом удалений при запросе всего символа |
+| `fixtures/fx-lines.sh`, `crates/swhy-core/tests/lines.rs`, `crates/swhy-cli/tests/{history,symbol_history}.rs` | История до и после рефакторинга, пути ObjC, выбор строк в CLI и кеш |
+| `eval/e7.sh`, `crates/swhy-eval/src/bin/swhy-e7.rs`, `eval/oracle/lines/` | Эталон 20 методов из E1 и сравнение с Git |

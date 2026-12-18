@@ -1,0 +1,247 @@
+{
+  "head_sha": "1fd61375bc6df280ae3b9b41852cada3526b2a0d",
+  "worktree_dirty": false,
+  "command": "eval/e7.sh",
+  "params": {
+    "annotator": "agent:codex",
+    "baseline": "git blame -w -M -C",
+    "revision": "a690a26d2cfe1bc15f99d73d2ef2054d41ba5e45",
+    "selection": "20 longest bodies, ties by E1 id",
+    "split": "test",
+    "threshold": 0.85
+  },
+  "metrics": {
+    "blame_accuracy": 0.7800829875518672,
+    "blame_correct": 188,
+    "eligible_lines": 247,
+    "lines": 241,
+    "methods": [
+      {
+        "blame_misses": [
+          707,
+          716,
+          718,
+          726,
+          727,
+          729,
+          742,
+          749,
+          752,
+          754,
+          758,
+          763
+        ],
+        "id": "signal-ios-40",
+        "lines": 52,
+        "swhy_misses": [
+          706,
+          707,
+          708,
+          710,
+          712,
+          713,
+          714,
+          715,
+          716,
+          742,
+          748,
+          749,
+          761,
+          763
+        ]
+      },
+      {
+        "blame_misses": [
+          754,
+          765,
+          771
+        ],
+        "id": "signal-ios-24",
+        "lines": 25,
+        "swhy_misses": []
+      },
+      {
+        "blame_misses": [],
+        "id": "signal-ios-28",
+        "lines": 24,
+        "swhy_misses": []
+      },
+      {
+        "blame_misses": [
+          161,
+          162,
+          163,
+          164,
+          166,
+          167,
+          168,
+          169,
+          171,
+          172,
+          173,
+          174,
+          176,
+          177,
+          178,
+          179
+        ],
+        "id": "signal-ios-20",
+        "lines": 20,
+        "swhy_misses": [
+          161,
+          162,
+          166,
+          167,
+          171,
+          172,
+          176,
+          177
+        ]
+      },
+      {
+        "blame_misses": [
+          34,
+          47,
+          48,
+          55,
+          57
+        ],
+        "id": "signal-ios-36",
+        "lines": 19,
+        "swhy_misses": []
+      },
+      {
+        "blame_misses": [
+          49
+        ],
+        "id": "signal-ios-44",
+        "lines": 18,
+        "swhy_misses": [
+          49
+        ]
+      },
+      {
+        "blame_misses": [
+          378
+        ],
+        "id": "signal-ios-34",
+        "lines": 13,
+        "swhy_misses": [
+          376
+        ]
+      },
+      {
+        "blame_misses": [],
+        "id": "signal-ios-02",
+        "lines": 10,
+        "swhy_misses": []
+      },
+      {
+        "blame_misses": [
+          704
+        ],
+        "id": "signal-ios-32",
+        "lines": 9,
+        "swhy_misses": [
+          704
+        ]
+      },
+      {
+        "blame_misses": [
+          381
+        ],
+        "id": "signal-ios-06",
+        "lines": 7,
+        "swhy_misses": []
+      },
+      {
+        "blame_misses": [
+          50
+        ],
+        "id": "signal-ios-42",
+        "lines": 7,
+        "swhy_misses": []
+      },
+      {
+        "blame_misses": [
+          27
+        ],
+        "id": "signal-ios-22",
+        "lines": 6,
+        "swhy_misses": []
+      },
+      {
+        "blame_misses": [
+          47,
+          48,
+          49
+        ],
+        "id": "signal-ios-30",
+        "lines": 5,
+        "swhy_misses": []
+      },
+      {
+        "blame_misses": [
+          50,
+          51,
+          53
+        ],
+        "id": "signal-ios-50",
+        "lines": 5,
+        "swhy_misses": []
+      },
+      {
+        "blame_misses": [],
+        "id": "signal-ios-08",
+        "lines": 4,
+        "swhy_misses": []
+      },
+      {
+        "blame_misses": [
+          713
+        ],
+        "id": "signal-ios-16",
+        "lines": 4,
+        "swhy_misses": []
+      },
+      {
+        "blame_misses": [],
+        "id": "signal-ios-46",
+        "lines": 4,
+        "swhy_misses": []
+      },
+      {
+        "blame_misses": [],
+        "id": "signal-ios-48",
+        "lines": 4,
+        "swhy_misses": [
+          977,
+          978,
+          979,
+          982
+        ]
+      },
+      {
+        "blame_misses": [
+          165,
+          166,
+          167
+        ],
+        "id": "signal-ios-14",
+        "lines": 3,
+        "swhy_misses": []
+      },
+      {
+        "blame_misses": [
+          243
+        ],
+        "id": "signal-ios-18",
+        "lines": 2,
+        "swhy_misses": []
+      }
+    ],
+    "pass": true,
+    "swhy_accuracy": 0.8796680497925311,
+    "swhy_correct": 212
+  }
+}

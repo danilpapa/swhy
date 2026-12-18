@@ -1,0 +1,268 @@
+{
+  "schema": "swhy-oracle-lines/1",
+  "id": "signal-ios-40",
+  "rev": "a690a26d2cfe1bc15f99d73d2ef2054d41ba5e45",
+  "annotator": "agent:codex",
+  "lines": [
+    {
+      "line": 704,
+      "text": "        do throws(AttachmentInsertError) {",
+      "commit": "e5529f2d896873afa48356f7286b005ff7a62a66"
+    },
+    {
+      "line": 705,
+      "text": "            // Update the placeholder attachment we previously created with the stream info",
+      "commit": "9f29ee802207215c1acb63d860e06d5bef650b24"
+    },
+    {
+      "line": 706,
+      "text": "            try self.attachmentStore.updateAttachmentAsDownloaded(",
+      "commit": "9f29ee802207215c1acb63d860e06d5bef650b24"
+    },
+    {
+      "line": 707,
+      "text": "                attachment: attachment,",
+      "commit": "e5529f2d896873afa48356f7286b005ff7a62a66"
+    },
+    {
+      "line": 708,
+      "text": "                // Not technically true but close enough.",
+      "commit": "9f29ee802207215c1acb63d860e06d5bef650b24"
+    },
+    {
+      "line": 709,
+      "text": "                sourceType: .mediaTierFullsize,",
+      "commit": "ec972806cbcd640827ef09ce760bbea001ae53c3"
+    },
+    {
+      "line": 710,
+      "text": "                priority: .backupRestore,",
+      "commit": "9f29ee802207215c1acb63d860e06d5bef650b24"
+    },
+    {
+      "line": 711,
+      "text": "                streamInfo: Attachment.StreamInfo(pendingAttachment: pendingAttachment),",
+      "commit": "c23eaa6bfc2f72cefebd098a12535821841db8db"
+    },
+    {
+      "line": 712,
+      "text": "                // This is used for \"last viewed\" state which isn't used",
+      "commit": "9f29ee802207215c1acb63d860e06d5bef650b24"
+    },
+    {
+      "line": 713,
+      "text": "                // for oversize text so it doesn't really matter but give",
+      "commit": "9f29ee802207215c1acb63d860e06d5bef650b24"
+    },
+    {
+      "line": 714,
+      "text": "                // a real date anyway.",
+      "commit": "9f29ee802207215c1acb63d860e06d5bef650b24"
+    },
+    {
+      "line": 715,
+      "text": "                timestamp: dateProvider().ows_millisecondsSince1970,",
+      "commit": "9f29ee802207215c1acb63d860e06d5bef650b24"
+    },
+    {
+      "line": 716,
+      "text": "                tx: tx,",
+      "commit": "9f29ee802207215c1acb63d860e06d5bef650b24"
+    },
+    {
+      "line": 718,
+      "text": "            // Make sure to clear out the pending attachment from the orphan table so it isn't deleted!",
+      "commit": "9f29ee802207215c1acb63d860e06d5bef650b24"
+    },
+    {
+      "line": 719,
+      "text": "            self.orphanedAttachmentCleaner.releasePendingAttachment(withId: pendingAttachment.orphanRecordId, tx: tx)",
+      "commit": "9f29ee802207215c1acb63d860e06d5bef650b24"
+    },
+    {
+      "line": 721,
+      "text": "            // Normally, after we create a stream, we schedule it for media tier upload, remove any",
+      "commit": "9f29ee802207215c1acb63d860e06d5bef650b24"
+    },
+    {
+      "line": 722,
+      "text": "            // media tier deletion jobs, etc. But we don't back up oversize text to media tier (since",
+      "commit": "9f29ee802207215c1acb63d860e06d5bef650b24"
+    },
+    {
+      "line": 723,
+      "text": "            // we inline it) so we don't need to do any of that.",
+      "commit": "9f29ee802207215c1acb63d860e06d5bef650b24"
+    },
+    {
+      "line": 725,
+      "text": "        } catch {",
+      "commit": "e5529f2d896873afa48356f7286b005ff7a62a66"
+    },
+    {
+      "line": 726,
+      "text": "            let existingAttachmentId: Attachment.IDType",
+      "commit": "9f29ee802207215c1acb63d860e06d5bef650b24"
+    },
+    {
+      "line": 727,
+      "text": "            switch error {",
+      "commit": "9f29ee802207215c1acb63d860e06d5bef650b24"
+    },
+    {
+      "line": 728,
+      "text": "            case .duplicatePlaintextHash(let id):",
+      "commit": "9f29ee802207215c1acb63d860e06d5bef650b24"
+    },
+    {
+      "line": 729,
+      "text": "                existingAttachmentId = id",
+      "commit": "9f29ee802207215c1acb63d860e06d5bef650b24"
+    },
+    {
+      "line": 731,
+      "text": "            // Already have an attachment with the same plaintext hash or media name!",
+      "commit": "9f29ee802207215c1acb63d860e06d5bef650b24"
+    },
+    {
+      "line": 732,
+      "text": "            // Move all existing references to that copy, instead.",
+      "commit": "9f29ee802207215c1acb63d860e06d5bef650b24"
+    },
+    {
+      "line": 733,
+      "text": "            // Doing so should delete the original attachment pointer.",
+      "commit": "9f29ee802207215c1acb63d860e06d5bef650b24"
+    },
+    {
+      "line": 734,
+      "text": "            // This happens if we have two instances of the same oversized text",
+      "commit": "9f29ee802207215c1acb63d860e06d5bef650b24"
+    },
+    {
+      "line": 735,
+      "text": "            // in the backup (e.g. some long text message was forwarded)",
+      "commit": "9f29ee802207215c1acb63d860e06d5bef650b24"
+    },
+    {
+      "line": 737,
+      "text": "            // Just hold all refs in memory; there shouldn't in practice be",
+      "commit": "9f29ee802207215c1acb63d860e06d5bef650b24"
+    },
+    {
+      "line": 738,
+      "text": "            // so many pointers to the same attachment.",
+      "commit": "9f29ee802207215c1acb63d860e06d5bef650b24"
+    },
+    {
+      "line": 739,
+      "text": "            var references = [AttachmentReference]()",
+      "commit": "9f29ee802207215c1acb63d860e06d5bef650b24"
+    },
+    {
+      "line": 740,
+      "text": "            attachmentStore.enumerateAllReferences(",
+      "commit": "e5529f2d896873afa48356f7286b005ff7a62a66"
+    },
+    {
+      "line": 741,
+      "text": "                toAttachmentId: attachment.id,",
+      "commit": "9f29ee802207215c1acb63d860e06d5bef650b24"
+    },
+    {
+      "line": 742,
+      "text": "                tx: tx,",
+      "commit": "9f29ee802207215c1acb63d860e06d5bef650b24"
+    },
+    {
+      "line": 743,
+      "text": "            ) { reference, _ in",
+      "commit": "9f29ee802207215c1acb63d860e06d5bef650b24"
+    },
+    {
+      "line": 744,
+      "text": "                references.append(reference)",
+      "commit": "9f29ee802207215c1acb63d860e06d5bef650b24"
+    },
+    {
+      "line": 746,
+      "text": "            for reference in references {",
+      "commit": "e5529f2d896873afa48356f7286b005ff7a62a66"
+    },
+    {
+      "line": 747,
+      "text": "                attachmentStore.removeReference(",
+      "commit": "e5529f2d896873afa48356f7286b005ff7a62a66"
+    },
+    {
+      "line": 748,
+      "text": "                    reference: reference,",
+      "commit": "9f29ee802207215c1acb63d860e06d5bef650b24"
+    },
+    {
+      "line": 749,
+      "text": "                    tx: tx,",
+      "commit": "9f29ee802207215c1acb63d860e06d5bef650b24"
+    },
+    {
+      "line": 751,
+      "text": "                let newOwnerParams = AttachmentReference.ConstructionParams(",
+      "commit": "9f29ee802207215c1acb63d860e06d5bef650b24"
+    },
+    {
+      "line": 752,
+      "text": "                    owner: reference.owner.forReassignmentWithContentType(",
+      "commit": "185035784c973642430da46cbb22a6385396d6d8"
+    },
+    {
+      "line": 753,
+      "text": "                        pendingAttachment.contentType,",
+      "commit": "185035784c973642430da46cbb22a6385396d6d8"
+    },
+    {
+      "line": 754,
+      "text": "                        mimeType: pendingAttachment.mimeType,",
+      "commit": "185035784c973642430da46cbb22a6385396d6d8"
+    },
+    {
+      "line": 755,
+      "text": "                    ),",
+      "commit": "185035784c973642430da46cbb22a6385396d6d8"
+    },
+    {
+      "line": 756,
+      "text": "                    sourceFilename: reference.sourceFilename,",
+      "commit": "9f29ee802207215c1acb63d860e06d5bef650b24"
+    },
+    {
+      "line": 757,
+      "text": "                    sourceUnencryptedByteCount: reference.sourceUnencryptedByteCount,",
+      "commit": "9f29ee802207215c1acb63d860e06d5bef650b24"
+    },
+    {
+      "line": 758,
+      "text": "                    sourceMediaSizePixels: reference.sourceMediaSizePixels,",
+      "commit": "9f29ee802207215c1acb63d860e06d5bef650b24"
+    },
+    {
+      "line": 760,
+      "text": "                attachmentStore.addReference(",
+      "commit": "e5529f2d896873afa48356f7286b005ff7a62a66"
+    },
+    {
+      "line": 761,
+      "text": "                    newOwnerParams,",
+      "commit": "9f29ee802207215c1acb63d860e06d5bef650b24"
+    },
+    {
+      "line": 762,
+      "text": "                    attachmentRowId: existingAttachmentId,",
+      "commit": "0762b710982a6cf76ee97e4cd39ecabc6d4f8b83"
+    },
+    {
+      "line": 763,
+      "text": "                    tx: tx,",
+      "commit": "9f29ee802207215c1acb63d860e06d5bef650b24"
+    }
+  ]
+}

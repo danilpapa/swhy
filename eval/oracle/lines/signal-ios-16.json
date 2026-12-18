@@ -1,0 +1,28 @@
+{
+  "schema": "swhy-oracle-lines/1",
+  "id": "signal-ios-16",
+  "rev": "a690a26d2cfe1bc15f99d73d2ef2054d41ba5e45",
+  "annotator": "agent:codex",
+  "lines": [
+    {
+      "line": 711,
+      "text": "        let profileBadge = try await getOneTimeBadge(level: .boostBadge)",
+      "commit": "a3e8141ba97d7ee72e98191a0dd9161f506c289f"
+    },
+    {
+      "line": 712,
+      "text": "        guard let profileBadge else {",
+      "commit": "a3e8141ba97d7ee72e98191a0dd9161f506c289f"
+    },
+    {
+      "line": 713,
+      "text": "            owsFail(\"No badge for this level was found\")",
+      "commit": "cc0cd24f8819baf521f0be57c3b3a5bac728f52e"
+    },
+    {
+      "line": 715,
+      "text": "        return profileBadge",
+      "commit": "cc0cd24f8819baf521f0be57c3b3a5bac728f52e"
+    }
+  ]
+}

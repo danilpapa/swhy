@@ -1,0 +1,58 @@
+{
+  "schema": "swhy-oracle-lines/1",
+  "id": "signal-ios-02",
+  "rev": "a690a26d2cfe1bc15f99d73d2ef2054d41ba5e45",
+  "annotator": "agent:codex",
+  "lines": [
+    {
+      "line": 228,
+      "text": "        if #available(iOS 26.0, *) {",
+      "commit": "aebf620ef9a6f2311963849d91ffa7b5f964d094"
+    },
+    {
+      "line": 229,
+      "text": "            owsAssertDebug(gestureRecognizer === self.interactivePopGestureRecognizer || gestureRecognizer === self.interactiveContentPopGestureRecognizer)",
+      "commit": "aebf620ef9a6f2311963849d91ffa7b5f964d094"
+    },
+    {
+      "line": 230,
+      "text": "        } else {",
+      "commit": "aebf620ef9a6f2311963849d91ffa7b5f964d094"
+    },
+    {
+      "line": 231,
+      "text": "            owsAssertDebug(gestureRecognizer === self.interactivePopGestureRecognizer)",
+      "commit": "d06babf59f8ddc22c2df4680b762b2067fe9bbf5"
+    },
+    {
+      "line": 234,
+      "text": "        guard viewControllers.count > 1 else {",
+      "commit": "190c56b68bcf27c0b5947bb86dcd407f0a1c8a91"
+    },
+    {
+      "line": 235,
+      "text": "            return false",
+      "commit": "190c56b68bcf27c0b5947bb86dcd407f0a1c8a91"
+    },
+    {
+      "line": 238,
+      "text": "        if let child = topViewController?.getFinalNavigationChildController() {",
+      "commit": "520faa95dfd17d5203bd446d92e1720d607c0e49"
+    },
+    {
+      "line": 239,
+      "text": "            return !child.shouldCancelNavigationBack",
+      "commit": "520faa95dfd17d5203bd446d92e1720d607c0e49"
+    },
+    {
+      "line": 240,
+      "text": "        } else {",
+      "commit": "d06babf59f8ddc22c2df4680b762b2067fe9bbf5"
+    },
+    {
+      "line": 241,
+      "text": "            return topViewController != viewControllers.first",
+      "commit": "d06babf59f8ddc22c2df4680b762b2067fe9bbf5"
+    }
+  ]
+}

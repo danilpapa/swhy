@@ -1,4 +1,4 @@
-[← MR #6](MR-06-E5-moves.md) · [PR #5](https://github.com/danilpapa/swhy/pull/5) · [Все MR](README.md) · [Для человека](../changelog/MR-07-E6-canon.md)
+[← MR #6](MR-06-E5-moves.md) · [PR #5](https://github.com/danilpapa/swhy/pull/5) · [Все MR](README.md) · [Для человека](../changelog/MR-07-E6-canon.md) · [MR #8 →](MR-08-E7-line-origins.md)
 
 # MR #7 · E6 — Каноническая форма Swift и классификация изменений
 
@@ -133,4 +133,4 @@ flowchart LR
 
 ---
 
-[← MR #6](MR-06-E5-moves.md) · [PR #5](https://github.com/danilpapa/swhy/pull/5) · [Все MR](README.md) · [Для человека](../changelog/MR-07-E6-canon.md)
+[← MR #6](MR-06-E5-moves.md) · [PR #5](https://github.com/danilpapa/swhy/pull/5) · [Все MR](README.md) · [Для человека](../changelog/MR-07-E6-canon.md) · [MR #8 →](MR-08-E7-line-origins.md)

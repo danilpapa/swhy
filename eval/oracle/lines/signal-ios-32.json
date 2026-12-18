@@ -1,0 +1,53 @@
+{
+  "schema": "swhy-oracle-lines/1",
+  "id": "signal-ios-32",
+  "rev": "a690a26d2cfe1bc15f99d73d2ef2054d41ba5e45",
+  "annotator": "agent:codex",
+  "lines": [
+    {
+      "line": 695,
+      "text": "        guard let callLinkAdminManager else {",
+      "commit": "317226629cee447fd316eb53ba44a147957e8f1e"
+    },
+    {
+      "line": 696,
+      "text": "            owsFailDebug(\"Contains call admin section without a call link admin manager\")",
+      "commit": "317226629cee447fd316eb53ba44a147957e8f1e"
+    },
+    {
+      "line": 697,
+      "text": "            return",
+      "commit": "317226629cee447fd316eb53ba44a147957e8f1e"
+    },
+    {
+      "line": 700,
+      "text": "        EditCallLinkNameViewController(",
+      "commit": "94940ebf8187a1dbb62833e166f2a45b59d5382e"
+    },
+    {
+      "line": 701,
+      "text": "            oldName: callLinkAdminManager.callLinkState?.name ?? \"\",",
+      "commit": "94940ebf8187a1dbb62833e166f2a45b59d5382e"
+    },
+    {
+      "line": 702,
+      "text": "            setNewName: { name in",
+      "commit": "94940ebf8187a1dbb62833e166f2a45b59d5382e"
+    },
+    {
+      "line": 703,
+      "text": "                try await callLinkAdminManager.updateName(name)",
+      "commit": "317226629cee447fd316eb53ba44a147957e8f1e"
+    },
+    {
+      "line": 704,
+      "text": "            },",
+      "commit": "94940ebf8187a1dbb62833e166f2a45b59d5382e"
+    },
+    {
+      "line": 705,
+      "text": "        ).presentInNavController(from: self, forceDarkMode: true)",
+      "commit": "94940ebf8187a1dbb62833e166f2a45b59d5382e"
+    }
+  ]
+}

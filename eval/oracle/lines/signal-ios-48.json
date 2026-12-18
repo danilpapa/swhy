@@ -1,0 +1,28 @@
+{
+  "schema": "swhy-oracle-lines/1",
+  "id": "signal-ios-48",
+  "rev": "a690a26d2cfe1bc15f99d73d2ef2054d41ba5e45",
+  "annotator": "agent:codex",
+  "lines": [
+    {
+      "line": 977,
+      "text": "        guard self == presented else {",
+      "commit": "5c2c48a75c4923b5bc32c755a3b8b81d8bfbf11a"
+    },
+    {
+      "line": 978,
+      "text": "            owsFailDebug(\"unexpected presented: \\(presented)\")",
+      "commit": "5c2c48a75c4923b5bc32c755a3b8b81d8bfbf11a"
+    },
+    {
+      "line": 979,
+      "text": "            return nil",
+      "commit": "5c2c48a75c4923b5bc32c755a3b8b81d8bfbf11a"
+    },
+    {
+      "line": 982,
+      "text": "        return MediaZoomAnimationController(galleryItem: currentItem)",
+      "commit": "5c2c48a75c4923b5bc32c755a3b8b81d8bfbf11a"
+    }
+  ]
+}

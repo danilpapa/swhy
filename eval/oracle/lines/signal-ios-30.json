@@ -1,0 +1,33 @@
+{
+  "schema": "swhy-oracle-lines/1",
+  "id": "signal-ios-30",
+  "rev": "a690a26d2cfe1bc15f99d73d2ef2054d41ba5e45",
+  "annotator": "agent:codex",
+  "lines": [
+    {
+      "line": 46,
+      "text": "        switch self {",
+      "commit": "88f7b13035e790d398219560553ff8ed3fe169a1"
+    },
+    {
+      "line": 47,
+      "text": "        case .implicit:",
+      "commit": "dd6074391eeec81611117733985a15fb501f4123"
+    },
+    {
+      "line": 48,
+      "text": "            return false",
+      "commit": "a146e18aaff423d8e1168c847296ec56cc72b8af"
+    },
+    {
+      "line": 49,
+      "text": "        case let .explicit(info):",
+      "commit": "dd6074391eeec81611117733985a15fb501f4123"
+    },
+    {
+      "line": 50,
+      "text": "            return info.isAddressForLocalUser(address)",
+      "commit": "dd6074391eeec81611117733985a15fb501f4123"
+    }
+  ]
+}

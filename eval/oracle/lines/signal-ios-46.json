@@ -1,0 +1,28 @@
+{
+  "schema": "swhy-oracle-lines/1",
+  "id": "signal-ios-46",
+  "rev": "a690a26d2cfe1bc15f99d73d2ef2054d41ba5e45",
+  "annotator": "agent:codex",
+  "lines": [
+    {
+      "line": 175,
+      "text": "        selectedConfiguration = initialConfiguration",
+      "commit": "9eb567136cbc1ce3b6ccba0c973fcc64bf8e4d09"
+    },
+    {
+      "line": 176,
+      "text": "        selectedConfiguration.isEnabled = durationSeconds != 0",
+      "commit": "9eb567136cbc1ce3b6ccba0c973fcc64bf8e4d09"
+    },
+    {
+      "line": 177,
+      "text": "        selectedConfiguration.durationSeconds = durationSeconds",
+      "commit": "9eb567136cbc1ce3b6ccba0c973fcc64bf8e4d09"
+    },
+    {
+      "line": 178,
+      "text": "        updateNavigationItem()",
+      "commit": "65dccf9f42517cbce1aec152610130013cfec833"
+    }
+  ]
+}

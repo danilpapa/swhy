@@ -325,10 +325,35 @@ fn symbol_response(req: &Request, out: &HistoryOutput) -> Result<History, QueryE
             crate::track::symbol::Options::default(),
         )?;
         answer.warnings.extend(history.warnings);
+        let attribution = crate::track::lines::history(
+            &repo,
+            start,
+            &out.file,
+            &selected.snapshot.key,
+            req.lines.0..=req.lines.1,
+            Some(&cache),
+        )
+        .map_err(|error| answer.warnings.push(format!("line_attribution: {error}")))
+        .ok();
+        let mut affected = std::collections::BTreeMap::new();
+        for row in attribution.iter().flatten() {
+            for version in &row.versions {
+                if !version.class.technical() {
+                    affected
+                        .entry(version.commit.as_str())
+                        .or_insert_with(Vec::new)
+                        .push(row.line);
+                }
+            }
+        }
         for event in history.events {
             let id = gix::ObjectId::from_hex(event.commit.0.as_bytes())
                 .map_err(|e| QueryError::new(ErrorCode::Internal, e.to_string()))?;
-            let confidence = confidence_out(event.confidence);
+            let confidence = confidence_out(if attribution.is_none() {
+                Confidence::Low
+            } else {
+                event.confidence
+            });
             let mut kind = EventKindOut::Introduced;
             for change in &event.kinds {
                 match change {
@@ -386,19 +411,27 @@ fn symbol_response(req: &Request, out: &HistoryOutput) -> Result<History, QueryE
                 continue;
             }
             state.0 = false;
-            let lines = out
-                .history
-                .events
-                .iter()
-                .find(|e| e.info.id == id)
-                .map(|e| {
-                    e.head_lines
-                        .iter()
-                        .copied()
-                        .filter(|line| selected_lines.contains(line))
-                        .collect()
-                })
-                .unwrap_or_else(|| selected_lines.clone());
+            let lines = if attribution.is_none()
+                || event.confidence == Confidence::Low
+                || event.classification.concurrency
+            {
+                selected_lines.clone()
+            } else if let Some(lines) = affected.get(event.commit.as_str()) {
+                lines.clone()
+            } else if req.lines.0 <= selected.snapshot.lines.0
+                && req.lines.1 >= selected.snapshot.lines.1
+                && let Some(text) = out.history.events.iter().find(|e| e.info.id == id)
+            {
+                // A whole-symbol request also includes deletions and
+                // the earlier edits to those no-longer-live lines (E3).
+                text.head_lines
+                    .iter()
+                    .copied()
+                    .filter(|line| selected_lines.contains(line))
+                    .collect()
+            } else {
+                continue;
+            };
             let entry = events
                 .entry((event.date.clone(), event.commit.0))
                 .or_insert_with(|| EventOut {

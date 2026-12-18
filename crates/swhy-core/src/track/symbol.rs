@@ -117,7 +117,8 @@ pub fn signature_changes(before: &ParsedSymbol, after: &ParsedSymbol) -> Vec<Sig
 }
 
 type CrossKey = (ObjectId, ObjectId, Lang);
-struct Context<'a> {
+pub(super) struct Context<'a> {
+    pub(super) keep_anchors: bool,
     repo: &'a Repo,
     start: ObjectId,
     cross_indexes: HashMap<CrossKey, super::edge::Edge>,
@@ -140,7 +141,7 @@ type Match = (
     Option<SymbolKey>,
 );
 impl Context<'_> {
-    fn predecessor(
+    pub(super) fn predecessor(
         &mut self,
         commit: ObjectId,
         parent: ObjectId,
@@ -212,7 +213,11 @@ impl Context<'_> {
             None => Ok((None, vec![EventKind::Introduced], Vec::new(), None)),
         }
     }
-    fn advance(&mut self, start: ObjectId, path: &str) -> Result<Vec<ObjectId>, GitError> {
+    pub(super) fn advance(
+        &mut self,
+        start: ObjectId,
+        path: &str,
+    ) -> Result<Vec<ObjectId>, GitError> {
         if let Some(warnings) = self.path_warnings.get(path) {
             self.warnings.extend(warnings.iter().cloned());
         }
@@ -295,7 +300,11 @@ impl Context<'_> {
         Ok(next)
     }
 
-    fn file(&mut self, commit: ObjectId, path: &str) -> Result<Arc<ParsedFile>, GitError> {
+    pub(super) fn file(
+        &mut self,
+        commit: ObjectId,
+        path: &str,
+    ) -> Result<Arc<ParsedFile>, GitError> {
         let Some(entry) = self.repo.file_entry(commit, path)? else {
             return Ok(Arc::new(self.parser.parse(path, b"")));
         };
@@ -318,6 +327,7 @@ impl Context<'_> {
                 )
                 .0
             }
+            None if self.keep_anchors => self.parser.parse(path, &bytes),
             None => self.parser.parse_for_history(path, &bytes),
         };
         for warning in &file.warnings {
@@ -325,8 +335,10 @@ impl Context<'_> {
         }
         // E4 compares symbols, not statement origins. Keep the full E2 parse
         // in SQLite, but avoid retaining unused anchors in the request memo.
-        for symbol in &mut file.symbols {
-            symbol.anchors.clear();
+        if !self.keep_anchors {
+            for symbol in &mut file.symbols {
+                symbol.anchors.clear();
+            }
         }
         let file = Arc::new(file);
         self.files.insert(cache_key, file.clone());
@@ -526,11 +538,12 @@ pub fn history(
 /// Reuses on-demand parse results and graph jumps across the training grid.
 /// Each production cold measurement constructs a fresh tracker.
 pub struct Tracker<'a> {
-    ctx: Context<'a>,
+    pub(super) ctx: Context<'a>,
 }
 impl<'a> Tracker<'a> {
     pub fn new(repo: &'a Repo, start: ObjectId, cache: Option<&'a Cache>) -> Self {
         let ctx = Context {
+            keep_anchors: false,
             repo,
             start,
             cross_indexes: HashMap::new(),

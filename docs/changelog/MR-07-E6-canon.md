@@ -1,4 +1,4 @@
-[← MR #6](MR-06-E5-moves.md) · [PR #5](https://github.com/danilpapa/swhy/pull/5) · [Все этапы](README.md) · [Техника](../agenticLog/MR-07-E6-canon.md)
+[← MR #6](MR-06-E5-moves.md) · [PR #5](https://github.com/danilpapa/swhy/pull/5) · [Все этапы](README.md) · [Техника](../agenticLog/MR-07-E6-canon.md) · [MR #8 →](MR-08-E7-line-origins.md)
 
 # MR #7 · E6 — Как найти важную правку за переименованиями и отступами
 
@@ -91,4 +91,4 @@ cargo test --locked --workspace
 
 ---
 
-[← MR #6](MR-06-E5-moves.md) · [PR #5](https://github.com/danilpapa/swhy/pull/5) · [Все этапы](README.md) · [Техника](../agenticLog/MR-07-E6-canon.md)
+[← MR #6](MR-06-E5-moves.md) · [PR #5](https://github.com/danilpapa/swhy/pull/5) · [Все этапы](README.md) · [Техника](../agenticLog/MR-07-E6-canon.md) · [MR #8 →](MR-08-E7-line-origins.md)
