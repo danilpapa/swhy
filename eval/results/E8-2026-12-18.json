@@ -1,0 +1,2254 @@
+{
+  "command": "eval/e8.sh",
+  "head_sha": "2ff62791ab6488c1693e6e159d64ffc6199aba1e",
+  "metrics": {
+    "commits": 200,
+    "keywords": {
+      "fn": 10,
+      "fp": 3,
+      "precision": 0.8846153846153846,
+      "recall": 0.696969696969697,
+      "tn": 164,
+      "tp": 23
+    },
+    "linked_commits": 0,
+    "linked_share": 0.0,
+    "swhy": {
+      "fn": 10,
+      "fp": 2,
+      "precision": 0.92,
+      "recall": 0.696969696969697,
+      "tn": 165,
+      "tp": 23
+    }
+  },
+  "params": {
+    "annotator": "agent",
+    "keywords": [
+      "fix",
+      "bug",
+      "crash",
+      "regression",
+      "hotfix",
+      "EXC_BAD_ACCESS",
+      "leak",
+      "retain cycle",
+      "force unwrap",
+      "main thread",
+      "deadlock",
+      "race",
+      "nil",
+      "краш",
+      "баг",
+      "исправ",
+      "падени"
+    ],
+    "labels": "eval/e8.tsv",
+    "network": false,
+    "repo": "Signal-iOS",
+    "selection": "git log --no-merges -200",
+    "sha": "a690a26d2cfe1bc15f99d73d2ef2054d41ba5e45"
+  },
+  "predictions": [
+    {
+      "expected_bugfix": false,
+      "keyword_bugfix": false,
+      "sha": "a690a26d2cfe1bc15f99d73d2ef2054d41ba5e45",
+      "swhy": {
+        "commit_type": "unknown",
+        "confidence": "low",
+        "tasks": [],
+        "warnings": []
+      }
+    },
+    {
+      "expected_bugfix": false,
+      "keyword_bugfix": false,
+      "sha": "35e24c2095a5cb058d7a465308cf5d4dceff19e5",
+      "swhy": {
+        "commit_type": "unknown",
+        "confidence": "low",
+        "tasks": [],
+        "warnings": []
+      }
+    },
+    {
+      "expected_bugfix": false,
+      "keyword_bugfix": false,
+      "sha": "65bfb8952e446d1f8e947d02de5135b63921f768",
+      "swhy": {
+        "commit_type": "unknown",
+        "confidence": "low",
+        "tasks": [],
+        "warnings": []
+      }
+    },
+    {
+      "expected_bugfix": false,
+      "keyword_bugfix": false,
+      "sha": "f549b0ae33ca9051500ed0de4eba9cccbe917010",
+      "swhy": {
+        "commit_type": "unknown",
+        "confidence": "low",
+        "tasks": [],
+        "warnings": []
+      }
+    },
+    {
+      "expected_bugfix": false,
+      "keyword_bugfix": false,
+      "sha": "b40add57049fca871fbc967225b92891eabb2347",
+      "swhy": {
+        "commit_type": "unknown",
+        "confidence": "low",
+        "tasks": [],
+        "warnings": []
+      }
+    },
+    {
+      "expected_bugfix": false,
+      "keyword_bugfix": false,
+      "sha": "394195ac9ade8689d019d4de2425d7709cf20f2f",
+      "swhy": {
+        "commit_type": "unknown",
+        "confidence": "low",
+        "tasks": [],
+        "warnings": []
+      }
+    },
+    {
+      "expected_bugfix": false,
+      "keyword_bugfix": false,
+      "sha": "5681adc2b9d2d9c74183ca8a6ee3373b2de622f6",
+      "swhy": {
+        "commit_type": "unknown",
+        "confidence": "low",
+        "tasks": [],
+        "warnings": []
+      }
+    },
+    {
+      "expected_bugfix": false,
+      "keyword_bugfix": false,
+      "sha": "0177b7908eb69371227f43767f3376567e6350a2",
+      "swhy": {
+        "commit_type": "unknown",
+        "confidence": "low",
+        "tasks": [],
+        "warnings": []
+      }
+    },
+    {
+      "expected_bugfix": false,
+      "keyword_bugfix": false,
+      "sha": "465cb4c973e0235243fad81ce70df22c0ab04cb8",
+      "swhy": {
+        "commit_type": "unknown",
+        "confidence": "low",
+        "tasks": [],
+        "warnings": []
+      }
+    },
+    {
+      "expected_bugfix": false,
+      "keyword_bugfix": false,
+      "sha": "86e23bbc8c64291fa5f33d43bcc151cbe69a6085",
+      "swhy": {
+        "commit_type": "unknown",
+        "confidence": "low",
+        "tasks": [],
+        "warnings": []
+      }
+    },
+    {
+      "expected_bugfix": false,
+      "keyword_bugfix": false,
+      "sha": "9a7a11536bf0fad5964569e6aa8c09d7aa50dab2",
+      "swhy": {
+        "commit_type": "unknown",
+        "confidence": "low",
+        "tasks": [],
+        "warnings": []
+      }
+    },
+    {
+      "expected_bugfix": false,
+      "keyword_bugfix": false,
+      "sha": "9fa8236a83af63b306f37808f5a5be8c93354e5a",
+      "swhy": {
+        "commit_type": "unknown",
+        "confidence": "low",
+        "tasks": [],
+        "warnings": []
+      }
+    },
+    {
+      "expected_bugfix": false,
+      "keyword_bugfix": false,
+      "sha": "4872c1bffcdb7790d689c593acc2b020416dd5b0",
+      "swhy": {
+        "commit_type": "unknown",
+        "confidence": "low",
+        "tasks": [],
+        "warnings": []
+      }
+    },
+    {
+      "expected_bugfix": false,
+      "keyword_bugfix": false,
+      "sha": "eb3cf3d871e80119be3876c109e207d128f24a37",
+      "swhy": {
+        "commit_type": "unknown",
+        "confidence": "low",
+        "tasks": [],
+        "warnings": []
+      }
+    },
+    {
+      "expected_bugfix": false,
+      "keyword_bugfix": false,
+      "sha": "fe734eb0d6d579fafce2a1deb904f1185b192054",
+      "swhy": {
+        "commit_type": "unknown",
+        "confidence": "low",
+        "tasks": [],
+        "warnings": []
+      }
+    },
+    {
+      "expected_bugfix": true,
+      "keyword_bugfix": true,
+      "sha": "b1f0a72d28971d8c7f6181625235c8c106629621",
+      "swhy": {
+        "commit_type": "bugfix",
+        "confidence": "low",
+        "tasks": [],
+        "warnings": []
+      }
+    },
+    {
+      "expected_bugfix": false,
+      "keyword_bugfix": false,
+      "sha": "ff758e483aabcc16cfe65dc401a5a9203dfd8680",
+      "swhy": {
+        "commit_type": "unknown",
+        "confidence": "low",
+        "tasks": [],
+        "warnings": []
+      }
+    },
+    {
+      "expected_bugfix": false,
+      "keyword_bugfix": false,
+      "sha": "08d72b9af6528722bf7569900fc955f6b6c5bb11",
+      "swhy": {
+        "commit_type": "unknown",
+        "confidence": "low",
+        "tasks": [],
+        "warnings": []
+      }
+    },
+    {
+      "expected_bugfix": false,
+      "keyword_bugfix": false,
+      "sha": "2d450153a36d7236a314b2ba458b81a47dd41850",
+      "swhy": {
+        "commit_type": "unknown",
+        "confidence": "low",
+        "tasks": [],
+        "warnings": []
+      }
+    },
+    {
+      "expected_bugfix": false,
+      "keyword_bugfix": false,
+      "sha": "4221f0101ecefef2fa728cbe66f3db5b15cf3e4a",
+      "swhy": {
+        "commit_type": "unknown",
+        "confidence": "low",
+        "tasks": [],
+        "warnings": []
+      }
+    },
+    {
+      "expected_bugfix": false,
+      "keyword_bugfix": false,
+      "sha": "4552a34e9b514c6e6d27c55f1bf848907b182c17",
+      "swhy": {
+        "commit_type": "unknown",
+        "confidence": "low",
+        "tasks": [],
+        "warnings": []
+      }
+    },
+    {
+      "expected_bugfix": false,
+      "keyword_bugfix": false,
+      "sha": "3c864889203adab0f0f4195a1bc12608f9acbd62",
+      "swhy": {
+        "commit_type": "test",
+        "confidence": "high",
+        "tasks": [],
+        "warnings": []
+      }
+    },
+    {
+      "expected_bugfix": false,
+      "keyword_bugfix": false,
+      "sha": "bca0068504d03bf0f34bdbd356ed657bdf675b33",
+      "swhy": {
+        "commit_type": "unknown",
+        "confidence": "low",
+        "tasks": [],
+        "warnings": []
+      }
+    },
+    {
+      "expected_bugfix": false,
+      "keyword_bugfix": false,
+      "sha": "7d7e533ed9aa365276d9ac6a11944f1fef396432",
+      "swhy": {
+        "commit_type": "unknown",
+        "confidence": "low",
+        "tasks": [],
+        "warnings": []
+      }
+    },
+    {
+      "expected_bugfix": false,
+      "keyword_bugfix": false,
+      "sha": "5bc23e218f1b74427729eccdc918314dc11dbe78",
+      "swhy": {
+        "commit_type": "unknown",
+        "confidence": "low",
+        "tasks": [],
+        "warnings": []
+      }
+    },
+    {
+      "expected_bugfix": false,
+      "keyword_bugfix": false,
+      "sha": "a48081cc1ee44f010022b7a7a39347d30e95c96c",
+      "swhy": {
+        "commit_type": "unknown",
+        "confidence": "low",
+        "tasks": [],
+        "warnings": []
+      }
+    },
+    {
+      "expected_bugfix": false,
+      "keyword_bugfix": false,
+      "sha": "b6e5c3cc3ef36b59ed97e374162eedd89a6861f1",
+      "swhy": {
+        "commit_type": "unknown",
+        "confidence": "low",
+        "tasks": [],
+        "warnings": []
+      }
+    },
+    {
+      "expected_bugfix": false,
+      "keyword_bugfix": false,
+      "sha": "1f83b92da789a8e273b6295cf29b1bc3a8db5c70",
+      "swhy": {
+        "commit_type": "unknown",
+        "confidence": "low",
+        "tasks": [],
+        "warnings": []
+      }
+    },
+    {
+      "expected_bugfix": false,
+      "keyword_bugfix": false,
+      "sha": "3c95389d380f0bdb07e05765750b90e8c3837458",
+      "swhy": {
+        "commit_type": "unknown",
+        "confidence": "low",
+        "tasks": [],
+        "warnings": []
+      }
+    },
+    {
+      "expected_bugfix": false,
+      "keyword_bugfix": false,
+      "sha": "a79d943d9d034b0ac060be6d7e0c67853b69500c",
+      "swhy": {
+        "commit_type": "unknown",
+        "confidence": "low",
+        "tasks": [],
+        "warnings": []
+      }
+    },
+    {
+      "expected_bugfix": false,
+      "keyword_bugfix": false,
+      "sha": "c70f94e1ba26cf325a148b7c931f7d11069b2f79",
+      "swhy": {
+        "commit_type": "unknown",
+        "confidence": "low",
+        "tasks": [],
+        "warnings": []
+      }
+    },
+    {
+      "expected_bugfix": false,
+      "keyword_bugfix": false,
+      "sha": "c6e5733505df61a7232902d676d1d09fb63ea946",
+      "swhy": {
+        "commit_type": "unknown",
+        "confidence": "low",
+        "tasks": [],
+        "warnings": []
+      }
+    },
+    {
+      "expected_bugfix": false,
+      "keyword_bugfix": false,
+      "sha": "8d3a76e4a01681e1e543b115e1baf2534db1364c",
+      "swhy": {
+        "commit_type": "unknown",
+        "confidence": "low",
+        "tasks": [],
+        "warnings": []
+      }
+    },
+    {
+      "expected_bugfix": false,
+      "keyword_bugfix": false,
+      "sha": "7d7af612310eccab9b704d56eaa8a1a5988dd713",
+      "swhy": {
+        "commit_type": "unknown",
+        "confidence": "low",
+        "tasks": [],
+        "warnings": []
+      }
+    },
+    {
+      "expected_bugfix": false,
+      "keyword_bugfix": false,
+      "sha": "6564025b10c5fb8e881c5a21d54fa059fdd71680",
+      "swhy": {
+        "commit_type": "unknown",
+        "confidence": "low",
+        "tasks": [],
+        "warnings": []
+      }
+    },
+    {
+      "expected_bugfix": true,
+      "keyword_bugfix": false,
+      "sha": "d5fa15dd3ad217625605659530d2fdbab7e1dc0a",
+      "swhy": {
+        "commit_type": "unknown",
+        "confidence": "low",
+        "tasks": [],
+        "warnings": []
+      }
+    },
+    {
+      "expected_bugfix": false,
+      "keyword_bugfix": false,
+      "sha": "9bbf5ef2c8e3ba2f84942e008c6726a1f4a25614",
+      "swhy": {
+        "commit_type": "unknown",
+        "confidence": "low",
+        "tasks": [],
+        "warnings": []
+      }
+    },
+    {
+      "expected_bugfix": false,
+      "keyword_bugfix": false,
+      "sha": "aaf1aeadbf7054aec4b404e0eefcc0e6ec577e26",
+      "swhy": {
+        "commit_type": "unknown",
+        "confidence": "low",
+        "tasks": [],
+        "warnings": []
+      }
+    },
+    {
+      "expected_bugfix": false,
+      "keyword_bugfix": false,
+      "sha": "83900f85e07e1aed88ca36c69e21a79287504226",
+      "swhy": {
+        "commit_type": "unknown",
+        "confidence": "low",
+        "tasks": [],
+        "warnings": []
+      }
+    },
+    {
+      "expected_bugfix": true,
+      "keyword_bugfix": true,
+      "sha": "a7b77716d37af892618894b8a72f450103c7d3a1",
+      "swhy": {
+        "commit_type": "bugfix",
+        "confidence": "low",
+        "tasks": [],
+        "warnings": []
+      }
+    },
+    {
+      "expected_bugfix": false,
+      "keyword_bugfix": false,
+      "sha": "b965facad1d1b0953e130f39bf35101888a22874",
+      "swhy": {
+        "commit_type": "unknown",
+        "confidence": "low",
+        "tasks": [],
+        "warnings": []
+      }
+    },
+    {
+      "expected_bugfix": true,
+      "keyword_bugfix": true,
+      "sha": "336603bb9502e772c94bf69cb92e47375db90ebe",
+      "swhy": {
+        "commit_type": "bugfix",
+        "confidence": "low",
+        "tasks": [],
+        "warnings": []
+      }
+    },
+    {
+      "expected_bugfix": false,
+      "keyword_bugfix": false,
+      "sha": "69ed1009244113a3824571a6d837af1dc5c95a13",
+      "swhy": {
+        "commit_type": "unknown",
+        "confidence": "low",
+        "tasks": [],
+        "warnings": []
+      }
+    },
+    {
+      "expected_bugfix": false,
+      "keyword_bugfix": false,
+      "sha": "8a5a93354c54763dc40b34d66df2c77ae66ff9aa",
+      "swhy": {
+        "commit_type": "unknown",
+        "confidence": "low",
+        "tasks": [],
+        "warnings": []
+      }
+    },
+    {
+      "expected_bugfix": true,
+      "keyword_bugfix": true,
+      "sha": "7de87fdf97c7e5e24bd722cf9b9a8e638773f955",
+      "swhy": {
+        "commit_type": "bugfix",
+        "confidence": "low",
+        "tasks": [],
+        "warnings": []
+      }
+    },
+    {
+      "expected_bugfix": true,
+      "keyword_bugfix": true,
+      "sha": "3843d3db53d6afaaf437dfecbc011f9fd398f9ae",
+      "swhy": {
+        "commit_type": "bugfix",
+        "confidence": "low",
+        "tasks": [],
+        "warnings": []
+      }
+    },
+    {
+      "expected_bugfix": false,
+      "keyword_bugfix": false,
+      "sha": "a0c12cbf9df8047ee4676955621a73778c72a453",
+      "swhy": {
+        "commit_type": "unknown",
+        "confidence": "low",
+        "tasks": [],
+        "warnings": []
+      }
+    },
+    {
+      "expected_bugfix": true,
+      "keyword_bugfix": true,
+      "sha": "848f4a71d5321116f87091e10a0272ccb01eb23a",
+      "swhy": {
+        "commit_type": "bugfix",
+        "confidence": "low",
+        "tasks": [],
+        "warnings": []
+      }
+    },
+    {
+      "expected_bugfix": false,
+      "keyword_bugfix": false,
+      "sha": "838e419acde5aa811a127f5d0adfa681d65ac73d",
+      "swhy": {
+        "commit_type": "unknown",
+        "confidence": "low",
+        "tasks": [],
+        "warnings": []
+      }
+    },
+    {
+      "expected_bugfix": true,
+      "keyword_bugfix": true,
+      "sha": "33cd6b84e808b541c02c8ecacb1d39ef4fb3fdb4",
+      "swhy": {
+        "commit_type": "bugfix",
+        "confidence": "low",
+        "tasks": [],
+        "warnings": []
+      }
+    },
+    {
+      "expected_bugfix": true,
+      "keyword_bugfix": true,
+      "sha": "a110f38b3adc97210a2670527a5dbe11ac762661",
+      "swhy": {
+        "commit_type": "bugfix",
+        "confidence": "low",
+        "tasks": [],
+        "warnings": []
+      }
+    },
+    {
+      "expected_bugfix": false,
+      "keyword_bugfix": false,
+      "sha": "fa9d5eaf503745669be81b47371469a55b159950",
+      "swhy": {
+        "commit_type": "unknown",
+        "confidence": "low",
+        "tasks": [],
+        "warnings": []
+      }
+    },
+    {
+      "expected_bugfix": false,
+      "keyword_bugfix": false,
+      "sha": "838a7fe7f04d31a26d62d21577c499362ea07e28",
+      "swhy": {
+        "commit_type": "unknown",
+        "confidence": "low",
+        "tasks": [],
+        "warnings": []
+      }
+    },
+    {
+      "expected_bugfix": false,
+      "keyword_bugfix": false,
+      "sha": "304ed0502d4aeee2b5a113389c7b366bf0dac2df",
+      "swhy": {
+        "commit_type": "unknown",
+        "confidence": "low",
+        "tasks": [],
+        "warnings": []
+      }
+    },
+    {
+      "expected_bugfix": false,
+      "keyword_bugfix": false,
+      "sha": "de8b288facfe855fb35742d5cf08e8da09ece11f",
+      "swhy": {
+        "commit_type": "unknown",
+        "confidence": "low",
+        "tasks": [],
+        "warnings": []
+      }
+    },
+    {
+      "expected_bugfix": false,
+      "keyword_bugfix": false,
+      "sha": "902e56d886b1409913e3672366c5aaa301c4d918",
+      "swhy": {
+        "commit_type": "unknown",
+        "confidence": "low",
+        "tasks": [],
+        "warnings": []
+      }
+    },
+    {
+      "expected_bugfix": false,
+      "keyword_bugfix": false,
+      "sha": "30f535bb691b85059330e6ffcfd4230afb2878bb",
+      "swhy": {
+        "commit_type": "unknown",
+        "confidence": "low",
+        "tasks": [],
+        "warnings": []
+      }
+    },
+    {
+      "expected_bugfix": true,
+      "keyword_bugfix": true,
+      "sha": "81efe2f9ca2e8f39d12563a61428680b4b59d234",
+      "swhy": {
+        "commit_type": "bugfix",
+        "confidence": "low",
+        "tasks": [],
+        "warnings": []
+      }
+    },
+    {
+      "expected_bugfix": false,
+      "keyword_bugfix": false,
+      "sha": "dada05cb38b0a446ffbdb6e002a3ce14047101a7",
+      "swhy": {
+        "commit_type": "unknown",
+        "confidence": "low",
+        "tasks": [],
+        "warnings": []
+      }
+    },
+    {
+      "expected_bugfix": false,
+      "keyword_bugfix": false,
+      "sha": "b447f4922d9e1844cbf396ac8d0734dc9d609f6b",
+      "swhy": {
+        "commit_type": "unknown",
+        "confidence": "low",
+        "tasks": [],
+        "warnings": []
+      }
+    },
+    {
+      "expected_bugfix": false,
+      "keyword_bugfix": false,
+      "sha": "a7323fdebec2140982aeb102ce6c588bb0e315aa",
+      "swhy": {
+        "commit_type": "unknown",
+        "confidence": "low",
+        "tasks": [],
+        "warnings": []
+      }
+    },
+    {
+      "expected_bugfix": false,
+      "keyword_bugfix": false,
+      "sha": "a9d18ebb5553733b7d39f4ba92f5227b800ec40d",
+      "swhy": {
+        "commit_type": "unknown",
+        "confidence": "low",
+        "tasks": [],
+        "warnings": []
+      }
+    },
+    {
+      "expected_bugfix": false,
+      "keyword_bugfix": false,
+      "sha": "22ad913818c7cb5779e27f457f977f6a530a6628",
+      "swhy": {
+        "commit_type": "unknown",
+        "confidence": "low",
+        "tasks": [],
+        "warnings": []
+      }
+    },
+    {
+      "expected_bugfix": false,
+      "keyword_bugfix": false,
+      "sha": "266ca0ee3d8b92171cc1bf41d685ff09ef568a32",
+      "swhy": {
+        "commit_type": "unknown",
+        "confidence": "low",
+        "tasks": [],
+        "warnings": []
+      }
+    },
+    {
+      "expected_bugfix": true,
+      "keyword_bugfix": false,
+      "sha": "676d3b510df06b4211341c432d66b0e166825da7",
+      "swhy": {
+        "commit_type": "unknown",
+        "confidence": "low",
+        "tasks": [],
+        "warnings": []
+      }
+    },
+    {
+      "expected_bugfix": true,
+      "keyword_bugfix": false,
+      "sha": "0a90960e6269d19d2745dc4272f50c71460b0323",
+      "swhy": {
+        "commit_type": "unknown",
+        "confidence": "low",
+        "tasks": [],
+        "warnings": []
+      }
+    },
+    {
+      "expected_bugfix": true,
+      "keyword_bugfix": true,
+      "sha": "6aec8fb0cd70fca4cde1593d421d309bd769a9c8",
+      "swhy": {
+        "commit_type": "bugfix",
+        "confidence": "low",
+        "tasks": [],
+        "warnings": []
+      }
+    },
+    {
+      "expected_bugfix": false,
+      "keyword_bugfix": false,
+      "sha": "a703652ce4014cf30a586493a02e30e698ae1a66",
+      "swhy": {
+        "commit_type": "unknown",
+        "confidence": "low",
+        "tasks": [],
+        "warnings": []
+      }
+    },
+    {
+      "expected_bugfix": false,
+      "keyword_bugfix": false,
+      "sha": "3a1e9dae91335c1b90f7aa72070ae872c2e0f481",
+      "swhy": {
+        "commit_type": "unknown",
+        "confidence": "low",
+        "tasks": [],
+        "warnings": []
+      }
+    },
+    {
+      "expected_bugfix": false,
+      "keyword_bugfix": false,
+      "sha": "a7423679ab3e241ba20328a639bc66056072248b",
+      "swhy": {
+        "commit_type": "unknown",
+        "confidence": "low",
+        "tasks": [],
+        "warnings": []
+      }
+    },
+    {
+      "expected_bugfix": false,
+      "keyword_bugfix": false,
+      "sha": "2530276d79d3941ce994865b727b26094ac856a0",
+      "swhy": {
+        "commit_type": "unknown",
+        "confidence": "low",
+        "tasks": [],
+        "warnings": []
+      }
+    },
+    {
+      "expected_bugfix": true,
+      "keyword_bugfix": true,
+      "sha": "4f4de18ffb6b8bc091ceff3e169acd73847cbf21",
+      "swhy": {
+        "commit_type": "bugfix",
+        "confidence": "low",
+        "tasks": [],
+        "warnings": []
+      }
+    },
+    {
+      "expected_bugfix": true,
+      "keyword_bugfix": true,
+      "sha": "f1958632f2e1e4957ef549543b030eeb3283a1c7",
+      "swhy": {
+        "commit_type": "bugfix",
+        "confidence": "low",
+        "tasks": [],
+        "warnings": []
+      }
+    },
+    {
+      "expected_bugfix": true,
+      "keyword_bugfix": true,
+      "sha": "95c64c395cee9ad580ea24b2a0aa9fe45f6ffc7b",
+      "swhy": {
+        "commit_type": "bugfix",
+        "confidence": "low",
+        "tasks": [],
+        "warnings": []
+      }
+    },
+    {
+      "expected_bugfix": false,
+      "keyword_bugfix": false,
+      "sha": "8f549295cf4acfff274a039cc3e19194ff2987f2",
+      "swhy": {
+        "commit_type": "unknown",
+        "confidence": "low",
+        "tasks": [],
+        "warnings": []
+      }
+    },
+    {
+      "expected_bugfix": false,
+      "keyword_bugfix": false,
+      "sha": "df70772c250ba069057ec9d4c77933900f888525",
+      "swhy": {
+        "commit_type": "unknown",
+        "confidence": "low",
+        "tasks": [],
+        "warnings": []
+      }
+    },
+    {
+      "expected_bugfix": false,
+      "keyword_bugfix": false,
+      "sha": "32b101abe2c8b6b5ac3a941ba6729a1fc40a1f19",
+      "swhy": {
+        "commit_type": "unknown",
+        "confidence": "low",
+        "tasks": [],
+        "warnings": []
+      }
+    },
+    {
+      "expected_bugfix": false,
+      "keyword_bugfix": false,
+      "sha": "05c2804f253ccdb1becb6e27aaa40882cdcf34e3",
+      "swhy": {
+        "commit_type": "unknown",
+        "confidence": "low",
+        "tasks": [],
+        "warnings": []
+      }
+    },
+    {
+      "expected_bugfix": false,
+      "keyword_bugfix": false,
+      "sha": "039f7778b4d19bf0413f48005e08405a7491e5de",
+      "swhy": {
+        "commit_type": "unknown",
+        "confidence": "low",
+        "tasks": [],
+        "warnings": []
+      }
+    },
+    {
+      "expected_bugfix": false,
+      "keyword_bugfix": false,
+      "sha": "5fcd034eee4fee39667c0d882f8d872bc5995c1d",
+      "swhy": {
+        "commit_type": "unknown",
+        "confidence": "low",
+        "tasks": [],
+        "warnings": []
+      }
+    },
+    {
+      "expected_bugfix": false,
+      "keyword_bugfix": false,
+      "sha": "dc83a2ecc21927cf7131512af282120444a24ab0",
+      "swhy": {
+        "commit_type": "unknown",
+        "confidence": "low",
+        "tasks": [],
+        "warnings": []
+      }
+    },
+    {
+      "expected_bugfix": false,
+      "keyword_bugfix": false,
+      "sha": "445e791b259facece30f961e1b18cbe94df0fc25",
+      "swhy": {
+        "commit_type": "unknown",
+        "confidence": "low",
+        "tasks": [],
+        "warnings": []
+      }
+    },
+    {
+      "expected_bugfix": true,
+      "keyword_bugfix": false,
+      "sha": "f83fd4d6b5d5cedec5d8c7bb3127035983ebc04e",
+      "swhy": {
+        "commit_type": "unknown",
+        "confidence": "low",
+        "tasks": [],
+        "warnings": []
+      }
+    },
+    {
+      "expected_bugfix": false,
+      "keyword_bugfix": false,
+      "sha": "c2cb85977179067fd61d70cf1af4f42516d42206",
+      "swhy": {
+        "commit_type": "unknown",
+        "confidence": "low",
+        "tasks": [],
+        "warnings": []
+      }
+    },
+    {
+      "expected_bugfix": true,
+      "keyword_bugfix": true,
+      "sha": "726b31fae29b8b0000e2c592fd23ae15be081b8c",
+      "swhy": {
+        "commit_type": "bugfix",
+        "confidence": "low",
+        "tasks": [],
+        "warnings": []
+      }
+    },
+    {
+      "expected_bugfix": false,
+      "keyword_bugfix": false,
+      "sha": "576555b86834683c1b28f84614d70092fcc821c0",
+      "swhy": {
+        "commit_type": "unknown",
+        "confidence": "low",
+        "tasks": [],
+        "warnings": []
+      }
+    },
+    {
+      "expected_bugfix": false,
+      "keyword_bugfix": false,
+      "sha": "8ab8683e4e38f311b5214e03e50431df3dc8792c",
+      "swhy": {
+        "commit_type": "unknown",
+        "confidence": "low",
+        "tasks": [],
+        "warnings": []
+      }
+    },
+    {
+      "expected_bugfix": false,
+      "keyword_bugfix": false,
+      "sha": "d53403afe9225e0838e66b65ccccd7cb8b50921e",
+      "swhy": {
+        "commit_type": "unknown",
+        "confidence": "low",
+        "tasks": [],
+        "warnings": []
+      }
+    },
+    {
+      "expected_bugfix": false,
+      "keyword_bugfix": false,
+      "sha": "21ee635fbbcb57b5d8a848d3869b7e5c1e3cbca4",
+      "swhy": {
+        "commit_type": "unknown",
+        "confidence": "low",
+        "tasks": [],
+        "warnings": []
+      }
+    },
+    {
+      "expected_bugfix": false,
+      "keyword_bugfix": false,
+      "sha": "c72509df4a728601e77f6b705d1b9d9a49b3f412",
+      "swhy": {
+        "commit_type": "unknown",
+        "confidence": "low",
+        "tasks": [],
+        "warnings": []
+      }
+    },
+    {
+      "expected_bugfix": false,
+      "keyword_bugfix": false,
+      "sha": "76483bc08b19057d6f7b39d966e2d4578aaf97ed",
+      "swhy": {
+        "commit_type": "test",
+        "confidence": "high",
+        "tasks": [],
+        "warnings": []
+      }
+    },
+    {
+      "expected_bugfix": false,
+      "keyword_bugfix": false,
+      "sha": "a84baf204d2fea8d70115421caf614b8a7587ad3",
+      "swhy": {
+        "commit_type": "unknown",
+        "confidence": "low",
+        "tasks": [],
+        "warnings": []
+      }
+    },
+    {
+      "expected_bugfix": false,
+      "keyword_bugfix": false,
+      "sha": "2de3cc7bc82932a2cde246c4a699ecc64adafb4b",
+      "swhy": {
+        "commit_type": "unknown",
+        "confidence": "low",
+        "tasks": [],
+        "warnings": []
+      }
+    },
+    {
+      "expected_bugfix": false,
+      "keyword_bugfix": false,
+      "sha": "53fffc8b7f066aea96e46b35dba37d73facacf64",
+      "swhy": {
+        "commit_type": "unknown",
+        "confidence": "low",
+        "tasks": [],
+        "warnings": []
+      }
+    },
+    {
+      "expected_bugfix": false,
+      "keyword_bugfix": false,
+      "sha": "35e223d25a90ff9ab6300834739103dff2616859",
+      "swhy": {
+        "commit_type": "unknown",
+        "confidence": "low",
+        "tasks": [],
+        "warnings": []
+      }
+    },
+    {
+      "expected_bugfix": false,
+      "keyword_bugfix": false,
+      "sha": "427f985cc79d0967f40385691a09e36c0f132d96",
+      "swhy": {
+        "commit_type": "unknown",
+        "confidence": "low",
+        "tasks": [],
+        "warnings": []
+      }
+    },
+    {
+      "expected_bugfix": false,
+      "keyword_bugfix": false,
+      "sha": "c28bf96f43268a89a05e755d8f641461d256cb31",
+      "swhy": {
+        "commit_type": "unknown",
+        "confidence": "low",
+        "tasks": [],
+        "warnings": []
+      }
+    },
+    {
+      "expected_bugfix": false,
+      "keyword_bugfix": false,
+      "sha": "c9864321e827d58134a6cf1595a499c6bc4fd25c",
+      "swhy": {
+        "commit_type": "unknown",
+        "confidence": "low",
+        "tasks": [],
+        "warnings": []
+      }
+    },
+    {
+      "expected_bugfix": true,
+      "keyword_bugfix": true,
+      "sha": "5fc9c3f82d5956d31053b489fa040527d3aad891",
+      "swhy": {
+        "commit_type": "bugfix",
+        "confidence": "low",
+        "tasks": [],
+        "warnings": []
+      }
+    },
+    {
+      "expected_bugfix": false,
+      "keyword_bugfix": false,
+      "sha": "4d8ecdc37f46e2451ce063f8ad36756a30b54a03",
+      "swhy": {
+        "commit_type": "unknown",
+        "confidence": "low",
+        "tasks": [],
+        "warnings": []
+      }
+    },
+    {
+      "expected_bugfix": false,
+      "keyword_bugfix": false,
+      "sha": "51294966c50466f362eec81f0ce376020c8f00c2",
+      "swhy": {
+        "commit_type": "unknown",
+        "confidence": "low",
+        "tasks": [],
+        "warnings": []
+      }
+    },
+    {
+      "expected_bugfix": true,
+      "keyword_bugfix": true,
+      "sha": "15de75fc72d9fd2235e72cdb469bda71a35099cb",
+      "swhy": {
+        "commit_type": "bugfix",
+        "confidence": "low",
+        "tasks": [],
+        "warnings": []
+      }
+    },
+    {
+      "expected_bugfix": false,
+      "keyword_bugfix": false,
+      "sha": "bb852e166aee3eadcdf2c8afc121ff5929a3c2ee",
+      "swhy": {
+        "commit_type": "unknown",
+        "confidence": "low",
+        "tasks": [],
+        "warnings": []
+      }
+    },
+    {
+      "expected_bugfix": false,
+      "keyword_bugfix": false,
+      "sha": "bab94576baedbd6697ac785f49951bca0f8ecce9",
+      "swhy": {
+        "commit_type": "unknown",
+        "confidence": "low",
+        "tasks": [],
+        "warnings": []
+      }
+    },
+    {
+      "expected_bugfix": true,
+      "keyword_bugfix": true,
+      "sha": "4a392b40a46fa33280fee6e99db0ebe6f2e777a6",
+      "swhy": {
+        "commit_type": "bugfix",
+        "confidence": "low",
+        "tasks": [],
+        "warnings": []
+      }
+    },
+    {
+      "expected_bugfix": false,
+      "keyword_bugfix": false,
+      "sha": "1610ef421f73027e51c3fb1952a0f5d7c23ac163",
+      "swhy": {
+        "commit_type": "unknown",
+        "confidence": "low",
+        "tasks": [],
+        "warnings": []
+      }
+    },
+    {
+      "expected_bugfix": false,
+      "keyword_bugfix": false,
+      "sha": "509e59c1f1e0103f50a10b3c11cd520ff7081a4b",
+      "swhy": {
+        "commit_type": "unknown",
+        "confidence": "low",
+        "tasks": [],
+        "warnings": []
+      }
+    },
+    {
+      "expected_bugfix": false,
+      "keyword_bugfix": false,
+      "sha": "a517f21745256021eb702eae9c1674bfa701e86d",
+      "swhy": {
+        "commit_type": "unknown",
+        "confidence": "low",
+        "tasks": [],
+        "warnings": []
+      }
+    },
+    {
+      "expected_bugfix": true,
+      "keyword_bugfix": true,
+      "sha": "3107b88c3a1005ae7f7d587b1197fbe01f06e881",
+      "swhy": {
+        "commit_type": "bugfix",
+        "confidence": "low",
+        "tasks": [],
+        "warnings": []
+      }
+    },
+    {
+      "expected_bugfix": true,
+      "keyword_bugfix": true,
+      "sha": "bea22888b79482bf4964a16a502fc4ea28de0e96",
+      "swhy": {
+        "commit_type": "bugfix",
+        "confidence": "low",
+        "tasks": [],
+        "warnings": []
+      }
+    },
+    {
+      "expected_bugfix": false,
+      "keyword_bugfix": false,
+      "sha": "c21b264a9a5de753b011c03b3f873133883e5974",
+      "swhy": {
+        "commit_type": "unknown",
+        "confidence": "low",
+        "tasks": [],
+        "warnings": []
+      }
+    },
+    {
+      "expected_bugfix": true,
+      "keyword_bugfix": true,
+      "sha": "5617e21f1898272029e4e9e0ecf06b35f2e43f30",
+      "swhy": {
+        "commit_type": "bugfix",
+        "confidence": "low",
+        "tasks": [],
+        "warnings": []
+      }
+    },
+    {
+      "expected_bugfix": false,
+      "keyword_bugfix": false,
+      "sha": "5ed2dab2ce1e343cc3467f5930bc6c53d08becbe",
+      "swhy": {
+        "commit_type": "unknown",
+        "confidence": "low",
+        "tasks": [],
+        "warnings": []
+      }
+    },
+    {
+      "expected_bugfix": false,
+      "keyword_bugfix": false,
+      "sha": "01032cf6f0f3caf39d8a7141ffa400f980b1a3c3",
+      "swhy": {
+        "commit_type": "unknown",
+        "confidence": "low",
+        "tasks": [],
+        "warnings": []
+      }
+    },
+    {
+      "expected_bugfix": false,
+      "keyword_bugfix": false,
+      "sha": "488cf9da45b3a15329696087e47c8fa4b7026627",
+      "swhy": {
+        "commit_type": "unknown",
+        "confidence": "low",
+        "tasks": [],
+        "warnings": []
+      }
+    },
+    {
+      "expected_bugfix": false,
+      "keyword_bugfix": false,
+      "sha": "2207a784ba644972e25ab31f010d5ee2c200eb65",
+      "swhy": {
+        "commit_type": "unknown",
+        "confidence": "low",
+        "tasks": [],
+        "warnings": []
+      }
+    },
+    {
+      "expected_bugfix": false,
+      "keyword_bugfix": false,
+      "sha": "86e162274651383ce78810b74b28b0549883a526",
+      "swhy": {
+        "commit_type": "unknown",
+        "confidence": "low",
+        "tasks": [],
+        "warnings": []
+      }
+    },
+    {
+      "expected_bugfix": false,
+      "keyword_bugfix": false,
+      "sha": "119f06be06fc48e0a9a2f5b7107704e50001ed04",
+      "swhy": {
+        "commit_type": "unknown",
+        "confidence": "low",
+        "tasks": [],
+        "warnings": []
+      }
+    },
+    {
+      "expected_bugfix": false,
+      "keyword_bugfix": false,
+      "sha": "9256c95833a12c84578e4062ef0129ae2467f8cb",
+      "swhy": {
+        "commit_type": "unknown",
+        "confidence": "low",
+        "tasks": [],
+        "warnings": []
+      }
+    },
+    {
+      "expected_bugfix": false,
+      "keyword_bugfix": false,
+      "sha": "2d14600d1183b0431053a7309e3ad03cea9c2370",
+      "swhy": {
+        "commit_type": "unknown",
+        "confidence": "low",
+        "tasks": [],
+        "warnings": []
+      }
+    },
+    {
+      "expected_bugfix": false,
+      "keyword_bugfix": false,
+      "sha": "23d495570914b68ea0e5427be649d238a64a8d9e",
+      "swhy": {
+        "commit_type": "unknown",
+        "confidence": "low",
+        "tasks": [],
+        "warnings": []
+      }
+    },
+    {
+      "expected_bugfix": true,
+      "keyword_bugfix": false,
+      "sha": "9c3730e135f46d993f1bfd288219ab614fada0ee",
+      "swhy": {
+        "commit_type": "unknown",
+        "confidence": "low",
+        "tasks": [],
+        "warnings": []
+      }
+    },
+    {
+      "expected_bugfix": false,
+      "keyword_bugfix": false,
+      "sha": "a6e6bbc7f5fd7efdf5b6f36704429be44fed7aaa",
+      "swhy": {
+        "commit_type": "unknown",
+        "confidence": "low",
+        "tasks": [],
+        "warnings": []
+      }
+    },
+    {
+      "expected_bugfix": false,
+      "keyword_bugfix": false,
+      "sha": "5869bdb6a3897a7c094f40624017b90261b29412",
+      "swhy": {
+        "commit_type": "unknown",
+        "confidence": "low",
+        "tasks": [],
+        "warnings": []
+      }
+    },
+    {
+      "expected_bugfix": false,
+      "keyword_bugfix": false,
+      "sha": "8429f8ff0c17afbec612e671f9a52a83fab71b5b",
+      "swhy": {
+        "commit_type": "unknown",
+        "confidence": "low",
+        "tasks": [],
+        "warnings": []
+      }
+    },
+    {
+      "expected_bugfix": false,
+      "keyword_bugfix": false,
+      "sha": "07e4cb95b3d430b634124e0c3ce5d92b3e9ed180",
+      "swhy": {
+        "commit_type": "unknown",
+        "confidence": "low",
+        "tasks": [],
+        "warnings": []
+      }
+    },
+    {
+      "expected_bugfix": false,
+      "keyword_bugfix": false,
+      "sha": "f44d202c60334da1bb29c366dec513bea28ef246",
+      "swhy": {
+        "commit_type": "unknown",
+        "confidence": "low",
+        "tasks": [],
+        "warnings": []
+      }
+    },
+    {
+      "expected_bugfix": false,
+      "keyword_bugfix": false,
+      "sha": "2e6383cd8036346c0b73a64c5dedb445f97bb2f7",
+      "swhy": {
+        "commit_type": "unknown",
+        "confidence": "low",
+        "tasks": [],
+        "warnings": []
+      }
+    },
+    {
+      "expected_bugfix": false,
+      "keyword_bugfix": false,
+      "sha": "8e057d26f52014ac0bdfcb83ab93a8f9176b7d7b",
+      "swhy": {
+        "commit_type": "unknown",
+        "confidence": "low",
+        "tasks": [],
+        "warnings": []
+      }
+    },
+    {
+      "expected_bugfix": false,
+      "keyword_bugfix": false,
+      "sha": "07b58edc44eec29079f55d4ea563c245575f3134",
+      "swhy": {
+        "commit_type": "unknown",
+        "confidence": "low",
+        "tasks": [],
+        "warnings": []
+      }
+    },
+    {
+      "expected_bugfix": false,
+      "keyword_bugfix": false,
+      "sha": "833c11a8484d0b160711b8e431dcfefd1a7e9422",
+      "swhy": {
+        "commit_type": "unknown",
+        "confidence": "low",
+        "tasks": [],
+        "warnings": []
+      }
+    },
+    {
+      "expected_bugfix": false,
+      "keyword_bugfix": false,
+      "sha": "bc707b2f9cf39df8ae9f2efe3870362cbf95e760",
+      "swhy": {
+        "commit_type": "unknown",
+        "confidence": "low",
+        "tasks": [],
+        "warnings": []
+      }
+    },
+    {
+      "expected_bugfix": false,
+      "keyword_bugfix": true,
+      "sha": "1125f0a236aa30a77e8555c03262888aa6f8ebd1",
+      "swhy": {
+        "commit_type": "bugfix",
+        "confidence": "low",
+        "tasks": [],
+        "warnings": []
+      }
+    },
+    {
+      "expected_bugfix": false,
+      "keyword_bugfix": false,
+      "sha": "a2a9be7a78080b7765bf50561dcf9a3943f1ec07",
+      "swhy": {
+        "commit_type": "unknown",
+        "confidence": "low",
+        "tasks": [],
+        "warnings": []
+      }
+    },
+    {
+      "expected_bugfix": false,
+      "keyword_bugfix": false,
+      "sha": "ff5593b9026a9abc9122abb708bff172531bd994",
+      "swhy": {
+        "commit_type": "unknown",
+        "confidence": "low",
+        "tasks": [],
+        "warnings": []
+      }
+    },
+    {
+      "expected_bugfix": false,
+      "keyword_bugfix": false,
+      "sha": "a1a21228d3bb6a0d6ec76517a4dbe15ec7cbd0d9",
+      "swhy": {
+        "commit_type": "unknown",
+        "confidence": "low",
+        "tasks": [],
+        "warnings": []
+      }
+    },
+    {
+      "expected_bugfix": false,
+      "keyword_bugfix": false,
+      "sha": "b0d9aa68e1dded1455bc8dc210e150a360f1d1f7",
+      "swhy": {
+        "commit_type": "unknown",
+        "confidence": "low",
+        "tasks": [],
+        "warnings": []
+      }
+    },
+    {
+      "expected_bugfix": false,
+      "keyword_bugfix": false,
+      "sha": "4dd754a133a7d4129c131995cba0a0cf03f0b014",
+      "swhy": {
+        "commit_type": "unknown",
+        "confidence": "low",
+        "tasks": [],
+        "warnings": []
+      }
+    },
+    {
+      "expected_bugfix": false,
+      "keyword_bugfix": false,
+      "sha": "05b987b59d00e4b2cac6859a3a586f42cac5c1e0",
+      "swhy": {
+        "commit_type": "unknown",
+        "confidence": "low",
+        "tasks": [],
+        "warnings": []
+      }
+    },
+    {
+      "expected_bugfix": false,
+      "keyword_bugfix": false,
+      "sha": "5fb829ce1982e40707c64056c01e5ad5988f9f79",
+      "swhy": {
+        "commit_type": "unknown",
+        "confidence": "low",
+        "tasks": [],
+        "warnings": []
+      }
+    },
+    {
+      "expected_bugfix": false,
+      "keyword_bugfix": false,
+      "sha": "7b074b04def9c6084714f20246a63f7e06f54337",
+      "swhy": {
+        "commit_type": "unknown",
+        "confidence": "low",
+        "tasks": [],
+        "warnings": []
+      }
+    },
+    {
+      "expected_bugfix": true,
+      "keyword_bugfix": false,
+      "sha": "762f5065f189d2d63c56acc816ef90851ffb8928",
+      "swhy": {
+        "commit_type": "unknown",
+        "confidence": "low",
+        "tasks": [],
+        "warnings": []
+      }
+    },
+    {
+      "expected_bugfix": false,
+      "keyword_bugfix": true,
+      "sha": "076bf5b11c68e69caf91871513cdea4cf7982f06",
+      "swhy": {
+        "commit_type": "bugfix",
+        "confidence": "low",
+        "tasks": [],
+        "warnings": []
+      }
+    },
+    {
+      "expected_bugfix": true,
+      "keyword_bugfix": false,
+      "sha": "6dacc1b96aab1e4e9dd25d18451f39e75c62a670",
+      "swhy": {
+        "commit_type": "unknown",
+        "confidence": "low",
+        "tasks": [],
+        "warnings": []
+      }
+    },
+    {
+      "expected_bugfix": false,
+      "keyword_bugfix": false,
+      "sha": "b602a299bac3bf4f3dacc6316475f615f411f172",
+      "swhy": {
+        "commit_type": "unknown",
+        "confidence": "low",
+        "tasks": [],
+        "warnings": []
+      }
+    },
+    {
+      "expected_bugfix": false,
+      "keyword_bugfix": false,
+      "sha": "b4de3f189ceb3e68bab2442b2bcc36b1118002b1",
+      "swhy": {
+        "commit_type": "unknown",
+        "confidence": "low",
+        "tasks": [],
+        "warnings": []
+      }
+    },
+    {
+      "expected_bugfix": true,
+      "keyword_bugfix": true,
+      "sha": "bb1612542a836bab38c640883512d9e314b550ec",
+      "swhy": {
+        "commit_type": "bugfix",
+        "confidence": "low",
+        "tasks": [],
+        "warnings": []
+      }
+    },
+    {
+      "expected_bugfix": false,
+      "keyword_bugfix": false,
+      "sha": "ee4b2300dd291c0a54553333b876c8c27463a9b3",
+      "swhy": {
+        "commit_type": "unknown",
+        "confidence": "low",
+        "tasks": [],
+        "warnings": []
+      }
+    },
+    {
+      "expected_bugfix": false,
+      "keyword_bugfix": false,
+      "sha": "460041c1604f50b2a6adfd679fe9117cfcdfbe68",
+      "swhy": {
+        "commit_type": "unknown",
+        "confidence": "low",
+        "tasks": [],
+        "warnings": []
+      }
+    },
+    {
+      "expected_bugfix": true,
+      "keyword_bugfix": true,
+      "sha": "5e872c191f613a960b7f7f481ce704fd56a80479",
+      "swhy": {
+        "commit_type": "bugfix",
+        "confidence": "low",
+        "tasks": [],
+        "warnings": []
+      }
+    },
+    {
+      "expected_bugfix": true,
+      "keyword_bugfix": true,
+      "sha": "d813eb5c06cf16af54df8ca4f1084d38f8def1ee",
+      "swhy": {
+        "commit_type": "bugfix",
+        "confidence": "low",
+        "tasks": [],
+        "warnings": []
+      }
+    },
+    {
+      "expected_bugfix": false,
+      "keyword_bugfix": false,
+      "sha": "16e2c75006c0b41f42f69c2e31c1c12c546453b0",
+      "swhy": {
+        "commit_type": "unknown",
+        "confidence": "low",
+        "tasks": [],
+        "warnings": []
+      }
+    },
+    {
+      "expected_bugfix": false,
+      "keyword_bugfix": false,
+      "sha": "c2037c3f50dd98b417d6716418f84d952506181a",
+      "swhy": {
+        "commit_type": "unknown",
+        "confidence": "low",
+        "tasks": [],
+        "warnings": []
+      }
+    },
+    {
+      "expected_bugfix": false,
+      "keyword_bugfix": false,
+      "sha": "b6beaf01029a239df6b9b300c3524389a1b8bca3",
+      "swhy": {
+        "commit_type": "unknown",
+        "confidence": "low",
+        "tasks": [],
+        "warnings": []
+      }
+    },
+    {
+      "expected_bugfix": false,
+      "keyword_bugfix": false,
+      "sha": "e79c6dc2c3928a1304e9c1de0e43c2d8afbb9818",
+      "swhy": {
+        "commit_type": "unknown",
+        "confidence": "low",
+        "tasks": [],
+        "warnings": []
+      }
+    },
+    {
+      "expected_bugfix": false,
+      "keyword_bugfix": false,
+      "sha": "0302b9268946fa053f9672ea7b63ad85a4b26391",
+      "swhy": {
+        "commit_type": "unknown",
+        "confidence": "low",
+        "tasks": [],
+        "warnings": []
+      }
+    },
+    {
+      "expected_bugfix": false,
+      "keyword_bugfix": false,
+      "sha": "81ec95257b0ac90b02af3f58150d2eeb8b0f707f",
+      "swhy": {
+        "commit_type": "unknown",
+        "confidence": "low",
+        "tasks": [],
+        "warnings": []
+      }
+    },
+    {
+      "expected_bugfix": false,
+      "keyword_bugfix": false,
+      "sha": "2d5d4e74560587bc5520531799e4ca3c6eee016c",
+      "swhy": {
+        "commit_type": "unknown",
+        "confidence": "low",
+        "tasks": [],
+        "warnings": []
+      }
+    },
+    {
+      "expected_bugfix": false,
+      "keyword_bugfix": false,
+      "sha": "9794aeeb46c98685a5b245a9c8db6d7d7be52ad9",
+      "swhy": {
+        "commit_type": "unknown",
+        "confidence": "low",
+        "tasks": [],
+        "warnings": []
+      }
+    },
+    {
+      "expected_bugfix": false,
+      "keyword_bugfix": false,
+      "sha": "34b048d44f1becbb6085629f8275ffb6aee585d3",
+      "swhy": {
+        "commit_type": "unknown",
+        "confidence": "low",
+        "tasks": [],
+        "warnings": []
+      }
+    },
+    {
+      "expected_bugfix": false,
+      "keyword_bugfix": false,
+      "sha": "d090d3beb8d8fa6771b9635e0f3cfcd934db5430",
+      "swhy": {
+        "commit_type": "unknown",
+        "confidence": "low",
+        "tasks": [],
+        "warnings": []
+      }
+    },
+    {
+      "expected_bugfix": false,
+      "keyword_bugfix": false,
+      "sha": "7d37a820e4f14e4c5c24e7bbfee24db9280df298",
+      "swhy": {
+        "commit_type": "unknown",
+        "confidence": "low",
+        "tasks": [],
+        "warnings": []
+      }
+    },
+    {
+      "expected_bugfix": false,
+      "keyword_bugfix": false,
+      "sha": "b8acb11f752598384a1fd4ebfb5390d2ddc4c8e7",
+      "swhy": {
+        "commit_type": "unknown",
+        "confidence": "low",
+        "tasks": [],
+        "warnings": []
+      }
+    },
+    {
+      "expected_bugfix": false,
+      "keyword_bugfix": false,
+      "sha": "322e7a40e10a76c11ce4add1d0cba9c6bbd5fbde",
+      "swhy": {
+        "commit_type": "unknown",
+        "confidence": "low",
+        "tasks": [],
+        "warnings": []
+      }
+    },
+    {
+      "expected_bugfix": false,
+      "keyword_bugfix": false,
+      "sha": "b1fcd28abcd15c470ce5a798a19513973ae833f9",
+      "swhy": {
+        "commit_type": "unknown",
+        "confidence": "low",
+        "tasks": [],
+        "warnings": []
+      }
+    },
+    {
+      "expected_bugfix": false,
+      "keyword_bugfix": false,
+      "sha": "29543c3fbe294d7ba9f2455036e6fd1b6a263084",
+      "swhy": {
+        "commit_type": "unknown",
+        "confidence": "low",
+        "tasks": [],
+        "warnings": []
+      }
+    },
+    {
+      "expected_bugfix": false,
+      "keyword_bugfix": false,
+      "sha": "d61bf2a51c99d1c408bbf655d124f482836e58f2",
+      "swhy": {
+        "commit_type": "unknown",
+        "confidence": "low",
+        "tasks": [],
+        "warnings": []
+      }
+    },
+    {
+      "expected_bugfix": false,
+      "keyword_bugfix": false,
+      "sha": "754a6a9c79b6217e190c40293c4eca8c6106459f",
+      "swhy": {
+        "commit_type": "unknown",
+        "confidence": "low",
+        "tasks": [],
+        "warnings": []
+      }
+    },
+    {
+      "expected_bugfix": false,
+      "keyword_bugfix": false,
+      "sha": "5b2e7e7e475bd4f19ae4445abd7fd525d7463592",
+      "swhy": {
+        "commit_type": "unknown",
+        "confidence": "low",
+        "tasks": [],
+        "warnings": []
+      }
+    },
+    {
+      "expected_bugfix": false,
+      "keyword_bugfix": false,
+      "sha": "43f29c2b51a706173257bd56d6afa5aad71e0358",
+      "swhy": {
+        "commit_type": "unknown",
+        "confidence": "low",
+        "tasks": [],
+        "warnings": []
+      }
+    },
+    {
+      "expected_bugfix": false,
+      "keyword_bugfix": false,
+      "sha": "78ed33e4fdbdcaedff2891f17648061a9cb51d35",
+      "swhy": {
+        "commit_type": "unknown",
+        "confidence": "low",
+        "tasks": [],
+        "warnings": []
+      }
+    },
+    {
+      "expected_bugfix": false,
+      "keyword_bugfix": false,
+      "sha": "cbed005fca05cc04de626f10d339946df49f09c0",
+      "swhy": {
+        "commit_type": "unknown",
+        "confidence": "low",
+        "tasks": [],
+        "warnings": []
+      }
+    },
+    {
+      "expected_bugfix": true,
+      "keyword_bugfix": false,
+      "sha": "4fc65bcb8392988257feb6d4e3a31f5cbc4d0849",
+      "swhy": {
+        "commit_type": "unknown",
+        "confidence": "low",
+        "tasks": [],
+        "warnings": []
+      }
+    },
+    {
+      "expected_bugfix": false,
+      "keyword_bugfix": false,
+      "sha": "acdbf843881a2082ef5d8e700d8730b04dc85dce",
+      "swhy": {
+        "commit_type": "unknown",
+        "confidence": "low",
+        "tasks": [],
+        "warnings": []
+      }
+    },
+    {
+      "expected_bugfix": false,
+      "keyword_bugfix": false,
+      "sha": "d4ceba54c5b0a7f97dd92015d3a941286d488bcf",
+      "swhy": {
+        "commit_type": "unknown",
+        "confidence": "low",
+        "tasks": [],
+        "warnings": []
+      }
+    },
+    {
+      "expected_bugfix": false,
+      "keyword_bugfix": false,
+      "sha": "df720c7886291c4ac5853e6b26a4ed9a6809debd",
+      "swhy": {
+        "commit_type": "unknown",
+        "confidence": "low",
+        "tasks": [],
+        "warnings": []
+      }
+    },
+    {
+      "expected_bugfix": false,
+      "keyword_bugfix": false,
+      "sha": "33482d6c450d716094e190af94fede07c2d794f1",
+      "swhy": {
+        "commit_type": "unknown",
+        "confidence": "low",
+        "tasks": [],
+        "warnings": []
+      }
+    },
+    {
+      "expected_bugfix": false,
+      "keyword_bugfix": false,
+      "sha": "dfc274de7bb37920a9037b6e382337117c31e425",
+      "swhy": {
+        "commit_type": "unknown",
+        "confidence": "low",
+        "tasks": [],
+        "warnings": []
+      }
+    },
+    {
+      "expected_bugfix": false,
+      "keyword_bugfix": false,
+      "sha": "78a036434cdf7008f7e35c418783bfb329005b7c",
+      "swhy": {
+        "commit_type": "unknown",
+        "confidence": "low",
+        "tasks": [],
+        "warnings": []
+      }
+    },
+    {
+      "expected_bugfix": false,
+      "keyword_bugfix": false,
+      "sha": "55e4c6e46aaf592131fa57587e106a3d2fce6841",
+      "swhy": {
+        "commit_type": "unknown",
+        "confidence": "low",
+        "tasks": [],
+        "warnings": []
+      }
+    },
+    {
+      "expected_bugfix": false,
+      "keyword_bugfix": false,
+      "sha": "8d5f0f760cd675d10149f1505b310db9a1cb74ae",
+      "swhy": {
+        "commit_type": "unknown",
+        "confidence": "low",
+        "tasks": [],
+        "warnings": []
+      }
+    },
+    {
+      "expected_bugfix": false,
+      "keyword_bugfix": true,
+      "sha": "38fe90ccb8f3507287aed04f6dd5f2ffa27056a7",
+      "swhy": {
+        "commit_type": "unknown",
+        "confidence": "low",
+        "tasks": [],
+        "warnings": []
+      }
+    },
+    {
+      "expected_bugfix": true,
+      "keyword_bugfix": false,
+      "sha": "218f96510ebd697c3e2cde249e7d128a4778f0e7",
+      "swhy": {
+        "commit_type": "unknown",
+        "confidence": "low",
+        "tasks": [],
+        "warnings": []
+      }
+    },
+    {
+      "expected_bugfix": false,
+      "keyword_bugfix": false,
+      "sha": "6813d09dc8522a3fcbc49cb705ff703f4790e5a3",
+      "swhy": {
+        "commit_type": "unknown",
+        "confidence": "low",
+        "tasks": [],
+        "warnings": []
+      }
+    },
+    {
+      "expected_bugfix": false,
+      "keyword_bugfix": false,
+      "sha": "c6f9bfae46de4da7e05f35c9dc7923e01ac01a1f",
+      "swhy": {
+        "commit_type": "unknown",
+        "confidence": "low",
+        "tasks": [],
+        "warnings": []
+      }
+    },
+    {
+      "expected_bugfix": false,
+      "keyword_bugfix": false,
+      "sha": "57ecaf846838975d91d91493836632bb7b7afaf8",
+      "swhy": {
+        "commit_type": "unknown",
+        "confidence": "low",
+        "tasks": [],
+        "warnings": []
+      }
+    },
+    {
+      "expected_bugfix": false,
+      "keyword_bugfix": false,
+      "sha": "d2b8785e79fc2e251fda5c734c486836313f49fe",
+      "swhy": {
+        "commit_type": "unknown",
+        "confidence": "low",
+        "tasks": [],
+        "warnings": []
+      }
+    },
+    {
+      "expected_bugfix": false,
+      "keyword_bugfix": false,
+      "sha": "f259aa028755e83f8c769b4e0378437bbb405c06",
+      "swhy": {
+        "commit_type": "unknown",
+        "confidence": "low",
+        "tasks": [],
+        "warnings": []
+      }
+    },
+    {
+      "expected_bugfix": false,
+      "keyword_bugfix": false,
+      "sha": "2e2ff241fc88973ab528c795d9d3be5237e08458",
+      "swhy": {
+        "commit_type": "unknown",
+        "confidence": "low",
+        "tasks": [],
+        "warnings": []
+      }
+    },
+    {
+      "expected_bugfix": false,
+      "keyword_bugfix": false,
+      "sha": "06e7fe3ac35fddf02b7045d8853fac1a4ff99b64",
+      "swhy": {
+        "commit_type": "unknown",
+        "confidence": "low",
+        "tasks": [],
+        "warnings": []
+      }
+    },
+    {
+      "expected_bugfix": false,
+      "keyword_bugfix": false,
+      "sha": "6bda512f1eb5bb78b1b2a31a1f96247fc41786a3",
+      "swhy": {
+        "commit_type": "unknown",
+        "confidence": "low",
+        "tasks": [],
+        "warnings": []
+      }
+    },
+    {
+      "expected_bugfix": false,
+      "keyword_bugfix": false,
+      "sha": "44d7684a3c9a4ac942cb517c641858373cf7835a",
+      "swhy": {
+        "commit_type": "unknown",
+        "confidence": "low",
+        "tasks": [],
+        "warnings": []
+      }
+    },
+    {
+      "expected_bugfix": false,
+      "keyword_bugfix": false,
+      "sha": "120dc63a0afb88fa059dbbeebc416793e002a602",
+      "swhy": {
+        "commit_type": "unknown",
+        "confidence": "low",
+        "tasks": [],
+        "warnings": []
+      }
+    },
+    {
+      "expected_bugfix": false,
+      "keyword_bugfix": false,
+      "sha": "b3a4401067c2ac03a9a4d2d1b9ad418d508c41f2",
+      "swhy": {
+        "commit_type": "unknown",
+        "confidence": "low",
+        "tasks": [],
+        "warnings": []
+      }
+    },
+    {
+      "expected_bugfix": false,
+      "keyword_bugfix": false,
+      "sha": "b4dc6a4b45ffb6fbfaab1df715a87af76bce3ec1",
+      "swhy": {
+        "commit_type": "unknown",
+        "confidence": "low",
+        "tasks": [],
+        "warnings": []
+      }
+    },
+    {
+      "expected_bugfix": false,
+      "keyword_bugfix": false,
+      "sha": "5aabcb8a633b202be4df9adca8616a892f4d2a33",
+      "swhy": {
+        "commit_type": "unknown",
+        "confidence": "low",
+        "tasks": [],
+        "warnings": []
+      }
+    },
+    {
+      "expected_bugfix": false,
+      "keyword_bugfix": false,
+      "sha": "79665cabe643833ef1dc220613576406e7ae3839",
+      "swhy": {
+        "commit_type": "unknown",
+        "confidence": "low",
+        "tasks": [],
+        "warnings": []
+      }
+    },
+    {
+      "expected_bugfix": false,
+      "keyword_bugfix": false,
+      "sha": "f70dd8d8c650aa3fd5d73237aab17f089a45d8a2",
+      "swhy": {
+        "commit_type": "unknown",
+        "confidence": "low",
+        "tasks": [],
+        "warnings": []
+      }
+    },
+    {
+      "expected_bugfix": true,
+      "keyword_bugfix": false,
+      "sha": "58d759b8f57a2a04471333e176cd198a2c7abf56",
+      "swhy": {
+        "commit_type": "unknown",
+        "confidence": "low",
+        "tasks": [],
+        "warnings": []
+      }
+    },
+    {
+      "expected_bugfix": false,
+      "keyword_bugfix": false,
+      "sha": "e311c0eca8076328a806f57cfecdb4423fdf0d5d",
+      "swhy": {
+        "commit_type": "unknown",
+        "confidence": "low",
+        "tasks": [],
+        "warnings": []
+      }
+    }
+  ]
+}
