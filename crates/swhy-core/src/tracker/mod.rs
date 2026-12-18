@@ -179,7 +179,11 @@ impl Tracker {
                 continue;
             }
             let task = if gh {
-                self.issue(&project, &key)
+                match self.issue(&project, &key) {
+                    Some(github::Reference::Issue(task)) => Some(task),
+                    Some(github::Reference::PullRequest) => continue,
+                    None => None,
+                }
             } else {
                 self.jira(&key)
             };

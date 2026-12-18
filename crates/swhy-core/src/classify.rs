@@ -579,3 +579,83 @@ pub(crate) fn decide(
         warnings,
     }
 }
+
+#[cfg(test)]
+mod commit_rules {
+    use super::*;
+    use CommitType::*;
+    use Confidence::*;
+
+    #[test]
+    fn conventional_branch_and_keyword_precedence() {
+        for (msg, merge, branches, expected) in [
+            ("fix(ui): crash", false, vec![], (Bugfix, Medium)),
+            ("hotfix: crash", false, vec![], (Bugfix, Medium)),
+            ("feat: fix", false, vec![], (Feature, Medium)),
+            (
+                "refactor(scope)!: code",
+                false,
+                vec![],
+                (CommitType::Refactoring, Medium),
+            ),
+            ("test: regression", false, vec![], (Test, Medium)),
+            ("build: crash", false, vec![], (Build, Medium)),
+            ("chore: clean", false, vec![], (Build, Medium)),
+            (
+                "Merge branch 'bugfix/j' into main",
+                true,
+                vec![],
+                (Bugfix, Medium),
+            ),
+            ("Merge remote", true, vec![], (Merge, High)),
+            (
+                "update",
+                false,
+                vec!["hotfix/ios".to_owned()],
+                (Bugfix, Medium),
+            ),
+            ("Исправление падения", false, vec![], (Bugfix, Low)),
+            ("prefix fixture trace buggy", false, vec![], (Unknown, Low)),
+        ] {
+            let v = decide(msg, merge, None, &branches, vec![]);
+            assert_eq!((v.commit_type, v.confidence), expected, "{msg}");
+        }
+        for word in [
+            "fix",
+            "bug",
+            "crash",
+            "regression",
+            "hotfix",
+            "EXC_BAD_ACCESS",
+            "leak",
+            "retain cycle",
+            "force unwrap",
+            "main thread",
+            "deadlock",
+            "race",
+            "nil",
+            "краш",
+            "баг",
+            "исправ",
+            "падени",
+        ] {
+            assert!(bug_keywords(word), "{word}");
+        }
+    }
+
+    #[test]
+    fn build_paths_are_exclusive() {
+        let mut paths = [
+            "Package.swift",
+            "Project.swift",
+            "X/App.xcodeproj/project.pbxproj",
+            "Podfile",
+            "config.xcconfig",
+        ]
+        .map(String::from)
+        .to_vec();
+        assert_eq!(files(&paths), Some(Build));
+        paths.push("App.swift".into());
+        assert_eq!(files(&paths), None);
+    }
+}

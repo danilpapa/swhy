@@ -39,8 +39,9 @@ impl Tracker {
             };
             // Never let an untrusted checkout redirect environment credentials to another host.
             let origin = url.origin().ascii_serialization();
-            if (origin == "https://api.github.com"
-                || std::env::var("SWHY_TRACKER_ORIGIN").as_deref() == Ok(&origin))
+            if std::env::var("SWHY_TRACKER_ORIGIN")
+                .unwrap_or_else(|_| "https://api.github.com".into())
+                == origin
                 && let Ok(token) = std::env::var("SWHY_TRACKER_TOKEN")
             {
                 req = if self.settings.kind == "jira"
@@ -90,6 +91,7 @@ impl Tracker {
             .collect::<Vec<_>>()
             .join("\n");
         let mut child = Command::new(binary)
+            .env_remove("SWHY_TRACKER_TOKEN")
             .stdin(Stdio::piped())
             .stdout(Stdio::piped())
             .stderr(Stdio::null())

@@ -3,6 +3,11 @@ use regex::Regex;
 use serde_json::json;
 use std::collections::BTreeSet;
 
+pub(super) enum Reference {
+    Issue(Task),
+    PullRequest,
+}
+
 impl Tracker {
     pub(super) fn project(&self, repo: &crate::git::repo::Repo) -> String {
         if !self.settings.repo.is_empty() {
@@ -84,13 +89,13 @@ impl Tracker {
         complete.then_some(())
     }
 
-    pub(super) fn issue(&self, project: &str, key: &str) -> Option<Task> {
+    pub(super) fn issue(&self, project: &str, key: &str) -> Option<Reference> {
         let (prefix, n) = key.split_once('#')?;
         let project = if prefix.is_empty() { project } else { prefix };
         let number = n.parse::<u64>().ok()?;
         let issue = self.request(&format!("/repos/{project}/issues/{number}"), None)?;
         if issue.get("pull_request").is_some() {
-            return None;
+            return Some(Reference::PullRequest);
         }
         let title = issue["title"].as_str()?;
         let kind = issue["labels"]
@@ -99,12 +104,12 @@ impl Tracker {
             .filter_map(|l| l["name"].as_str())
             .find(|s| matches!(s.to_lowercase().as_str(), "bug" | "regression"))
             .unwrap_or("issue");
-        Some(Task {
+        Some(Reference::Issue(Task {
             key: TaskKey(key.into()),
             title: title.into(),
             kind: kind.into(),
             summary: summary(issue["body"].as_str().unwrap_or_default(), title),
             url: issue["html_url"].as_str().unwrap_or_default().into(),
-        })
+        }))
     }
 }
