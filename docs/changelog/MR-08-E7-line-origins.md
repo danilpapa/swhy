@@ -1,4 +1,4 @@
-[← MR #7](MR-07-E6-canon.md) · [PR #6](https://github.com/danilpapa/swhy/pull/6) · [Все этапы](README.md) · [Техника](../agenticLog/MR-08-E7-line-origins.md)
+[← MR #7](MR-07-E6-canon.md) · [PR #6](https://github.com/danilpapa/swhy/pull/6) · [Все этапы](README.md) · [Техника](../agenticLog/MR-08-E7-line-origins.md) · [MR #9 →](MR-09-E8-commit-types.md)
 
 # MR #8 · E7 — Когда изменилась именно эта строка
 
@@ -108,4 +108,4 @@ eval/e7.sh
 
 ---
 
-[← MR #7](MR-07-E6-canon.md) · [PR #6](https://github.com/danilpapa/swhy/pull/6) · [Все этапы](README.md) · [Техника](../agenticLog/MR-08-E7-line-origins.md)
+[← MR #7](MR-07-E6-canon.md) · [PR #6](https://github.com/danilpapa/swhy/pull/6) · [Все этапы](README.md) · [Техника](../agenticLog/MR-08-E7-line-origins.md) · [MR #9 →](MR-09-E8-commit-types.md)

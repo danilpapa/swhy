@@ -1,4 +1,4 @@
-[← MR #7](MR-07-E6-canon.md) · [PR #6](https://github.com/danilpapa/swhy/pull/6) · [Все MR](README.md) · [Для человека](../changelog/MR-08-E7-line-origins.md)
+[← MR #7](MR-07-E6-canon.md) · [PR #6](https://github.com/danilpapa/swhy/pull/6) · [Все MR](README.md) · [Для человека](../changelog/MR-08-E7-line-origins.md) · [MR #9 →](MR-09-E8-commit-types.md)
 
 # MR #8 · E7 — Атрибуция строк внутри символа
 
@@ -101,4 +101,4 @@ crates/swhy-core/src/
 
 ---
 
-[← MR #7](MR-07-E6-canon.md) · [PR #6](https://github.com/danilpapa/swhy/pull/6) · [Все MR](README.md) · [Для человека](../changelog/MR-08-E7-line-origins.md)
+[← MR #7](MR-07-E6-canon.md) · [PR #6](https://github.com/danilpapa/swhy/pull/6) · [Все MR](README.md) · [Для человека](../changelog/MR-08-E7-line-origins.md) · [MR #9 →](MR-09-E8-commit-types.md)
