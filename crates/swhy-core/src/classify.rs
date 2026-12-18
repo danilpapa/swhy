@@ -422,7 +422,7 @@ use gix::{ObjectId, object::tree::diff::ChangeDetached};
 use regex::Regex;
 use std::sync::LazyLock;
 
-pub const CLASSIFIER_VERSION: i64 = 1;
+pub const CLASSIFIER_VERSION: i64 = 2;
 
 /// E8 baseline, shared with the last rule in the classifier.
 pub fn bug_keywords(message: &str) -> bool {
@@ -504,11 +504,13 @@ pub(crate) fn strong_signal(
         None => git.empty_tree(),
     };
     let after = git.find_commit(id)?.tree()?;
-    let changes = git.diff_tree_to_tree(
+    let mut changes = git.diff_tree_to_tree(
         &before,
         &after,
         gix::diff::Options::default().with_rewrites(None),
     )?;
+    // A changed directory is also reported by gix, alongside its changed files.
+    changes.retain(|c| !c.entry_mode().is_tree());
     let paths = changes
         .iter()
         .map(|c| c.location().to_string())

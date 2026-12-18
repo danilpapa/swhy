@@ -81,10 +81,7 @@ impl Tracker {
             "github" | "none" | "" => (),
             "jira"
                 if !settings.base_url.is_empty()
-                    && matches!(settings.api_version, None | Some(2 | 3)) =>
-            {
-                ()
-            }
+                    && matches!(settings.api_version, None | Some(2 | 3)) => {}
             _ => return Err("invalid_tracker"),
         }
         settings.base_url = settings.base_url.trim_end_matches('/').to_owned();
