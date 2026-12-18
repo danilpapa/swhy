@@ -911,18 +911,18 @@ existing logic, especially checks that look redundant. Typical size: 300-1500 to
 **Требования к задаче:**
 
 - код собирается и тестируется через `swift test` в Docker на Linux, без симулятора: SPM-пакеты и модули приложений, которые собираются как пакеты;
-- история репозитория сохраняется до базовой ревизии включительно, всё будущее удаляется: ветки и теги после базы, затем `git reflog expire --expire=now --all && git gc --prune=now`. Иначе агент найдёт будущий фикс через `git log --all` — так уже случалось на SWE-bench;
+- в отдельной копии для задачи история Signal-iOS сохраняется до базовой ревизии включительно, всё будущее удаляется: ветки и теги после базы, затем `git reflog expire --expire=now --all && git gc --prune=now`. Иначе агент найдёт будущий фикс через `git log --all` — так уже случалось на SWE-bench;
 - описание в `bench/tasks/<id>/task.toml`:
 
 ```toml
-id = "alamofire-0007"
-repo = "https://github.com/Alamofire/Alamofire"
+id = "signal-ios-0007"
+repo = "https://github.com/signalapp/Signal-iOS"
 base = "<sha>"
 source = "real"                  # real | synthetic
 issue = """Текст задачи для агента"""
-fail_to_pass = ["AlamofireTests/RequestTests/test_x()"]
+fail_to_pass = ["SignalTests/RequestTests/test_x()"]
 pass_to_pass = "all"
-hidden_guard = ["AlamofireTests/SessionTests/test_z()"]
+hidden_guard = ["SignalTests/SessionTests/test_z()"]
 hidden_patch = "hidden_guard.patch"  # добавляет T_Z на базу
 timeout_min = 30
 ```
@@ -1009,7 +1009,7 @@ claude --bare -p "$(cat prompt.md)" \
 | --- | --- | --- |
 | tree-sitter-swift плохо разбирает реальный код | E2: доля файлов без `ERROR` < 98% на Signal-iOS | Вспомогательная утилита на SwiftSyntax (`swhy-swiftsyntax`, Swift CLI), которую ядро вызывает как процесс и получает JSON символов. Только для файлов с ошибками |
 | ObjC → Swift сопоставляется плохо | E9: точность на парах < 0,6 | Оставить метод → метод с `confidence: low` и показом кандидатов; соответствие строк ObjC → Swift — в «дальнейшее развитие» |
-| Мало реальных задач-ловушек | E16: меньше 8 реальных | Добрать синтетическими, считать отдельно; расширить поиск на SPM-пакеты (Alamofire, Kingfisher, swift-\*) |
+| Мало реальных задач-ловушек | E16: меньше 8 реальных | Расширить поиск на SPM-пакеты внутри Signal-iOS. Недостающие задачи добрать синтетическими и считать отдельно. |
 | Покрытие Xcode 26 ненадёжно, ID тестов Swift Testing не принимаются | E12, шаг 0 | Уровень `covered` и `guarding` считать через SPM-пакеты и `swift test`; для приложений — только `history` |
 | Бюджет эксперимента с агентом | E17: пилот 5 прогонов дороже плана | Варианты А, Б, В1 без В2; дешевле модель, но одна на весь эксперимент; 5 прогонов вместо 9 |
 | Нет Jira в открытых репозиториях | E1 | Оценка на GitHub Issues и PR; Jira — тесты на записанных ответах без обращения к рабочим проектам. Корпоративный код и данные в текст и репозиторий не попадают |
