@@ -8,7 +8,7 @@ use crate::{
 use gix::{ObjectId, object::tree::diff::ChangeDetached};
 use std::collections::BTreeSet;
 
-fn formatting(lang: Lang, before: &[u8], after: &[u8]) -> bool {
+pub(crate) fn formatting(lang: Lang, before: &[u8], after: &[u8]) -> bool {
     if std::str::from_utf8(before).is_err() || std::str::from_utf8(after).is_err() {
         return false;
     }

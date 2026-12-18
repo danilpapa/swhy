@@ -1,0 +1,10 @@
+{
+  "key": "HADOOP-2",
+  "fields": {
+    "summary": "Reused Keys and Values fail with a Combiner",
+    "description": "If the map function reuses the key or value by destructively modifying it after the output.collect(key,value) call and your application uses a combiner, the data is corrupted by having lots of instances with the last key or value.",
+    "issuetype": {
+      "name": "Bug"
+    }
+  }
+}

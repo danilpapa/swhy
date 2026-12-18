@@ -281,12 +281,38 @@ pub fn query(req: &Request) -> Response {
 /// The E3 text walk stays available through `run_history` for its baseline.
 fn symbol_response(req: &Request, out: &HistoryOutput) -> Result<History, QueryError> {
     let mut answer = history_response(out);
+    let repo = Repo::discover(&req.cwd)?;
+    let cache = open_cache(&repo, &req.cache, &mut answer.warnings);
+    let tracker = crate::tracker::Tracker::for_repo(&repo).unwrap_or_else(|warning| {
+        answer.warnings.push(warning.into());
+        crate::tracker::Tracker::default()
+    });
+    let enrich = |event: &mut EventOut, id, warnings: &mut Vec<String>| {
+        let v = tracker.classify(&repo, &cache, id);
+        event.commit_type = v.commit_type;
+        // An unknown type makes no claim about the certainty of the line walk.
+        if v.commit_type != CommitType::Unknown {
+            event.confidence = confidence_out(
+                v.confidence
+                    .max(event.confidence.unwrap_or(Confidence::High)),
+            );
+        }
+        if let Some(task) = v.tasks.into_iter().next() {
+            event.task = Some(task.key.0);
+            event.title = (!task.title.is_empty()).then_some(task.title);
+            event.summary = (!task.summary.is_empty()).then_some(task.summary);
+        }
+        warnings.extend(v.warnings);
+    };
     if out.symbols.is_empty() || !out.history.warnings.is_empty() {
+        for (event, source) in answer.events.iter_mut().zip(&out.history.events) {
+            enrich(event, source.info.id, &mut answer.warnings);
+        }
+        answer.warnings.sort();
+        answer.warnings.dedup();
         return Ok(answer);
     }
-    let repo = Repo::discover(&req.cwd)?;
     let start = repo.resolve(&req.rev)?;
-    let cache = open_cache(&repo, &req.cache, &mut answer.warnings);
     let blob = repo
         .blob_at(&start.to_string(), &out.file)?
         .ok_or_else(|| QueryError::new(ErrorCode::NotTracked, "start file disappeared"))?;
@@ -470,7 +496,13 @@ fn symbol_response(req: &Request, out: &HistoryOutput) -> Result<History, QueryE
             }
         }
     }
-    answer.events = events.into_values().collect();
+    answer.events.clear();
+    for ((_, sha), mut event) in events {
+        let id = gix::ObjectId::from_hex(sha.as_bytes())
+            .map_err(|e| QueryError::new(ErrorCode::Internal, e.to_string()))?;
+        enrich(&mut event, id, &mut answer.warnings);
+        answer.events.push(event);
+    }
     answer.moves = moves;
     answer.warnings.sort();
     answer.warnings.dedup();

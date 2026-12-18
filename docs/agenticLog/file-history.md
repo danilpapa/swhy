@@ -195,3 +195,15 @@
 | `crates/swhy-core/src/query.rs` | Отбор событий для строк HEAD с учётом удалений при запросе всего символа |
 | `fixtures/fx-lines.sh`, `crates/swhy-core/tests/lines.rs`, `crates/swhy-cli/tests/{history,symbol_history}.rs` | История до и после рефакторинга, пути ObjC, выбор строк в CLI и кеш |
 | `eval/e7.sh`, `crates/swhy-eval/src/bin/swhy-e7.rs`, `eval/oracle/lines/` | Эталон 20 методов из E1 и сравнение с Git |
+
+## [MR #9 · E8](MR-09-E8-commit-types.md)
+
+| Файлы | Изменение |
+|---|---|
+| `Cargo.toml`, `Cargo.lock`, `crates/swhy-core/Cargo.toml` | Зависимости HTTP, регулярных выражений и тестового сервера |
+| `crates/swhy-core/src/{model,classify,query,cache}.rs`, `git/ignore.rs` | Классификация коммита, повторное использование проверки форматирования, кеш и проекция в историю |
+| `crates/swhy-core/src/tracker/{mod,github,jira}.rs`, новый `http.rs` | Настройки, GitHub, Jira, ограничение запросов и запуск локальной модели |
+| `fixtures/fx-commit-types.sh`, `crates/swhy-core/tests/commit_types.rs`, `recordings/` | Новый сценарий истории, wiremock и проверка доверенного адреса |
+| `crates/swhy-cli/tests/history.rs` и снимки reload и shallow | Проверка типа слияния, предупреждений и статистики кеша |
+| `crates/swhy-eval/src/bin/swhy-e8.rs`, `eval/e8.sh`, `eval/e8.tsv`, `eval/results/E8-2026-12-18.json` | Новый замер, метки и результаты для 200 коммитов |
+| `docs/TZ.md`, `docs/decisions.md`, `docs/progress.md`, `docs/work/E8-checklist.md`, `docs/work/reviews/E8.md` | Единый датасет, ADR, статус и независимая проверка |

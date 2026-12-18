@@ -51,6 +51,14 @@ impl From<rusqlite::Error> for CacheError {
 }
 
 const SCHEMA: &str = "
+CREATE TABLE IF NOT EXISTS commit_info (
+ sha TEXT NOT NULL, classifier_version INTEGER NOT NULL, scope TEXT NOT NULL,
+ data TEXT NOT NULL, fetched INTEGER NOT NULL, PRIMARY KEY (sha,classifier_version,scope)
+) WITHOUT ROWID;
+CREATE TABLE IF NOT EXISTS tasks (
+ scope TEXT NOT NULL, key TEXT NOT NULL, data TEXT NOT NULL, fetched INTEGER NOT NULL,
+ PRIMARY KEY (scope,key)
+) WITHOUT ROWID;
 CREATE TABLE IF NOT EXISTS line_origin (
  start TEXT NOT NULL, path TEXT NOT NULL, anchor BLOB NOT NULL,
  data BLOB NOT NULL, PRIMARY KEY (start, path, anchor)
@@ -87,7 +95,9 @@ CREATE TABLE IF NOT EXISTS line_history (
 ";
 
 /// Tables of the cache, for `swhy cache stats`.
-pub const TABLES: [&str; 5] = [
+pub const TABLES: [&str; 7] = [
+    "tasks",
+    "commit_info",
     "line_origin",
     "parse",
     "file_commits",
@@ -376,4 +386,47 @@ pub fn parse_blob(
     }
     file.warnings.extend(problems);
     (file, Lookup::Miss)
+}
+
+impl Cache {
+    pub(crate) fn classification(
+        &self,
+        sha: &str,
+        scope: &str,
+    ) -> Option<(crate::model::CommitClassification, bool)> {
+        let (data,fresh):(String,bool)=self.conn.query_row("SELECT data, fetched > unixepoch()-86400 FROM commit_info WHERE sha=? AND classifier_version=? AND scope=?",params![sha,crate::classify::CLASSIFIER_VERSION,scope],|row|Ok((row.get(0)?,row.get(1)?))).ok()?;
+        Some((serde_json::from_str(&data).ok()?, fresh))
+    }
+    pub(crate) fn save_classification(
+        &self,
+        sha: &str,
+        scope: &str,
+        v: &crate::model::CommitClassification,
+    ) {
+        if let Ok(data) = serde_json::to_string(v) {
+            let _ = self.conn.execute(
+                "INSERT OR REPLACE INTO commit_info VALUES (?,?,?,?,unixepoch())",
+                params![sha, crate::classify::CLASSIFIER_VERSION, scope, data],
+            );
+        }
+    }
+    pub(crate) fn task(&self, scope: &str, key: &str) -> Option<(crate::model::Task, bool)> {
+        let (data, fresh): (String, bool) = self
+            .conn
+            .query_row(
+                "SELECT data, fetched > unixepoch()-86400 FROM tasks WHERE scope=? AND key=?",
+                params![scope, key],
+                |row| Ok((row.get(0)?, row.get(1)?)),
+            )
+            .ok()?;
+        Some((serde_json::from_str(&data).ok()?, fresh))
+    }
+    pub(crate) fn save_task(&self, scope: &str, task: &crate::model::Task) {
+        if let Ok(data) = serde_json::to_string(task) {
+            let _ = self.conn.execute(
+                "INSERT OR REPLACE INTO tasks VALUES (?,?,?,unixepoch())",
+                params![scope, task.key.as_str(), data],
+            );
+        }
+    }
 }

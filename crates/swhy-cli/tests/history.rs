@@ -95,7 +95,7 @@ fn history_of_lines_is_a_swhy_1_answer() {
         "one JSON line"
     );
     let body = answer_of(&out);
-    let event = |subject: &str, kind: &str, lines: Value| json!({"date": null, "commit": repo.short(subject), "type": "unknown", "kind": kind, "lines": lines});
+    let event = |subject: &str, kind: &str, lines: Value| json!({"date": null, "commit": repo.short(subject), "type": if subject=="Merge evil and log reloads" {"merge"}else{"unknown"}, "kind": kind, "lines": lines});
     let mut events = body["events"].clone();
     for e in events.as_array_mut().unwrap() {
         e["date"] = Value::Null;
@@ -256,7 +256,7 @@ fn the_cache_lives_in_the_git_common_dir_and_is_managed_by_swhy_cache() {
     // The E3 file graphs and line answer remain reusable by its baseline.
     assert_eq!(
         stats["tables"],
-        json!({"parse": 12, "file_commits": 3, "line_history": 1, "symbol_history": 1, "line_origin": 1})
+        json!({"commit_info":5,"tasks":0,"parse": 12, "file_commits": 3, "line_history": 1, "symbol_history": 1, "line_origin": 1})
     );
 
     let cleared = swhy(repo.path(), &["cache", "clear"]);
@@ -266,7 +266,7 @@ fn the_cache_lives_in_the_git_common_dir_and_is_managed_by_swhy_cache() {
     let stats = json_of(&swhy(repo.path(), &["cache", "stats"]));
     assert_eq!(
         stats["tables"],
-        json!({"parse": 0, "file_commits": 0, "line_history": 0, "symbol_history": 0, "line_origin": 0})
+        json!({"commit_info":0,"tasks":0,"parse": 0, "file_commits": 0, "line_history": 0, "symbol_history": 0, "line_origin": 0})
     );
 
     // warm: the only way to compute ahead. Four Swift files at HEAD.
@@ -284,7 +284,7 @@ fn the_cache_lives_in_the_git_common_dir_and_is_managed_by_swhy_cache() {
     let stats = json_of(&swhy(repo.path(), &["cache", "stats"]));
     assert_eq!(
         stats["tables"],
-        json!({"parse": 4, "file_commits": 4, "line_history": 0, "symbol_history": 0, "line_origin": 0})
+        json!({"commit_info":0,"tasks":0,"parse": 4, "file_commits": 4, "line_history": 0, "symbol_history": 0, "line_origin": 0})
     );
     // A query after warm gives the same answer as a cold one.
     let warmed = swhy(repo.path(), &[MAIN, "14-18"]);
@@ -333,9 +333,13 @@ fn an_event_that_rests_on_an_unreadable_revision_has_low_confidence() {
         .iter()
         .map(|w| w.as_str().unwrap())
         .collect();
-    assert_eq!(warnings.len(), 1, "{warnings:?}");
+    assert_eq!(warnings.len(), 2, "{warnings:?}");
+    assert_eq!(
+        warnings[0],
+        format!("classification_unreadable: {}", repo.sha("Add clear()"))
+    );
     assert!(
-        warnings[0].starts_with(&format!("revision_unreadable: {stop}: ")),
+        warnings[1].starts_with(&format!("revision_unreadable: {stop}: ")),
         "{warnings:?}"
     );
     // The same bytes after another request filled the cache with the file
@@ -347,12 +351,19 @@ fn an_event_that_rests_on_an_unreadable_revision_has_low_confidence() {
     assert_eq!(swhy(shallow.path(), &[MAIN, "14-18"]).stdout, out.stdout);
     assert_eq!(swhy(shallow.path(), &[MAIN, "14-18"]).stdout, out.stdout);
 
-    // In the full clone no event has a `confidence` key: every event is
-    // certain.
+    // The full clone has one weak signal from "Count without crashing".
+    // No unreadable revision contributes to that confidence.
     let full = answer_of(&swhy(repo.path(), &[MAIN, "1-37"]));
-    for e in full["events"].as_array().unwrap() {
-        assert!(e.get("confidence").is_none(), "{e}");
-    }
+    let weak: Vec<_> = full["events"]
+        .as_array()
+        .unwrap()
+        .iter()
+        .filter(|e| e.get("confidence").is_some())
+        .collect();
+    assert_eq!(weak.len(), 1);
+    assert_eq!(weak[0]["commit"], repo.short("Count without crashing"));
+    assert_eq!(weak[0]["type"], "bugfix");
+    assert_eq!(weak[0]["confidence"], "low");
     assert_eq!(full["warnings"], json!([]));
 }
 

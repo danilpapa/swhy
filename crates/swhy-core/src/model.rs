@@ -732,3 +732,12 @@ pub struct Version {
     pub class: ChangeClass,
     pub confidence: Confidence,
 }
+
+/// Classification of a whole commit, independent of any selected line.
+#[derive(Debug, Clone, PartialEq, Eq, Hash, Serialize, Deserialize)]
+pub struct CommitClassification {
+    pub commit_type: CommitType,
+    pub confidence: Confidence,
+    pub tasks: Vec<Task>,
+    pub warnings: Vec<String>,
+}
