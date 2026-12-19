@@ -1,4 +1,4 @@
-[← MR #9](MR-09-E8-commit-types.md) · [PR #8](https://github.com/danilpapa/swhy/pull/8) · [Все этапы](README.md) · [Техника](../agenticLog/MR-10-E9-crosslang.md)
+[← MR #9](MR-09-E8-commit-types.md) · [PR #8](https://github.com/danilpapa/swhy/pull/8) · [Все этапы](README.md) · [Техника](../agenticLog/MR-10-E9-crosslang.md) · [MR #11 →](MR-11-E10-protect.md)
 
 # MR #10 · E9 — Что было до перехода на Swift
 
@@ -91,4 +91,4 @@ cargo test -p swhy-core --test crosslang
 
 ---
 
-[← MR #9](MR-09-E8-commit-types.md) · [Все этапы](README.md) · [Техника](../agenticLog/MR-10-E9-crosslang.md)
+[← MR #9](MR-09-E8-commit-types.md) · [Все этапы](README.md) · [Техника](../agenticLog/MR-10-E9-crosslang.md) · [MR #11 →](MR-11-E10-protect.md)
