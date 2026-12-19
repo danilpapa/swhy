@@ -741,3 +741,21 @@ pub struct CommitClassification {
     pub tasks: Vec<Task>,
     pub warnings: Vec<String>,
 }
+
+/// Adjacent protected lines from one fix. Endpoints are inclusive.
+#[derive(Debug, Clone, PartialEq, Eq, Hash, Serialize, Deserialize)]
+pub struct ProtectedRange {
+    pub line: u32,
+    pub end: u32,
+    pub introduced_by: String,
+    /// Tracker key, falling back to the full commit id.
+    pub protects: String,
+    pub reason: String,
+    pub confidence: Confidence,
+}
+
+#[derive(Debug, Default, Clone, PartialEq, Eq, Hash, Serialize, Deserialize)]
+pub struct Protection {
+    pub protected_lines: Vec<ProtectedRange>,
+    pub warnings: Vec<String>,
+}

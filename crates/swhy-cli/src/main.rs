@@ -54,6 +54,13 @@ struct HistoryArgs {
 
 #[derive(Debug, Subcommand)]
 enum Command {
+    /// Show protected ranges and their original fixes
+    Protected {
+        file: String,
+        range: Option<String>,
+        #[arg(long, default_value = "HEAD")]
+        rev: String,
+    },
     /// Print repository-wide formatting commits for .git-blame-ignore-revs
     IgnoreRevs,
     /// Run the MCP server on stdin/stdout
@@ -179,6 +186,23 @@ fn cache_command(action: CacheAction) -> ExitCode {
 fn main() -> ExitCode {
     let cli = Cli::parse();
     match cli.command {
+        Some(Command::Protected { file, range, rev }) => {
+            let Some(lines) = range.as_deref().map_or(Some((1, 1)), parse_range) else {
+                return error(ErrorCode::BadRange, "expected <start>-<end>");
+            };
+            let mut request = Request::new(cwd(), file, lines);
+            request.rev = rev;
+            match query::protected(&request, range.is_none()) {
+                Ok(report) => {
+                    println!(
+                        "{}",
+                        serde_json::to_string(&report).expect("serializable report")
+                    );
+                    ExitCode::SUCCESS
+                }
+                Err(e) => error(e.code, e.message),
+            }
+        }
         Some(Command::Mcp) => match swhy_mcp::run_stdio() {
             Ok(()) => ExitCode::SUCCESS,
             Err(error) => {

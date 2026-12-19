@@ -147,9 +147,9 @@ fn symbols_in(file: &ParsedFile, a: u32, b: u32) -> Vec<String> {
     out
 }
 
-/// Runs a history request with the given walk options. [`query`] uses the
-/// defaults; `eval/` also runs other line diffs.
-pub fn run_history(req: &Request, opts: WalkOptions) -> Result<HistoryOutput, QueryError> {
+fn load(
+    req: &Request,
+) -> Result<(Repo, String, gix::ObjectId, crate::git::repo::Blob), QueryError> {
     let repo = Repo::discover(&req.cwd)?;
     let file = match repo.workdir() {
         Some(workdir) => repo_relative(workdir, &req.cwd, &req.file).ok_or_else(|| {
@@ -173,14 +173,57 @@ pub fn run_history(req: &Request, opts: WalkOptions) -> Result<HistoryOutput, Qu
             format!("{file} is not in {}", req.rev),
         )
     })?;
-    let n = line_count(&blob.data);
-    let (a, b) = req.lines;
+    Ok((repo, file, start, blob))
+}
+
+fn validate(lines: (u32, u32), n: u32) -> Result<(), QueryError> {
+    let (a, b) = lines;
     if a == 0 || b < a || b > n {
         return Err(QueryError::new(
             ErrorCode::BadRange,
             format!("lines {a}-{b}: the file has lines 1-{n}"),
         ));
     }
+    Ok(())
+}
+
+/// Grouped E10 output. When the CLI omits the range, use the whole revision.
+pub fn protected(req: &Request, whole_file: bool) -> Result<crate::model::Protection, QueryError> {
+    let (repo, file, start, blob) = load(req)?;
+    let n = line_count(&blob.data);
+    if whole_file && n == 0 {
+        return Ok(Default::default());
+    }
+    let lines = if whole_file { (1, n) } else { req.lines };
+    validate(lines, n)?;
+    let mut warnings = Vec::new();
+    let cache = open_cache(&repo, &req.cache, &mut warnings);
+    let tracker = crate::tracker::Tracker::for_repo(&repo).unwrap_or_else(|w| {
+        warnings.push(w.into());
+        Default::default()
+    });
+    let (parsed, _) = cache::parse_blob(
+        &mut Parser::from_env(),
+        &cache,
+        &blob.oid.to_string(),
+        &file,
+        &blob.data,
+    );
+    let mut report =
+        crate::protect::analyze(&repo, &cache, &tracker, start, &parsed, &blob.data, lines);
+    report.warnings.extend(warnings);
+    report.warnings.extend(parsed.warnings);
+    report.warnings.sort();
+    report.warnings.dedup();
+    Ok(report)
+}
+
+/// Runs a history request with the given walk options. [`query`] uses the
+/// defaults; `eval/` also runs other line diffs.
+pub fn run_history(req: &Request, opts: WalkOptions) -> Result<HistoryOutput, QueryError> {
+    let (repo, file, start, blob) = load(req)?;
+    validate(req.lines, line_count(&blob.data))?;
+    let (a, b) = req.lines;
     let mut warnings = Vec::new();
     let cache = open_cache(&repo, &req.cache, &mut warnings);
     let mut parser = Parser::from_env();
@@ -323,6 +366,24 @@ fn symbol_response(req: &Request, out: &HistoryOutput) -> Result<History, QueryE
         &out.file,
         &blob.data,
     );
+    let report = crate::protect::analyze(
+        &repo, &cache, &tracker, start, &parsed, &blob.data, req.lines,
+    );
+    answer.warnings.extend(report.warnings);
+    // swhy/1 has one entry per line. The dedicated command retains ranges.
+    for hit in report.protected_lines {
+        for line in hit.line..=hit.end {
+            answer
+                .protected_lines
+                .push(crate::response::ProtectedLineOut {
+                    line,
+                    protects: hit.protects.clone(),
+                    reason: hit.reason.clone(),
+                    broke_before: vec![],
+                    tests: vec![],
+                });
+        }
+    }
     let rank = |kind: EventKindOut| match kind {
         EventKindOut::BodyChanged => 4,
         EventKindOut::SignatureChanged => 3,
