@@ -1,0 +1,924 @@
+{
+  "head_sha": "ad662f1a5172f4e61db4221f75b01d73ff281a3e",
+  "command": "python3 eval/e10.py",
+  "params": {
+    "dataset": "Signal-iOS",
+    "annotation": "agent",
+    "human_review": false,
+    "oracle": "eval/oracle/protect.jsonl",
+    "sha256": "c9fffd3e70b3de75380fadfca305fdccc46d15b7e26ca7b5eae48763ac4d5b20",
+    "jaccard": 0.7,
+    "tracker": "none"
+  },
+  "metrics": {
+    "tp": 37,
+    "fp": 0,
+    "tn": 50,
+    "fn": 13,
+    "n": 100,
+    "precision": 1.0,
+    "recall": 0.74
+  },
+  "predictions": [
+    {
+      "rev": "a690a26d2cfe1bc15f99d73d2ef2054d41ba5e45",
+      "path": "Signal/Calls/UserInterface/CallKitCallUIAdaptee.swift",
+      "line": 438,
+      "expected": false,
+      "predicted": false,
+      "fix": null,
+      "warnings": []
+    },
+    {
+      "rev": "a690a26d2cfe1bc15f99d73d2ef2054d41ba5e45",
+      "path": "Signal/Calls/UserInterface/CallKitCallUIAdaptee.swift",
+      "line": 439,
+      "expected": false,
+      "predicted": false,
+      "fix": null,
+      "warnings": []
+    },
+    {
+      "rev": "a690a26d2cfe1bc15f99d73d2ef2054d41ba5e45",
+      "path": "Signal/Calls/UserInterface/CallKitCallUIAdaptee.swift",
+      "line": 440,
+      "expected": true,
+      "predicted": false,
+      "fix": null,
+      "warnings": []
+    },
+    {
+      "rev": "a690a26d2cfe1bc15f99d73d2ef2054d41ba5e45",
+      "path": "Signal/Calls/UserInterface/CallKitCallUIAdaptee.swift",
+      "line": 441,
+      "expected": true,
+      "predicted": false,
+      "fix": null,
+      "warnings": []
+    },
+    {
+      "rev": "a690a26d2cfe1bc15f99d73d2ef2054d41ba5e45",
+      "path": "Signal/Calls/UserInterface/CallKitCallUIAdaptee.swift",
+      "line": 442,
+      "expected": false,
+      "predicted": false,
+      "fix": null,
+      "warnings": []
+    },
+    {
+      "rev": "a690a26d2cfe1bc15f99d73d2ef2054d41ba5e45",
+      "path": "Signal/ConversationView/ConversationViewController+Delegates.swift",
+      "line": 13,
+      "expected": false,
+      "predicted": false,
+      "fix": null,
+      "warnings": []
+    },
+    {
+      "rev": "a690a26d2cfe1bc15f99d73d2ef2054d41ba5e45",
+      "path": "Signal/ConversationView/ConversationViewController+Delegates.swift",
+      "line": 17,
+      "expected": false,
+      "predicted": false,
+      "fix": null,
+      "warnings": []
+    },
+    {
+      "rev": "a690a26d2cfe1bc15f99d73d2ef2054d41ba5e45",
+      "path": "Signal/ConversationView/ConversationViewController+Delegates.swift",
+      "line": 18,
+      "expected": false,
+      "predicted": false,
+      "fix": null,
+      "warnings": []
+    },
+    {
+      "rev": "a690a26d2cfe1bc15f99d73d2ef2054d41ba5e45",
+      "path": "Signal/ConversationView/ConversationViewController+Delegates.swift",
+      "line": 20,
+      "expected": true,
+      "predicted": true,
+      "fix": "a7b77716d37af892618894b8a72f450103c7d3a1",
+      "warnings": []
+    },
+    {
+      "rev": "a690a26d2cfe1bc15f99d73d2ef2054d41ba5e45",
+      "path": "Signal/ConversationView/ConversationViewController+Delegates.swift",
+      "line": 21,
+      "expected": true,
+      "predicted": false,
+      "fix": null,
+      "warnings": []
+    },
+    {
+      "rev": "a690a26d2cfe1bc15f99d73d2ef2054d41ba5e45",
+      "path": "Signal/ConversationView/ConversationViewController+Delegates.swift",
+      "line": 24,
+      "expected": true,
+      "predicted": false,
+      "fix": null,
+      "warnings": []
+    },
+    {
+      "rev": "a690a26d2cfe1bc15f99d73d2ef2054d41ba5e45",
+      "path": "Signal/ConversationView/ConversationViewController+Delegates.swift",
+      "line": 27,
+      "expected": true,
+      "predicted": false,
+      "fix": null,
+      "warnings": []
+    },
+    {
+      "rev": "a690a26d2cfe1bc15f99d73d2ef2054d41ba5e45",
+      "path": "Signal/ConversationView/ConversationViewController+Delegates.swift",
+      "line": 28,
+      "expected": false,
+      "predicted": false,
+      "fix": null,
+      "warnings": []
+    },
+    {
+      "rev": "a690a26d2cfe1bc15f99d73d2ef2054d41ba5e45",
+      "path": "Signal/ConversationView/ConversationViewController+Delegates.swift",
+      "line": 32,
+      "expected": false,
+      "predicted": false,
+      "fix": null,
+      "warnings": []
+    },
+    {
+      "rev": "a690a26d2cfe1bc15f99d73d2ef2054d41ba5e45",
+      "path": "Signal/src/ViewControllers/HomeView/HomeTabViewController.swift",
+      "line": 21,
+      "expected": false,
+      "predicted": false,
+      "fix": null,
+      "warnings": []
+    },
+    {
+      "rev": "a690a26d2cfe1bc15f99d73d2ef2054d41ba5e45",
+      "path": "Signal/src/ViewControllers/HomeView/HomeTabViewController.swift",
+      "line": 25,
+      "expected": true,
+      "predicted": true,
+      "fix": "5617e21f1898272029e4e9e0ecf06b35f2e43f30",
+      "warnings": []
+    },
+    {
+      "rev": "a690a26d2cfe1bc15f99d73d2ef2054d41ba5e45",
+      "path": "Signal/src/ViewControllers/HomeView/HomeTabViewController.swift",
+      "line": 26,
+      "expected": true,
+      "predicted": true,
+      "fix": "5617e21f1898272029e4e9e0ecf06b35f2e43f30",
+      "warnings": []
+    },
+    {
+      "rev": "a690a26d2cfe1bc15f99d73d2ef2054d41ba5e45",
+      "path": "Signal/src/ViewControllers/HomeView/HomeTabViewController.swift",
+      "line": 28,
+      "expected": true,
+      "predicted": true,
+      "fix": "5617e21f1898272029e4e9e0ecf06b35f2e43f30",
+      "warnings": []
+    },
+    {
+      "rev": "a690a26d2cfe1bc15f99d73d2ef2054d41ba5e45",
+      "path": "Signal/src/ViewControllers/HomeView/HomeTabViewController.swift",
+      "line": 29,
+      "expected": true,
+      "predicted": true,
+      "fix": "5617e21f1898272029e4e9e0ecf06b35f2e43f30",
+      "warnings": []
+    },
+    {
+      "rev": "a690a26d2cfe1bc15f99d73d2ef2054d41ba5e45",
+      "path": "Signal/src/ViewControllers/HomeView/HomeTabViewController.swift",
+      "line": 31,
+      "expected": true,
+      "predicted": true,
+      "fix": "5617e21f1898272029e4e9e0ecf06b35f2e43f30",
+      "warnings": []
+    },
+    {
+      "rev": "a690a26d2cfe1bc15f99d73d2ef2054d41ba5e45",
+      "path": "Signal/src/ViewControllers/HomeView/HomeTabViewController.swift",
+      "line": 33,
+      "expected": false,
+      "predicted": false,
+      "fix": null,
+      "warnings": []
+    },
+    {
+      "rev": "a690a26d2cfe1bc15f99d73d2ef2054d41ba5e45",
+      "path": "Signal/src/ViewControllers/HomeView/Stories/Transitions/StorySlideAnimator.swift",
+      "line": 20,
+      "expected": false,
+      "predicted": false,
+      "fix": null,
+      "warnings": []
+    },
+    {
+      "rev": "a690a26d2cfe1bc15f99d73d2ef2054d41ba5e45",
+      "path": "Signal/src/ViewControllers/HomeView/Stories/Transitions/StorySlideAnimator.swift",
+      "line": 22,
+      "expected": true,
+      "predicted": true,
+      "fix": "33cd6b84e808b541c02c8ecacb1d39ef4fb3fdb4",
+      "warnings": []
+    },
+    {
+      "rev": "a690a26d2cfe1bc15f99d73d2ef2054d41ba5e45",
+      "path": "Signal/src/ViewControllers/HomeView/Stories/Transitions/StorySlideAnimator.swift",
+      "line": 24,
+      "expected": false,
+      "predicted": false,
+      "fix": null,
+      "warnings": []
+    },
+    {
+      "rev": "a690a26d2cfe1bc15f99d73d2ef2054d41ba5e45",
+      "path": "Signal/src/ViewControllers/HomeView/Stories/Transitions/StorySlideAnimator.swift",
+      "line": 25,
+      "expected": false,
+      "predicted": false,
+      "fix": null,
+      "warnings": []
+    },
+    {
+      "rev": "a690a26d2cfe1bc15f99d73d2ef2054d41ba5e45",
+      "path": "Signal/src/ViewControllers/HomeView/Stories/Transitions/StorySlideAnimator.swift",
+      "line": 28,
+      "expected": true,
+      "predicted": true,
+      "fix": "33cd6b84e808b541c02c8ecacb1d39ef4fb3fdb4",
+      "warnings": []
+    },
+    {
+      "rev": "a690a26d2cfe1bc15f99d73d2ef2054d41ba5e45",
+      "path": "Signal/src/ViewControllers/HomeView/Stories/Transitions/StorySlideAnimator.swift",
+      "line": 29,
+      "expected": true,
+      "predicted": true,
+      "fix": "33cd6b84e808b541c02c8ecacb1d39ef4fb3fdb4",
+      "warnings": []
+    },
+    {
+      "rev": "a690a26d2cfe1bc15f99d73d2ef2054d41ba5e45",
+      "path": "Signal/src/ViewControllers/HomeView/Stories/Transitions/StorySlideAnimator.swift",
+      "line": 30,
+      "expected": true,
+      "predicted": true,
+      "fix": "33cd6b84e808b541c02c8ecacb1d39ef4fb3fdb4",
+      "warnings": []
+    },
+    {
+      "rev": "a690a26d2cfe1bc15f99d73d2ef2054d41ba5e45",
+      "path": "Signal/src/ViewControllers/HomeView/Stories/Transitions/StorySlideAnimator.swift",
+      "line": 32,
+      "expected": false,
+      "predicted": false,
+      "fix": null,
+      "warnings": []
+    },
+    {
+      "rev": "a690a26d2cfe1bc15f99d73d2ef2054d41ba5e45",
+      "path": "Signal/src/ViewControllers/HomeView/Stories/Transitions/StorySlideAnimator.swift",
+      "line": 35,
+      "expected": false,
+      "predicted": false,
+      "fix": null,
+      "warnings": []
+    },
+    {
+      "rev": "a690a26d2cfe1bc15f99d73d2ef2054d41ba5e45",
+      "path": "Signal/src/ViewControllers/HomeView/Stories/Transitions/StorySlideAnimator.swift",
+      "line": 36,
+      "expected": true,
+      "predicted": true,
+      "fix": "33cd6b84e808b541c02c8ecacb1d39ef4fb3fdb4",
+      "warnings": []
+    },
+    {
+      "rev": "a690a26d2cfe1bc15f99d73d2ef2054d41ba5e45",
+      "path": "Signal/src/ViewControllers/HomeView/Stories/Transitions/StorySlideAnimator.swift",
+      "line": 38,
+      "expected": false,
+      "predicted": false,
+      "fix": null,
+      "warnings": []
+    },
+    {
+      "rev": "a690a26d2cfe1bc15f99d73d2ef2054d41ba5e45",
+      "path": "Signal/src/ViewControllers/HomeView/Stories/Transitions/StorySlideAnimator.swift",
+      "line": 41,
+      "expected": false,
+      "predicted": false,
+      "fix": null,
+      "warnings": []
+    },
+    {
+      "rev": "a690a26d2cfe1bc15f99d73d2ef2054d41ba5e45",
+      "path": "Signal/src/ViewControllers/MediaGallery/Transitions/MediaZoomAnimationController.swift",
+      "line": 45,
+      "expected": false,
+      "predicted": false,
+      "fix": null,
+      "warnings": []
+    },
+    {
+      "rev": "a690a26d2cfe1bc15f99d73d2ef2054d41ba5e45",
+      "path": "Signal/src/ViewControllers/MediaGallery/Transitions/MediaZoomAnimationController.swift",
+      "line": 48,
+      "expected": false,
+      "predicted": false,
+      "fix": null,
+      "warnings": []
+    },
+    {
+      "rev": "a690a26d2cfe1bc15f99d73d2ef2054d41ba5e45",
+      "path": "Signal/src/ViewControllers/MediaGallery/Transitions/MediaZoomAnimationController.swift",
+      "line": 50,
+      "expected": false,
+      "predicted": false,
+      "fix": null,
+      "warnings": []
+    },
+    {
+      "rev": "a690a26d2cfe1bc15f99d73d2ef2054d41ba5e45",
+      "path": "Signal/src/ViewControllers/MediaGallery/Transitions/MediaZoomAnimationController.swift",
+      "line": 53,
+      "expected": true,
+      "predicted": true,
+      "fix": "7de87fdf97c7e5e24bd722cf9b9a8e638773f955",
+      "warnings": []
+    },
+    {
+      "rev": "a690a26d2cfe1bc15f99d73d2ef2054d41ba5e45",
+      "path": "Signal/src/ViewControllers/MediaGallery/Transitions/MediaZoomAnimationController.swift",
+      "line": 54,
+      "expected": false,
+      "predicted": false,
+      "fix": null,
+      "warnings": []
+    },
+    {
+      "rev": "a690a26d2cfe1bc15f99d73d2ef2054d41ba5e45",
+      "path": "Signal/src/ViewControllers/MediaGallery/Transitions/MediaZoomAnimationController.swift",
+      "line": 85,
+      "expected": false,
+      "predicted": false,
+      "fix": null,
+      "warnings": []
+    },
+    {
+      "rev": "a690a26d2cfe1bc15f99d73d2ef2054d41ba5e45",
+      "path": "Signal/src/ViewControllers/MediaGallery/Transitions/MediaZoomAnimationController.swift",
+      "line": 88,
+      "expected": false,
+      "predicted": false,
+      "fix": null,
+      "warnings": []
+    },
+    {
+      "rev": "a690a26d2cfe1bc15f99d73d2ef2054d41ba5e45",
+      "path": "Signal/src/ViewControllers/MediaGallery/Transitions/MediaZoomAnimationController.swift",
+      "line": 91,
+      "expected": false,
+      "predicted": false,
+      "fix": null,
+      "warnings": []
+    },
+    {
+      "rev": "a690a26d2cfe1bc15f99d73d2ef2054d41ba5e45",
+      "path": "Signal/src/ViewControllers/MediaGallery/Transitions/MediaZoomAnimationController.swift",
+      "line": 92,
+      "expected": true,
+      "predicted": true,
+      "fix": "4f4de18ffb6b8bc091ceff3e169acd73847cbf21",
+      "warnings": []
+    },
+    {
+      "rev": "a690a26d2cfe1bc15f99d73d2ef2054d41ba5e45",
+      "path": "Signal/src/ViewControllers/MediaGallery/Transitions/MediaZoomAnimationController.swift",
+      "line": 93,
+      "expected": true,
+      "predicted": true,
+      "fix": "4f4de18ffb6b8bc091ceff3e169acd73847cbf21",
+      "warnings": []
+    },
+    {
+      "rev": "a690a26d2cfe1bc15f99d73d2ef2054d41ba5e45",
+      "path": "Signal/src/ViewControllers/MediaGallery/Transitions/MediaZoomAnimationController.swift",
+      "line": 94,
+      "expected": true,
+      "predicted": true,
+      "fix": "d713bae16277e41a64d51b48f952ee7b6d47993f",
+      "warnings": []
+    },
+    {
+      "rev": "a690a26d2cfe1bc15f99d73d2ef2054d41ba5e45",
+      "path": "Signal/src/ViewControllers/MediaGallery/Transitions/MediaZoomAnimationController.swift",
+      "line": 96,
+      "expected": false,
+      "predicted": false,
+      "fix": null,
+      "warnings": []
+    },
+    {
+      "rev": "a690a26d2cfe1bc15f99d73d2ef2054d41ba5e45",
+      "path": "Signal/src/ViewControllers/MediaGallery/Transitions/MediaZoomAnimationController.swift",
+      "line": 99,
+      "expected": false,
+      "predicted": false,
+      "fix": null,
+      "warnings": []
+    },
+    {
+      "rev": "a690a26d2cfe1bc15f99d73d2ef2054d41ba5e45",
+      "path": "Signal/src/ViewControllers/Stickers/SendStickerFlow.swift",
+      "line": 56,
+      "expected": false,
+      "predicted": false,
+      "fix": null,
+      "warnings": []
+    },
+    {
+      "rev": "a690a26d2cfe1bc15f99d73d2ef2054d41ba5e45",
+      "path": "Signal/src/ViewControllers/Stickers/SendStickerFlow.swift",
+      "line": 57,
+      "expected": false,
+      "predicted": false,
+      "fix": null,
+      "warnings": []
+    },
+    {
+      "rev": "a690a26d2cfe1bc15f99d73d2ef2054d41ba5e45",
+      "path": "Signal/src/ViewControllers/Stickers/SendStickerFlow.swift",
+      "line": 61,
+      "expected": false,
+      "predicted": false,
+      "fix": null,
+      "warnings": []
+    },
+    {
+      "rev": "a690a26d2cfe1bc15f99d73d2ef2054d41ba5e45",
+      "path": "Signal/src/ViewControllers/Stickers/SendStickerFlow.swift",
+      "line": 64,
+      "expected": true,
+      "predicted": true,
+      "fix": "be5df2caea69eb9772367dc0e92c644e2f626cb8",
+      "warnings": []
+    },
+    {
+      "rev": "a690a26d2cfe1bc15f99d73d2ef2054d41ba5e45",
+      "path": "Signal/src/ViewControllers/Stickers/SendStickerFlow.swift",
+      "line": 65,
+      "expected": true,
+      "predicted": true,
+      "fix": "be5df2caea69eb9772367dc0e92c644e2f626cb8",
+      "warnings": []
+    },
+    {
+      "rev": "a690a26d2cfe1bc15f99d73d2ef2054d41ba5e45",
+      "path": "Signal/src/ViewControllers/Stickers/SendStickerFlow.swift",
+      "line": 66,
+      "expected": false,
+      "predicted": false,
+      "fix": null,
+      "warnings": []
+    },
+    {
+      "rev": "a690a26d2cfe1bc15f99d73d2ef2054d41ba5e45",
+      "path": "Signal/src/ViewControllers/Stickers/SendStickerFlow.swift",
+      "line": 69,
+      "expected": false,
+      "predicted": false,
+      "fix": null,
+      "warnings": []
+    },
+    {
+      "rev": "a690a26d2cfe1bc15f99d73d2ef2054d41ba5e45",
+      "path": "SignalServiceKit/Axolotl/PreKeyManagerImpl.swift",
+      "line": 165,
+      "expected": false,
+      "predicted": false,
+      "fix": null,
+      "warnings": []
+    },
+    {
+      "rev": "a690a26d2cfe1bc15f99d73d2ef2054d41ba5e45",
+      "path": "SignalServiceKit/Axolotl/PreKeyManagerImpl.swift",
+      "line": 166,
+      "expected": false,
+      "predicted": false,
+      "fix": null,
+      "warnings": []
+    },
+    {
+      "rev": "a690a26d2cfe1bc15f99d73d2ef2054d41ba5e45",
+      "path": "SignalServiceKit/Axolotl/PreKeyManagerImpl.swift",
+      "line": 167,
+      "expected": false,
+      "predicted": false,
+      "fix": null,
+      "warnings": []
+    },
+    {
+      "rev": "a690a26d2cfe1bc15f99d73d2ef2054d41ba5e45",
+      "path": "SignalServiceKit/Axolotl/PreKeyManagerImpl.swift",
+      "line": 168,
+      "expected": false,
+      "predicted": false,
+      "fix": null,
+      "warnings": []
+    },
+    {
+      "rev": "a690a26d2cfe1bc15f99d73d2ef2054d41ba5e45",
+      "path": "SignalServiceKit/Axolotl/PreKeyManagerImpl.swift",
+      "line": 170,
+      "expected": true,
+      "predicted": false,
+      "fix": null,
+      "warnings": []
+    },
+    {
+      "rev": "a690a26d2cfe1bc15f99d73d2ef2054d41ba5e45",
+      "path": "SignalServiceKit/Axolotl/PreKeyManagerImpl.swift",
+      "line": 171,
+      "expected": true,
+      "predicted": false,
+      "fix": null,
+      "warnings": []
+    },
+    {
+      "rev": "a690a26d2cfe1bc15f99d73d2ef2054d41ba5e45",
+      "path": "SignalServiceKit/Axolotl/PreKeyManagerImpl.swift",
+      "line": 172,
+      "expected": true,
+      "predicted": false,
+      "fix": null,
+      "warnings": []
+    },
+    {
+      "rev": "a690a26d2cfe1bc15f99d73d2ef2054d41ba5e45",
+      "path": "SignalServiceKit/Axolotl/PreKeyManagerImpl.swift",
+      "line": 173,
+      "expected": true,
+      "predicted": false,
+      "fix": null,
+      "warnings": []
+    },
+    {
+      "rev": "a690a26d2cfe1bc15f99d73d2ef2054d41ba5e45",
+      "path": "SignalServiceKit/Axolotl/PreKeyManagerImpl.swift",
+      "line": 175,
+      "expected": true,
+      "predicted": false,
+      "fix": null,
+      "warnings": []
+    },
+    {
+      "rev": "a690a26d2cfe1bc15f99d73d2ef2054d41ba5e45",
+      "path": "SignalServiceKit/Axolotl/PreKeyManagerImpl.swift",
+      "line": 176,
+      "expected": true,
+      "predicted": false,
+      "fix": null,
+      "warnings": []
+    },
+    {
+      "rev": "a690a26d2cfe1bc15f99d73d2ef2054d41ba5e45",
+      "path": "SignalServiceKit/Axolotl/PreKeyManagerImpl.swift",
+      "line": 177,
+      "expected": false,
+      "predicted": false,
+      "fix": null,
+      "warnings": []
+    },
+    {
+      "rev": "a690a26d2cfe1bc15f99d73d2ef2054d41ba5e45",
+      "path": "SignalServiceKit/Axolotl/PreKeyManagerImpl.swift",
+      "line": 178,
+      "expected": true,
+      "predicted": false,
+      "fix": null,
+      "warnings": []
+    },
+    {
+      "rev": "a690a26d2cfe1bc15f99d73d2ef2054d41ba5e45",
+      "path": "SignalServiceKit/Axolotl/PreKeyManagerImpl.swift",
+      "line": 179,
+      "expected": true,
+      "predicted": false,
+      "fix": null,
+      "warnings": []
+    },
+    {
+      "rev": "a690a26d2cfe1bc15f99d73d2ef2054d41ba5e45",
+      "path": "SignalServiceKit/Axolotl/PreKeyManagerImpl.swift",
+      "line": 184,
+      "expected": false,
+      "predicted": false,
+      "fix": null,
+      "warnings": []
+    },
+    {
+      "rev": "a690a26d2cfe1bc15f99d73d2ef2054d41ba5e45",
+      "path": "SignalServiceKit/Backups/Archiving/Archivers/Chat/BackupArchive+ChatContexts.swift",
+      "line": 131,
+      "expected": false,
+      "predicted": false,
+      "fix": null,
+      "warnings": []
+    },
+    {
+      "rev": "a690a26d2cfe1bc15f99d73d2ef2054d41ba5e45",
+      "path": "SignalServiceKit/Backups/Archiving/Archivers/Chat/BackupArchive+ChatContexts.swift",
+      "line": 132,
+      "expected": false,
+      "predicted": false,
+      "fix": null,
+      "warnings": []
+    },
+    {
+      "rev": "a690a26d2cfe1bc15f99d73d2ef2054d41ba5e45",
+      "path": "SignalServiceKit/Backups/Archiving/Archivers/Chat/BackupArchive+ChatContexts.swift",
+      "line": 135,
+      "expected": true,
+      "predicted": true,
+      "fix": "bcea421f9ca2a196a7faf07b9ad7d3432569c42a",
+      "warnings": []
+    },
+    {
+      "rev": "a690a26d2cfe1bc15f99d73d2ef2054d41ba5e45",
+      "path": "SignalServiceKit/Backups/Archiving/Archivers/Chat/BackupArchive+ChatContexts.swift",
+      "line": 136,
+      "expected": true,
+      "predicted": true,
+      "fix": "bcea421f9ca2a196a7faf07b9ad7d3432569c42a",
+      "warnings": []
+    },
+    {
+      "rev": "a690a26d2cfe1bc15f99d73d2ef2054d41ba5e45",
+      "path": "SignalServiceKit/Backups/Archiving/Archivers/Chat/BackupArchive+ChatContexts.swift",
+      "line": 137,
+      "expected": true,
+      "predicted": true,
+      "fix": "bcea421f9ca2a196a7faf07b9ad7d3432569c42a",
+      "warnings": []
+    },
+    {
+      "rev": "a690a26d2cfe1bc15f99d73d2ef2054d41ba5e45",
+      "path": "SignalServiceKit/Backups/Archiving/Archivers/Chat/BackupArchive+ChatContexts.swift",
+      "line": 138,
+      "expected": true,
+      "predicted": true,
+      "fix": "bcea421f9ca2a196a7faf07b9ad7d3432569c42a",
+      "warnings": []
+    },
+    {
+      "rev": "a690a26d2cfe1bc15f99d73d2ef2054d41ba5e45",
+      "path": "SignalServiceKit/Backups/Archiving/BackupArchiveAttachmentByteCounter.swift",
+      "line": 17,
+      "expected": true,
+      "predicted": true,
+      "fix": "5637688e140c1f5f07eb7b940c13d0e0e3559418",
+      "warnings": []
+    },
+    {
+      "rev": "a690a26d2cfe1bc15f99d73d2ef2054d41ba5e45",
+      "path": "SignalServiceKit/Backups/Archiving/BackupArchiveAttachmentByteCounter.swift",
+      "line": 18,
+      "expected": true,
+      "predicted": true,
+      "fix": "5637688e140c1f5f07eb7b940c13d0e0e3559418",
+      "warnings": []
+    },
+    {
+      "rev": "a690a26d2cfe1bc15f99d73d2ef2054d41ba5e45",
+      "path": "SignalServiceKit/Backups/Archiving/BackupArchiveAttachmentByteCounter.swift",
+      "line": 19,
+      "expected": true,
+      "predicted": true,
+      "fix": "5637688e140c1f5f07eb7b940c13d0e0e3559418",
+      "warnings": []
+    },
+    {
+      "rev": "a690a26d2cfe1bc15f99d73d2ef2054d41ba5e45",
+      "path": "SignalServiceKit/Backups/Archiving/BackupArchiveAttachmentByteCounter.swift",
+      "line": 23,
+      "expected": true,
+      "predicted": true,
+      "fix": "5637688e140c1f5f07eb7b940c13d0e0e3559418",
+      "warnings": []
+    },
+    {
+      "rev": "a690a26d2cfe1bc15f99d73d2ef2054d41ba5e45",
+      "path": "SignalServiceKit/Backups/Archiving/BackupArchiveAttachmentByteCounter.swift",
+      "line": 24,
+      "expected": true,
+      "predicted": true,
+      "fix": "5637688e140c1f5f07eb7b940c13d0e0e3559418",
+      "warnings": []
+    },
+    {
+      "rev": "a690a26d2cfe1bc15f99d73d2ef2054d41ba5e45",
+      "path": "SignalServiceKit/Backups/Archiving/BackupArchiveAttachmentByteCounter.swift",
+      "line": 25,
+      "expected": true,
+      "predicted": true,
+      "fix": "5637688e140c1f5f07eb7b940c13d0e0e3559418",
+      "warnings": []
+    },
+    {
+      "rev": "a690a26d2cfe1bc15f99d73d2ef2054d41ba5e45",
+      "path": "SignalServiceKit/Backups/Archiving/BackupArchiveAttachmentByteCounter.swift",
+      "line": 26,
+      "expected": false,
+      "predicted": false,
+      "fix": null,
+      "warnings": []
+    },
+    {
+      "rev": "a690a26d2cfe1bc15f99d73d2ef2054d41ba5e45",
+      "path": "SignalServiceKit/Backups/Archiving/BackupArchiveAttachmentByteCounter.swift",
+      "line": 30,
+      "expected": true,
+      "predicted": true,
+      "fix": "5637688e140c1f5f07eb7b940c13d0e0e3559418",
+      "warnings": []
+    },
+    {
+      "rev": "a690a26d2cfe1bc15f99d73d2ef2054d41ba5e45",
+      "path": "SignalServiceKit/Backups/Archiving/BackupArchiveAttachmentByteCounter.swift",
+      "line": 31,
+      "expected": false,
+      "predicted": false,
+      "fix": null,
+      "warnings": []
+    },
+    {
+      "rev": "a690a26d2cfe1bc15f99d73d2ef2054d41ba5e45",
+      "path": "SignalServiceKit/Backups/Archiving/BackupArchiveAttachmentByteCounter.swift",
+      "line": 34,
+      "expected": true,
+      "predicted": true,
+      "fix": "5637688e140c1f5f07eb7b940c13d0e0e3559418",
+      "warnings": []
+    },
+    {
+      "rev": "a690a26d2cfe1bc15f99d73d2ef2054d41ba5e45",
+      "path": "SignalServiceKit/Backups/LocalFileBackup/LocalFileBackupAttachmentRestoreProgress.swift",
+      "line": 62,
+      "expected": false,
+      "predicted": false,
+      "fix": null,
+      "warnings": []
+    },
+    {
+      "rev": "a690a26d2cfe1bc15f99d73d2ef2054d41ba5e45",
+      "path": "SignalServiceKit/Backups/LocalFileBackup/LocalFileBackupAttachmentRestoreProgress.swift",
+      "line": 67,
+      "expected": true,
+      "predicted": true,
+      "fix": "ffe0d9b65c9e244be02933786ba56b01578665f4",
+      "warnings": []
+    },
+    {
+      "rev": "a690a26d2cfe1bc15f99d73d2ef2054d41ba5e45",
+      "path": "SignalServiceKit/Backups/LocalFileBackup/LocalFileBackupAttachmentRestoreProgress.swift",
+      "line": 68,
+      "expected": false,
+      "predicted": false,
+      "fix": null,
+      "warnings": []
+    },
+    {
+      "rev": "a690a26d2cfe1bc15f99d73d2ef2054d41ba5e45",
+      "path": "SignalServiceKit/Backups/LocalFileBackup/LocalFileBackupAttachmentRestoreProgress.swift",
+      "line": 69,
+      "expected": false,
+      "predicted": false,
+      "fix": null,
+      "warnings": []
+    },
+    {
+      "rev": "a690a26d2cfe1bc15f99d73d2ef2054d41ba5e45",
+      "path": "SignalServiceKit/Backups/LocalFileBackup/LocalFileBackupAttachmentRestoreProgress.swift",
+      "line": 70,
+      "expected": true,
+      "predicted": true,
+      "fix": "ffe0d9b65c9e244be02933786ba56b01578665f4",
+      "warnings": []
+    },
+    {
+      "rev": "a690a26d2cfe1bc15f99d73d2ef2054d41ba5e45",
+      "path": "SignalServiceKit/Backups/LocalFileBackup/LocalFileBackupAttachmentRestoreProgress.swift",
+      "line": 71,
+      "expected": true,
+      "predicted": true,
+      "fix": "ffe0d9b65c9e244be02933786ba56b01578665f4",
+      "warnings": []
+    },
+    {
+      "rev": "a690a26d2cfe1bc15f99d73d2ef2054d41ba5e45",
+      "path": "SignalServiceKit/Backups/LocalFileBackup/LocalFileBackupAttachmentRestoreProgress.swift",
+      "line": 73,
+      "expected": true,
+      "predicted": true,
+      "fix": "ffe0d9b65c9e244be02933786ba56b01578665f4",
+      "warnings": []
+    },
+    {
+      "rev": "a690a26d2cfe1bc15f99d73d2ef2054d41ba5e45",
+      "path": "SignalServiceKit/Backups/LocalFileBackup/LocalFileBackupAttachmentRestoreProgress.swift",
+      "line": 78,
+      "expected": false,
+      "predicted": false,
+      "fix": null,
+      "warnings": []
+    },
+    {
+      "rev": "a690a26d2cfe1bc15f99d73d2ef2054d41ba5e45",
+      "path": "SignalServiceKit/Backups/LocalFileBackup/LocalFileBackupAttachmentRestoreProgress.swift",
+      "line": 81,
+      "expected": false,
+      "predicted": false,
+      "fix": null,
+      "warnings": []
+    },
+    {
+      "rev": "a690a26d2cfe1bc15f99d73d2ef2054d41ba5e45",
+      "path": "SignalUI/UIKitExtensions/UIViewController+SignalUI.swift",
+      "line": 40,
+      "expected": false,
+      "predicted": false,
+      "fix": null,
+      "warnings": []
+    },
+    {
+      "rev": "a690a26d2cfe1bc15f99d73d2ef2054d41ba5e45",
+      "path": "SignalUI/UIKitExtensions/UIViewController+SignalUI.swift",
+      "line": 43,
+      "expected": false,
+      "predicted": false,
+      "fix": null,
+      "warnings": []
+    },
+    {
+      "rev": "a690a26d2cfe1bc15f99d73d2ef2054d41ba5e45",
+      "path": "SignalUI/UIKitExtensions/UIViewController+SignalUI.swift",
+      "line": 46,
+      "expected": false,
+      "predicted": false,
+      "fix": null,
+      "warnings": []
+    },
+    {
+      "rev": "a690a26d2cfe1bc15f99d73d2ef2054d41ba5e45",
+      "path": "SignalUI/UIKitExtensions/UIViewController+SignalUI.swift",
+      "line": 50,
+      "expected": true,
+      "predicted": true,
+      "fix": "d813eb5c06cf16af54df8ca4f1084d38f8def1ee",
+      "warnings": []
+    },
+    {
+      "rev": "a690a26d2cfe1bc15f99d73d2ef2054d41ba5e45",
+      "path": "SignalUI/UIKitExtensions/UIViewController+SignalUI.swift",
+      "line": 51,
+      "expected": true,
+      "predicted": true,
+      "fix": "d813eb5c06cf16af54df8ca4f1084d38f8def1ee",
+      "warnings": []
+    },
+    {
+      "rev": "a690a26d2cfe1bc15f99d73d2ef2054d41ba5e45",
+      "path": "SignalUI/UIKitExtensions/UIViewController+SignalUI.swift",
+      "line": 52,
+      "expected": true,
+      "predicted": true,
+      "fix": "d813eb5c06cf16af54df8ca4f1084d38f8def1ee",
+      "warnings": []
+    },
+    {
+      "rev": "a690a26d2cfe1bc15f99d73d2ef2054d41ba5e45",
+      "path": "SignalUI/UIKitExtensions/UIViewController+SignalUI.swift",
+      "line": 53,
+      "expected": false,
+      "predicted": false,
+      "fix": null,
+      "warnings": []
+    },
+    {
+      "rev": "a690a26d2cfe1bc15f99d73d2ef2054d41ba5e45",
+      "path": "SignalUI/UIKitExtensions/UIViewController+SignalUI.swift",
+      "line": 54,
+      "expected": true,
+      "predicted": true,
+      "fix": "d813eb5c06cf16af54df8ca4f1084d38f8def1ee",
+      "warnings": []
+    }
+  ]
+}

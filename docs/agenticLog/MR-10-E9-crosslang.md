@@ -1,4 +1,4 @@
-[← MR #9](MR-09-E8-commit-types.md) · [Все MR](README.md) · [Для человека](../changelog/MR-10-E9-crosslang.md)
+[← MR #9](MR-09-E8-commit-types.md) · [Все MR](README.md) · [Для человека](../changelog/MR-10-E9-crosslang.md) · [MR #11 →](MR-11-E10-protect.md)
 
 # MR #10 · E9 — Продолжение истории метода из Swift в Objective-C
 
@@ -131,4 +131,4 @@ git -C data/repos/Signal-iOS diff --no-renames "$sha^" "$sha" -- "$old" "$new"
 
 ---
 
-[← MR #9](MR-09-E8-commit-types.md) · [Все MR](README.md) · [Для человека](../changelog/MR-10-E9-crosslang.md)
+[← MR #9](MR-09-E8-commit-types.md) · [Все MR](README.md) · [Для человека](../changelog/MR-10-E9-crosslang.md) · [MR #11 →](MR-11-E10-protect.md)

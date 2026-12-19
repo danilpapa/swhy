@@ -217,3 +217,13 @@
 | `fixtures/fx-objc.sh`, `crates/swhy-core/tests/crosslang.rs` | Сценарии A/B/C, окно, фильтрация и граница строк |
 | `crates/swhy-eval/src/bin/swhy-e9.rs`, `eval/e9*`, `eval/results/E9-2026-12-19.json` | Пары файлов и методов, подбор на train и три режима на test |
 | `THIRD_PARTY.md`, `docs/decisions.md`, `docs/progress.md`, `docs/work/E9-checklist.md`, `docs/work/reviews/E9.md` | Атрибуция исходников Swift, ADR-47/48, состояние и проверка |
+
+## [MR #11 · E10](MR-11-E10-protect.md)
+
+| Файлы | Изменение |
+|---|---|
+| `crates/swhy-core/src/{protect,model,query}.rs` | Анализ цепочек E7, причина, уверенность, диапазоны и записи истории |
+| `crates/swhy-cli/src/main.rs`, `crates/swhy-{cli,core}/tests/protect.rs` | Команда `protected`, JSON, проверка четырёх ревизий и низкой уверенности |
+| `fixtures/fx-protect.sh`, `fixtures/fx-protect-low.sh` | Добавленная проверка и более позднее изменение литерала |
+| `eval/oracle/protect.jsonl`, `eval/e10.py`, `eval/results/E10-2026-12-19.json` | 100 предварительных меток агента и прогнозы по строкам |
+| `docs/decisions.md`, `docs/progress.md`, `docs/work/E10-checklist.md`, `docs/work/reviews/E10.md` | ADR-49/50, состояние и проверка |
