@@ -6,6 +6,8 @@ use std::path::Path;
 #[derive(Default, serde::Deserialize)]
 pub(super) struct Rules {
     #[serde(default)]
+    pub(super) ignore: super::crosslang::generated::Ignore,
+    #[serde(default)]
     modules: std::collections::BTreeMap<String, String>,
 }
 
