@@ -1,4 +1,4 @@
-[← MR #8](MR-08-E7-line-origins.md) · [PR #7](https://github.com/danilpapa/swhy/pull/7) · [Все MR](README.md) · [Для человека](../changelog/MR-09-E8-commit-types.md)
+[← MR #8](MR-08-E7-line-origins.md) · [PR #7](https://github.com/danilpapa/swhy/pull/7) · [Все MR](README.md) · [Для человека](../changelog/MR-09-E8-commit-types.md) · [MR #10 →](MR-10-E9-crosslang.md)
 
 # MR #9 · E8 — Тип коммита и связь с задачами
 
@@ -109,4 +109,4 @@ flowchart LR
 
 ---
 
-[← MR #8](MR-08-E7-line-origins.md) · [PR #7](https://github.com/danilpapa/swhy/pull/7) · [Все MR](README.md) · [Для человека](../changelog/MR-09-E8-commit-types.md)
+[← MR #8](MR-08-E7-line-origins.md) · [PR #7](https://github.com/danilpapa/swhy/pull/7) · [Все MR](README.md) · [Для человека](../changelog/MR-09-E8-commit-types.md) · [MR #10 →](MR-10-E9-crosslang.md)

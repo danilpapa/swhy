@@ -207,3 +207,13 @@
 | `crates/swhy-cli/tests/history.rs` и снимки reload и shallow | Проверка типа слияния, предупреждений и статистики кеша |
 | `crates/swhy-eval/src/bin/swhy-e8.rs`, `eval/e8.sh`, `eval/e8.tsv`, `eval/results/E8-2026-12-18.json` | Новый замер, метки и результаты для 200 коммитов |
 | `docs/TZ.md`, `docs/decisions.md`, `docs/progress.md`, `docs/work/E8-checklist.md`, `docs/work/reviews/E8.md` | Единый датасет, ADR, статус и независимая проверка |
+
+## [MR #10 · E9](MR-10-E9-crosslang.md)
+
+| Файлы | Изменение |
+|---|---|
+| `crates/swhy-core/src/track/crosslang.rs`, `crosslang/{candidates,generated,names,words}.rs` | Выбор метода ObjC, фильтрация, правила имён и словарь Swift |
+| `track/{symbol,moves,modules}.rs`, `query.rs` | Возобновление истории, доступ к индексу, настройки и выдача |
+| `fixtures/fx-objc.sh`, `crates/swhy-core/tests/crosslang.rs` | Сценарии A/B/C, окно, фильтрация и граница строк |
+| `crates/swhy-eval/src/bin/swhy-e9.rs`, `eval/e9*`, `eval/results/E9-2026-12-19.json` | Пары файлов и методов, подбор на train и три режима на test |
+| `THIRD_PARTY.md`, `docs/decisions.md`, `docs/progress.md`, `docs/work/E9-checklist.md`, `docs/work/reviews/E9.md` | Атрибуция исходников Swift, ADR-47/48, состояние и проверка |
