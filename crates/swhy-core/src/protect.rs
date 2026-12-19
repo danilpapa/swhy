@@ -122,44 +122,50 @@ fn scan(lang: Lang, bytes: &[u8]) -> BTreeMap<u32, SourceLine> {
     result
 }
 
-impl SourceLine {
-    fn eligible(&self, rules: &Rules) -> bool {
-        let mut code = &self.code[..];
-        if code.is_empty()
-            || code
-                .iter()
-                .any(|s| matches!(s.as_str(), "import" | "#import" | "@import"))
-            || code.iter().all(|s| matches!(s.as_str(), "}" | ";"))
-        {
-            return false;
-        }
-        // Exclude only standalone calls. A check or assignment on the same line survives.
+// Keep balanced call depth across lines, including when a query starts in
+// the middle of a log statement. Preserve executable code after the call.
+fn eligible_lines<'a>(
+    source: &'a BTreeMap<u32, SourceLine>,
+    rules: &'a Rules,
+) -> impl Iterator<Item = u32> + 'a {
+    let mut depth = 0;
+    source.iter().filter_map(move |(&line, row)| {
+        let mut code = &row.code[..];
         while !code.is_empty() {
-            let Some(open) = code.iter().position(|s| s == "(") else {
-                return true;
-            };
-            if !rules.logger(&code[..open].concat()) {
-                return true;
+            if depth == 0 {
+                if code
+                    .iter()
+                    .any(|s| matches!(s.as_str(), "import" | "#import" | "@import"))
+                    || code.iter().all(|s| matches!(s.as_str(), "}" | ";"))
+                {
+                    return None;
+                }
+                let Some(open) = code.iter().position(|s| s == "(") else {
+                    return Some(line);
+                };
+                if !rules.logger(&code[..open].concat()) {
+                    return Some(line);
+                }
+                code = &code[open..];
             }
-            let mut depth = 0;
-            let Some(close) = code.iter().enumerate().skip(open).find_map(|(i, s)| {
+            let close = code.iter().position(|s| {
                 match s.as_str() {
                     "(" => depth += 1,
                     ")" => depth -= 1,
                     _ => {}
                 }
-                (depth == 0).then_some(i)
-            }) else {
-                return false;
-            };
+                depth == 0
+            })?;
             code = &code[close + 1..];
             if code.first().is_some_and(|s| s == ";") {
                 code = &code[1..]
             }
         }
-        false
-    }
+        None
+    })
+}
 
+impl SourceLine {
     fn retains(&self, old: &Self) -> bool {
         !old.keys.is_empty()
             && 10 * self.keys.intersection(&old.keys).count()
@@ -202,7 +208,10 @@ impl Detector<'_> {
         let mut latest = true;
         let mut degraded = false;
         for version in &row.versions {
-            degraded |= version.confidence == Confidence::Low;
+            if version.confidence == Confidence::Low && !degraded {
+                warnings.push(format!("protection_degraded: {}", version.commit));
+                degraded = true;
+            }
             if version.class != ChangeClass::Semantic {
                 continue;
             }
@@ -291,10 +300,7 @@ pub(crate) fn analyze(
     let rules = Rules::load(repo, &mut result.warnings);
     let source = scan(parsed.lang, bytes);
     let mut groups = BTreeMap::<_, Vec<u32>>::new();
-    for (&line, text) in source.range(range.0..=range.1) {
-        if !text.eligible(&rules) {
-            continue;
-        }
+    for line in eligible_lines(&source, &rules).filter(|n| (range.0..=range.1).contains(n)) {
         if let Some(s) = parsed
             .symbols
             .iter()
@@ -339,4 +345,55 @@ pub(crate) fn analyze(
         append(&mut result.protected_lines, hit)
     }
     result
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+    use crate::model::{Task, TaskKey};
+
+    #[test]
+    fn threshold_is_inclusive_and_empty_sets_do_not_match() {
+        let old = scan(Lang::Swift, b"a b c d e f g h i j\n//x");
+        let current = scan(Lang::Swift, b"a b c d e f g\na b c d e f\nif let {");
+        assert!(current[&1].retains(&old[&1]));
+        assert!(!current[&2].retains(&old[&1]));
+        assert!(!current[&3].retains(&current[&3]));
+    }
+
+    #[test]
+    fn only_logging_lines_are_filtered_even_across_line_breaks() {
+        let source=scan(Lang::Swift,b"import Foundation\n//x\n/*\ncomment\n*/\n}\nprint(\n f(x)\n)\nLogger.error(x); os_log(x)\nNSLog(x)\nprint(x); use(x)\ncheck(x)\n");
+        assert_eq!(
+            eligible_lines(&source, &Rules::default()).collect::<Vec<_>>(),
+            [12, 13]
+        );
+    }
+
+    #[test]
+    fn use_bug_summary_not_first_unrelated_task() {
+        let task = |kind: &str| Task {
+            key: TaskKey(kind.into()),
+            title: String::new(),
+            kind: kind.into(),
+            summary: format!("{kind} summary"),
+            url: String::new(),
+        };
+        let class = CommitClassification {
+            commit_type: CommitType::Bugfix,
+            confidence: Confidence::High,
+            tasks: vec![task("Story"), task("Incident")],
+            warnings: vec![],
+        };
+        let hit = describe(&class, "sha", 10, true);
+        assert_eq!(hit.confidence, Confidence::High);
+        assert_eq!(hit.reason, "Incident summary");
+        assert_eq!(hit.protects, "Incident");
+        let mut ranges = vec![hit];
+        append(&mut ranges, describe(&class, "sha", 11, false));
+        append(&mut ranges, describe(&class, "other", 12, true));
+        assert_eq!(ranges.len(), 2);
+        assert_eq!(ranges[0].end, 11);
+        assert_eq!(ranges[0].confidence, Confidence::Low);
+    }
 }
