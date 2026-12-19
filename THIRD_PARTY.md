@@ -6,17 +6,13 @@ dependencies are not listed here: their licenses travel with the packages.
 
 ## Word lists from the Swift compiler
 
-**Status:** nothing from the Swift compiler is in the repository yet. The lists
-are brought in at stage E9 (Objective-C to Swift rewrites); this section is
-completed in the same commit that adds them.
-
 | | |
 | --- | --- |
 | Project | The Swift Programming Language, <https://github.com/swiftlang/swift> |
 | What is borrowed | Lists of prepositions and verbs from `lib/Basic/PartsOfSpeech.def`; the name-splitting logic of `lib/Basic/StringExtras.cpp` (`omitNeedlessWords`, `splitBaseNameAfterLastPreposition`) and `lib/ClangImporter/ImportName.cpp` is re-implemented in Rust |
-| Where it goes | `crates/swhy-core/src/track/crosslang.rs` and its data files |
+| Where it goes | `crates/swhy-core/src/track/crosslang.rs` and `crosslang/{names,words}.rs` |
 | License | Apache License 2.0 with Runtime Library Exception |
-| Upstream revision | to be recorded at E9 |
+| Upstream revision | [swift-6.2-RELEASE](https://github.com/swiftlang/swift/tree/swift-6.2-RELEASE/lib), including selector construction from `AST/Decl.cpp` |
 
 Notice to keep with the borrowed lists:
 

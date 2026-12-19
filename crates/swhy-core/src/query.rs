@@ -393,6 +393,16 @@ fn symbol_response(req: &Request, out: &HistoryOutput) -> Result<History, QueryE
                         });
                         kind = EventKindOut::MovedModule;
                     }
+                    EventKind::CrossLanguage { from_path, .. } => {
+                        moves.push(MoveOut {
+                            date: event.date.clone(),
+                            kind: MoveKind::CrossLanguage,
+                            from: from_path.clone(),
+                            to: Some(event.path.clone()),
+                            confidence,
+                        });
+                        kind = EventKindOut::CrossLanguage;
+                    }
                     EventKind::MovedFile { from_path } => {
                         moves.push(MoveOut {
                             date: event.date.clone(),
@@ -437,7 +447,9 @@ fn symbol_response(req: &Request, out: &HistoryOutput) -> Result<History, QueryE
                 continue;
             }
             state.0 = false;
-            let lines = if attribution.is_none()
+            let lines = if key.starts_with("swift:") && event.key.as_str().starts_with("objc:") {
+                Vec::new()
+            } else if attribution.is_none()
                 || event.confidence == Confidence::Low
                 || event.classification.concurrency
             {

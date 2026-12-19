@@ -17,7 +17,7 @@ use crate::{
 };
 
 /// Increment on any change of the history algorithm or stored result.
-pub const ALGO_VERSION: u32 = 12;
+pub const ALGO_VERSION: u32 = 13;
 /// Selected by the E4 10x10 train-only commit-F1 grid (25 methods).
 /// See eval/results/E4-tune-2026-12-14.json and ADR-35/ADR-36.
 pub const T_SAME: f64 = 0.75;
@@ -119,17 +119,17 @@ pub fn signature_changes(before: &ParsedSymbol, after: &ParsedSymbol) -> Vec<Sig
 type CrossKey = (ObjectId, ObjectId, Lang);
 pub(super) struct Context<'a> {
     pub(super) keep_anchors: bool,
-    repo: &'a Repo,
-    start: ObjectId,
+    pub(super) repo: &'a Repo,
+    pub(super) start: ObjectId,
     cross_indexes: HashMap<CrossKey, super::edge::Edge>,
-    rules: super::modules::Rules,
+    pub(super) rules: super::modules::Rules,
     live_keys: HashMap<(ObjectId, String), HashSet<(SymbolKey, bool)>>,
     changed: HashMap<String, HashSet<ObjectId>>,
     graph_roots: HashMap<String, ObjectId>,
     slow_paths: HashSet<String>,
     path_warnings: HashMap<String, Vec<String>>,
     jumps: HashMap<(ObjectId, String), Vec<ObjectId>>,
-    cache: Option<&'a Cache>,
+    pub(super) cache: Option<&'a Cache>,
     parser: Parser,
     files: HashMap<(ObjectId, String), Arc<ParsedFile>>,
     warnings: BTreeSet<String>,
@@ -345,7 +345,7 @@ impl Context<'_> {
         Ok(file)
     }
 
-    fn live(&mut self, commit: ObjectId, old: &ParsedSymbol) -> Result<bool, GitError> {
+    pub(super) fn live(&mut self, commit: ObjectId, old: &ParsedSymbol) -> Result<bool, GitError> {
         let lookup = (commit, old.snapshot.path.clone());
         if !self.live_keys.contains_key(&lookup) {
             let keys = self
@@ -650,10 +650,35 @@ impl<'a> Tracker<'a> {
             for parent in info.parents {
                 let edge = ctx.predecessor(commit, parent, &current, options);
                 match edge {
-                    Ok((old, mut kinds, subtypes, extraction)) => {
+                    Ok((mut old, mut kinds, subtypes, extraction)) => {
+                        let mut resume = parent;
+                        if old.is_none() && extraction.is_none() {
+                            match ctx.rewrite(commit, parent, &current) {
+                                Ok(Some((root, source, confidence))) => {
+                                    kinds = vec![EventKind::CrossLanguage {
+                                        from: source.snapshot.key.clone(),
+                                        from_path: source.snapshot.path.clone(),
+                                    }];
+                                    if event.confidence != Confidence::Low {
+                                        event.confidence = confidence;
+                                    }
+                                    resume = root;
+                                    old = Some(source);
+                                }
+                                Err(e) => {
+                                    event.confidence = Confidence::Low;
+                                    ctx.warnings
+                                        .insert(format!("cross_language: {commit}: {e}"));
+                                }
+                                Ok(None) => {}
+                            }
+                        }
                         if kinds.is_empty() {
                             unchanged_parent = true;
-                        } else if let Some(before) = old.as_ref() {
+                        } else if let Some(before) = old
+                            .as_ref()
+                            .filter(|s| s.snapshot.lang == current.snapshot.lang)
+                        {
                             let c = crate::classify::symbols(before, &current);
                             if c.class == ChangeClass::Refactoring
                                 && before.in_extension == current.in_extension
@@ -711,7 +736,7 @@ impl<'a> Tracker<'a> {
                             if old.degraded {
                                 event.confidence = Confidence::Low;
                             }
-                            for next in ctx.advance(parent, &old.snapshot.path)? {
+                            for next in ctx.advance(resume, &old.snapshot.path)? {
                                 queue.push_back((next, old.clone()));
                             }
                         }

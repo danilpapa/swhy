@@ -1,4 +1,4 @@
-[← MR #8](MR-08-E7-line-origins.md) · [PR #7](https://github.com/danilpapa/swhy/pull/7) · [Все этапы](README.md) · [Техника](../agenticLog/MR-09-E8-commit-types.md)
+[← MR #8](MR-08-E7-line-origins.md) · [PR #7](https://github.com/danilpapa/swhy/pull/7) · [Все этапы](README.md) · [Техника](../agenticLog/MR-09-E8-commit-types.md) · [MR #10 →](MR-10-E9-crosslang.md)
 
 # MR #9 · E8 — Зачем меняли код
 
@@ -84,4 +84,4 @@ eval/e8.sh
 
 ---
 
-[← MR #8](MR-08-E7-line-origins.md) · [PR #7](https://github.com/danilpapa/swhy/pull/7) · [Все этапы](README.md) · [Техника](../agenticLog/MR-09-E8-commit-types.md)
+[← MR #8](MR-08-E7-line-origins.md) · [PR #7](https://github.com/danilpapa/swhy/pull/7) · [Все этапы](README.md) · [Техника](../agenticLog/MR-09-E8-commit-types.md) · [MR #10 →](MR-10-E9-crosslang.md)

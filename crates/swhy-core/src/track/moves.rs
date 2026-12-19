@@ -16,7 +16,7 @@ type LshBands = HashMap<(usize, [u64; ROWS]), Vec<usize>>;
 /// Exact keys, exact bodies, and MinHash/LSH of canonical token 3-grams.
 /// Built only on request, from the changed files of a single parent edge.
 pub struct SymbolIndex {
-    symbols: Vec<ParsedSymbol>,
+    pub(super) symbols: Vec<ParsedSymbol>,
     keys: HashMap<SymbolKey, Vec<usize>>,
     bodies: HashMap<[u8; 32], Vec<usize>>,
     local_keys: HashMap<String, Vec<usize>>,
