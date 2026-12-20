@@ -52,14 +52,20 @@ def main():
     records = git("log", "--no-merges", "--format=%H%x09%B%x00", rev, "--", "*.swift")
     messages = dict(r.strip().split("\t", 1) for r in records.split("\0") if r.strip())
     pairs = []
+    max_removed = 250
     for sha, msg in messages.items():
-        match = re.search(r"(?i)\b(reverts commit|introduced in|fixes:|caused by) +([a-f0-9]{7,40})\b", msg)
+        match = re.search(r"(?i)\b(reverts commit|introduced in|fixes:|caused by|regression in|introduced a bug in|regression from) +([a-f0-9]{7,40})\b", msg)
         if match:
             try:
                 expected = git("rev-parse", "--verify", "-q", match[2] + "^{commit}").strip()
             except sp.CalledProcessError:
                 continue
             if expected not in messages:
+                continue
+            # Limit the size of diffs for independent human review.
+            stats = git("show", "--format=", "--numstat", "--no-renames", sha, "--", "*.swift")
+            removed = sum(int(n) for n in re.findall(r"^\d+\t(\d+)\t", stats, re.M))
+            if removed > max_removed:
                 continue
             pairs.append(dict(sha=sha, expected=expected, hint=match[1].lower()))
         if len(pairs) == 100:
@@ -96,6 +102,7 @@ def main():
     result = dict(head_sha=head, command="python3 eval/e11.py",
                   params=dict(dataset="Signal-iOS", rev=rev, tracker="none",
                               population="non-merge Swift commits", sample="first 100 E8 bugfixes by SHA256(SHA)",
+                              max_removed_swift_in_pair=max_removed,
                               annotation="message references", human_review=False),
                   metrics=metrics, pairs=pairs, sample=sample)
     out = root / f"eval/results/E11-{date.today()}.json"
