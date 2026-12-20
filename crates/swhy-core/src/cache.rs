@@ -51,6 +51,7 @@ impl From<rusqlite::Error> for CacheError {
 }
 
 const SCHEMA: &str = "
+CREATE TABLE IF NOT EXISTS regressions (sha TEXT PRIMARY KEY, version TEXT NOT NULL, data BLOB NOT NULL) WITHOUT ROWID;
 CREATE TABLE IF NOT EXISTS szz (sha TEXT PRIMARY KEY, version TEXT NOT NULL, data BLOB NOT NULL) WITHOUT ROWID;
 CREATE TABLE IF NOT EXISTS commit_info (
  sha TEXT NOT NULL, classifier_version INTEGER NOT NULL, scope TEXT NOT NULL,
@@ -96,7 +97,8 @@ CREATE TABLE IF NOT EXISTS line_history (
 ";
 
 /// Tables of the cache, for `swhy cache stats`.
-pub const TABLES: [&str; 8] = [
+pub const TABLES: [&str; 9] = [
+    "regressions",
     "szz",
     "tasks",
     "commit_info",
@@ -468,6 +470,38 @@ impl Cache {
         if let Ok(data) = serde_json::to_vec(rows) {
             let _ = self.conn.execute(
                 "INSERT OR REPLACE INTO szz VALUES (?,?,?)",
+                params![sha, version, data],
+            );
+        }
+    }
+}
+
+impl Cache {
+    pub(crate) fn regressions(
+        &self,
+        sha: &str,
+        version: &str,
+    ) -> Option<Vec<crate::model::RegressionLink>> {
+        let data: Vec<u8> = self
+            .conn
+            .query_row(
+                "SELECT data FROM regressions WHERE sha=? AND version=?",
+                params![sha, version],
+                |row| row.get(0),
+            )
+            .ok()?;
+        serde_json::from_slice(&data).ok()
+    }
+
+    pub(crate) fn save_regressions(
+        &self,
+        sha: &str,
+        version: &str,
+        links: &[crate::model::RegressionLink],
+    ) {
+        if let Ok(data) = serde_json::to_vec(links) {
+            let _ = self.conn.execute(
+                "INSERT OR REPLACE INTO regressions VALUES (?,?,?)",
                 params![sha, version, data],
             );
         }

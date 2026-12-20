@@ -35,6 +35,11 @@ fn additions_hints_and_transitive_links() {
     let links = chains::links(&repo, &cache, &Tracker::default(), ids, &mut warnings);
     assert!(warnings.is_empty(), "{warnings:?}");
     assert_eq!(cache.rows("szz").unwrap(), 4);
+    assert_eq!(cache.rows("regressions").unwrap(), 3);
+    assert_eq!(
+        links,
+        chains::links(&repo, &cache, &Tracker::default(), ids, &mut warnings)
+    );
     let current = Tracker::default().classify(&repo, &cache, ids[3]);
     assert_eq!(current.tasks[0].key.as_str(), "IOS-400");
     let link = |a: &str, b: &str| {
@@ -103,5 +108,31 @@ fn jira_date_and_direction() {
         let cache = Cache::in_memory().unwrap();
         let links = chains::links(&repo, &cache, &tracker, ids, &mut vec![]);
         assert_eq!(links.first().map(|l| l.confidence), confidence);
+    }
+}
+
+#[test]
+fn syntax_errors_in_other_files_survive_the_query() {
+    let dir = fixtures::build("fx-chain-parse");
+    let repo = Repo::open(&dir).unwrap();
+    let cache = Cache::in_memory().unwrap();
+    let ids = ["HEAD~2", "HEAD"].map(|rev| repo.resolve(rev).unwrap());
+    for _ in 0..2 {
+        let mut warnings = vec![];
+        let links = chains::links(&repo, &cache, &Tracker::default(), ids, &mut warnings);
+        for rev in ["HEAD~1", "HEAD"] {
+            let sha = repo.resolve(rev).unwrap();
+            assert!(
+                warnings
+                    .iter()
+                    .any(|w| w.contains(&format!("{sha} Broken.swift: parse_error"))),
+                "{warnings:?}"
+            );
+        }
+        let link = links
+            .iter()
+            .find(|l| l.fix_c.as_str() == ids[1].to_string())
+            .unwrap();
+        assert_eq!(link.confidence, Confidence::Low);
     }
 }

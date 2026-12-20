@@ -80,6 +80,7 @@ fn trace_file(
     parent: ObjectId,
     path: &str,
     added: bool,
+    warnings: &mut Vec<String>,
 ) -> Result<Vec<Candidate>> {
     let Some(entry) = repo.file_entry(parent, path)? else {
         return Ok(vec![]);
@@ -87,13 +88,24 @@ fn trace_file(
     let old = repo.blob(entry.oid)?;
     let mut parser = Parser::from_env();
     let (before, _) = cache::parse_blob(&mut parser, cache, &entry.oid.to_string(), path, &old);
+    warnings.extend(
+        before
+            .warnings
+            .iter()
+            .map(|w| format!("szz: {parent} {path}: {w}")),
+    );
     let mut new = vec![];
     let mut updated = vec![];
     if let Some(entry) = repo.file_entry(id, path)? {
         new = repo.blob(entry.oid)?;
-        updated = cache::parse_blob(&mut parser, cache, &entry.oid.to_string(), path, &new)
-            .0
-            .symbols;
+        let (after, _) = cache::parse_blob(&mut parser, cache, &entry.oid.to_string(), path, &new);
+        warnings.extend(
+            after
+                .warnings
+                .iter()
+                .map(|w| format!("szz: {id} {path}: {w}")),
+        );
+        updated = after.symbols;
     }
     let hunks = diff::hunks(&old, &new, LineDiff::Histogram);
     let mut selected: BTreeMap<usize, BTreeSet<u32>> = BTreeMap::new();
@@ -177,6 +189,21 @@ fn trace_file(
     Ok(result)
 }
 
+fn analysis_version(repo: &Repo) -> String {
+    let config = repo
+        .workdir()
+        .and_then(|d| std::fs::read(d.join(".swhy.toml")).ok())
+        .unwrap_or_default();
+    format!(
+        "2:{}:{}:{}:{}:{}",
+        lines::LINE_VERSION,
+        crate::track::symbol::ALGO_VERSION,
+        parse::PARSER_VERSION,
+        parse::swiftsyntax::discover().is_some(),
+        blake3::hash(&config)
+    )
+}
+
 /// Raw E7 results are independent of issue dates and tracker availability.
 pub fn candidates(
     repo: &Repo,
@@ -185,21 +212,8 @@ pub fn candidates(
     warnings: &mut Vec<String>,
 ) -> Result<Vec<Candidate>> {
     let sha = id.to_string();
-    let config = repo
-        .workdir()
-        .and_then(|d| std::fs::read(d.join(".swhy.toml")).ok())
-        .unwrap_or_default();
-    let version = format!(
-        "2:{}:{}:{}:{}:{}",
-        lines::LINE_VERSION,
-        crate::track::symbol::ALGO_VERSION,
-        parse::PARSER_VERSION,
-        parse::swiftsyntax::discover().is_some(),
-        blake3::hash(&config)
-    );
-    if let Some(hit) = cache.candidates(&sha, &version) {
-        return Ok(hit);
-    }
+    let version = analysis_version(repo);
+    let cached = cache.candidates(&sha, &version);
     let Some(parent) = repo.parents(id)?.first().copied() else {
         return Ok(vec![]);
     };
@@ -230,10 +244,34 @@ pub fn candidates(
             paths.push(path);
         }
     }
+    // A cached origin does not imply a clean parse. Replay diagnostics from
+    // both revisions even when no line in a damaged file had a usable origin.
+    if let Some(rows) = cached {
+        let mut parser = Parser::from_env();
+        for path in &paths {
+            for rev in [parent, id] {
+                if let Some(entry) = repo.file_entry(rev, path)? {
+                    let (file, _) = cache::parse_blob(
+                        &mut parser,
+                        cache,
+                        &entry.oid.to_string(),
+                        path,
+                        &repo.blob(entry.oid)?,
+                    );
+                    warnings.extend(
+                        file.warnings
+                            .iter()
+                            .map(|w| format!("szz: {rev} {path}: {w}")),
+                    );
+                }
+            }
+        }
+        return Ok(rows);
+    }
     let start = warnings.len();
     let mut rows = vec![];
     for path in paths {
-        match trace_file(repo, cache, id, parent, &path, added) {
+        match trace_file(repo, cache, id, parent, &path, added, warnings) {
             Ok(found) => rows.extend(found),
             Err(e) => warnings.push(format!("szz: {sha} {path}: {e}")),
         }
@@ -338,12 +376,31 @@ pub fn links(
         .into_iter()
         .filter_map(|id| fix(repo, cache, tracker, id, warnings).map(|f| (id, f)))
         .collect();
+    // A reference by key can resolve differently for a different symbol set.
+    let mut digest = blake3::Hasher::new();
+    digest.update(analysis_version(repo).as_bytes());
+    digest.update(&crate::classify::CLASSIFIER_VERSION.to_le_bytes());
+    for (id, f) in &fixes {
+        digest.update(id.as_bytes());
+        digest.update(
+            &serde_json::to_vec(&(&f.task, &f.evidence)).expect("serializable task evidence"),
+        );
+    }
+    let version = format!("1:{}", digest.finalize());
     let mut links = vec![];
     for (&id, c) in &fixes {
+        let sha_c = id.to_string();
+        if let Some(hit) = cache.regressions(&sha_c, &version) {
+            links.extend(hit);
+            continue;
+        }
+        let offset = links.len();
+        let initial = warnings.len();
         let rows = candidates(repo, cache, id, warnings).unwrap_or_else(|e| {
             warnings.push(format!("szz: {id}: {e}"));
             vec![]
         });
+        let degraded = warnings.len() != initial;
         let selected = latest(repo, &rows, c.evidence.created);
         let mut sources = c.hints.commits.clone();
         sources.extend(selected);
@@ -355,6 +412,7 @@ pub fn links(
                 sources.insert(sha);
             }
         }
+        let sources_in_scope = sources.iter().all(|sha| fixes.contains_key(sha));
         for sha in sources {
             if sha == id {
                 continue;
@@ -400,7 +458,9 @@ pub fn links(
                 fix_c: CommitId(id.to_string()),
                 task_c: Some(c.task.clone()),
                 shared_anchors,
-                confidence: if inferred && confirmed {
+                confidence: if degraded {
+                    Confidence::Low
+                } else if inferred && confirmed {
                     Confidence::High
                 } else if inferred && low {
                     Confidence::Low
@@ -408,6 +468,10 @@ pub fn links(
                     Confidence::Medium
                 },
             });
+        }
+        // External sources may have tracker evidence outside this query's digest.
+        if warnings.len() == initial && sources_in_scope {
+            cache.save_regressions(&sha_c, &version, &links[offset..]);
         }
     }
     links

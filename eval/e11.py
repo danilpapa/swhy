@@ -99,6 +99,17 @@ def main():
     metrics = dict(n_fixes=len(sample), prior_fixes=n, share=n/len(sample),
                    with_origin=sum(r["origin"] is not None for r in sample),
                    n_pairs=len(pairs), blame=scores(pairs,"blame"), anchors=scores(pairs,"origin"))
+    # Published intervals quoted in docs/TZ.md, E11. Denominators differ.
+    metrics["comparison"] = {}
+    for paper, low, high, measure in [
+        ("Yin et al.", .148, .244, "incorrect fixes"),
+        ("Park et al.", .225, .328, "bugs requiring multiple fixes"),
+    ]:
+        share = metrics["share"]
+        metrics["comparison"][paper] = dict(
+            measure=measure, interval=[low, high],
+            position="below" if share < low else "above" if share > high else "within",
+            directly_comparable=False)
     result = dict(head_sha=head, command="python3 eval/e11.py",
                   params=dict(dataset="Signal-iOS", rev=rev, tracker="none",
                               population="non-merge Swift commits", sample="first 100 E8 bugfixes by SHA256(SHA)",
