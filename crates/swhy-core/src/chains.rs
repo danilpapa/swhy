@@ -435,3 +435,46 @@ pub fn related(links: &[RegressionLink], sha: &str, forward: bool) -> Vec<String
     }
     tasks.into_iter().collect()
 }
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn only_three_statements_each_way_in_the_same_block() {
+        let file = parse::parse_source(
+            "A.swift",
+            b"func f() {
+    outside()
+    if ready {
+        a()
+        b()
+        c()
+        d()
+        inserted()
+        e()
+        f()
+        g()
+        h()
+    }
+    outside()
+}",
+        );
+        let h = diff::Hunk {
+            before: 7..7,
+            after: 7..8,
+        };
+        assert_eq!(
+            neighbors(&file.symbols, &[h]),
+            BTreeSet::from([5, 6, 7, 8, 9, 10])
+        );
+    }
+
+    #[test]
+    fn hints_do_not_reverse_issue_direction() {
+        assert_eq!(
+            referenced_tasks("Fix IOS-222 regression from IOS-111, caused by #123"),
+            BTreeSet::from(["IOS-111".to_owned(), "#123".to_owned()])
+        );
+    }
+}

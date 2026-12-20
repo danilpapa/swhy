@@ -302,3 +302,25 @@ impl Tracker {
         v
     }
 }
+
+#[cfg(test)]
+mod evidence_tests {
+    use super::Evidence;
+    use serde_json::json;
+
+    #[test]
+    fn github_and_jira_use_the_same_regression_signal() {
+        let github = Evidence::parse(
+            &json!({"labels":[{"name":"bug"},{"name":"Regression"}],"created_at":"2024-01-02T00:00:00Z"}),
+        );
+        let jira = Evidence::parse(
+            &json!({"labels":["regression"],"created":"2024-01-02T03:00:00.000+0300",
+            "issuelinks":[{"type":{"outward":"causes"},"outwardIssue":{"key":"IOS-200"}}]}),
+        );
+        assert!(github.regression && jira.regression);
+        assert!(github.created.is_some());
+        assert_eq!(github.created, jira.created);
+        assert_eq!(jira.causes, ["IOS-200"]);
+        assert!(jira.caused_by.is_empty());
+    }
+}

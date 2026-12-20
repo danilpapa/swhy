@@ -256,7 +256,7 @@ fn the_cache_lives_in_the_git_common_dir_and_is_managed_by_swhy_cache() {
     // The E3 file graphs and line answer remain reusable by its baseline.
     assert_eq!(
         stats["tables"],
-        json!({"commit_info":5,"tasks":0,"parse": 12, "file_commits": 3, "line_history": 1, "symbol_history": 1, "line_origin": 1})
+        json!({"commit_info":5,"tasks":0,"szz":0,"parse": 12, "file_commits": 3, "line_history": 1, "symbol_history": 1, "line_origin": 1})
     );
 
     let cleared = swhy(repo.path(), &["cache", "clear"]);
@@ -266,7 +266,7 @@ fn the_cache_lives_in_the_git_common_dir_and_is_managed_by_swhy_cache() {
     let stats = json_of(&swhy(repo.path(), &["cache", "stats"]));
     assert_eq!(
         stats["tables"],
-        json!({"commit_info":0,"tasks":0,"parse": 0, "file_commits": 0, "line_history": 0, "symbol_history": 0, "line_origin": 0})
+        json!({"commit_info":0,"tasks":0,"szz":0,"parse": 0, "file_commits": 0, "line_history": 0, "symbol_history": 0, "line_origin": 0})
     );
 
     // warm: the only way to compute ahead. Four Swift files at HEAD.
@@ -284,7 +284,7 @@ fn the_cache_lives_in_the_git_common_dir_and_is_managed_by_swhy_cache() {
     let stats = json_of(&swhy(repo.path(), &["cache", "stats"]));
     assert_eq!(
         stats["tables"],
-        json!({"commit_info":0,"tasks":0,"parse": 4, "file_commits": 4, "line_history": 0, "symbol_history": 0, "line_origin": 0})
+        json!({"commit_info":0,"tasks":0,"szz":0,"parse": 4, "file_commits": 4, "line_history": 0, "symbol_history": 0, "line_origin": 0})
     );
     // A query after warm gives the same answer as a cold one.
     let warmed = swhy(repo.path(), &[MAIN, "14-18"]);
