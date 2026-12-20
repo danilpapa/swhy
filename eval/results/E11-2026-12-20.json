@@ -1,5 +1,5 @@
 {
-  "head_sha": "908a368a2ef8b4d47952bd13a94cdbcec8a62b24",
+  "head_sha": "57d878a40e1e25d388083db982be3026e959c5cd",
   "command": "python3 eval/e11.py",
   "params": {
     "dataset": "Signal-iOS",
@@ -28,6 +28,26 @@
       "predicted": 89,
       "precision": 0.7640449438202247,
       "recall": 0.68
+    },
+    "comparison": {
+      "Yin et al.": {
+        "measure": "incorrect fixes",
+        "interval": [
+          0.148,
+          0.244
+        ],
+        "position": "within",
+        "directly_comparable": false
+      },
+      "Park et al.": {
+        "measure": "bugs requiring multiple fixes",
+        "interval": [
+          0.225,
+          0.328
+        ],
+        "position": "below",
+        "directly_comparable": false
+      }
     }
   },
   "pairs": [
@@ -38,7 +58,10 @@
       "fix": false,
       "origin": "7d37a820e4f14e4c5c24e7bbfee24db9280df298",
       "prior_fix": false,
-      "warnings": [],
+      "warnings": [
+        "szz: 2d5d4e74560587bc5520531799e4ca3c6eee016c Signal/src/ViewControllers/HomeView/HomeTabBarController.swift: parse_error: the file has syntax errors",
+        "szz: 81ec95257b0ac90b02af3f58150d2eeb8b0f707f Signal/src/ViewControllers/HomeView/HomeTabBarController.swift: parse_error: the file has syntax errors"
+      ],
       "blame": "7d37a820e4f14e4c5c24e7bbfee24db9280df298"
     },
     {
@@ -58,7 +81,12 @@
       "fix": false,
       "origin": "3ac71942a7c843a10e9026717dcc3ae48721b9d2",
       "prior_fix": false,
-      "warnings": [],
+      "warnings": [
+        "szz: 3ac71942a7c843a10e9026717dcc3ae48721b9d2 SignalUI/UIKitExtensions/UIButton+SignalUI.swift: parse_error: the file has syntax errors",
+        "szz: aa059ff9753cf269d6ac84ee179347ef998ca3aa SignalUI/UIKitExtensions/UIButton+SignalUI.swift: parse_error: the file has syntax errors",
+        "szz: 3ac71942a7c843a10e9026717dcc3ae48721b9d2 SignalUI/ViewControllers/ScanQRCodeViewController.swift: parse_error: the file has syntax errors",
+        "szz: aa059ff9753cf269d6ac84ee179347ef998ca3aa SignalUI/ViewControllers/ScanQRCodeViewController.swift: parse_error: the file has syntax errors"
+      ],
       "blame": "3ac71942a7c843a10e9026717dcc3ae48721b9d2"
     },
     {
@@ -108,7 +136,10 @@
       "fix": false,
       "origin": "7e957669d35824388fef2a5015d0bde7336d520f",
       "prior_fix": false,
-      "warnings": [],
+      "warnings": [
+        "szz: f2afc8f6bf579e696a028280b94363cfa3d8d93e Signal/src/ViewControllers/MessageReactionPicker.swift: parse_error: the file has syntax errors",
+        "szz: 9e8fb26543a5363e54840a91416b9eecfcf0df1e Signal/src/ViewControllers/MessageReactionPicker.swift: parse_error: the file has syntax errors"
+      ],
       "blame": "7e957669d35824388fef2a5015d0bde7336d520f"
     },
     {
@@ -118,7 +149,10 @@
       "fix": false,
       "origin": "88f5bc3166460eaeef8c8cb34a512590c7e04333",
       "prior_fix": false,
-      "warnings": [],
+      "warnings": [
+        "szz: 912abb9c3ee48df125f52bcd7ea7a9f007e93fca Signal/AppLaunch/LoadingViewController.swift: parse_error: the file has syntax errors",
+        "szz: 13ca4c7bd404f28e73bdbaffe035843773bddd33 Signal/AppLaunch/LoadingViewController.swift: parse_error: the file has syntax errors"
+      ],
       "blame": "88f5bc3166460eaeef8c8cb34a512590c7e04333"
     },
     {
@@ -128,7 +162,10 @@
       "fix": false,
       "origin": "4969e320b4b1beb5b1946fc3f454769b7878002f",
       "prior_fix": false,
-      "warnings": [],
+      "warnings": [
+        "szz: c639e0d75a48a60761c339718a402d5f2ba931a3 Signal/AppLaunch/LoadingViewController.swift: parse_error: the file has syntax errors",
+        "szz: 912abb9c3ee48df125f52bcd7ea7a9f007e93fca Signal/AppLaunch/LoadingViewController.swift: parse_error: the file has syntax errors"
+      ],
       "blame": "4969e320b4b1beb5b1946fc3f454769b7878002f"
     },
     {
@@ -188,7 +225,9 @@
       "fix": false,
       "origin": "67e1a4afda6b8edbff231482ae6e22ba2c516bb4",
       "prior_fix": false,
-      "warnings": [],
+      "warnings": [
+        "szz: c0249b8e8ad3ffda1a1b9e897827c0fbe1ca9a99 Signal/Notifications/PushRegistrationManager.swift: parse_error: the file has syntax errors"
+      ],
       "blame": "67e1a4afda6b8edbff231482ae6e22ba2c516bb4"
     },
     {
@@ -228,7 +267,10 @@
       "fix": false,
       "origin": "f78a4dfaa5f1ac1fb70a680b14817787d86a2a64",
       "prior_fix": false,
-      "warnings": [],
+      "warnings": [
+        "szz: 29feec2d6c17a035e80a8a92657164c6aa590e85 SignalServiceKit/Network/OWSChatConnection.swift: parse_error: the file has syntax errors",
+        "szz: 7e98708fdd9a78f0ce369e87a4c010a8cdf4624b SignalServiceKit/Network/OWSChatConnection.swift: parse_error: the file has syntax errors"
+      ],
       "blame": "f78a4dfaa5f1ac1fb70a680b14817787d86a2a64"
     },
     {
@@ -238,7 +280,10 @@
       "fix": false,
       "origin": "c2798a96612c4fed94e6d4207c5e5333bdc8a1ce",
       "prior_fix": false,
-      "warnings": [],
+      "warnings": [
+        "szz: 90f61c96adb4c590ef2b48fb90d773eee71600a1 SignalServiceKit/Environment/AppSetup.swift: parse_error: the file has syntax errors",
+        "szz: 2eb55766f45557e30f37c37301a255137e599c02 SignalServiceKit/Environment/AppSetup.swift: parse_error: the file has syntax errors"
+      ],
       "blame": "c2798a96612c4fed94e6d4207c5e5333bdc8a1ce"
     },
     {
@@ -388,7 +433,10 @@
       "fix": false,
       "origin": "be81aa5656bf114d6c7a29d1f8970a9e928cf053",
       "prior_fix": false,
-      "warnings": [],
+      "warnings": [
+        "szz: 32f86fa7f5b5e1fa2434007de591180bc0eebbee Signal/src/ViewControllers/Registration/Onboarding/OnboardingController.swift: parse_error: the file has syntax errors",
+        "szz: dcf5c46baadae95675fc9e87648c4d4ca0be6ec8 Signal/src/ViewControllers/Registration/Onboarding/OnboardingController.swift: parse_error: the file has syntax errors"
+      ],
       "blame": "be81aa5656bf114d6c7a29d1f8970a9e928cf053"
     },
     {
@@ -398,7 +446,10 @@
       "fix": false,
       "origin": "ed47125c5f5ad714ffb0fca642e888844f237642",
       "prior_fix": false,
-      "warnings": [],
+      "warnings": [
+        "szz: ed47125c5f5ad714ffb0fca642e888844f237642 NotificationServiceExtension/NotificationService.swift: parse_error: the file has syntax errors",
+        "szz: 2f64ad9f74383251bfd96d5958221f683af5cdb8 NotificationServiceExtension/NotificationService.swift: parse_error: the file has syntax errors"
+      ],
       "blame": "ed47125c5f5ad714ffb0fca642e888844f237642"
     },
     {
@@ -438,7 +489,10 @@
       "fix": false,
       "origin": "d810122228a9e38de72e92268bc803b58cb2745c",
       "prior_fix": false,
-      "warnings": [],
+      "warnings": [
+        "szz: 81cb1bdced2f056a00b5458fad302fe515a8d487 Signal/src/AppDelegate.m: parse_error: the file has syntax errors",
+        "szz: 554a24685c1342efa6f3907af3e1cb457bd37b6d Signal/src/AppDelegate.m: parse_error: the file has syntax errors"
+      ],
       "blame": "d810122228a9e38de72e92268bc803b58cb2745c"
     },
     {
@@ -638,7 +692,10 @@
       "fix": false,
       "origin": "7530dee591b1f841dae1ce0e8597ff4656896c3d",
       "prior_fix": false,
-      "warnings": [],
+      "warnings": [
+        "szz: b2498073f9db1fc3e04d1f13bcae99c062e7c839 Signal/test/util/GroupAndContactStreamTest.swift: parse_error: the file has syntax errors",
+        "szz: b38a64cce8f9dcd0e88e3faabf2c994a96137c75 Signal/test/util/GroupAndContactStreamTest.swift: parse_error: the file has syntax errors"
+      ],
       "blame": "7530dee591b1f841dae1ce0e8597ff4656896c3d"
     },
     {
@@ -658,7 +715,10 @@
       "fix": false,
       "origin": "e6c3d6df1934110a19a0a223ad4678432cc6cf26",
       "prior_fix": false,
-      "warnings": [],
+      "warnings": [
+        "szz: 6bc0162d1115a8e04aa6764a4a9d1c2cec854b61 SignalServiceKit/src/Messages/Interactions/TSMessage.m: parse_error: the file has syntax errors",
+        "szz: 9683a74c18830721dc812394e82d03772254b87f SignalServiceKit/src/Messages/Interactions/TSMessage.m: parse_error: the file has syntax errors"
+      ],
       "blame": "e6c3d6df1934110a19a0a223ad4678432cc6cf26"
     },
     {
@@ -718,7 +778,18 @@
       "fix": false,
       "origin": "f143c693b34a604c9a2796d3022c413702fd030c",
       "prior_fix": false,
-      "warnings": [],
+      "warnings": [
+        "szz: 5b494575708854f97f1d24855c9d5a385dd0d1f5 Signal/src/Jobs/MessageFetcherJob.swift: parse_error: the file has syntax errors",
+        "szz: 1f31103cba64587726505ecb533cf08f02a59a1b Signal/src/Jobs/MessageFetcherJob.swift: parse_error: the file has syntax errors",
+        "szz: 5b494575708854f97f1d24855c9d5a385dd0d1f5 SignalServiceKit/src/Account/TSAccountManager.h: parse_error: the file has syntax errors",
+        "szz: 1f31103cba64587726505ecb533cf08f02a59a1b SignalServiceKit/src/Account/TSAccountManager.h: parse_error: the file has syntax errors",
+        "szz: 5b494575708854f97f1d24855c9d5a385dd0d1f5 Signal/src/ViewControllers/DebugUI/DebugUIMessages.m: parse_error: the file has syntax errors",
+        "szz: 1f31103cba64587726505ecb533cf08f02a59a1b Signal/src/ViewControllers/DebugUI/DebugUIMessages.m: parse_error: the file has syntax errors",
+        "szz: 5b494575708854f97f1d24855c9d5a385dd0d1f5 SignalServiceKit/src/Messages/InvalidKeyMessages/TSInvalidIdentityKeyReceivingErrorMessage.m: parse_error: the file has syntax errors",
+        "szz: 1f31103cba64587726505ecb533cf08f02a59a1b SignalServiceKit/src/Messages/InvalidKeyMessages/TSInvalidIdentityKeyReceivingErrorMessage.m: parse_error: the file has syntax errors",
+        "szz: 5b494575708854f97f1d24855c9d5a385dd0d1f5 SignalServiceKit/src/Storage/Database/SDSDatabaseStorage.swift: parse_error: the file has syntax errors",
+        "szz: 1f31103cba64587726505ecb533cf08f02a59a1b SignalServiceKit/src/Storage/Database/SDSDatabaseStorage.swift: parse_error: the file has syntax errors"
+      ],
       "blame": "f143c693b34a604c9a2796d3022c413702fd030c"
     },
     {
@@ -938,7 +1009,20 @@
       "fix": false,
       "origin": "0d0359ee120abcce3e96a052dda93bed71fc6b4e",
       "prior_fix": true,
-      "warnings": [],
+      "warnings": [
+        "szz: 11b8819274afe9c4229d5dab9b394d7b297e741f Signal/src/call/CallService.swift: parse_error: the file has syntax errors",
+        "szz: 5671fd2520e07f4da4164930aa87604ec6602684 Signal/src/call/CallService.swift: parse_error: the file has syntax errors",
+        "szz: 11b8819274afe9c4229d5dab9b394d7b297e741f SignalServiceKit/src/Contacts/TSThread.h: parse_error: the file has syntax errors",
+        "szz: 5671fd2520e07f4da4164930aa87604ec6602684 SignalServiceKit/src/Contacts/TSThread.h: parse_error: the file has syntax errors",
+        "szz: 11b8819274afe9c4229d5dab9b394d7b297e741f Signal/src/ViewControllers/ConversationView/ConversationViewController.m: parse_error: the file has syntax errors",
+        "szz: 5671fd2520e07f4da4164930aa87604ec6602684 Signal/src/ViewControllers/ConversationView/ConversationViewController.m: parse_error: the file has syntax errors",
+        "szz: 11b8819274afe9c4229d5dab9b394d7b297e741f Signal/src/ViewControllers/DebugUI/DebugUIMessages.m: parse_error: the file has syntax errors",
+        "szz: 5671fd2520e07f4da4164930aa87604ec6602684 Signal/src/ViewControllers/DebugUI/DebugUIMessages.m: parse_error: the file has syntax errors",
+        "szz: 11b8819274afe9c4229d5dab9b394d7b297e741f Signal/src/ViewControllers/ThreadSettings/OWSConversationSettingsViewController.m: parse_error: the file has syntax errors",
+        "szz: 5671fd2520e07f4da4164930aa87604ec6602684 Signal/src/ViewControllers/ThreadSettings/OWSConversationSettingsViewController.m: parse_error: the file has syntax errors",
+        "szz: 5671fd2520e07f4da4164930aa87604ec6602684 SignalServiceKit/src/Messages/InvalidKeyMessages/TSInvalidIdentityKeyReceivingErrorMessage.h: parse_error: the file has syntax errors",
+        "szz: 5671fd2520e07f4da4164930aa87604ec6602684 SignalServiceKit/src/Messages/InvalidKeyMessages/TSInvalidIdentityKeyReceivingErrorMessage.m: parse_error: the file has syntax errors"
+      ],
       "blame": "84879b991d146411d0b80bc50b7c01b2308d6241"
     },
     {
@@ -968,7 +1052,10 @@
       "fix": false,
       "origin": "8daaef22da8ed68f8636464bfb24452491952d3f",
       "prior_fix": false,
-      "warnings": [],
+      "warnings": [
+        "szz: bc7efaf4adafc32aff518bb5543f5de69ed4f6a1 SignalMessaging/categories/Theme.h: parse_error: the file has syntax errors",
+        "szz: e435358bfd7d15b56f497d6b4fd1ff786252aef3 SignalMessaging/categories/Theme.h: parse_error: the file has syntax errors"
+      ],
       "blame": "8daaef22da8ed68f8636464bfb24452491952d3f"
     },
     {
@@ -1045,14 +1132,21 @@
       "fix": true,
       "origin": "c329d64565a708a25c16a3c16a98e0653d01ce01",
       "prior_fix": false,
-      "warnings": []
+      "warnings": [
+        "szz: 30926bc2524e3fe0f2483d85f7cdf1c39047dfd3 SignalServiceKit/src/Messages/OWSMessageDecrypter.swift: parse_error: the file has syntax errors"
+      ]
     },
     {
       "sha": "1b00741b6d7dbfbe48e5b1c46f856902d0e6d02a",
       "fix": true,
       "origin": "1ffb8332a28ad331f354043f2c50989b253b4564",
       "prior_fix": false,
-      "warnings": []
+      "warnings": [
+        "szz: af7c35f48a65061bdad0a0868c661d7ccb7ac473 SignalServiceKit/src/Messages/Stories/SystemStoryManager.swift: parse_error: the file has syntax errors",
+        "szz: 1b00741b6d7dbfbe48e5b1c46f856902d0e6d02a SignalServiceKit/src/Messages/Stories/SystemStoryManager.swift: parse_error: the file has syntax errors",
+        "szz: af7c35f48a65061bdad0a0868c661d7ccb7ac473 SignalServiceKit/src/Messages/Stories/SystemStoryManagerMock.swift: parse_error: the file has syntax errors",
+        "szz: 1b00741b6d7dbfbe48e5b1c46f856902d0e6d02a SignalServiceKit/src/Messages/Stories/SystemStoryManagerMock.swift: parse_error: the file has syntax errors"
+      ]
     },
     {
       "sha": "a629fe5ff485d75c5ceb2505813ef0c4206465da",
@@ -1108,7 +1202,10 @@
       "fix": true,
       "origin": "71ca6d7b2eb8dc67ef47a602184e48082027feb4",
       "prior_fix": true,
-      "warnings": []
+      "warnings": [
+        "szz: 71ca6d7b2eb8dc67ef47a602184e48082027feb4 Signal/src/ViewControllers/Photos/PhotoCapture.swift: parse_error: the file has syntax errors",
+        "szz: d6042481897e46b7fe79d0f1abd6f9bd6829d8ec Signal/src/ViewControllers/Photos/PhotoCapture.swift: parse_error: the file has syntax errors"
+      ]
     },
     {
       "sha": "c939562d405f456a7818cb31056809c548669ab7",
@@ -1157,14 +1254,20 @@
       "fix": true,
       "origin": "aad5533127cf7748fb6771d29397ec8662a4ba7b",
       "prior_fix": false,
-      "warnings": []
+      "warnings": [
+        "szz: e1f9a4e0b174c09705f52d35a81b4a3b449af68b Signal/src/UserInterface/Notifications/AppNotifications.swift: parse_error: the file has syntax errors",
+        "szz: 61fe37de2b996a73837f52efd7cd3f9ce7e71019 Signal/src/UserInterface/Notifications/AppNotifications.swift: parse_error: the file has syntax errors"
+      ]
     },
     {
       "sha": "f8b0d32d139a7a0c3ec72694c0676f9c06febe97",
       "fix": true,
       "origin": "b2866931bf4ffdab29c5378f87391c0854eaa27a",
       "prior_fix": false,
-      "warnings": []
+      "warnings": [
+        "szz: b2866931bf4ffdab29c5378f87391c0854eaa27a Signal/src/ViewControllers/Registration/RegistrationPermissionsViewController.swift: parse_error: the file has syntax errors",
+        "szz: f8b0d32d139a7a0c3ec72694c0676f9c06febe97 Signal/src/ViewControllers/Registration/RegistrationPermissionsViewController.swift: parse_error: the file has syntax errors"
+      ]
     },
     {
       "sha": "678f8cb3324a08f5c25bc3bd84bdffcd2574c8bb",
@@ -1192,7 +1295,10 @@
       "fix": true,
       "origin": "c3802fc5ef1c1b5a7c50c22135cc71686042d744",
       "prior_fix": true,
-      "warnings": []
+      "warnings": [
+        "szz: 535b56853a4a90ea91495f3e1ac4251d1e971474 SignalServiceKit/src/Messages/MessageProcessor.swift: parse_error: the file has syntax errors",
+        "szz: 5437f39c6fcc8cb1e57640730e7ecc755eb783a6 SignalServiceKit/src/Messages/MessageProcessor.swift: parse_error: the file has syntax errors"
+      ]
     },
     {
       "sha": "3bb5612fb3d2b7fd49d1d967374dc30aa5c0612c",
@@ -1220,7 +1326,10 @@
       "fix": true,
       "origin": "2b23e1e38ff7fde36c1decdee32c3f31f66647f9",
       "prior_fix": false,
-      "warnings": []
+      "warnings": [
+        "szz: 678bfe195dfeb583e5dd4801aae181b68d5f6327 SignalServiceKit/Messages/Interactions/Quotes/QuotedReplyManagerImpl.swift: parse_error: the file has syntax errors",
+        "szz: 0b3d2a8f18287bac39ee696e5222cc50b40b1cce SignalServiceKit/Messages/Interactions/Quotes/QuotedReplyManagerImpl.swift: parse_error: the file has syntax errors"
+      ]
     },
     {
       "sha": "69e0bcd30801fdcd4e83c5ae2629f6c9aa59369c",
@@ -1255,7 +1364,10 @@
       "fix": true,
       "origin": "2ff2d7dd238786bdf15ee6be9f1f409e8ec0d76e",
       "prior_fix": false,
-      "warnings": []
+      "warnings": [
+        "szz: c781004f4a02f4c0d39c390e62474a50297675e3 SignalServiceKit/src/Storage/StorageCoordinator.m: parse_error: the file has syntax errors",
+        "szz: 2e4ef7dd4a0718329f827297512a597778161e93 SignalServiceKit/src/Storage/StorageCoordinator.m: parse_error: the file has syntax errors"
+      ]
     },
     {
       "sha": "94ad1e35ff8511422adc6a13f3ec0b8cffb7a557",
@@ -1276,7 +1388,16 @@
       "fix": true,
       "origin": "4f1b8b6002d027b954a75d6291562d259e61e9d5",
       "prior_fix": false,
-      "warnings": []
+      "warnings": [
+        "szz: 4f1b8b6002d027b954a75d6291562d259e61e9d5 SignalMessaging/profiles/OWSProfileManager.m: parse_error: the file has syntax errors",
+        "szz: 8da582715fa78ff260baaa3c018e6f90e1e338f6 SignalMessaging/profiles/OWSProfileManager.m: parse_error: the file has syntax errors",
+        "szz: 4f1b8b6002d027b954a75d6291562d259e61e9d5 Signal/src/ViewControllers/AppSettings/BadgeThanksSheet.swift: parse_error: the file has syntax errors",
+        "szz: 8da582715fa78ff260baaa3c018e6f90e1e338f6 Signal/src/ViewControllers/AppSettings/BadgeThanksSheet.swift: parse_error: the file has syntax errors",
+        "szz: 4f1b8b6002d027b954a75d6291562d259e61e9d5 Signal/src/ViewControllers/AppSettings/BoostViewController.swift: parse_error: the file has syntax errors",
+        "szz: 8da582715fa78ff260baaa3c018e6f90e1e338f6 Signal/src/ViewControllers/AppSettings/BoostViewController.swift: parse_error: the file has syntax errors",
+        "szz: 4f1b8b6002d027b954a75d6291562d259e61e9d5 Signal/src/ViewControllers/AppSettings/SubscriptionViewController.swift: parse_error: the file has syntax errors",
+        "szz: 8da582715fa78ff260baaa3c018e6f90e1e338f6 Signal/src/ViewControllers/AppSettings/SubscriptionViewController.swift: parse_error: the file has syntax errors"
+      ]
     },
     {
       "sha": "06f6b572d07e13ab665a925cdfef54b476754f39",
@@ -1318,14 +1439,20 @@
       "fix": true,
       "origin": "6911c8047ee50445f82003e8102b79652b7deaf5",
       "prior_fix": true,
-      "warnings": []
+      "warnings": [
+        "szz: 6911c8047ee50445f82003e8102b79652b7deaf5 Signal/src/Models/SyncPushTokensJob.swift: parse_error: the file has syntax errors",
+        "szz: fc92293da3079570905dda9557852f07d2a7e212 Signal/src/Models/SyncPushTokensJob.swift: parse_error: the file has syntax errors"
+      ]
     },
     {
       "sha": "d5664dae4b0e6d45030d631918e528dad3466544",
       "fix": true,
       "origin": "416aa2b34705ca753a8c031d8acf877468f5dec5",
       "prior_fix": false,
-      "warnings": []
+      "warnings": [
+        "szz: cadb9ea9a149c0f140c5e4f51b1ebfaf4b43428d Signal/src/views/LinkPreviewView.swift: parse_error: the file has syntax errors",
+        "szz: d5664dae4b0e6d45030d631918e528dad3466544 Signal/src/views/LinkPreviewView.swift: parse_error: the file has syntax errors"
+      ]
     },
     {
       "sha": "a301452f0c531f1ed6a8ace1a7fa5ef67c0d39a3",
@@ -1346,7 +1473,10 @@
       "fix": true,
       "origin": "ebab35b4ba9151edbdb3605ee4267de059e89a14",
       "prior_fix": false,
-      "warnings": []
+      "warnings": [
+        "szz: 95776b610f721cad3e81f99f0137b74fffe1e124 SignalServiceKit/src/groups/GroupV2UpdatesImpl.swift: parse_error: the file has syntax errors",
+        "szz: da4dd3dc0c7567e075455df5fbc4821003bc9a69 SignalServiceKit/src/groups/GroupV2UpdatesImpl.swift: parse_error: the file has syntax errors"
+      ]
     },
     {
       "sha": "a7755d518b53a10278b16931d6f5082e71fe78ce",
@@ -1360,7 +1490,12 @@
       "fix": true,
       "origin": "f2b17d2ad497a8896219988a3810faef8ee55584",
       "prior_fix": false,
-      "warnings": []
+      "warnings": [
+        "szz: 6200b2a2cc6e82a2b3b82c7785f94fc06edd13e0 Signal/Registration/RegistrationCoordinatorImpl.swift: parse_error: the file has syntax errors",
+        "szz: 3d4983cc9673942d16a437c156413fb75fd63333 Signal/Registration/RegistrationCoordinatorImpl.swift: parse_error: the file has syntax errors",
+        "szz: 6200b2a2cc6e82a2b3b82c7785f94fc06edd13e0 Signal/test/Registration/RegistrationCoordinatorTest.swift: parse_error: the file has syntax errors",
+        "szz: 3d4983cc9673942d16a437c156413fb75fd63333 Signal/test/Registration/RegistrationCoordinatorTest.swift: parse_error: the file has syntax errors"
+      ]
     },
     {
       "sha": "6400e69bb4242f868bae7600d77a25b7e9886f95",
@@ -1381,7 +1516,10 @@
       "fix": true,
       "origin": "c9fbc9a9ee6a3d91b3bc0e4cb685a350ca71b199",
       "prior_fix": false,
-      "warnings": []
+      "warnings": [
+        "szz: 94a9c8cd65c037241c386df79ae52f3d69e62821 SignalMessaging/utils/OWSOrphanDataCleaner.swift: parse_error: the file has syntax errors",
+        "szz: c72400771ab6eb2af9de415e932be7a6a13f6a5b SignalMessaging/utils/OWSOrphanDataCleaner.swift: parse_error: the file has syntax errors"
+      ]
     },
     {
       "sha": "1710bf98d13aef54b18c11428e2263f86410a88f",
@@ -1416,7 +1554,10 @@
       "fix": true,
       "origin": "b5d5822b7b6bca42a652126b4fbb00370b425cc0",
       "prior_fix": false,
-      "warnings": []
+      "warnings": [
+        "szz: 716c5c09935c3e1ca29a6753150a4be3b905b4fb Signal/src/ViewControllers/ConversationView/ConversationViewController.m: parse_error: the file has syntax errors",
+        "szz: fe65655555db3ffa5d9e8d1f8a4dad448cf58137 Signal/src/ViewControllers/ConversationView/ConversationViewController.m: parse_error: the file has syntax errors"
+      ]
     },
     {
       "sha": "605b19af4d0eecb0907522507369de43215c86bb",
@@ -1493,7 +1634,10 @@
       "fix": true,
       "origin": "f85bbb6ed7d39cdba0a5e2b1014f262934cab872",
       "prior_fix": false,
-      "warnings": []
+      "warnings": [
+        "szz: e5c52fa424f29c77b4a8221b9af0742d85a45021 SignalServiceKit/src/Account/PreKeyRefreshOperation.swift: parse_error: the file has syntax errors",
+        "szz: 6b8708433cc1981f5d56e66dce3a0652348158b4 SignalServiceKit/src/Account/PreKeyRefreshOperation.swift: parse_error: the file has syntax errors"
+      ]
     },
     {
       "sha": "9fd6537a0d5d4e350e9273e87268fa472fa4a2e8",
@@ -1507,14 +1651,19 @@
       "fix": true,
       "origin": "05d6b57616cc696b68c163d776a52b66409b1962",
       "prior_fix": false,
-      "warnings": []
+      "warnings": [
+        "szz: f3f7eb33867b66376b4fe3dbfee974bb7e840418 SignalMessaging/groups/GroupsV2ProfileKeyUpdater.swift: parse_error: the file has syntax errors"
+      ]
     },
     {
       "sha": "30cb1d5609eeb2dbfe5c05f7a52f2c0ea77fc55f",
       "fix": true,
       "origin": "b5c17b6c1c8cf1db29525e551f1394612739f728",
       "prior_fix": false,
-      "warnings": []
+      "warnings": [
+        "szz: b5c17b6c1c8cf1db29525e551f1394612739f728 SignalMessaging/groups/GroupsV2Impl.swift: parse_error: the file has syntax errors",
+        "szz: 30cb1d5609eeb2dbfe5c05f7a52f2c0ea77fc55f SignalMessaging/groups/GroupsV2Impl.swift: parse_error: the file has syntax errors"
+      ]
     },
     {
       "sha": "102705645d36e33a93de7f37b873dd5320271259",
@@ -1528,14 +1677,28 @@
       "fix": true,
       "origin": "b38c7827f2fe59074d7c1230603e022a91473daa",
       "prior_fix": true,
-      "warnings": []
+      "warnings": [
+        "szz: b38c7827f2fe59074d7c1230603e022a91473daa Signal/src/ViewControllers/OWSPinSetupViewController.swift: parse_error: the file has syntax errors",
+        "szz: b42f1968cc9424a627ba7fa1f92ea365feb5ebe2 Signal/src/ViewControllers/OWSPinSetupViewController.swift: parse_error: the file has syntax errors",
+        "szz: b38c7827f2fe59074d7c1230603e022a91473daa Signal/src/ViewControllers/ConversationView/ConversationViewController.h: parse_error: the file has syntax errors",
+        "szz: b42f1968cc9424a627ba7fa1f92ea365feb5ebe2 Signal/src/ViewControllers/ConversationView/ConversationViewController.h: parse_error: the file has syntax errors",
+        "szz: b38c7827f2fe59074d7c1230603e022a91473daa Signal/src/ViewControllers/ConversationView/ConversationViewController.m: parse_error: the file has syntax errors",
+        "szz: b42f1968cc9424a627ba7fa1f92ea365feb5ebe2 Signal/src/ViewControllers/ConversationView/ConversationViewController.m: parse_error: the file has syntax errors",
+        "szz: b38c7827f2fe59074d7c1230603e022a91473daa Signal/src/ViewControllers/GifPicker/GifPickerViewController.swift: parse_error: the file has syntax errors",
+        "szz: b42f1968cc9424a627ba7fa1f92ea365feb5ebe2 Signal/src/ViewControllers/GifPicker/GifPickerViewController.swift: parse_error: the file has syntax errors"
+      ]
     },
     {
       "sha": "ba24e21eb5c956107ba103a61ed3ff19af612c1e",
       "fix": true,
       "origin": "b552059c2ae7f69d878ce6fc59a15c25e8b35449",
       "prior_fix": false,
-      "warnings": []
+      "warnings": [
+        "szz: 70a964d7cf84069d484c1f15609a135c771578bb Signal/src/AppDelegate.m: parse_error: the file has syntax errors",
+        "szz: ba24e21eb5c956107ba103a61ed3ff19af612c1e Signal/src/AppDelegate.m: parse_error: the file has syntax errors",
+        "szz: 70a964d7cf84069d484c1f15609a135c771578bb Signal/src/ViewControllers/ConversationView/ConversationViewController.m: parse_error: the file has syntax errors",
+        "szz: ba24e21eb5c956107ba103a61ed3ff19af612c1e Signal/src/ViewControllers/ConversationView/ConversationViewController.m: parse_error: the file has syntax errors"
+      ]
     },
     {
       "sha": "4906b5aba32c20d0aa7ab99da377b489c0fbb3a5",
@@ -1570,7 +1733,10 @@
       "fix": true,
       "origin": "ce4c5da6a6634c5b39feddfd96b4d4a3d72d9e2f",
       "prior_fix": false,
-      "warnings": []
+      "warnings": [
+        "szz: d96a16a92193097e073c1319d55461ec4cee961f Signal/Calls/UserInterface/CallsListViewController.swift: parse_error: the file has syntax errors",
+        "szz: 8f2a0813fe62be2952dede09ab9e59c44024eb04 Signal/Calls/UserInterface/CallsListViewController.swift: parse_error: the file has syntax errors"
+      ]
     },
     {
       "sha": "b83fdf79d5f1e049b3c5b4288d25349f7322523b",
@@ -1584,7 +1750,10 @@
       "fix": true,
       "origin": null,
       "prior_fix": false,
-      "warnings": []
+      "warnings": [
+        "szz: 9129fd254ba9d4efd11ea0028f3631dabfff38ba Signal/DeviceTransfer/WiFiAware/WADeviceTransferIncomingConnection.swift: parse_error: the file has syntax errors",
+        "szz: a767eb6a3b2ffe6bca63f82b861658b7eaeb5ea2 Signal/DeviceTransfer/WiFiAware/WADeviceTransferIncomingConnection.swift: parse_error: the file has syntax errors"
+      ]
     },
     {
       "sha": "1e811c7a2c265c271f21d100900c0e34a92ba9d2",
@@ -1668,7 +1837,12 @@
       "fix": true,
       "origin": "437dfd08805b68591b88ae11a26fcf0b5b5196ef",
       "prior_fix": false,
-      "warnings": []
+      "warnings": [
+        "szz: e79c8785cabd82f698fa9848c20a94fbb5ca5b69 Signal/Registration/RegistrationCoordinatorImpl.swift: parse_error: the file has syntax errors",
+        "szz: f5f0ba3be563b7fd43501dec054a942298910759 Signal/Registration/RegistrationCoordinatorImpl.swift: parse_error: the file has syntax errors",
+        "szz: e79c8785cabd82f698fa9848c20a94fbb5ca5b69 Signal/test/Registration/RegistrationCoordinatorTest.swift: parse_error: the file has syntax errors",
+        "szz: f5f0ba3be563b7fd43501dec054a942298910759 Signal/test/Registration/RegistrationCoordinatorTest.swift: parse_error: the file has syntax errors"
+      ]
     },
     {
       "sha": "3094d34333ec827512d952bf5bcd1e4e151581f9",
@@ -1682,14 +1856,20 @@
       "fix": true,
       "origin": "0a5ad41d04377801631e46cb4cbcddbe8d3366b2",
       "prior_fix": true,
-      "warnings": []
+      "warnings": [
+        "szz: 0a5ad41d04377801631e46cb4cbcddbe8d3366b2 Signal/src/ViewControllers/AppSettings/Linked Devices/ScanQRCodeViewController.swift: parse_error: the file has syntax errors",
+        "szz: ca3f83ba98dd702db7b86642f05b006bba10f576 Signal/src/ViewControllers/AppSettings/Linked Devices/ScanQRCodeViewController.swift: parse_error: the file has syntax errors"
+      ]
     },
     {
       "sha": "2711169040280c9bbfa70141efcb364b065ffa8b",
       "fix": true,
       "origin": null,
       "prior_fix": false,
-      "warnings": []
+      "warnings": [
+        "szz: 3fabdb02b91d7fd815deb90e7968306a1c0d5176 Signal/src/ViewControllers/AppSettings/Linked Devices/ScanQRCodeViewController.swift: parse_error: the file has syntax errors",
+        "szz: 2711169040280c9bbfa70141efcb364b065ffa8b Signal/src/ViewControllers/AppSettings/Linked Devices/ScanQRCodeViewController.swift: parse_error: the file has syntax errors"
+      ]
     },
     {
       "sha": "8180812935f4e66a4dd861c2fc75c611d6e987f2",
@@ -1731,7 +1911,10 @@
       "fix": true,
       "origin": null,
       "prior_fix": false,
-      "warnings": []
+      "warnings": [
+        "szz: f14961e69355ecb70444cb9a2fa47dea6785e955 SignalUI/AttachmentApproval/MediaCaptionToolbar.swift: parse_error: the file has syntax errors",
+        "szz: 88b860432a9ba48af5a7ca23052a3ce53efed468 SignalUI/AttachmentApproval/MediaCaptionToolbar.swift: parse_error: the file has syntax errors"
+      ]
     }
   ]
 }
