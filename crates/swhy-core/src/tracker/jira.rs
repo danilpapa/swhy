@@ -16,7 +16,7 @@ fn text(node: &Value, out: &mut String) {
 }
 
 impl Tracker {
-    pub(super) fn jira(&self, key: &str) -> Option<Task> {
+    pub(super) fn jira(&self, key: &str) -> Option<(Task, super::Evidence)> {
         if !key
             .chars()
             .all(|c| c.is_ascii_alphanumeric() || matches!(c, '-' | '_'))
@@ -35,12 +35,15 @@ impl Tracker {
         let title = f["summary"].as_str()?;
         let mut desc = f["description"].as_str().unwrap_or_default().to_owned();
         text(&f["description"], &mut desc);
-        Some(Task {
-            key: TaskKey(key.to_owned()),
-            title: title.into(),
-            kind: f["issuetype"]["name"].as_str()?.into(),
-            summary: summary(&desc, title),
-            url: format!("{}/browse/{key}", self.settings.base_url),
-        })
+        Some((
+            Task {
+                key: TaskKey(key.to_owned()),
+                title: title.into(),
+                kind: f["issuetype"]["name"].as_str()?.into(),
+                summary: summary(&desc, title),
+                url: format!("{}/browse/{key}", self.settings.base_url),
+            },
+            super::Evidence::parse(f),
+        ))
     }
 }

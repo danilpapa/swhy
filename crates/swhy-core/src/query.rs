@@ -371,8 +371,10 @@ fn symbol_response(req: &Request, out: &HistoryOutput) -> Result<History, QueryE
     );
     answer.warnings.extend(report.warnings);
     // swhy/1 has one entry per line. The dedicated command retains ranges.
+    let mut protected_fixes = Vec::new();
     for hit in report.protected_lines {
         for line in hit.line..=hit.end {
+            protected_fixes.push(hit.introduced_by.clone());
             answer
                 .protected_lines
                 .push(crate::response::ProtectedLineOut {
@@ -558,6 +560,14 @@ fn symbol_response(req: &Request, out: &HistoryOutput) -> Result<History, QueryE
     }
     moves.sort_by(|a, b| (&a.date, &a.from, &a.to).cmp(&(&b.date, &b.from, &b.to)));
     moves.dedup();
+    let ids = skipped
+        .iter()
+        .filter(|(_, (technical, _))| !*technical)
+        .filter_map(|(sha, _)| gix::ObjectId::from_hex(sha.as_bytes()).ok());
+    let links = crate::chains::links(&repo, &cache, &tracker, ids, &mut answer.warnings);
+    for (line, sha) in answer.protected_lines.iter_mut().zip(protected_fixes) {
+        line.broke_before = crate::chains::related(&links, &sha, false);
+    }
     for (technical, moving) in skipped.into_values() {
         if technical {
             // swhy/1 has just two counters. A rename without a path move
@@ -574,6 +584,7 @@ fn symbol_response(req: &Request, out: &HistoryOutput) -> Result<History, QueryE
         let id = gix::ObjectId::from_hex(sha.as_bytes())
             .map_err(|e| QueryError::new(ErrorCode::Internal, e.to_string()))?;
         enrich(&mut event, id, &mut answer.warnings);
+        event.caused = crate::chains::related(&links, &sha, true);
         answer.events.push(event);
     }
     answer.moves = moves;

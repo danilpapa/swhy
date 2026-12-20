@@ -3008,6 +3008,7 @@ version = "0.1.0"
 dependencies = [
  "bincode",
  "blake3",
+ "chrono",
  "gix",
  "httpdate",
  "imara-diff",

@@ -16,6 +16,7 @@ git-cli-fastpath = []
 
 [dependencies]
 bincode.workspace = true
+chrono = { version = "0.4.45", default-features = false }
 blake3.workspace = true
 gix.workspace = true
 imara-diff.workspace = true

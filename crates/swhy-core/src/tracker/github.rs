@@ -4,7 +4,7 @@ use serde_json::json;
 use std::collections::BTreeSet;
 
 pub(super) enum Reference {
-    Issue(Task),
+    Issue(Task, super::Evidence),
     PullRequest,
 }
 
@@ -104,12 +104,15 @@ impl Tracker {
             .filter_map(|l| l["name"].as_str())
             .find(|s| matches!(s.to_lowercase().as_str(), "bug" | "regression"))
             .unwrap_or("issue");
-        Some(Reference::Issue(Task {
-            key: TaskKey(key.into()),
-            title: title.into(),
-            kind: kind.into(),
-            summary: summary(issue["body"].as_str().unwrap_or_default(), title),
-            url: issue["html_url"].as_str().unwrap_or_default().into(),
-        }))
+        Some(Reference::Issue(
+            Task {
+                key: TaskKey(key.into()),
+                title: title.into(),
+                kind: kind.into(),
+                summary: summary(issue["body"].as_str().unwrap_or_default(), title),
+                url: issue["html_url"].as_str().unwrap_or_default().into(),
+            },
+            super::Evidence::parse(&issue),
+        ))
     }
 }
