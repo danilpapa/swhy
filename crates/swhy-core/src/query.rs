@@ -564,7 +564,15 @@ fn symbol_response(req: &Request, out: &HistoryOutput) -> Result<History, QueryE
         .iter()
         .filter(|(_, (technical, _))| !*technical)
         .filter_map(|(sha, _)| gix::ObjectId::from_hex(sha.as_bytes()).ok());
-    let links = crate::chains::links(&repo, &cache, &tracker, ids, &mut answer.warnings);
+    let mut degraded_fixes = std::collections::BTreeSet::new();
+    let links = crate::chains::links_with_status(
+        &repo,
+        &cache,
+        &tracker,
+        ids,
+        &mut answer.warnings,
+        &mut degraded_fixes,
+    );
     for (line, sha) in answer.protected_lines.iter_mut().zip(protected_fixes) {
         line.broke_before = crate::chains::related(&links, &sha, false);
     }
@@ -584,6 +592,9 @@ fn symbol_response(req: &Request, out: &HistoryOutput) -> Result<History, QueryE
         let id = gix::ObjectId::from_hex(sha.as_bytes())
             .map_err(|e| QueryError::new(ErrorCode::Internal, e.to_string()))?;
         enrich(&mut event, id, &mut answer.warnings);
+        if degraded_fixes.contains(&id) {
+            event.confidence = Some(Confidence::Low);
+        }
         event.caused = crate::chains::related(&links, &sha, true);
         answer.events.push(event);
     }

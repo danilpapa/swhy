@@ -372,6 +372,17 @@ pub fn links(
     ids: impl IntoIterator<Item = ObjectId>,
     warnings: &mut Vec<String>,
 ) -> Vec<RegressionLink> {
+    links_with_status(repo, cache, tracker, ids, warnings, &mut BTreeSet::new())
+}
+
+pub(crate) fn links_with_status(
+    repo: &Repo,
+    cache: &Cache,
+    tracker: &Tracker,
+    ids: impl IntoIterator<Item = ObjectId>,
+    warnings: &mut Vec<String>,
+    degraded_fixes: &mut BTreeSet<ObjectId>,
+) -> Vec<RegressionLink> {
     let fixes: BTreeMap<_, _> = ids
         .into_iter()
         .filter_map(|id| fix(repo, cache, tracker, id, warnings).map(|f| (id, f)))
@@ -401,6 +412,9 @@ pub fn links(
             vec![]
         });
         let degraded = warnings.len() != initial;
+        if degraded {
+            degraded_fixes.insert(id);
+        }
         let selected = latest(repo, &rows, c.evidence.created);
         let mut sources = c.hints.commits.clone();
         sources.extend(selected);

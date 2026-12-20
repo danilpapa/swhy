@@ -132,5 +132,20 @@ fn syntax_errors_in_other_files_survive_the_query() {
         }
         let link = links.iter().find(|l| l.fix_c.as_str() == current).unwrap();
         assert_eq!(link.confidence, Confidence::Low);
+        let Response::History(h) = query(&Request::new(&dir, "Sources/UI/Cell.swift", (3, 3)))
+        else {
+            panic!()
+        };
+        let event = h
+            .events
+            .iter()
+            .find(|e| e.task.as_deref() == Some("IOS-300"))
+            .unwrap();
+        assert_eq!(event.confidence, Some(Confidence::Low));
+        assert!(
+            h.warnings
+                .iter()
+                .any(|w| w.contains("Broken.swift: parse_error"))
+        );
     }
 }
