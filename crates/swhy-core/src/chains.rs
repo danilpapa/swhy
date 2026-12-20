@@ -264,23 +264,32 @@ struct Hints {
     commits: BTreeSet<ObjectId>,
 }
 
+pub(crate) fn referenced_tasks(message: &str) -> BTreeSet<String> {
+    use std::sync::LazyLock;
+    static PATTERN: LazyLock<regex::Regex> = LazyLock::new(|| {
+        regex::Regex::new(r"(?i)\b(?:regression from|caused by)\s+([a-z]\w*-\d+|#\d+)\b").unwrap()
+    });
+    PATTERN
+        .captures_iter(message)
+        .map(|hit| hit[1].to_ascii_uppercase())
+        .collect()
+}
+
 fn hints(repo: &Repo, id: ObjectId) -> Hints {
     use std::sync::LazyLock;
     static PATTERN: LazyLock<regex::Regex> = LazyLock::new(|| {
-        regex::Regex::new(
-      r"(?i)\b(?:(?:introduced in|fixes:)\s+([0-9a-f]{7,40})|(?:regression from|caused by)\s+([a-z][\w]*-\d+|#\d+))\b").unwrap()
+        regex::Regex::new(r"(?i)\b(?:introduced in|fixes:)\s+([0-9a-f]{7,40})\b").unwrap()
     });
     let mut hints = Hints::default();
     if let Ok(commit) = repo.gix().find_commit(id)
         && let Ok(raw) = commit.message_raw()
     {
-        for hit in PATTERN.captures_iter(&raw.to_string()) {
-            if let Some(key) = hit.get(2) {
-                hints.keys.insert(key.as_str().to_ascii_uppercase());
-            } else if let Ok(sha) = repo.resolve(&hit[1]) {
-                hints.commits.insert(sha);
-            }
-        }
+        let message = raw.to_string();
+        hints.keys = referenced_tasks(&message);
+        hints.commits = PATTERN
+            .captures_iter(&message)
+            .filter_map(|hit| repo.resolve(&hit[1]).ok())
+            .collect();
     }
     hints
 }

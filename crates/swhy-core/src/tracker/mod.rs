@@ -233,6 +233,9 @@ impl Tracker {
                 return v;
             }
         }
+        // The task after "regression from" describes the cause, not the current fix.
+        let causes = crate::chains::referenced_tasks(&message);
+        keys.retain(|key| !causes.contains(key));
         let mut tasks = Vec::new();
         for key in keys {
             if !online || (gh && !key.contains('#')) {

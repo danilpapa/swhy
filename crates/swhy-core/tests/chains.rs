@@ -35,6 +35,8 @@ fn additions_hints_and_transitive_links() {
     let links = chains::links(&repo, &cache, &Tracker::default(), ids, &mut warnings);
     assert!(warnings.is_empty(), "{warnings:?}");
     assert_eq!(cache.rows("szz").unwrap(), 4);
+    let current = Tracker::default().classify(&repo, &cache, ids[3]);
+    assert_eq!(current.tasks[0].key.as_str(), "IOS-400");
     let link = |a: &str, b: &str| {
         links
             .iter()
