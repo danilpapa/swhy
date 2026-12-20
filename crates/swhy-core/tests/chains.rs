@@ -117,6 +117,7 @@ fn syntax_errors_in_other_files_survive_the_query() {
     let repo = Repo::open(&dir).unwrap();
     let cache = Cache::in_memory().unwrap();
     let ids = ["HEAD~2", "HEAD"].map(|rev| repo.resolve(rev).unwrap());
+    let current = ids[1].to_string();
     for _ in 0..2 {
         let mut warnings = vec![];
         let links = chains::links(&repo, &cache, &Tracker::default(), ids, &mut warnings);
@@ -129,10 +130,7 @@ fn syntax_errors_in_other_files_survive_the_query() {
                 "{warnings:?}"
             );
         }
-        let link = links
-            .iter()
-            .find(|l| l.fix_c.as_str() == ids[1].to_string())
-            .unwrap();
+        let link = links.iter().find(|l| l.fix_c.as_str() == current).unwrap();
         assert_eq!(link.confidence, Confidence::Low);
     }
 }
