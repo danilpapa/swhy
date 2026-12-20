@@ -1,0 +1,1737 @@
+{
+  "head_sha": "908a368a2ef8b4d47952bd13a94cdbcec8a62b24",
+  "command": "python3 eval/e11.py",
+  "params": {
+    "dataset": "Signal-iOS",
+    "rev": "a690a26d2cfe1bc15f99d73d2ef2054d41ba5e45",
+    "tracker": "none",
+    "population": "non-merge Swift commits",
+    "sample": "first 100 E8 bugfixes by SHA256(SHA)",
+    "max_removed_swift_in_pair": 250,
+    "annotation": "message references",
+    "human_review": false
+  },
+  "metrics": {
+    "n_fixes": 100,
+    "prior_fixes": 17,
+    "share": 0.17,
+    "with_origin": 91,
+    "n_pairs": 100,
+    "blame": {
+      "correct": 71,
+      "predicted": 95,
+      "precision": 0.7473684210526316,
+      "recall": 0.71
+    },
+    "anchors": {
+      "correct": 68,
+      "predicted": 89,
+      "precision": 0.7640449438202247,
+      "recall": 0.68
+    }
+  },
+  "pairs": [
+    {
+      "sha": "81ec95257b0ac90b02af3f58150d2eeb8b0f707f",
+      "expected": "7d37a820e4f14e4c5c24e7bbfee24db9280df298",
+      "hint": "reverts commit",
+      "fix": false,
+      "origin": "7d37a820e4f14e4c5c24e7bbfee24db9280df298",
+      "prior_fix": false,
+      "warnings": [],
+      "blame": "7d37a820e4f14e4c5c24e7bbfee24db9280df298"
+    },
+    {
+      "sha": "e5a08d96fe4e353c161e3b02831b10fc31f2a9e6",
+      "expected": "8cf5ad72bf9091277f53040d0f69c2142dcc3f79",
+      "hint": "reverts commit",
+      "fix": false,
+      "origin": "8cf5ad72bf9091277f53040d0f69c2142dcc3f79",
+      "prior_fix": false,
+      "warnings": [],
+      "blame": "8cf5ad72bf9091277f53040d0f69c2142dcc3f79"
+    },
+    {
+      "sha": "aa059ff9753cf269d6ac84ee179347ef998ca3aa",
+      "expected": "3ac71942a7c843a10e9026717dcc3ae48721b9d2",
+      "hint": "reverts commit",
+      "fix": false,
+      "origin": "3ac71942a7c843a10e9026717dcc3ae48721b9d2",
+      "prior_fix": false,
+      "warnings": [],
+      "blame": "3ac71942a7c843a10e9026717dcc3ae48721b9d2"
+    },
+    {
+      "sha": "159a3d43a8affcbc6297e0539b42df5a79bbf969",
+      "expected": "f1871e8ec6714da562211c6862f4c11532d142e0",
+      "hint": "reverts commit",
+      "fix": true,
+      "origin": "f1871e8ec6714da562211c6862f4c11532d142e0",
+      "prior_fix": true,
+      "warnings": [],
+      "blame": "f1871e8ec6714da562211c6862f4c11532d142e0"
+    },
+    {
+      "sha": "0cbacf558503c9af3ec7485dd35f7e797a28856f",
+      "expected": "50c85ef558c563d12228befed1a9cb1ab51b19ce",
+      "hint": "reverts commit",
+      "fix": false,
+      "origin": "50c85ef558c563d12228befed1a9cb1ab51b19ce",
+      "prior_fix": false,
+      "warnings": [],
+      "blame": "50c85ef558c563d12228befed1a9cb1ab51b19ce"
+    },
+    {
+      "sha": "0ef8fc6a3d3724884e84e62a14f85a2bef14ea73",
+      "expected": "04de78bcf8c31be7ffa48a1028cceacafad7ea68",
+      "hint": "reverts commit",
+      "fix": false,
+      "origin": "04de78bcf8c31be7ffa48a1028cceacafad7ea68",
+      "prior_fix": false,
+      "warnings": [],
+      "blame": "04de78bcf8c31be7ffa48a1028cceacafad7ea68"
+    },
+    {
+      "sha": "b173b247c89c76bd440035dd9bbd6adc8560f57a",
+      "expected": "925e3d775b0032e56ed5fdecd367592b956ba11f",
+      "hint": "reverts commit",
+      "fix": true,
+      "origin": "925e3d775b0032e56ed5fdecd367592b956ba11f",
+      "prior_fix": true,
+      "warnings": [],
+      "blame": "925e3d775b0032e56ed5fdecd367592b956ba11f"
+    },
+    {
+      "sha": "9e8fb26543a5363e54840a91416b9eecfcf0df1e",
+      "expected": "7e957669d35824388fef2a5015d0bde7336d520f",
+      "hint": "reverts commit",
+      "fix": false,
+      "origin": "7e957669d35824388fef2a5015d0bde7336d520f",
+      "prior_fix": false,
+      "warnings": [],
+      "blame": "7e957669d35824388fef2a5015d0bde7336d520f"
+    },
+    {
+      "sha": "13ca4c7bd404f28e73bdbaffe035843773bddd33",
+      "expected": "88f5bc3166460eaeef8c8cb34a512590c7e04333",
+      "hint": "reverts commit",
+      "fix": false,
+      "origin": "88f5bc3166460eaeef8c8cb34a512590c7e04333",
+      "prior_fix": false,
+      "warnings": [],
+      "blame": "88f5bc3166460eaeef8c8cb34a512590c7e04333"
+    },
+    {
+      "sha": "912abb9c3ee48df125f52bcd7ea7a9f007e93fca",
+      "expected": "4969e320b4b1beb5b1946fc3f454769b7878002f",
+      "hint": "reverts commit",
+      "fix": false,
+      "origin": "4969e320b4b1beb5b1946fc3f454769b7878002f",
+      "prior_fix": false,
+      "warnings": [],
+      "blame": "4969e320b4b1beb5b1946fc3f454769b7878002f"
+    },
+    {
+      "sha": "78d035ccebec4ded2241000f2ad0bfddd2a8ce28",
+      "expected": "4d1c77b2f4fb8e4d8e2cbe36b063f5674259e78b",
+      "hint": "reverts commit",
+      "fix": false,
+      "origin": "4d1c77b2f4fb8e4d8e2cbe36b063f5674259e78b",
+      "prior_fix": false,
+      "warnings": [],
+      "blame": "4d1c77b2f4fb8e4d8e2cbe36b063f5674259e78b"
+    },
+    {
+      "sha": "9ca72275631730bed2611389431c0b4439d69d24",
+      "expected": "a5508aa0c11e24e9426b8250c5bfe5e94ca92807",
+      "hint": "reverts commit",
+      "fix": false,
+      "origin": "a5508aa0c11e24e9426b8250c5bfe5e94ca92807",
+      "prior_fix": false,
+      "warnings": [],
+      "blame": "a5508aa0c11e24e9426b8250c5bfe5e94ca92807"
+    },
+    {
+      "sha": "fe31e73eeffb0ae3c608bcbcf3dd469af56a1da2",
+      "expected": "684a952905148a3fa03ebda081b212dc829cdfae",
+      "hint": "reverts commit",
+      "fix": false,
+      "origin": "eaf3013a1674b96ec0a9c5dac8075a5e87d7530f",
+      "prior_fix": false,
+      "warnings": [],
+      "blame": "eaf3013a1674b96ec0a9c5dac8075a5e87d7530f"
+    },
+    {
+      "sha": "3b8449efd82e9825e1103d06a139b07037acbe55",
+      "expected": "2d25f13ee188bcff092f7d51c7e77923f226386c",
+      "hint": "reverts commit",
+      "fix": false,
+      "origin": "6abe506cb0194081c834a7a85b7d7b1811dddaad",
+      "prior_fix": false,
+      "warnings": [],
+      "blame": null
+    },
+    {
+      "sha": "46346d17d954adb60422e52449964c81bab55d48",
+      "expected": "f93be49c1a7e902f8d872abda44c0697969001f0",
+      "hint": "reverts commit",
+      "fix": true,
+      "origin": "f93be49c1a7e902f8d872abda44c0697969001f0",
+      "prior_fix": false,
+      "warnings": [],
+      "blame": "f93be49c1a7e902f8d872abda44c0697969001f0"
+    },
+    {
+      "sha": "c0249b8e8ad3ffda1a1b9e897827c0fbe1ca9a99",
+      "expected": "67e1a4afda6b8edbff231482ae6e22ba2c516bb4",
+      "hint": "reverts commit",
+      "fix": false,
+      "origin": "67e1a4afda6b8edbff231482ae6e22ba2c516bb4",
+      "prior_fix": false,
+      "warnings": [],
+      "blame": "67e1a4afda6b8edbff231482ae6e22ba2c516bb4"
+    },
+    {
+      "sha": "c58095dcb0bbe6eb85f90fd8583ad72e2d2af72f",
+      "expected": "56610dfc3bc1d2ace40769261ab9375ea0838364",
+      "hint": "reverts commit",
+      "fix": false,
+      "origin": "56610dfc3bc1d2ace40769261ab9375ea0838364",
+      "prior_fix": false,
+      "warnings": [],
+      "blame": "56610dfc3bc1d2ace40769261ab9375ea0838364"
+    },
+    {
+      "sha": "5792b261eeaafd08f1dda5ddf3e27cc86e20ce46",
+      "expected": "05ae0c3b20ec62d6f9c2aaa881cbbdb10620c83f",
+      "hint": "reverts commit",
+      "fix": false,
+      "origin": "05ae0c3b20ec62d6f9c2aaa881cbbdb10620c83f",
+      "prior_fix": false,
+      "warnings": [],
+      "blame": "05ae0c3b20ec62d6f9c2aaa881cbbdb10620c83f"
+    },
+    {
+      "sha": "c06efedf5349747d18ff8ccc00b707a4c481aae1",
+      "expected": "e6c2a07276aea4741dc14129463c7840755013fb",
+      "hint": "reverts commit",
+      "fix": false,
+      "origin": "e6c2a07276aea4741dc14129463c7840755013fb",
+      "prior_fix": false,
+      "warnings": [],
+      "blame": "e6c2a07276aea4741dc14129463c7840755013fb"
+    },
+    {
+      "sha": "7e98708fdd9a78f0ce369e87a4c010a8cdf4624b",
+      "expected": "f78a4dfaa5f1ac1fb70a680b14817787d86a2a64",
+      "hint": "reverts commit",
+      "fix": false,
+      "origin": "f78a4dfaa5f1ac1fb70a680b14817787d86a2a64",
+      "prior_fix": false,
+      "warnings": [],
+      "blame": "f78a4dfaa5f1ac1fb70a680b14817787d86a2a64"
+    },
+    {
+      "sha": "2eb55766f45557e30f37c37301a255137e599c02",
+      "expected": "c2798a96612c4fed94e6d4207c5e5333bdc8a1ce",
+      "hint": "reverts commit",
+      "fix": false,
+      "origin": "c2798a96612c4fed94e6d4207c5e5333bdc8a1ce",
+      "prior_fix": false,
+      "warnings": [],
+      "blame": "c2798a96612c4fed94e6d4207c5e5333bdc8a1ce"
+    },
+    {
+      "sha": "f3365c414a3152245a2327295da944a351b87969",
+      "expected": "775290087999793d210f8466adead6c04dcb697a",
+      "hint": "reverts commit",
+      "fix": false,
+      "origin": null,
+      "prior_fix": false,
+      "warnings": [],
+      "blame": "17892d716c5429262bbc5402d4b38551c79d785c"
+    },
+    {
+      "sha": "417a3fc484b1ea84b292aa3cde811a2cd27dee7a",
+      "expected": "8503a89e2e4f8085f41fe6c349498739acf20a9c",
+      "hint": "reverts commit",
+      "fix": false,
+      "origin": "8503a89e2e4f8085f41fe6c349498739acf20a9c",
+      "prior_fix": false,
+      "warnings": [],
+      "blame": "8503a89e2e4f8085f41fe6c349498739acf20a9c"
+    },
+    {
+      "sha": "6a88e6c9670f5ba94286442638744021debe20fc",
+      "expected": "9f731edae9877441deb0b02bacab298029784b45",
+      "hint": "reverts commit",
+      "fix": false,
+      "origin": "9f731edae9877441deb0b02bacab298029784b45",
+      "prior_fix": false,
+      "warnings": [],
+      "blame": "9f731edae9877441deb0b02bacab298029784b45"
+    },
+    {
+      "sha": "2cc4502fbf7a69ef54e4d1337cf20e377eaef94f",
+      "expected": "54701df408e6b274605900acc8ed013cc9dec780",
+      "hint": "reverts commit",
+      "fix": false,
+      "origin": "54701df408e6b274605900acc8ed013cc9dec780",
+      "prior_fix": false,
+      "warnings": [],
+      "blame": "54701df408e6b274605900acc8ed013cc9dec780"
+    },
+    {
+      "sha": "26cfaf610caf2928729c09959a3bb9b027d2009e",
+      "expected": "ee2f39d3d17fb906942672e9e1aa1c39503d48ba",
+      "hint": "regression in",
+      "fix": true,
+      "origin": "2a738fb4594076f2468df4a94b322660ce5aae0a",
+      "prior_fix": false,
+      "warnings": [],
+      "blame": "2a738fb4594076f2468df4a94b322660ce5aae0a"
+    },
+    {
+      "sha": "d0fbb47c25e95310c173f9f476416020b2b5bbe4",
+      "expected": "16daabdd2eaecef25bdb86393b7108f8df678d89",
+      "hint": "introduced a bug in",
+      "fix": true,
+      "origin": "16daabdd2eaecef25bdb86393b7108f8df678d89",
+      "prior_fix": true,
+      "warnings": [],
+      "blame": "16daabdd2eaecef25bdb86393b7108f8df678d89"
+    },
+    {
+      "sha": "80565fb43f3f90fc547584840aa656803dfff41a",
+      "expected": "a202f6204e0dc91a9234ed9338c3a3056d7720f5",
+      "hint": "reverts commit",
+      "fix": false,
+      "origin": "a202f6204e0dc91a9234ed9338c3a3056d7720f5",
+      "prior_fix": true,
+      "warnings": [],
+      "blame": "a202f6204e0dc91a9234ed9338c3a3056d7720f5"
+    },
+    {
+      "sha": "ddad327212bab9115a3a60c77250f80915925dd6",
+      "expected": "b2c0e975b618788949e7b04a8cca15db8c59520b",
+      "hint": "introduced in",
+      "fix": true,
+      "origin": "b2c0e975b618788949e7b04a8cca15db8c59520b",
+      "prior_fix": false,
+      "warnings": [],
+      "blame": "c5bd634ff1f93c31f7f0385eff7fa7f178aca72c"
+    },
+    {
+      "sha": "636f7d29588e260b564bace4faea6e4bd25f0394",
+      "expected": "9fceb91d53d89500d3d9e5d295ce7d9f338dcd63",
+      "hint": "introduced in",
+      "fix": false,
+      "origin": "9fceb91d53d89500d3d9e5d295ce7d9f338dcd63",
+      "prior_fix": false,
+      "warnings": [],
+      "blame": "9fceb91d53d89500d3d9e5d295ce7d9f338dcd63"
+    },
+    {
+      "sha": "c3aabc46e9bc85785a83654c433e9c31a42cabe4",
+      "expected": "51247f7d74040540e187bbcad10955a07e50688e",
+      "hint": "introduced a bug in",
+      "fix": true,
+      "origin": "51247f7d74040540e187bbcad10955a07e50688e",
+      "prior_fix": false,
+      "warnings": [],
+      "blame": "51247f7d74040540e187bbcad10955a07e50688e"
+    },
+    {
+      "sha": "c123d91dd571dfa1709de99ff9c696d6ef3b5f54",
+      "expected": "f45b50fe808f84950b1c458be18e51eefe3ab014",
+      "hint": "reverts commit",
+      "fix": false,
+      "origin": "f45b50fe808f84950b1c458be18e51eefe3ab014",
+      "prior_fix": false,
+      "warnings": [],
+      "blame": "f45b50fe808f84950b1c458be18e51eefe3ab014"
+    },
+    {
+      "sha": "82e706ff80083b909034b741c84c274ed1f31fed",
+      "expected": "45db3a963eab405526745bb9ed6dfe26d7cd63ef",
+      "hint": "introduced in",
+      "fix": true,
+      "origin": "45db3a963eab405526745bb9ed6dfe26d7cd63ef",
+      "prior_fix": false,
+      "warnings": [],
+      "blame": "45db3a963eab405526745bb9ed6dfe26d7cd63ef"
+    },
+    {
+      "sha": "12883e5db567e2bff1b2fa3484a89e0003254b70",
+      "expected": "451fa08c2219302dae20e8e79a61d6ed71e7c3a4",
+      "hint": "reverts commit",
+      "fix": false,
+      "origin": "451fa08c2219302dae20e8e79a61d6ed71e7c3a4",
+      "prior_fix": false,
+      "warnings": [],
+      "blame": "451fa08c2219302dae20e8e79a61d6ed71e7c3a4"
+    },
+    {
+      "sha": "2eff5b187ed5d1501a752ad5c1ab3fe2d678ef38",
+      "expected": "3396e1ceb57b5ab96a46b2b0f5c0fb1e27a022c5",
+      "hint": "reverts commit",
+      "fix": false,
+      "origin": "3396e1ceb57b5ab96a46b2b0f5c0fb1e27a022c5",
+      "prior_fix": false,
+      "warnings": [],
+      "blame": "3396e1ceb57b5ab96a46b2b0f5c0fb1e27a022c5"
+    },
+    {
+      "sha": "dcf5c46baadae95675fc9e87648c4d4ca0be6ec8",
+      "expected": "be81aa5656bf114d6c7a29d1f8970a9e928cf053",
+      "hint": "reverts commit",
+      "fix": false,
+      "origin": "be81aa5656bf114d6c7a29d1f8970a9e928cf053",
+      "prior_fix": false,
+      "warnings": [],
+      "blame": "be81aa5656bf114d6c7a29d1f8970a9e928cf053"
+    },
+    {
+      "sha": "2f64ad9f74383251bfd96d5958221f683af5cdb8",
+      "expected": "ed47125c5f5ad714ffb0fca642e888844f237642",
+      "hint": "reverts commit",
+      "fix": false,
+      "origin": "ed47125c5f5ad714ffb0fca642e888844f237642",
+      "prior_fix": false,
+      "warnings": [],
+      "blame": "ed47125c5f5ad714ffb0fca642e888844f237642"
+    },
+    {
+      "sha": "430d7e946947ba26500ed498a9717e1dc73a316b",
+      "expected": "5677ad9cfeac14f705f547a3a1e60e17838f47ec",
+      "hint": "reverts commit",
+      "fix": false,
+      "origin": "5677ad9cfeac14f705f547a3a1e60e17838f47ec",
+      "prior_fix": false,
+      "warnings": [],
+      "blame": "5677ad9cfeac14f705f547a3a1e60e17838f47ec"
+    },
+    {
+      "sha": "24fc2375873d795b7cc8ae477c95da21c2bde2e4",
+      "expected": "d496ddabdcffb4af1945a52ce4919fb9109c7692",
+      "hint": "reverts commit",
+      "fix": false,
+      "origin": "d496ddabdcffb4af1945a52ce4919fb9109c7692",
+      "prior_fix": false,
+      "warnings": [],
+      "blame": "d496ddabdcffb4af1945a52ce4919fb9109c7692"
+    },
+    {
+      "sha": "f359af8ae680c628a74e2f1fd00bdaed95181523",
+      "expected": "734a26ad7164202fc0c9e272144151b8d1c9efaf",
+      "hint": "reverts commit",
+      "fix": false,
+      "origin": "734a26ad7164202fc0c9e272144151b8d1c9efaf",
+      "prior_fix": false,
+      "warnings": [],
+      "blame": "734a26ad7164202fc0c9e272144151b8d1c9efaf"
+    },
+    {
+      "sha": "554a24685c1342efa6f3907af3e1cb457bd37b6d",
+      "expected": "d810122228a9e38de72e92268bc803b58cb2745c",
+      "hint": "reverts commit",
+      "fix": false,
+      "origin": "d810122228a9e38de72e92268bc803b58cb2745c",
+      "prior_fix": false,
+      "warnings": [],
+      "blame": "d810122228a9e38de72e92268bc803b58cb2745c"
+    },
+    {
+      "sha": "9fa86023efcf4e9917bb84039d0e71e5ec9ab9b7",
+      "expected": "01357565c81a0a6faca156cc1879ac997cc0b635",
+      "hint": "reverts commit",
+      "fix": false,
+      "origin": "01357565c81a0a6faca156cc1879ac997cc0b635",
+      "prior_fix": false,
+      "warnings": [],
+      "blame": "01357565c81a0a6faca156cc1879ac997cc0b635"
+    },
+    {
+      "sha": "a3440fea4673d30973caf311992a3693ab6152ae",
+      "expected": "662e794393c8eb1059cc8feec218fca7fba7b0c9",
+      "hint": "reverts commit",
+      "fix": false,
+      "origin": "662e794393c8eb1059cc8feec218fca7fba7b0c9",
+      "prior_fix": false,
+      "warnings": [],
+      "blame": "662e794393c8eb1059cc8feec218fca7fba7b0c9"
+    },
+    {
+      "sha": "35614c949e63782d9e2bb8ff8ed27052ad2c46aa",
+      "expected": "4273626c526e22ec234142c8e6283c99f8c6798e",
+      "hint": "reverts commit",
+      "fix": false,
+      "origin": "4273626c526e22ec234142c8e6283c99f8c6798e",
+      "prior_fix": false,
+      "warnings": [],
+      "blame": "4273626c526e22ec234142c8e6283c99f8c6798e"
+    },
+    {
+      "sha": "1d742bcb3bad4f76c0c9daa4e6e08433fa00125a",
+      "expected": "840c57d33e962857a2ce10b1e99f065a54cb5601",
+      "hint": "reverts commit",
+      "fix": false,
+      "origin": "840c57d33e962857a2ce10b1e99f065a54cb5601",
+      "prior_fix": false,
+      "warnings": [],
+      "blame": "840c57d33e962857a2ce10b1e99f065a54cb5601"
+    },
+    {
+      "sha": "3b8670a0fc4625f3de7b1d58936b9e0229569c03",
+      "expected": "81c97d41dbbf62b5c8e68f0e8b1c41df3c3b25b9",
+      "hint": "reverts commit",
+      "fix": false,
+      "origin": "81c97d41dbbf62b5c8e68f0e8b1c41df3c3b25b9",
+      "prior_fix": false,
+      "warnings": [],
+      "blame": "81c97d41dbbf62b5c8e68f0e8b1c41df3c3b25b9"
+    },
+    {
+      "sha": "32df850ddafbf3525b12c2ff017cea65f15f2674",
+      "expected": "229de8f5bb6a21e3f5185246fd4d2207be9cb0fb",
+      "hint": "reverts commit",
+      "fix": false,
+      "origin": "229de8f5bb6a21e3f5185246fd4d2207be9cb0fb",
+      "prior_fix": false,
+      "warnings": [],
+      "blame": "229de8f5bb6a21e3f5185246fd4d2207be9cb0fb"
+    },
+    {
+      "sha": "6428e0cf06b6639020a28d35d65e1b9cc5dc45af",
+      "expected": "1580ad7951cad6f161fa06d2b60b8608315efb29",
+      "hint": "reverts commit",
+      "fix": false,
+      "origin": "c9a525a6853503059ea076f59815702a70a37369",
+      "prior_fix": false,
+      "warnings": [],
+      "blame": "c9a525a6853503059ea076f59815702a70a37369"
+    },
+    {
+      "sha": "17f28192f07780741f28beee82f64472d9879e01",
+      "expected": "1580ad7951cad6f161fa06d2b60b8608315efb29",
+      "hint": "reverts commit",
+      "fix": false,
+      "origin": "9c88f06b0f661c17b4409ddb81680d28e6ec94a0",
+      "prior_fix": false,
+      "warnings": [],
+      "blame": "9c88f06b0f661c17b4409ddb81680d28e6ec94a0"
+    },
+    {
+      "sha": "d3143cdf4726e6d5bd45f78ab193dc6d0fdcd0bb",
+      "expected": "1580ad7951cad6f161fa06d2b60b8608315efb29",
+      "hint": "reverts commit",
+      "fix": false,
+      "origin": "ae676d1fdab36ff821546079ae0ca92abc95d059",
+      "prior_fix": false,
+      "warnings": [],
+      "blame": "ae676d1fdab36ff821546079ae0ca92abc95d059"
+    },
+    {
+      "sha": "9ab8abb2b87b86055e5cedd97387ea1e70627ce4",
+      "expected": "ec2f9a9309de76ef7d4f6dbe5d073115402a554b",
+      "hint": "reverts commit",
+      "fix": false,
+      "origin": "3b42ee32a900e6dd920259b01bdb2434a6cb9857",
+      "prior_fix": false,
+      "warnings": [],
+      "blame": "3b42ee32a900e6dd920259b01bdb2434a6cb9857"
+    },
+    {
+      "sha": "3b42ee32a900e6dd920259b01bdb2434a6cb9857",
+      "expected": "1580ad7951cad6f161fa06d2b60b8608315efb29",
+      "hint": "reverts commit",
+      "fix": false,
+      "origin": "109c331d0e36db5b823884458d39db307d1ec370",
+      "prior_fix": false,
+      "warnings": [],
+      "blame": "109c331d0e36db5b823884458d39db307d1ec370"
+    },
+    {
+      "sha": "109c331d0e36db5b823884458d39db307d1ec370",
+      "expected": "ec2f9a9309de76ef7d4f6dbe5d073115402a554b",
+      "hint": "reverts commit",
+      "fix": false,
+      "origin": "c53ff97ca6610323c302858991a8af5600aec164",
+      "prior_fix": false,
+      "warnings": [],
+      "blame": "c53ff97ca6610323c302858991a8af5600aec164"
+    },
+    {
+      "sha": "c53ff97ca6610323c302858991a8af5600aec164",
+      "expected": "1580ad7951cad6f161fa06d2b60b8608315efb29",
+      "hint": "reverts commit",
+      "fix": false,
+      "origin": "02177b45335b12026a4443bf2471173381c2d0e4",
+      "prior_fix": false,
+      "warnings": [],
+      "blame": "02177b45335b12026a4443bf2471173381c2d0e4"
+    },
+    {
+      "sha": "02177b45335b12026a4443bf2471173381c2d0e4",
+      "expected": "ec2f9a9309de76ef7d4f6dbe5d073115402a554b",
+      "hint": "reverts commit",
+      "fix": false,
+      "origin": "58c004f97b5ce75ea6899b700d8ddf18f1a0ab82",
+      "prior_fix": false,
+      "warnings": [],
+      "blame": "58c004f97b5ce75ea6899b700d8ddf18f1a0ab82"
+    },
+    {
+      "sha": "58c004f97b5ce75ea6899b700d8ddf18f1a0ab82",
+      "expected": "1580ad7951cad6f161fa06d2b60b8608315efb29",
+      "hint": "reverts commit",
+      "fix": false,
+      "origin": "1580ad7951cad6f161fa06d2b60b8608315efb29",
+      "prior_fix": false,
+      "warnings": [],
+      "blame": "1580ad7951cad6f161fa06d2b60b8608315efb29"
+    },
+    {
+      "sha": "1580ad7951cad6f161fa06d2b60b8608315efb29",
+      "expected": "ec2f9a9309de76ef7d4f6dbe5d073115402a554b",
+      "hint": "reverts commit",
+      "fix": false,
+      "origin": "ec2f9a9309de76ef7d4f6dbe5d073115402a554b",
+      "prior_fix": false,
+      "warnings": [],
+      "blame": "ec2f9a9309de76ef7d4f6dbe5d073115402a554b"
+    },
+    {
+      "sha": "ec2f9a9309de76ef7d4f6dbe5d073115402a554b",
+      "expected": "c6468940ae6d9b40921e5122dc1f09534c3d133b",
+      "hint": "reverts commit",
+      "fix": false,
+      "origin": "276f10460f55fc5eb31a14f28cc2258da5fcd247",
+      "prior_fix": false,
+      "warnings": [],
+      "blame": "276f10460f55fc5eb31a14f28cc2258da5fcd247"
+    },
+    {
+      "sha": "1e14d5280ee463ae5676dd386c201e900311c7b8",
+      "expected": "7bf766917dc6db76de26be624dcf8c294e6a0bb3",
+      "hint": "reverts commit",
+      "fix": true,
+      "origin": "7bf766917dc6db76de26be624dcf8c294e6a0bb3",
+      "prior_fix": true,
+      "warnings": [],
+      "blame": "7bf766917dc6db76de26be624dcf8c294e6a0bb3"
+    },
+    {
+      "sha": "d90edd18910b9738cab4000e20738ce14d7c646c",
+      "expected": "5e123306c6ab8fc90c0e9c42ee4fe5b799fc7551",
+      "hint": "reverts commit",
+      "fix": false,
+      "origin": "5e123306c6ab8fc90c0e9c42ee4fe5b799fc7551",
+      "prior_fix": false,
+      "warnings": [],
+      "blame": "5e123306c6ab8fc90c0e9c42ee4fe5b799fc7551"
+    },
+    {
+      "sha": "b38a64cce8f9dcd0e88e3faabf2c994a96137c75",
+      "expected": "7530dee591b1f841dae1ce0e8597ff4656896c3d",
+      "hint": "reverts commit",
+      "fix": false,
+      "origin": "7530dee591b1f841dae1ce0e8597ff4656896c3d",
+      "prior_fix": false,
+      "warnings": [],
+      "blame": "7530dee591b1f841dae1ce0e8597ff4656896c3d"
+    },
+    {
+      "sha": "2f40e9137cfe7e9a55e89548c1a270f3bdf4fdb5",
+      "expected": "e772cd31e2d55b2839d2188c517e61116842a4fb",
+      "hint": "reverts commit",
+      "fix": false,
+      "origin": "e772cd31e2d55b2839d2188c517e61116842a4fb",
+      "prior_fix": false,
+      "warnings": [],
+      "blame": "e772cd31e2d55b2839d2188c517e61116842a4fb"
+    },
+    {
+      "sha": "9683a74c18830721dc812394e82d03772254b87f",
+      "expected": "e6c3d6df1934110a19a0a223ad4678432cc6cf26",
+      "hint": "reverts commit",
+      "fix": false,
+      "origin": "e6c3d6df1934110a19a0a223ad4678432cc6cf26",
+      "prior_fix": false,
+      "warnings": [],
+      "blame": "e6c3d6df1934110a19a0a223ad4678432cc6cf26"
+    },
+    {
+      "sha": "13e3a4e181d0c05ad7e2bae35c1a6299877f1f1e",
+      "expected": "57f6559a26be3d34b609afe48b8b43e03d75767f",
+      "hint": "reverts commit",
+      "fix": false,
+      "origin": null,
+      "prior_fix": false,
+      "warnings": [],
+      "blame": "57f6559a26be3d34b609afe48b8b43e03d75767f"
+    },
+    {
+      "sha": "ad97e029abc87c832cb5ceafa1b517ef86146026",
+      "expected": "d053f64e8c798ef57dc402157bac97af51bddabd",
+      "hint": "reverts commit",
+      "fix": false,
+      "origin": "d053f64e8c798ef57dc402157bac97af51bddabd",
+      "prior_fix": false,
+      "warnings": [],
+      "blame": "d053f64e8c798ef57dc402157bac97af51bddabd"
+    },
+    {
+      "sha": "34d8e9f4a6908193d7bae62240b77b5459c95023",
+      "expected": "0ad0fbcf60865be5fae1cf005e3316a37cfa9770",
+      "hint": "reverts commit",
+      "fix": false,
+      "origin": "0ad0fbcf60865be5fae1cf005e3316a37cfa9770",
+      "prior_fix": false,
+      "warnings": [],
+      "blame": "0ad0fbcf60865be5fae1cf005e3316a37cfa9770"
+    },
+    {
+      "sha": "9417e53459cd085d0be128dab18af1305a628b68",
+      "expected": "5e5044d9ec4d66e43f6f8499a83f7b34b8b8a2b7",
+      "hint": "reverts commit",
+      "fix": true,
+      "origin": "5e5044d9ec4d66e43f6f8499a83f7b34b8b8a2b7",
+      "prior_fix": true,
+      "warnings": [],
+      "blame": "5e5044d9ec4d66e43f6f8499a83f7b34b8b8a2b7"
+    },
+    {
+      "sha": "3bcd86cf03c033904949dfe0848fac6b6ff5d662",
+      "expected": "77dcf5ffb6e31e1a14fc7ca5e3c93f28d48f749c",
+      "hint": "reverts commit",
+      "fix": false,
+      "origin": "77dcf5ffb6e31e1a14fc7ca5e3c93f28d48f749c",
+      "prior_fix": false,
+      "warnings": [],
+      "blame": "77dcf5ffb6e31e1a14fc7ca5e3c93f28d48f749c"
+    },
+    {
+      "sha": "1f31103cba64587726505ecb533cf08f02a59a1b",
+      "expected": "f143c693b34a604c9a2796d3022c413702fd030c",
+      "hint": "reverts commit",
+      "fix": false,
+      "origin": "f143c693b34a604c9a2796d3022c413702fd030c",
+      "prior_fix": false,
+      "warnings": [],
+      "blame": "f143c693b34a604c9a2796d3022c413702fd030c"
+    },
+    {
+      "sha": "0eeae9343e8605252ba1e5c533463b413f01ab2f",
+      "expected": "37db0230b81b9abbc0e391140949123ff8605b9d",
+      "hint": "reverts commit",
+      "fix": false,
+      "origin": "37db0230b81b9abbc0e391140949123ff8605b9d",
+      "prior_fix": false,
+      "warnings": [],
+      "blame": "37db0230b81b9abbc0e391140949123ff8605b9d"
+    },
+    {
+      "sha": "4adef2e6a5aeb915edafaa1e650d5c89da607fca",
+      "expected": "f93f8ff959704d915cd2ad59a098d00c60633c91",
+      "hint": "reverts commit",
+      "fix": false,
+      "origin": "f93f8ff959704d915cd2ad59a098d00c60633c91",
+      "prior_fix": false,
+      "warnings": [],
+      "blame": "f93f8ff959704d915cd2ad59a098d00c60633c91"
+    },
+    {
+      "sha": "b15e023e49f9ebd08b06229e99e4322d3a1bea20",
+      "expected": "559522df9eb5b5b7f6150a54c0fbfc3447025a50",
+      "hint": "reverts commit",
+      "fix": false,
+      "origin": "559522df9eb5b5b7f6150a54c0fbfc3447025a50",
+      "prior_fix": false,
+      "warnings": [],
+      "blame": "559522df9eb5b5b7f6150a54c0fbfc3447025a50"
+    },
+    {
+      "sha": "879fa690762b68b5cacc708209e6c3459b96ef85",
+      "expected": "6ac993301988e33f88152d3fdba384626338a46f",
+      "hint": "reverts commit",
+      "fix": false,
+      "origin": "6ac993301988e33f88152d3fdba384626338a46f",
+      "prior_fix": false,
+      "warnings": [],
+      "blame": "6ac993301988e33f88152d3fdba384626338a46f"
+    },
+    {
+      "sha": "7c6444b628cd07d0abe358f5a9ef275a4390759f",
+      "expected": "35a6a6939928e75ba9b70bef5299d363bdf508da",
+      "hint": "reverts commit",
+      "fix": false,
+      "origin": null,
+      "prior_fix": false,
+      "warnings": [],
+      "blame": "8b3e3b250837d8b63e12430df3955d2ddd267d57"
+    },
+    {
+      "sha": "1de3e6294ac0f9eee6ba0a446c7167764ba4f293",
+      "expected": "9733fe0104ad2e32bb552fba198f33b5adeddc99",
+      "hint": "reverts commit",
+      "fix": false,
+      "origin": "b3233b36699eda839994a412bcefafa8e57d5280",
+      "prior_fix": false,
+      "warnings": [],
+      "blame": "b3233b36699eda839994a412bcefafa8e57d5280"
+    },
+    {
+      "sha": "f750fcba2a4771f957f39fb6c8b96530a251a2c1",
+      "expected": "35a6a6939928e75ba9b70bef5299d363bdf508da",
+      "hint": "reverts commit",
+      "fix": false,
+      "origin": null,
+      "prior_fix": false,
+      "warnings": [],
+      "blame": "e0858d869ef570258a61f3f58cd632e52349b176"
+    },
+    {
+      "sha": "1001600d59747cb6990b24909e93658b0a2abfd7",
+      "expected": "9733fe0104ad2e32bb552fba198f33b5adeddc99",
+      "hint": "reverts commit",
+      "fix": false,
+      "origin": "d66fae4a5a5015f3be2b979626cc99c9a97b8677",
+      "prior_fix": false,
+      "warnings": [],
+      "blame": "d66fae4a5a5015f3be2b979626cc99c9a97b8677"
+    },
+    {
+      "sha": "5279b04dd5f35e5e977fef0b8a92afbc099e5ea1",
+      "expected": "35a6a6939928e75ba9b70bef5299d363bdf508da",
+      "hint": "reverts commit",
+      "fix": false,
+      "origin": null,
+      "prior_fix": false,
+      "warnings": [],
+      "blame": "bd7d4b865ec9f9ddafd9e402b0f051440db3f7bd"
+    },
+    {
+      "sha": "3a66b395983357602a4d9ebcf477ffc2a9a6785a",
+      "expected": "34dabafd2f2e77090d89bff8ef8945cfbc8069f6",
+      "hint": "reverts commit",
+      "fix": false,
+      "origin": "19cc34dc7ea7665f7e9873567929c827ed124555",
+      "prior_fix": false,
+      "warnings": [],
+      "blame": null
+    },
+    {
+      "sha": "ffb34dad322ee65203226819949344b46697c220",
+      "expected": "35a6a6939928e75ba9b70bef5299d363bdf508da",
+      "hint": "reverts commit",
+      "fix": false,
+      "origin": null,
+      "prior_fix": false,
+      "warnings": [],
+      "blame": "3a9950d38f9f0c2a00b4c94f6536aa706086e0a0"
+    },
+    {
+      "sha": "62d3dff8e1f09fa06c9a5995a6f6b5d4b1e74d98",
+      "expected": "9733fe0104ad2e32bb552fba198f33b5adeddc99",
+      "hint": "reverts commit",
+      "fix": false,
+      "origin": "e87ae3fd973fb39fb4761e5f5dd9c08f37a90de7",
+      "prior_fix": false,
+      "warnings": [],
+      "blame": "e87ae3fd973fb39fb4761e5f5dd9c08f37a90de7"
+    },
+    {
+      "sha": "9a555633bf0fd5d1f220b7048a564f3ead849526",
+      "expected": "34dabafd2f2e77090d89bff8ef8945cfbc8069f6",
+      "hint": "reverts commit",
+      "fix": false,
+      "origin": "19cc34dc7ea7665f7e9873567929c827ed124555",
+      "prior_fix": false,
+      "warnings": [],
+      "blame": null
+    },
+    {
+      "sha": "23cd5de036b42164bdd2d41dbcc712afd7a40c5d",
+      "expected": "35a6a6939928e75ba9b70bef5299d363bdf508da",
+      "hint": "reverts commit",
+      "fix": false,
+      "origin": null,
+      "prior_fix": false,
+      "warnings": [],
+      "blame": "35a6a6939928e75ba9b70bef5299d363bdf508da"
+    },
+    {
+      "sha": "2d5ade75e7f333c34c7416c5eaafa8853580977c",
+      "expected": "9733fe0104ad2e32bb552fba198f33b5adeddc99",
+      "hint": "reverts commit",
+      "fix": false,
+      "origin": "9733fe0104ad2e32bb552fba198f33b5adeddc99",
+      "prior_fix": false,
+      "warnings": [],
+      "blame": "9733fe0104ad2e32bb552fba198f33b5adeddc99"
+    },
+    {
+      "sha": "eccac0dbf82b1150730a7840183d685a2787ac71",
+      "expected": "34dabafd2f2e77090d89bff8ef8945cfbc8069f6",
+      "hint": "reverts commit",
+      "fix": false,
+      "origin": "19cc34dc7ea7665f7e9873567929c827ed124555",
+      "prior_fix": false,
+      "warnings": [],
+      "blame": null
+    },
+    {
+      "sha": "9a7131f360d4a69cba0dd4685294d51b0a334b49",
+      "expected": "65f6a2d344b46baec5f2345d18278a02ba132221",
+      "hint": "reverts commit",
+      "fix": false,
+      "origin": null,
+      "prior_fix": false,
+      "warnings": [],
+      "blame": "b297d2566c1bf870e24aeaa9d138ab90678f43a6"
+    },
+    {
+      "sha": "7a889d7bd5fdcf73592a222c3ed353342eb5f2e7",
+      "expected": "65f6a2d344b46baec5f2345d18278a02ba132221",
+      "hint": "reverts commit",
+      "fix": false,
+      "origin": null,
+      "prior_fix": false,
+      "warnings": [],
+      "blame": "65f6a2d344b46baec5f2345d18278a02ba132221"
+    },
+    {
+      "sha": "6cae61bf18f55c679a2956d27dd6739fe8fd49a1",
+      "expected": "1078756bc60da4afb146a38e560a7d34234aafdb",
+      "hint": "reverts commit",
+      "fix": false,
+      "origin": "49685c52bba7a1bd46265b85d3d4b1e984102352",
+      "prior_fix": false,
+      "warnings": [],
+      "blame": "49685c52bba7a1bd46265b85d3d4b1e984102352"
+    },
+    {
+      "sha": "22626bdffd7e363610bdf92577dfeeef56341192",
+      "expected": "1078756bc60da4afb146a38e560a7d34234aafdb",
+      "hint": "reverts commit",
+      "fix": false,
+      "origin": "1078756bc60da4afb146a38e560a7d34234aafdb",
+      "prior_fix": false,
+      "warnings": [],
+      "blame": "1078756bc60da4afb146a38e560a7d34234aafdb"
+    },
+    {
+      "sha": "6052ce477a6b2f42094958357273defd01f27995",
+      "expected": "66c0419131a1198d376905f06362fb2c6b412c27",
+      "hint": "reverts commit",
+      "fix": false,
+      "origin": "66c0419131a1198d376905f06362fb2c6b412c27",
+      "prior_fix": false,
+      "warnings": [],
+      "blame": "66c0419131a1198d376905f06362fb2c6b412c27"
+    },
+    {
+      "sha": "5671fd2520e07f4da4164930aa87604ec6602684",
+      "expected": "ebae75af00679a15490474a7166607fb3faca76a",
+      "hint": "reverts commit",
+      "fix": false,
+      "origin": "0d0359ee120abcce3e96a052dda93bed71fc6b4e",
+      "prior_fix": true,
+      "warnings": [],
+      "blame": "84879b991d146411d0b80bc50b7c01b2308d6241"
+    },
+    {
+      "sha": "693b3e13a978831b1318e3729f155fcf1e78967c",
+      "expected": "ddbd20e706017faff8b1e795286c27f169cb8964",
+      "hint": "reverts commit",
+      "fix": false,
+      "origin": "ddbd20e706017faff8b1e795286c27f169cb8964",
+      "prior_fix": false,
+      "warnings": [],
+      "blame": "ddbd20e706017faff8b1e795286c27f169cb8964"
+    },
+    {
+      "sha": "cccd246122126a214c050f9eb42bcb1ecf281f8b",
+      "expected": "7aabb821bd3227718379d44eedfc565bc4bed2b1",
+      "hint": "reverts commit",
+      "fix": false,
+      "origin": null,
+      "prior_fix": false,
+      "warnings": [],
+      "blame": null
+    },
+    {
+      "sha": "e435358bfd7d15b56f497d6b4fd1ff786252aef3",
+      "expected": "8daaef22da8ed68f8636464bfb24452491952d3f",
+      "hint": "reverts commit",
+      "fix": false,
+      "origin": "8daaef22da8ed68f8636464bfb24452491952d3f",
+      "prior_fix": false,
+      "warnings": [],
+      "blame": "8daaef22da8ed68f8636464bfb24452491952d3f"
+    },
+    {
+      "sha": "621d54db1762e9c565251b5850483ab1ba472c45",
+      "expected": "ce197b0ada5600ba4d06e011ad18cf2da3a59a7f",
+      "hint": "reverts commit",
+      "fix": false,
+      "origin": "943b3f031c43bc4b838a0187712791f4eedd61a8",
+      "prior_fix": false,
+      "warnings": [],
+      "blame": "943b3f031c43bc4b838a0187712791f4eedd61a8"
+    },
+    {
+      "sha": "943b3f031c43bc4b838a0187712791f4eedd61a8",
+      "expected": "699bf0a8293bb1beb85926ec25d75d8ce886a688",
+      "hint": "reverts commit",
+      "fix": false,
+      "origin": "699bf0a8293bb1beb85926ec25d75d8ce886a688",
+      "prior_fix": false,
+      "warnings": [],
+      "blame": "699bf0a8293bb1beb85926ec25d75d8ce886a688"
+    },
+    {
+      "sha": "594ddfaec3bef360541322ada7c5bf741abc9923",
+      "expected": "3cbd49627aedaa42974b2568f0fd8f9791ea7194",
+      "hint": "reverts commit",
+      "fix": false,
+      "origin": null,
+      "prior_fix": false,
+      "warnings": [],
+      "blame": "3cbd49627aedaa42974b2568f0fd8f9791ea7194"
+    },
+    {
+      "sha": "03845d0d98e51e4ec6a3f8c421c1145037645e08",
+      "expected": "871dca41388331ae498c2713b4bc1ab43b702c5a",
+      "hint": "reverts commit",
+      "fix": false,
+      "origin": "871dca41388331ae498c2713b4bc1ab43b702c5a",
+      "prior_fix": false,
+      "warnings": [],
+      "blame": "871dca41388331ae498c2713b4bc1ab43b702c5a"
+    },
+    {
+      "sha": "33cb8b7e4c783c4757a3db7a6ef991d071517dbd",
+      "expected": "bd51ae16463d9704ecb948f1f9717c0bbdab5046",
+      "hint": "reverts commit",
+      "fix": false,
+      "origin": "bd51ae16463d9704ecb948f1f9717c0bbdab5046",
+      "prior_fix": false,
+      "warnings": [],
+      "blame": "bd51ae16463d9704ecb948f1f9717c0bbdab5046"
+    },
+    {
+      "sha": "51fb062af1a3dfee9946c8780c0aba7cb8888408",
+      "expected": "87f5648fcf6bbf28069dfd0ab22edc7cc487b852",
+      "hint": "reverts commit",
+      "fix": false,
+      "origin": "87f5648fcf6bbf28069dfd0ab22edc7cc487b852",
+      "prior_fix": false,
+      "warnings": [],
+      "blame": "87f5648fcf6bbf28069dfd0ab22edc7cc487b852"
+    }
+  ],
+  "sample": [
+    {
+      "sha": "447aa5d9e8c422895596fead6570f8fb51e64e26",
+      "fix": true,
+      "origin": "4f01be008210fcc71e09147f8c764b2100a1e664",
+      "prior_fix": false,
+      "warnings": []
+    },
+    {
+      "sha": "30926bc2524e3fe0f2483d85f7cdf1c39047dfd3",
+      "fix": true,
+      "origin": "c329d64565a708a25c16a3c16a98e0653d01ce01",
+      "prior_fix": false,
+      "warnings": []
+    },
+    {
+      "sha": "1b00741b6d7dbfbe48e5b1c46f856902d0e6d02a",
+      "fix": true,
+      "origin": "1ffb8332a28ad331f354043f2c50989b253b4564",
+      "prior_fix": false,
+      "warnings": []
+    },
+    {
+      "sha": "a629fe5ff485d75c5ceb2505813ef0c4206465da",
+      "fix": true,
+      "origin": "c44746faebe7c6f87fe4411a6b441b183d3f578c",
+      "prior_fix": false,
+      "warnings": []
+    },
+    {
+      "sha": "8b3ea9d27d6b45a254a68269fd4837393f44d969",
+      "fix": true,
+      "origin": "63c1990b4811aeaf3932d75eb8f27a120325531f",
+      "prior_fix": false,
+      "warnings": []
+    },
+    {
+      "sha": "ff772520c8a0cae5092273fd46c7ae00c9f17992",
+      "fix": true,
+      "origin": "f8f892af6a2c4ab181c0ab9072afd014cb1e56fb",
+      "prior_fix": true,
+      "warnings": []
+    },
+    {
+      "sha": "2380c6b2c00063062b5ac72575888311f72347d3",
+      "fix": true,
+      "origin": null,
+      "prior_fix": false,
+      "warnings": []
+    },
+    {
+      "sha": "d465d483f2337f9b46e6b3fddce387d7bb8d15b9",
+      "fix": true,
+      "origin": "41d2a3d1b21456e97b1d5c8b321d3bb3132b0074",
+      "prior_fix": false,
+      "warnings": []
+    },
+    {
+      "sha": "366fdfec8ad8aada09a7c6e7f3b7291e6dce81c7",
+      "fix": true,
+      "origin": "1ddbe154f973a530e3c671a8b25329b555f251db",
+      "prior_fix": true,
+      "warnings": []
+    },
+    {
+      "sha": "f83d3548d1df540c33378e07e1b81cf8336a274a",
+      "fix": true,
+      "origin": "9234bbc64cfce2e28b14997fd311bf1793fcfd21",
+      "prior_fix": false,
+      "warnings": []
+    },
+    {
+      "sha": "d6042481897e46b7fe79d0f1abd6f9bd6829d8ec",
+      "fix": true,
+      "origin": "71ca6d7b2eb8dc67ef47a602184e48082027feb4",
+      "prior_fix": true,
+      "warnings": []
+    },
+    {
+      "sha": "c939562d405f456a7818cb31056809c548669ab7",
+      "fix": true,
+      "origin": "1f0ce9ea4960af7cdaa940f5c8c729334bf5ff23",
+      "prior_fix": false,
+      "warnings": []
+    },
+    {
+      "sha": "0a73168f37396bb3f44e8524caaccedd2ffb8836",
+      "fix": true,
+      "origin": "33c5d976a1ce695b57446b08f80c19656fea2eaf",
+      "prior_fix": false,
+      "warnings": []
+    },
+    {
+      "sha": "a97f4b08dd6d06809a439055c2c0a814891f9886",
+      "fix": true,
+      "origin": "c11d9b1c1073162708bcef0d7b83bfb435d96069",
+      "prior_fix": false,
+      "warnings": []
+    },
+    {
+      "sha": "52ec9e311209e486470e647cd7a31a4ab4bed474",
+      "fix": true,
+      "origin": "b3d1bdefd17448dfd8e3d5ba846ff0098a5a5b72",
+      "prior_fix": false,
+      "warnings": []
+    },
+    {
+      "sha": "9fb478132abafb6b3aa1f46d6be8734774f2f17c",
+      "fix": true,
+      "origin": null,
+      "prior_fix": false,
+      "warnings": []
+    },
+    {
+      "sha": "d656ae10170243f84f786318da976d7cd1b60c46",
+      "fix": true,
+      "origin": "94c7b72361a68525b470be9cef805e3782755773",
+      "prior_fix": false,
+      "warnings": []
+    },
+    {
+      "sha": "61fe37de2b996a73837f52efd7cd3f9ce7e71019",
+      "fix": true,
+      "origin": "aad5533127cf7748fb6771d29397ec8662a4ba7b",
+      "prior_fix": false,
+      "warnings": []
+    },
+    {
+      "sha": "f8b0d32d139a7a0c3ec72694c0676f9c06febe97",
+      "fix": true,
+      "origin": "b2866931bf4ffdab29c5378f87391c0854eaa27a",
+      "prior_fix": false,
+      "warnings": []
+    },
+    {
+      "sha": "678f8cb3324a08f5c25bc3bd84bdffcd2574c8bb",
+      "fix": true,
+      "origin": "a8c33c5c4a5f82bcb02681c5a1ec0ed006a7481f",
+      "prior_fix": false,
+      "warnings": []
+    },
+    {
+      "sha": "ca512824af899a96dcb37cf796cccb0dd6ec9761",
+      "fix": true,
+      "origin": "8baf952a71640bfd22f8ea64af72340747829536",
+      "prior_fix": false,
+      "warnings": []
+    },
+    {
+      "sha": "5e95c9060657bc561f625a5c79512402ee47a129",
+      "fix": true,
+      "origin": "0f9dd46b911b899746b31a9c3496cf9089ea98b7",
+      "prior_fix": true,
+      "warnings": []
+    },
+    {
+      "sha": "5437f39c6fcc8cb1e57640730e7ecc755eb783a6",
+      "fix": true,
+      "origin": "c3802fc5ef1c1b5a7c50c22135cc71686042d744",
+      "prior_fix": true,
+      "warnings": []
+    },
+    {
+      "sha": "3bb5612fb3d2b7fd49d1d967374dc30aa5c0612c",
+      "fix": true,
+      "origin": "d0b7faeebc2e9b770aaa9633c851a81eb50f7758",
+      "prior_fix": false,
+      "warnings": []
+    },
+    {
+      "sha": "19b5401bc4943a17f1c478692af4d1699ad41403",
+      "fix": true,
+      "origin": "fd4780d82d7af535d7c26ab35bb01b6f67e6dc58",
+      "prior_fix": false,
+      "warnings": []
+    },
+    {
+      "sha": "4fab1f7e093eda468d08cb642b477b9d0d6bd436",
+      "fix": true,
+      "origin": "9e62160abeb78b5666b867f31d161f322a05a0e8",
+      "prior_fix": true,
+      "warnings": []
+    },
+    {
+      "sha": "0b3d2a8f18287bac39ee696e5222cc50b40b1cce",
+      "fix": true,
+      "origin": "2b23e1e38ff7fde36c1decdee32c3f31f66647f9",
+      "prior_fix": false,
+      "warnings": []
+    },
+    {
+      "sha": "69e0bcd30801fdcd4e83c5ae2629f6c9aa59369c",
+      "fix": true,
+      "origin": "df15c904bc36b86c2413471a985122d4990fb09b",
+      "prior_fix": true,
+      "warnings": []
+    },
+    {
+      "sha": "5b27faae8e15dc36457f576ebd407bc59736a06c",
+      "fix": true,
+      "origin": "b5264502b87ab21af9528b3db3b87a7e8cbd4ad0",
+      "prior_fix": false,
+      "warnings": []
+    },
+    {
+      "sha": "1c4772ebe074b5faca762f395206cc7def158c46",
+      "fix": true,
+      "origin": "7bd167f815a9edd28cea280a520093f3b0b16ac8",
+      "prior_fix": true,
+      "warnings": []
+    },
+    {
+      "sha": "48bef690b64b44186dcfd9b6343ada810b66fdfe",
+      "fix": true,
+      "origin": "34bb80a551e71774e15889b48c6e645078b3b8a1",
+      "prior_fix": false,
+      "warnings": []
+    },
+    {
+      "sha": "2e4ef7dd4a0718329f827297512a597778161e93",
+      "fix": true,
+      "origin": "2ff2d7dd238786bdf15ee6be9f1f409e8ec0d76e",
+      "prior_fix": false,
+      "warnings": []
+    },
+    {
+      "sha": "94ad1e35ff8511422adc6a13f3ec0b8cffb7a557",
+      "fix": true,
+      "origin": "e4b082746de7ba8abebc636f7d4f90956376f766",
+      "prior_fix": false,
+      "warnings": []
+    },
+    {
+      "sha": "ee711a3780dd9e13acf0e6871ef55ce3dacb3e91",
+      "fix": true,
+      "origin": "d6fe6483596e4bc1b650eda638239ffc28a9121a",
+      "prior_fix": true,
+      "warnings": []
+    },
+    {
+      "sha": "8da582715fa78ff260baaa3c018e6f90e1e338f6",
+      "fix": true,
+      "origin": "4f1b8b6002d027b954a75d6291562d259e61e9d5",
+      "prior_fix": false,
+      "warnings": []
+    },
+    {
+      "sha": "06f6b572d07e13ab665a925cdfef54b476754f39",
+      "fix": true,
+      "origin": "58252e8b1048843ac5a153675bfb78432515ac73",
+      "prior_fix": false,
+      "warnings": []
+    },
+    {
+      "sha": "662955832d04176a6fbb391e9285058149a9564d",
+      "fix": true,
+      "origin": "00247052549d079b8521f44af170d9824755e62e",
+      "prior_fix": false,
+      "warnings": []
+    },
+    {
+      "sha": "babcdd4bb251fb2fadb3da01a9058df62544b75b",
+      "fix": true,
+      "origin": "1aa4d5f7ca4d1a1ae96da014e1432f66718b6710",
+      "prior_fix": false,
+      "warnings": []
+    },
+    {
+      "sha": "915f3bd4f963e7582c1dec6f1db6f09d4b07120e",
+      "fix": true,
+      "origin": "a02c18c972c72c15c9dad549113e38a255fe1af1",
+      "prior_fix": false,
+      "warnings": []
+    },
+    {
+      "sha": "15cd5f19556af9191b619fd721913d00e15584cd",
+      "fix": true,
+      "origin": "627f4d0e8dbb6f8de8e9dc17b77f15ed7a7d3d4e",
+      "prior_fix": true,
+      "warnings": []
+    },
+    {
+      "sha": "fc92293da3079570905dda9557852f07d2a7e212",
+      "fix": true,
+      "origin": "6911c8047ee50445f82003e8102b79652b7deaf5",
+      "prior_fix": true,
+      "warnings": []
+    },
+    {
+      "sha": "d5664dae4b0e6d45030d631918e528dad3466544",
+      "fix": true,
+      "origin": "416aa2b34705ca753a8c031d8acf877468f5dec5",
+      "prior_fix": false,
+      "warnings": []
+    },
+    {
+      "sha": "a301452f0c531f1ed6a8ace1a7fa5ef67c0d39a3",
+      "fix": true,
+      "origin": "5ccecae3f6005d13e90185d5df32f030f768fdba",
+      "prior_fix": false,
+      "warnings": []
+    },
+    {
+      "sha": "16d642fb8383760e17ee7621f48c4b5884610867",
+      "fix": true,
+      "origin": "e938ddb5913a90d4a3322c999c634b7e68763394",
+      "prior_fix": false,
+      "warnings": []
+    },
+    {
+      "sha": "da4dd3dc0c7567e075455df5fbc4821003bc9a69",
+      "fix": true,
+      "origin": "ebab35b4ba9151edbdb3605ee4267de059e89a14",
+      "prior_fix": false,
+      "warnings": []
+    },
+    {
+      "sha": "a7755d518b53a10278b16931d6f5082e71fe78ce",
+      "fix": true,
+      "origin": null,
+      "prior_fix": false,
+      "warnings": []
+    },
+    {
+      "sha": "3d4983cc9673942d16a437c156413fb75fd63333",
+      "fix": true,
+      "origin": "f2b17d2ad497a8896219988a3810faef8ee55584",
+      "prior_fix": false,
+      "warnings": []
+    },
+    {
+      "sha": "6400e69bb4242f868bae7600d77a25b7e9886f95",
+      "fix": true,
+      "origin": "babf3183c45c551fb680ae8c0b6e8c492e8fcada",
+      "prior_fix": false,
+      "warnings": []
+    },
+    {
+      "sha": "160d46ef77fcb1b813edcbc6b1989f002926c385",
+      "fix": true,
+      "origin": "4a0141be41ddffd68e2db820ab6aa69ee300c051",
+      "prior_fix": false,
+      "warnings": []
+    },
+    {
+      "sha": "c72400771ab6eb2af9de415e932be7a6a13f6a5b",
+      "fix": true,
+      "origin": "c9fbc9a9ee6a3d91b3bc0e4cb685a350ca71b199",
+      "prior_fix": false,
+      "warnings": []
+    },
+    {
+      "sha": "1710bf98d13aef54b18c11428e2263f86410a88f",
+      "fix": true,
+      "origin": "86be80dbd71e9a6dc862d76e246cb054658566b0",
+      "prior_fix": false,
+      "warnings": []
+    },
+    {
+      "sha": "b05d5710d1e6553a200d748698d33e1cf9e6c19f",
+      "fix": true,
+      "origin": "fb31679cc7cf1ce7e561a5958f2c0297504b07d0",
+      "prior_fix": false,
+      "warnings": []
+    },
+    {
+      "sha": "a722bcde72586df78fac7323a83c4f39f2c5bdae",
+      "fix": true,
+      "origin": "4dd1c7813aeea656e70effc7047c5cd94fded2d3",
+      "prior_fix": false,
+      "warnings": []
+    },
+    {
+      "sha": "3d7aefedebb9657cf748a5b9833c8930a942b297",
+      "fix": true,
+      "origin": "aead4b7b431851bcb875d2b7c166e2500804ffc7",
+      "prior_fix": true,
+      "warnings": []
+    },
+    {
+      "sha": "fe65655555db3ffa5d9e8d1f8a4dad448cf58137",
+      "fix": true,
+      "origin": "b5d5822b7b6bca42a652126b4fbb00370b425cc0",
+      "prior_fix": false,
+      "warnings": []
+    },
+    {
+      "sha": "605b19af4d0eecb0907522507369de43215c86bb",
+      "fix": true,
+      "origin": null,
+      "prior_fix": false,
+      "warnings": []
+    },
+    {
+      "sha": "da4f41defc92eaac9b3d5813843137a9a90880f0",
+      "fix": true,
+      "origin": "e096406e56194f55ce3f49f7ab383efe3c9258e6",
+      "prior_fix": false,
+      "warnings": []
+    },
+    {
+      "sha": "b47dba5c44f2410a7498615a976ea6e2734a6fd9",
+      "fix": true,
+      "origin": "054c7a0b0cf4fbdcc7c84c8c8645ec86c97e353d",
+      "prior_fix": false,
+      "warnings": []
+    },
+    {
+      "sha": "adb1e98b6016a3f2c697248f2f4ccfdd7c8d0673",
+      "fix": true,
+      "origin": "6598f53d3fbcd28ded1d3c915b72a0c985021781",
+      "prior_fix": false,
+      "warnings": []
+    },
+    {
+      "sha": "218663e430582dbce3e773e1eb34580c6a512f27",
+      "fix": true,
+      "origin": "974b643234c0f02428b3997439f3a1b4f95a696d",
+      "prior_fix": false,
+      "warnings": []
+    },
+    {
+      "sha": "501016de87a9dbfec371ce3badeb43c32892a743",
+      "fix": true,
+      "origin": "7bd167f815a9edd28cea280a520093f3b0b16ac8",
+      "prior_fix": true,
+      "warnings": []
+    },
+    {
+      "sha": "050aa3b6602ef9b2f61da9d55c0c1eab6b15b745",
+      "fix": true,
+      "origin": "ba8ff1d2d5cbe95454e5c2afeb18848504fb9622",
+      "prior_fix": false,
+      "warnings": []
+    },
+    {
+      "sha": "7dec575bfa4b35d011efed57c866b86303cb8f75",
+      "fix": true,
+      "origin": "bb2b665f6fc725c571011c5a099eec6aae0b223d",
+      "prior_fix": false,
+      "warnings": []
+    },
+    {
+      "sha": "0a4ad0d4676e3a47d718d6658d0b4f4645616340",
+      "fix": true,
+      "origin": "d63dbbb417e8053c9abb6debc40d31208307c063",
+      "prior_fix": false,
+      "warnings": []
+    },
+    {
+      "sha": "32ec7fa116979af9b2a55c4d0affa272519e7b38",
+      "fix": true,
+      "origin": "4db2dec47a00a74b36bc31c4167640b40237a8ec",
+      "prior_fix": false,
+      "warnings": []
+    },
+    {
+      "sha": "6b8708433cc1981f5d56e66dce3a0652348158b4",
+      "fix": true,
+      "origin": "f85bbb6ed7d39cdba0a5e2b1014f262934cab872",
+      "prior_fix": false,
+      "warnings": []
+    },
+    {
+      "sha": "9fd6537a0d5d4e350e9273e87268fa472fa4a2e8",
+      "fix": true,
+      "origin": "b3700d07ce265c965fb32c0476b2b1015e5d8e47",
+      "prior_fix": false,
+      "warnings": []
+    },
+    {
+      "sha": "f3f7eb33867b66376b4fe3dbfee974bb7e840418",
+      "fix": true,
+      "origin": "05d6b57616cc696b68c163d776a52b66409b1962",
+      "prior_fix": false,
+      "warnings": []
+    },
+    {
+      "sha": "30cb1d5609eeb2dbfe5c05f7a52f2c0ea77fc55f",
+      "fix": true,
+      "origin": "b5c17b6c1c8cf1db29525e551f1394612739f728",
+      "prior_fix": false,
+      "warnings": []
+    },
+    {
+      "sha": "102705645d36e33a93de7f37b873dd5320271259",
+      "fix": true,
+      "origin": "fa5e13c495b7d7171cb8ea8764cb4d2d12862eec",
+      "prior_fix": true,
+      "warnings": []
+    },
+    {
+      "sha": "b42f1968cc9424a627ba7fa1f92ea365feb5ebe2",
+      "fix": true,
+      "origin": "b38c7827f2fe59074d7c1230603e022a91473daa",
+      "prior_fix": true,
+      "warnings": []
+    },
+    {
+      "sha": "ba24e21eb5c956107ba103a61ed3ff19af612c1e",
+      "fix": true,
+      "origin": "b552059c2ae7f69d878ce6fc59a15c25e8b35449",
+      "prior_fix": false,
+      "warnings": []
+    },
+    {
+      "sha": "4906b5aba32c20d0aa7ab99da377b489c0fbb3a5",
+      "fix": true,
+      "origin": "18853b89d04aeab916b766bbec3376574c748726",
+      "prior_fix": false,
+      "warnings": []
+    },
+    {
+      "sha": "0b0c20f3a886d30d034abf25b69fc050240dc976",
+      "fix": true,
+      "origin": "a89baa670e5a160db416804bc9a0acf60963a26f",
+      "prior_fix": false,
+      "warnings": []
+    },
+    {
+      "sha": "fe73e33bfb24c023eb83c2bf738d4707ba8a3fda",
+      "fix": true,
+      "origin": "085c258956ae13e3d2555feac665dd3ae0da6507",
+      "prior_fix": false,
+      "warnings": []
+    },
+    {
+      "sha": "7ab3cfefdc3c9c605aa13f50bf2f87d61ec63dfc",
+      "fix": true,
+      "origin": "fc749b4d726396d1215cd6fa030d711944fbb043",
+      "prior_fix": false,
+      "warnings": []
+    },
+    {
+      "sha": "8f2a0813fe62be2952dede09ab9e59c44024eb04",
+      "fix": true,
+      "origin": "ce4c5da6a6634c5b39feddfd96b4d4a3d72d9e2f",
+      "prior_fix": false,
+      "warnings": []
+    },
+    {
+      "sha": "b83fdf79d5f1e049b3c5b4288d25349f7322523b",
+      "fix": true,
+      "origin": "7bcd72324acb4d4f8adc1722cbc9c3ca1b0e5cd1",
+      "prior_fix": false,
+      "warnings": []
+    },
+    {
+      "sha": "a767eb6a3b2ffe6bca63f82b861658b7eaeb5ea2",
+      "fix": true,
+      "origin": null,
+      "prior_fix": false,
+      "warnings": []
+    },
+    {
+      "sha": "1e811c7a2c265c271f21d100900c0e34a92ba9d2",
+      "fix": true,
+      "origin": "b5b9d2d16de9d56c4959092db5d189f043ce9a54",
+      "prior_fix": false,
+      "warnings": []
+    },
+    {
+      "sha": "512e542a68303b3c1ac44bc1bab0440d27ce00e4",
+      "fix": true,
+      "origin": "3d385c441996f77d226e97dc1e77f59738919d47",
+      "prior_fix": false,
+      "warnings": []
+    },
+    {
+      "sha": "5d5441a9f0f65c315adf477fe4f36878b916e1a1",
+      "fix": true,
+      "origin": null,
+      "prior_fix": false,
+      "warnings": []
+    },
+    {
+      "sha": "36d511ca058ee3fb0bf61adaef3cdffee0272bcc",
+      "fix": true,
+      "origin": "8a21e2f959a036c898700548bc9378b98206c12e",
+      "prior_fix": true,
+      "warnings": []
+    },
+    {
+      "sha": "397bb71e61628177469dbce4ab781e64978c5786",
+      "fix": true,
+      "origin": "0be3de91f05d1d9aca28630f6cfa64cd90e2e372",
+      "prior_fix": false,
+      "warnings": []
+    },
+    {
+      "sha": "e663fcc4d361519017fd9c5ebc5de660639a657c",
+      "fix": true,
+      "origin": "ee78ff1eba11c12e0d46192dd097e05e5e8a2858",
+      "prior_fix": false,
+      "warnings": []
+    },
+    {
+      "sha": "5544c2046f2d691925b8f9d03b2cbcb88c2a99da",
+      "fix": true,
+      "origin": "41abe2a417d2c8ed12ccab1d6e79a3158bd30087",
+      "prior_fix": false,
+      "warnings": []
+    },
+    {
+      "sha": "8ad9e8d856d71c302886f0c3192da1b9fced64bf",
+      "fix": true,
+      "origin": "999ab35929aca952eab4d8968ea19599db38d342",
+      "prior_fix": false,
+      "warnings": []
+    },
+    {
+      "sha": "1930615326be0c7f0f350351ffcf49b10c7fba60",
+      "fix": true,
+      "origin": "51247f7d74040540e187bbcad10955a07e50688e",
+      "prior_fix": false,
+      "warnings": []
+    },
+    {
+      "sha": "844ab2b13e065ddc1436a750b4ff185fbb3a7773",
+      "fix": true,
+      "origin": "0a0fe28c9a42331093f45f5e3ce5832dca8baf07",
+      "prior_fix": false,
+      "warnings": []
+    },
+    {
+      "sha": "8c31562b0c71a35ed63d6cb643e7b1e90499700a",
+      "fix": true,
+      "origin": "97cfb32d2931255656ebd2d45fe952d970ba30f9",
+      "prior_fix": false,
+      "warnings": []
+    },
+    {
+      "sha": "f5f0ba3be563b7fd43501dec054a942298910759",
+      "fix": true,
+      "origin": "437dfd08805b68591b88ae11a26fcf0b5b5196ef",
+      "prior_fix": false,
+      "warnings": []
+    },
+    {
+      "sha": "3094d34333ec827512d952bf5bcd1e4e151581f9",
+      "fix": true,
+      "origin": "b5403175f1becd02bb177f400340b27105caab81",
+      "prior_fix": false,
+      "warnings": []
+    },
+    {
+      "sha": "ca3f83ba98dd702db7b86642f05b006bba10f576",
+      "fix": true,
+      "origin": "0a5ad41d04377801631e46cb4cbcddbe8d3366b2",
+      "prior_fix": true,
+      "warnings": []
+    },
+    {
+      "sha": "2711169040280c9bbfa70141efcb364b065ffa8b",
+      "fix": true,
+      "origin": null,
+      "prior_fix": false,
+      "warnings": []
+    },
+    {
+      "sha": "8180812935f4e66a4dd861c2fc75c611d6e987f2",
+      "fix": true,
+      "origin": "1f922aa478bd0d27226f8ec2f276510d4a1d03fc",
+      "prior_fix": false,
+      "warnings": []
+    },
+    {
+      "sha": "612d873fac133780412d7877decfcddee634fe4d",
+      "fix": true,
+      "origin": "2c4254a2212e174eff22e2cb86f5c82030794529",
+      "prior_fix": false,
+      "warnings": []
+    },
+    {
+      "sha": "8bcab37f760f03e86612d00602719cfbf7d693c9",
+      "fix": true,
+      "origin": "82fe9e636ed0a8f41b1cc5fc8dfec6ec8879679a",
+      "prior_fix": false,
+      "warnings": []
+    },
+    {
+      "sha": "c0f1619acbc6bcc468c6313ed524900d79cd6ce6",
+      "fix": true,
+      "origin": "bcae1b32b41a3980edfb86b1f6681b9487ac1178",
+      "prior_fix": false,
+      "warnings": []
+    },
+    {
+      "sha": "9a974ebfdf8290474653fc35c551906caace0ed5",
+      "fix": true,
+      "origin": null,
+      "prior_fix": false,
+      "warnings": []
+    },
+    {
+      "sha": "88b860432a9ba48af5a7ca23052a3ce53efed468",
+      "fix": true,
+      "origin": null,
+      "prior_fix": false,
+      "warnings": []
+    }
+  ]
+}
