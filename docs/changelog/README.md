@@ -25,6 +25,7 @@
 | [MR #9](MR-09-E8-commit-types.md) | E8 · Тип коммита | тип, уверенность и связанные задачи | частично, полнота 69,70 % при пороге 75 % |
 | [MR #10](MR-10-E9-crosslang.md) | E9 · ObjC → Swift | История Swift-метода продолжается в Objective-C | принят пользователем с отклонением по ручной разметке |
 | [MR #11](MR-11-E10-protect.md) | E10 · Защитные строки | Какие строки сохранили исправление старой ошибки | нужна ручная проверка |
+| [MR #12](MR-12-E11-chains.md) | E11 · Цепочки регрессий | Как одно исправление привело к следующему | нужна проверка двух разметчиков |
 
 ```mermaid
 flowchart LR
@@ -34,7 +35,7 @@ flowchart LR
 
 ## Проект сейчас
 
-В `main` вошёл [E9](MR-10-E9-crosslang.md) через [PR #8](https://github.com/danilpapa/swhy/pull/8). В [PR #9](https://github.com/danilpapa/swhy/pull/9) добавлен [поиск защитных строк](MR-11-E10-protect.md). Для замеров используется Signal-iOS.
+В `main` вошёл [поиск защитных строк](MR-11-E10-protect.md) через [PR #9](https://github.com/danilpapa/swhy/pull/9). В [PR #10](https://github.com/danilpapa/swhy/pull/10) добавлены [цепочки регрессий](MR-12-E11-chains.md). Для замеров используется Signal-iOS.
 
 С этапа E3 программа строит историю строк на уровне текста, разбирает Swift/ObjC и кеширует результаты.
 
