@@ -1,4 +1,4 @@
-[← MR #10](MR-10-E9-crosslang.md) · [PR #9](https://github.com/danilpapa/swhy/pull/9) · [Все этапы](README.md) · [Техника](../agenticLog/MR-11-E10-protect.md)
+[← MR #10](MR-10-E9-crosslang.md) · [PR #9](https://github.com/danilpapa/swhy/pull/9) · [Все этапы](README.md) · [Техника](../agenticLog/MR-11-E10-protect.md) · [MR #12 →](MR-12-E11-chains.md)
 
 # MR #11 · E10 — Какие строки защищают от старой ошибки
 
@@ -87,4 +87,4 @@ python3 eval/e10.py
 
 ---
 
-[← MR #10](MR-10-E9-crosslang.md) · [Все этапы](README.md) · [Техника](../agenticLog/MR-11-E10-protect.md)
+[← MR #10](MR-10-E9-crosslang.md) · [Все этапы](README.md) · [Техника](../agenticLog/MR-11-E10-protect.md) · [MR #12 →](MR-12-E11-chains.md)

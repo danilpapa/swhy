@@ -51,6 +51,8 @@ impl From<rusqlite::Error> for CacheError {
 }
 
 const SCHEMA: &str = "
+CREATE TABLE IF NOT EXISTS regressions (sha TEXT PRIMARY KEY, version TEXT NOT NULL, data BLOB NOT NULL) WITHOUT ROWID;
+CREATE TABLE IF NOT EXISTS szz (sha TEXT PRIMARY KEY, version TEXT NOT NULL, data BLOB NOT NULL) WITHOUT ROWID;
 CREATE TABLE IF NOT EXISTS commit_info (
  sha TEXT NOT NULL, classifier_version INTEGER NOT NULL, scope TEXT NOT NULL,
  data TEXT NOT NULL, fetched INTEGER NOT NULL, PRIMARY KEY (sha,classifier_version,scope)
@@ -95,7 +97,9 @@ CREATE TABLE IF NOT EXISTS line_history (
 ";
 
 /// Tables of the cache, for `swhy cache stats`.
-pub const TABLES: [&str; 7] = [
+pub const TABLES: [&str; 9] = [
+    "regressions",
+    "szz",
     "tasks",
     "commit_info",
     "line_origin",
@@ -410,7 +414,11 @@ impl Cache {
             );
         }
     }
-    pub(crate) fn task(&self, scope: &str, key: &str) -> Option<(crate::model::Task, bool)> {
+    pub(crate) fn task(
+        &self,
+        scope: &str,
+        key: &str,
+    ) -> Option<(crate::model::Task, bool, crate::tracker::Evidence)> {
         let (data, fresh): (String, bool) = self
             .conn
             .query_row(
@@ -419,13 +427,82 @@ impl Cache {
                 |row| Ok((row.get(0)?, row.get(1)?)),
             )
             .ok()?;
-        Some((serde_json::from_str(&data).ok()?, fresh))
+        let (task, evidence) = serde_json::from_str(&data).ok()?;
+        Some((task, fresh, evidence))
     }
-    pub(crate) fn save_task(&self, scope: &str, task: &crate::model::Task) {
-        if let Ok(data) = serde_json::to_string(task) {
+    pub(crate) fn save_task(
+        &self,
+        scope: &str,
+        task: &crate::model::Task,
+        evidence: &crate::tracker::Evidence,
+    ) {
+        if let Ok(data) = serde_json::to_string(&(task, evidence)) {
             let _ = self.conn.execute(
                 "INSERT OR REPLACE INTO tasks VALUES (?,?,?,unixepoch())",
                 params![scope, task.key.as_str(), data],
+            );
+        }
+    }
+}
+
+impl Cache {
+    pub(crate) fn candidates(
+        &self,
+        sha: &str,
+        version: &str,
+    ) -> Option<Vec<crate::chains::Candidate>> {
+        let data: Vec<u8> = self
+            .conn
+            .query_row(
+                "SELECT data FROM szz WHERE sha=? AND version=?",
+                params![sha, version],
+                |row| row.get(0),
+            )
+            .ok()?;
+        serde_json::from_slice(&data).ok()
+    }
+    pub(crate) fn save_candidates(
+        &self,
+        sha: &str,
+        version: &str,
+        rows: &[crate::chains::Candidate],
+    ) {
+        if let Ok(data) = serde_json::to_vec(rows) {
+            let _ = self.conn.execute(
+                "INSERT OR REPLACE INTO szz VALUES (?,?,?)",
+                params![sha, version, data],
+            );
+        }
+    }
+}
+
+impl Cache {
+    pub(crate) fn regressions(
+        &self,
+        sha: &str,
+        version: &str,
+    ) -> Option<Vec<crate::model::RegressionLink>> {
+        let data: Vec<u8> = self
+            .conn
+            .query_row(
+                "SELECT data FROM regressions WHERE sha=? AND version=?",
+                params![sha, version],
+                |row| row.get(0),
+            )
+            .ok()?;
+        serde_json::from_slice(&data).ok()
+    }
+
+    pub(crate) fn save_regressions(
+        &self,
+        sha: &str,
+        version: &str,
+        links: &[crate::model::RegressionLink],
+    ) {
+        if let Ok(data) = serde_json::to_vec(links) {
+            let _ = self.conn.execute(
+                "INSERT OR REPLACE INTO regressions VALUES (?,?,?)",
+                params![sha, version, data],
             );
         }
     }

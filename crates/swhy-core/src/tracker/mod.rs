@@ -75,7 +75,71 @@ fn placeholder(key: String) -> Task {
     }
 }
 
+#[derive(Default, serde::Serialize, Deserialize)]
+pub(crate) struct Evidence {
+    pub created: Option<i64>,
+    pub regression: bool,
+    pub causes: Vec<String>,
+    pub caused_by: Vec<String>,
+}
+
+impl Evidence {
+    fn parse(f: &serde_json::Value) -> Self {
+        let mut result = Self {
+            created: f["created"]
+                .as_str()
+                .or_else(|| f["created_at"].as_str())
+                .and_then(|s| {
+                    chrono::DateTime::parse_from_rfc3339(s)
+                        .or_else(|_| chrono::DateTime::parse_from_str(s, "%Y-%m-%dT%H:%M:%S%.f%z"))
+                        .ok()
+                })
+                .map(|t| t.timestamp()),
+            regression: f["labels"].as_array().into_iter().flatten().any(|label| {
+                label
+                    .as_str()
+                    .or_else(|| label["name"].as_str())
+                    .is_some_and(|s| s.eq_ignore_ascii_case("regression"))
+            }),
+            ..Default::default()
+        };
+        for link in f["issuelinks"].as_array().into_iter().flatten() {
+            for side in ["inward", "outward"] {
+                if let Some(key) = link[format!("{side}Issue")]["key"].as_str() {
+                    match link["type"][side]
+                        .as_str()
+                        .unwrap_or_default()
+                        .to_lowercase()
+                        .as_str()
+                    {
+                        "causes" => result.causes.push(key.into()),
+                        "is caused by" => result.caused_by.push(key.into()),
+                        _ => (),
+                    }
+                }
+            }
+        }
+        result
+    }
+}
+
 impl Tracker {
+    fn scope(&self, repo: &Repo) -> String {
+        let project = if self.settings.kind == "github" {
+            self.project(repo)
+        } else {
+            String::new()
+        };
+        format!("summary3:{}:{project}", self.scope)
+    }
+
+    pub(crate) fn evidence(&self, repo: &Repo, cache: &Cache, key: &str) -> Evidence {
+        cache
+            .task(&self.scope(repo), key)
+            .map(|(_, _, e)| e)
+            .unwrap_or_default()
+    }
+
     pub fn from_toml(text: &str) -> Result<Self, &'static str> {
         let cfg: Config = toml::from_str(text).map_err(|_| "invalid_swhy_toml")?;
         let mut settings = cfg.tracker;
@@ -125,7 +189,7 @@ impl Tracker {
         } else {
             String::new()
         };
-        let scope = format!("summary2:{}:{project}", self.scope);
+        let scope = self.scope(repo);
         let old = cache.classification(&sha, &scope);
         if let Some((v, fresh)) = &old
             && (!online
@@ -134,7 +198,7 @@ impl Tracker {
                         t.title.is_empty()
                             || cache
                                 .task(&scope, t.key.as_str())
-                                .is_some_and(|(_, fresh)| fresh)
+                                .is_some_and(|(_, fresh, _)| fresh)
                     })))
         {
             return v.clone();
@@ -169,6 +233,9 @@ impl Tracker {
                 return v;
             }
         }
+        // The task after "regression from" describes the cause, not the current fix.
+        let causes = crate::chains::referenced_tasks(&message);
+        keys.retain(|key| !causes.contains(key));
         let mut tasks = Vec::new();
         for key in keys {
             if !online || (gh && !key.contains('#')) {
@@ -176,25 +243,29 @@ impl Tracker {
                 continue;
             }
             let cached = cache.task(&scope, &key);
-            if let Some((t, true)) = cached {
+            if let Some((t, true, _)) = cached {
                 tasks.push(t);
                 continue;
             }
             let task = if gh {
                 match self.issue(&project, &key) {
-                    Some(github::Reference::Issue(task)) => Some(task),
+                    Some(github::Reference::Issue(task, evidence)) => Some((task, evidence)),
                     Some(github::Reference::PullRequest) => continue,
                     None => None,
                 }
             } else {
                 self.jira(&key)
             };
-            if let Some(t) = task {
-                cache.save_task(&scope, &t);
+            if let Some((t, evidence)) = task {
+                cache.save_task(&scope, &t, &evidence);
                 tasks.push(t);
             } else {
                 offline = true;
-                tasks.push(cached.map(|(t, _)| t).unwrap_or_else(|| placeholder(key)));
+                tasks.push(
+                    cached
+                        .map(|(t, _, _)| t)
+                        .unwrap_or_else(|| placeholder(key)),
+                );
             }
         }
         tasks.sort_by_key(|t| {
@@ -229,5 +300,27 @@ impl Tracker {
             cache.save_classification(&sha, &scope, &v);
         }
         v
+    }
+}
+
+#[cfg(test)]
+mod evidence_tests {
+    use super::Evidence;
+    use serde_json::json;
+
+    #[test]
+    fn github_and_jira_use_the_same_regression_signal() {
+        let github = Evidence::parse(
+            &json!({"labels":[{"name":"bug"},{"name":"Regression"}],"created_at":"2024-01-02T00:00:00Z"}),
+        );
+        let jira = Evidence::parse(
+            &json!({"labels":["regression"],"created":"2024-01-02T03:00:00.000+0300",
+            "issuelinks":[{"type":{"outward":"causes"},"outwardIssue":{"key":"IOS-200"}}]}),
+        );
+        assert!(github.regression && jira.regression);
+        assert!(github.created.is_some());
+        assert_eq!(github.created, jira.created);
+        assert_eq!(jira.causes, ["IOS-200"]);
+        assert!(jira.caused_by.is_empty());
     }
 }

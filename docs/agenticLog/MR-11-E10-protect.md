@@ -1,4 +1,4 @@
-[← MR #10](MR-10-E9-crosslang.md) · [Все MR](README.md) · [Для человека](../changelog/MR-11-E10-protect.md)
+[← MR #10](MR-10-E9-crosslang.md) · [Все MR](README.md) · [Для человека](../changelog/MR-11-E10-protect.md) · [MR #12 →](MR-12-E11-chains.md)
 
 # MR #11 · E10 — Защитные строки
 
@@ -123,4 +123,4 @@ flowchart TD
 
 ---
 
-[← MR #10](MR-10-E9-crosslang.md) · [Все MR](README.md) · [Для человека](../changelog/MR-11-E10-protect.md)
+[← MR #10](MR-10-E9-crosslang.md) · [Все MR](README.md) · [Для человека](../changelog/MR-11-E10-protect.md) · [MR #12 →](MR-12-E11-chains.md)

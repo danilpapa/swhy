@@ -30,7 +30,7 @@ fn bytes(repo: &Repo, id: ObjectId, s: &ParsedSymbol) -> Result<Vec<u8>, GitErro
     )
 }
 
-fn compare(
+pub(crate) fn compare(
     repo: &Repo,
     id: ObjectId,
     new: &ParsedSymbol,
@@ -77,6 +77,20 @@ pub fn history(
     range: RangeInclusive<u32>,
     cache: Option<&Cache>,
 ) -> Result<Vec<LineHistory>, GitError> {
+    walk(repo, start, path, key, range, cache, None)
+}
+
+/// SZZ needs only the first semantic version of each selected line.
+/// Never store partial chains in the full E7 history cache.
+pub(crate) fn walk(
+    repo: &Repo,
+    start: ObjectId,
+    path: &str,
+    key: &SymbolKey,
+    range: RangeInclusive<u32>,
+    cache: Option<&Cache>,
+    selected: Option<&std::collections::BTreeSet<u32>>,
+) -> Result<Vec<LineHistory>, GitError> {
     let mut ctx = symbol::Tracker::new(repo, start, cache).ctx;
     ctx.keep_anchors = true;
     let file = ctx.file(start, path)?;
@@ -107,6 +121,7 @@ pub fn history(
     let (first, last) = current.snapshot.lines;
     let rows = (*range.start()).max(first)..=(*range.end()).min(last);
     let mut rows: Vec<_> = rows
+        .filter(|n| selected.is_none_or(|set| set.contains(n)))
         .map(|line| LineHistory {
             line,
             origin: CommitId(String::new()),
@@ -160,7 +175,9 @@ pub fn history(
             let mut low = new.degraded;
             if let Some((_, i, p)) = best {
                 low |= edges[i].old.degraded;
-                next[i].push((index, p));
+                if selected.is_none() || class != ChangeClass::Semantic {
+                    next[i].push((index, p));
+                }
             }
             let commit = CommitId(id.to_string());
             let row = &mut rows[index];
@@ -185,7 +202,9 @@ pub fn history(
             }
         }
     }
-    if let Some(cache) = cache {
+    if selected.is_none()
+        && let Some(cache) = cache
+    {
         cache.save_origins(&sha, path, hash.as_bytes(), &rows);
     }
     Ok(rows)

@@ -227,3 +227,13 @@
 | `fixtures/fx-protect.sh`, `fixtures/fx-protect-low.sh` | Добавленная проверка и более позднее изменение литерала |
 | `eval/oracle/protect.jsonl`, `eval/e10.py`, `eval/results/E10-2026-12-19.json` | 100 предварительных меток агента и прогнозы по строкам |
 | `docs/decisions.md`, `docs/progress.md`, `docs/work/E10-checklist.md`, `docs/work/reviews/E10.md` | ADR-49/50, состояние и проверка |
+
+## [MR #12 · E11](MR-12-E11-chains.md)
+
+| Файлы | Изменение |
+|---|---|
+| `crates/swhy-core/src/{chains,query,cache,track/lines}.rs` | Выбор источника регрессии, кеш SZZ и вывод связей по задаче |
+| `crates/swhy-core/src/tracker/{mod,jira,github}.rs` | Дата создания, метки и направление связи |
+| `crates/swhy-core/tests/chains.rs`, `fixtures/fx-chain*.sh`, `crates/swhy-cli/tests/history.rs` | Переезд, вставки, подтверждения, статистика кеша |
+| `crates/swhy-eval/src/bin/swhy-e11.rs`, `eval/e11.py`, `eval/results/E11-2026-12-20.json` | Две выборки Signal-iOS, сравнение с git blame |
+| `docs/decisions.md`, `docs/progress.md`, `docs/work/E11-checklist.md`, `docs/work/reviews/E11.md` | ADR-51/52, состояние и проверка |
