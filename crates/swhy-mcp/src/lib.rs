@@ -8,15 +8,38 @@
 
 use rmcp::{
     ServerHandler, ServiceExt,
-    model::{Implementation, ServerCapabilities, ServerConfig},
+    model::{Implementation, JsonObject, ServerCapabilities, ServerConfig, Tool},
     transport::stdio,
 };
 
 /// Name the server reports in `serverInfo.name`.
 pub const SERVER_NAME: &str = "swhy";
 
-/// Shared with the related_tests tool description when tools are registered in E14.
-pub const RELATED_TESTS_DESCRIPTION: &str = "Before editing protected lines, run their guarding and history tests first, then covered tests. \
+/// Parameters of the E12 query. Dispatch via MCP belongs to E14.
+#[derive(rmcp::schemars::JsonSchema)]
+#[schemars(crate = "rmcp::schemars")]
+pub struct RelatedTestsInput {
+    pub file: String,
+    #[schemars(range(min = 1))]
+    pub line_start: u32,
+    #[schemars(range(min = 1))]
+    pub line_end: u32,
+    #[schemars(default)]
+    pub verify: bool,
+}
+
+/// Describe the tool without advertising a handler before dispatch is available.
+pub fn related_tests_tool() -> Tool {
+    Tool::new(
+        "related_tests",
+        RELATED_TESTS_DESCRIPTION,
+        JsonObject::new(),
+    )
+    .with_input_schema::<RelatedTestsInput>()
+}
+
+/// Shared by the tool and initialization instructions.
+pub const RELATED_TESTS_DESCRIPTION: &str = "Find tests for protected lines and their run commands. Set verify=true only in trusted repositories. Before editing protected lines, run their guarding and history tests first, then covered tests. \
      Use swhy tests <file> <start>-<end> to find the test commands.";
 
 /// The `swhy` MCP server.
@@ -49,4 +72,19 @@ pub fn run_stdio() -> Result<(), Error> {
         .enable_all()
         .build()?;
     runtime.block_on(serve_stdio())
+}
+
+#[cfg(test)]
+mod tests {
+    #[test]
+    fn related_tests_describes_priority_and_opt_in_execution() {
+        let tool = super::related_tests_tool();
+        assert_eq!(tool.name, "related_tests");
+        assert!(
+            tool.description
+                .unwrap()
+                .contains("guarding and history tests first, then covered")
+        );
+        assert_eq!(tool.input_schema["properties"]["verify"]["default"], false);
+    }
 }
