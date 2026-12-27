@@ -15,6 +15,11 @@ use rmcp::{
 /// Name the server reports in `serverInfo.name`.
 pub const SERVER_NAME: &str = "swhy";
 
+/// Shared with the related_tests tool description when tools are registered in E14.
+pub const RELATED_TESTS_DESCRIPTION: &str =
+    "Before editing protected lines, run their guarding and history tests first, then covered tests. \
+     Use swhy tests <file> <start>-<end> to find the test commands.";
+
 /// The `swhy` MCP server.
 #[derive(Debug, Clone, Default)]
 pub struct SwhyServer;
@@ -23,6 +28,7 @@ impl ServerHandler for SwhyServer {
     // Without this override the server would introduce itself as `rmcp`.
     fn get_info(&self) -> ServerConfig {
         ServerConfig::new(ServerCapabilities::builder().enable_tools().build())
+            .with_instructions(RELATED_TESTS_DESCRIPTION)
             .with_server_info(Implementation::new(SERVER_NAME, swhy_core::VERSION))
     }
 }

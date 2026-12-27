@@ -173,6 +173,8 @@ fn mcp_initialize_then_tools_list_is_empty() {
         }
     }));
     assert_eq!(init["result"]["protocolVersion"], json!("2025-11-25"));
+    let instructions = init["result"]["instructions"].as_str().unwrap();
+    assert!(instructions.contains("guarding and history tests first, then covered"));
     assert_eq!(init["result"]["serverInfo"]["name"], json!("swhy"));
     assert_eq!(
         init["result"]["serverInfo"]["version"],
