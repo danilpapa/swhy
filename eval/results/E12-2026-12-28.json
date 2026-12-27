@@ -1,0 +1,326 @@
+{
+  "head_sha": "83db76a19eaf782bd36c96c63def8569c5b306ae",
+  "command": "python3 eval/e12.py",
+  "params": {
+    "dataset": "Signal-iOS",
+    "rev": "a690a26d2cfe1bc15f99d73d2ef2054d41ba5e45",
+    "sample": "eval/results/E10-2026-12-19.json",
+    "tests": "[tests]\nworkspace = \"Signal.xcworkspace\"\nscheme = \"Signal\"\ndestination = \"platform=iOS Simulator,name=iPhone 17 Pro\"\n",
+    "xcconfig": "Config/User.xcconfig.sample",
+    "examples": "Two additional fixes changing tests; excluded from E10 rate"
+  },
+  "metrics": {
+    "e10": {
+      "lines": 37,
+      "linked": 0,
+      "history_fraction": 0.0,
+      "history_links": 0,
+      "guarding_links": 0,
+      "guarding_fraction": null,
+      "completed": 0,
+      "median_seconds": null,
+      "warnings": [
+        "test_parse: SignalServiceKit/TestUtils/OWSMockSyncManager.swift",
+        "test_parse: SignalServiceKitTests/Account/PreKeys/PreKeyTaskTests.swift",
+        "test_parse: SignalServiceKitTests/Concurrency/SerialTaskQueueTest.swift",
+        "test_parse: SignalServiceKitTests/Expiration/ExpirationJobTest.swift",
+        "test_parse: SignalServiceKitTests/Jobs/JobQueueRunnerTest.swift",
+        "test_parse: SignalServiceKitTests/Messages/DeleteForMe/DeleteForMeOutgoingSyncMessageTest.swift",
+        "test_parse: SignalServiceKitTests/PromiseKit/PromiseTests.swift",
+        "test_parse: SignalServiceKitTests/SecureValueRecovery/SVR2/SVR2ConcurrencyTests.swift",
+        "test_parse: SignalServiceKitTests/Storage/Database/GRDBSchemaMigratorTest.swift",
+        "test_parse: SignalServiceKitTests/Storage/KyberPreKeyStoreImplTest.swift",
+        "test_parse: SignalServiceKitTests/Storage/TimeGatedBatchTest.swift",
+        "test_parse: SignalServiceKitTests/Stories/SystemStoryManagerTest.swift",
+        "test_parse: SignalServiceKitTests/Usernames/UsernameValidationManagerTests.swift",
+        "test_parse: SignalServiceKitTests/Util/UnfairLockTest.swift",
+        "test_parse: SignalTests/Registration/RegistrationCoordinatorTest.swift",
+        "test_parse: SignalTests/Utils/ContactStreamTest.swift",
+        "test_parse: SignalTests/Utils/PaymentDetailsValidityTest.swift"
+      ],
+      "rows": [
+        {
+          "path": "Signal/ConversationView/ConversationViewController+Delegates.swift",
+          "line": 20,
+          "history": [],
+          "guarding": []
+        },
+        {
+          "path": "Signal/src/ViewControllers/HomeView/HomeTabViewController.swift",
+          "line": 25,
+          "history": [],
+          "guarding": []
+        },
+        {
+          "path": "Signal/src/ViewControllers/HomeView/HomeTabViewController.swift",
+          "line": 26,
+          "history": [],
+          "guarding": []
+        },
+        {
+          "path": "Signal/src/ViewControllers/HomeView/HomeTabViewController.swift",
+          "line": 28,
+          "history": [],
+          "guarding": []
+        },
+        {
+          "path": "Signal/src/ViewControllers/HomeView/HomeTabViewController.swift",
+          "line": 29,
+          "history": [],
+          "guarding": []
+        },
+        {
+          "path": "Signal/src/ViewControllers/HomeView/HomeTabViewController.swift",
+          "line": 31,
+          "history": [],
+          "guarding": []
+        },
+        {
+          "path": "Signal/src/ViewControllers/HomeView/Stories/Transitions/StorySlideAnimator.swift",
+          "line": 22,
+          "history": [],
+          "guarding": []
+        },
+        {
+          "path": "Signal/src/ViewControllers/HomeView/Stories/Transitions/StorySlideAnimator.swift",
+          "line": 28,
+          "history": [],
+          "guarding": []
+        },
+        {
+          "path": "Signal/src/ViewControllers/HomeView/Stories/Transitions/StorySlideAnimator.swift",
+          "line": 29,
+          "history": [],
+          "guarding": []
+        },
+        {
+          "path": "Signal/src/ViewControllers/HomeView/Stories/Transitions/StorySlideAnimator.swift",
+          "line": 30,
+          "history": [],
+          "guarding": []
+        },
+        {
+          "path": "Signal/src/ViewControllers/HomeView/Stories/Transitions/StorySlideAnimator.swift",
+          "line": 36,
+          "history": [],
+          "guarding": []
+        },
+        {
+          "path": "Signal/src/ViewControllers/MediaGallery/Transitions/MediaZoomAnimationController.swift",
+          "line": 53,
+          "history": [],
+          "guarding": []
+        },
+        {
+          "path": "Signal/src/ViewControllers/MediaGallery/Transitions/MediaZoomAnimationController.swift",
+          "line": 92,
+          "history": [],
+          "guarding": []
+        },
+        {
+          "path": "Signal/src/ViewControllers/MediaGallery/Transitions/MediaZoomAnimationController.swift",
+          "line": 93,
+          "history": [],
+          "guarding": []
+        },
+        {
+          "path": "Signal/src/ViewControllers/MediaGallery/Transitions/MediaZoomAnimationController.swift",
+          "line": 94,
+          "history": [],
+          "guarding": []
+        },
+        {
+          "path": "Signal/src/ViewControllers/Stickers/SendStickerFlow.swift",
+          "line": 64,
+          "history": [],
+          "guarding": []
+        },
+        {
+          "path": "Signal/src/ViewControllers/Stickers/SendStickerFlow.swift",
+          "line": 65,
+          "history": [],
+          "guarding": []
+        },
+        {
+          "path": "SignalServiceKit/Backups/Archiving/Archivers/Chat/BackupArchive+ChatContexts.swift",
+          "line": 135,
+          "history": [],
+          "guarding": []
+        },
+        {
+          "path": "SignalServiceKit/Backups/Archiving/Archivers/Chat/BackupArchive+ChatContexts.swift",
+          "line": 136,
+          "history": [],
+          "guarding": []
+        },
+        {
+          "path": "SignalServiceKit/Backups/Archiving/Archivers/Chat/BackupArchive+ChatContexts.swift",
+          "line": 137,
+          "history": [],
+          "guarding": []
+        },
+        {
+          "path": "SignalServiceKit/Backups/Archiving/Archivers/Chat/BackupArchive+ChatContexts.swift",
+          "line": 138,
+          "history": [],
+          "guarding": []
+        },
+        {
+          "path": "SignalServiceKit/Backups/Archiving/BackupArchiveAttachmentByteCounter.swift",
+          "line": 17,
+          "history": [],
+          "guarding": []
+        },
+        {
+          "path": "SignalServiceKit/Backups/Archiving/BackupArchiveAttachmentByteCounter.swift",
+          "line": 18,
+          "history": [],
+          "guarding": []
+        },
+        {
+          "path": "SignalServiceKit/Backups/Archiving/BackupArchiveAttachmentByteCounter.swift",
+          "line": 19,
+          "history": [],
+          "guarding": []
+        },
+        {
+          "path": "SignalServiceKit/Backups/Archiving/BackupArchiveAttachmentByteCounter.swift",
+          "line": 23,
+          "history": [],
+          "guarding": []
+        },
+        {
+          "path": "SignalServiceKit/Backups/Archiving/BackupArchiveAttachmentByteCounter.swift",
+          "line": 24,
+          "history": [],
+          "guarding": []
+        },
+        {
+          "path": "SignalServiceKit/Backups/Archiving/BackupArchiveAttachmentByteCounter.swift",
+          "line": 25,
+          "history": [],
+          "guarding": []
+        },
+        {
+          "path": "SignalServiceKit/Backups/Archiving/BackupArchiveAttachmentByteCounter.swift",
+          "line": 30,
+          "history": [],
+          "guarding": []
+        },
+        {
+          "path": "SignalServiceKit/Backups/Archiving/BackupArchiveAttachmentByteCounter.swift",
+          "line": 34,
+          "history": [],
+          "guarding": []
+        },
+        {
+          "path": "SignalServiceKit/Backups/LocalFileBackup/LocalFileBackupAttachmentRestoreProgress.swift",
+          "line": 67,
+          "history": [],
+          "guarding": []
+        },
+        {
+          "path": "SignalServiceKit/Backups/LocalFileBackup/LocalFileBackupAttachmentRestoreProgress.swift",
+          "line": 70,
+          "history": [],
+          "guarding": []
+        },
+        {
+          "path": "SignalServiceKit/Backups/LocalFileBackup/LocalFileBackupAttachmentRestoreProgress.swift",
+          "line": 71,
+          "history": [],
+          "guarding": []
+        },
+        {
+          "path": "SignalServiceKit/Backups/LocalFileBackup/LocalFileBackupAttachmentRestoreProgress.swift",
+          "line": 73,
+          "history": [],
+          "guarding": []
+        },
+        {
+          "path": "SignalUI/UIKitExtensions/UIViewController+SignalUI.swift",
+          "line": 50,
+          "history": [],
+          "guarding": []
+        },
+        {
+          "path": "SignalUI/UIKitExtensions/UIViewController+SignalUI.swift",
+          "line": 51,
+          "history": [],
+          "guarding": []
+        },
+        {
+          "path": "SignalUI/UIKitExtensions/UIViewController+SignalUI.swift",
+          "line": 52,
+          "history": [],
+          "guarding": []
+        },
+        {
+          "path": "SignalUI/UIKitExtensions/UIViewController+SignalUI.swift",
+          "line": 54,
+          "history": [],
+          "guarding": []
+        }
+      ]
+    },
+    "examples": {
+      "lines": 2,
+      "linked": 2,
+      "history_fraction": 1.0,
+      "history_links": 13,
+      "guarding_links": 0,
+      "guarding_fraction": null,
+      "completed": 0,
+      "median_seconds": null,
+      "warnings": [
+        "test_parse: SignalServiceKit/TestUtils/OWSMockSyncManager.swift",
+        "test_parse: SignalServiceKitTests/Account/PreKeys/PreKeyTaskTests.swift",
+        "test_parse: SignalServiceKitTests/Concurrency/SerialTaskQueueTest.swift",
+        "test_parse: SignalServiceKitTests/Expiration/ExpirationJobTest.swift",
+        "test_parse: SignalServiceKitTests/Jobs/JobQueueRunnerTest.swift",
+        "test_parse: SignalServiceKitTests/Messages/DeleteForMe/DeleteForMeOutgoingSyncMessageTest.swift",
+        "test_parse: SignalServiceKitTests/PromiseKit/PromiseTests.swift",
+        "test_parse: SignalServiceKitTests/SecureValueRecovery/SVR2/SVR2ConcurrencyTests.swift",
+        "test_parse: SignalServiceKitTests/Storage/Database/GRDBSchemaMigratorTest.swift",
+        "test_parse: SignalServiceKitTests/Storage/KyberPreKeyStoreImplTest.swift",
+        "test_parse: SignalServiceKitTests/Storage/TimeGatedBatchTest.swift",
+        "test_parse: SignalServiceKitTests/Stories/SystemStoryManagerTest.swift",
+        "test_parse: SignalServiceKitTests/Usernames/UsernameValidationManagerTests.swift",
+        "test_parse: SignalServiceKitTests/Util/UnfairLockTest.swift",
+        "test_parse: SignalTests/Registration/RegistrationCoordinatorTest.swift",
+        "test_parse: SignalTests/Utils/ContactStreamTest.swift",
+        "test_parse: SignalTests/Utils/PaymentDetailsValidityTest.swift",
+        "test_verification: coverage build failed"
+      ],
+      "rows": [
+        {
+          "path": "SignalServiceKit/Messages/BodyRanges/HydratedMessageBody.swift",
+          "line": 167,
+          "history": [
+            "SignalServiceKitTests/HydratedMessageBodyTest/testVarious(testCase:)"
+          ],
+          "guarding": []
+        },
+        {
+          "path": "SignalServiceKit/Upload/UploadEndpointCDN2.swift",
+          "line": 167,
+          "history": [
+            "SignalServiceKitTests/AttachmentUploadManagerTests/testBadRangePrefixRestartUpload(cdn:)",
+            "SignalServiceKitTests/AttachmentUploadManagerTests/testBasicChunkedUpload(cdn:)",
+            "SignalServiceKitTests/AttachmentUploadManagerTests/testBasicRestartUpload(cdn:)",
+            "SignalServiceKitTests/AttachmentUploadManagerTests/testBasicUpload(cdn:)",
+            "SignalServiceKitTests/AttachmentUploadManagerTests/testFullRestartSwitchingCDNUpload(cdn:)",
+            "SignalServiceKitTests/AttachmentUploadManagerTests/testFullRestartUpload(cdn:)",
+            "SignalServiceKitTests/AttachmentUploadManagerTests/testFullRestartUploadAfter500ReportingLocalProgress(cdn:)",
+            "SignalServiceKitTests/AttachmentUploadManagerTests/testMultipleChunkedUpload(cdn:)",
+            "SignalServiceKitTests/AttachmentUploadManagerTests/testNetworkTimeoutResumeUpload(cdn:)",
+            "SignalServiceKitTests/AttachmentUploadManagerTests/testUseLocalEncryptionInfo(cdn:)",
+            "SignalServiceKitTests/AttachmentUploadManagerTests/testUseRotatedEncryptionInfo(cdn:)",
+            "SignalServiceKitTests/AttachmentUploadManagerTests/testUseRotatedEncryptionInfo_MediaTierInfoExists(cdn:)"
+          ],
+          "guarding": []
+        }
+      ]
+    }
+  }
+}

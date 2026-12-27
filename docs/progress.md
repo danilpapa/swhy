@@ -479,3 +479,4 @@ d635994 E3: measurement rerun on d1cf0aa (eval/results/E3-2026-11-29.json)
 - В `fx-tests` на строке 2 метод XCTest `testNegative()` получил `guarding`, а функция Swift Testing `positive()` получила `covered`. Проверены устаревание, переезд теста, окно в 14 дней и расширение по PR.
 - [Signal-iOS](../eval/results/E12-2026-12-28.json) дал 0 из 37 строк со связью по истории на выборке E10. Отдельно две строки из исправлений с тестами дали 13 связей. У 17 файлов есть предупреждения разбора.
 - Прошли `cargo fmt --check`, `cargo clippy --all-targets -- -D warnings` и `cargo test --workspace` (268 тестов). Решения описаны в ADR-53–56. Приёмка E11 остаётся открытой. Обработчик MCP запланирован на E14.
+- В Xcode 26.0 сборку Signal блокируют недоступные API AuthenticationServices в `PasswordManagerManager.swift:51,56`. Доля подтверждённых связей и медиана времени остаются неизвестными. [Проверка E12](work/reviews/E12.md) также учитывает незакрытую приёмку E11.
