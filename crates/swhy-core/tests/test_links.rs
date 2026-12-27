@@ -109,3 +109,52 @@ fn same_issue_extends_history_for_exactly_fourteen_days() {
     );
     std::fs::remove_dir_all(dir).unwrap();
 }
+
+#[test]
+fn github_sibling_commit_links_a_test_without_an_issue_key() {
+    use serde_json::json;
+    use wiremock::{Mock, MockServer, ResponseTemplate, matchers::path};
+    let dir = fixtures::root().join(format!("test-pr-{}", std::process::id()));
+    fixtures::build_fresh("fx-tests", &dir);
+    let fix = fixtures::git(&dir, &["rev-parse", "HEAD"]);
+    let sibling = fixtures::git(&dir, &["rev-parse", "HEAD^"]);
+    let rt = tokio::runtime::Runtime::new().unwrap();
+    let server = rt.block_on(MockServer::start());
+    for (endpoint, response) in [
+        (
+            format!("commits/{}/pulls", fix.trim()),
+            json!([{"number":42}]),
+        ),
+        (
+            "pulls/42/commits".to_owned(),
+            json!([{"sha":sibling.trim()}, {"sha":fix.trim()}]),
+        ),
+    ] {
+        rt.block_on(
+            Mock::given(path(format!("/repos/team/cards/{endpoint}")))
+                .respond_with(ResponseTemplate::new(200).set_body_json(response))
+                .mount(&server),
+        );
+    }
+    std::fs::write(
+        dir.join(".swhy.toml"),
+        format!(
+            "[tracker]\nkind='github'\nrepo='team/cards'\nbase_url='{}'\n",
+            server.uri()
+        ),
+    )
+    .unwrap();
+    let req = Request::new(&dir, "Sources/Cards/Cards.swift", (2, 2));
+    let Response::History(out) = query::related_tests(&req, false, 30) else {
+        panic!()
+    };
+    assert!(
+        out.protected_lines[0]
+            .tests
+            .iter()
+            .any(|link| link.id == "CardsTests/ReloadTests/positive()"
+                && link.strength == TestStrength::History),
+        "{out:?}"
+    );
+    std::fs::remove_dir_all(dir).unwrap();
+}
