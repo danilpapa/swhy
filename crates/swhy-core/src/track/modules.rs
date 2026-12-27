@@ -4,7 +4,7 @@ use gix::ObjectId;
 use std::path::Path;
 
 #[derive(Default, serde::Deserialize)]
-pub(super) struct Rules {
+pub(crate) struct Rules {
     #[serde(default)]
     pub(super) ignore: super::crosslang::generated::Ignore,
     #[serde(default)]
@@ -43,7 +43,7 @@ impl Rules {
             if dir
                 .parent()
                 .and_then(Path::file_name)
-                .is_some_and(|n| n == "Sources")
+                .is_some_and(|n| n == "Sources" || n == "Tests")
             {
                 return Ok(name.map(str::to_owned));
             }
