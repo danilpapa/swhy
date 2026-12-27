@@ -18,7 +18,7 @@ EXAMPLES = {
 }
 CONFIG = """[tests]
 workspace = "Signal.xcworkspace"
-scheme = "SignalServiceKit"
+scheme = "Signal"
 destination = "platform=iOS Simulator,name=iPhone 17 Pro"
 """
 
@@ -39,7 +39,7 @@ def measure(repo, files):
             rows.append(row)
             if not ids:
                 continue
-            proc = sp.run([*cmd[:-1], f"{line}-{line}", "--verify"], cwd=repo,
+            proc = sp.run([*cmd[:-1], f"{line}-{line}", "--verify", "--limit", str(len(ids))], cwd=repo,
                           env=dict(os.environ, SWHY_EVAL_TIMINGS="1"),
                           capture_output=True, text=True)
             if proc.returncode:
@@ -60,7 +60,7 @@ def measure(repo, files):
                 history_links=total, guarding_links=confirmed,
                 guarding_fraction=confirmed/total if total and len(durations) == total else None,
                 completed=len(durations), median_seconds=median(durations) if durations else None,
-                warnings=errors, rows=rows)
+                warnings=list(dict.fromkeys(errors)), rows=rows)
 
 
 def main():
