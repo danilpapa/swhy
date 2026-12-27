@@ -12,6 +12,7 @@ from tempfile import TemporaryDirectory
 ROOT = Path(__file__).resolve().parents[1]
 SIGNAL = ROOT / "data/repos/Signal-iOS"
 SAMPLE = "eval/results/E10-2026-12-19.json"
+XCCONFIG = "Config/User.xcconfig.sample"
 EXAMPLES = {
     "SignalServiceKit/Messages/BodyRanges/HydratedMessageBody.swift": [167],
     "SignalServiceKit/Upload/UploadEndpointCDN2.swift": [167],
@@ -40,7 +41,8 @@ def measure(repo, files):
             if not ids:
                 continue
             proc = sp.run([*cmd[:-1], f"{line}-{line}", "--verify", "--limit", str(len(ids))], cwd=repo,
-                          env=dict(os.environ, SWHY_EVAL_TIMINGS="1"),
+                          env=dict(os.environ, SWHY_EVAL_TIMINGS="1",
+                                   XCODE_XCCONFIG_FILE=str(repo / XCCONFIG)),
                           capture_output=True, text=True)
             if proc.returncode:
                 errors.append(f"{path}:{line} verify exit {proc.returncode}")
@@ -82,7 +84,7 @@ def main():
         finally:
             sp.run(["git", "worktree", "remove", "--force", repo], cwd=SIGNAL, check=True)
     result = dict(head_sha=head, command="python3 eval/e12.py",
-                  params=dict(dataset="Signal-iOS", rev=rev, sample=SAMPLE, tests=CONFIG,
+                  params=dict(dataset="Signal-iOS", rev=rev, sample=SAMPLE, tests=CONFIG, xcconfig=XCCONFIG,
                               examples="Two additional fixes changing tests; excluded from E10 rate"),
                   metrics=metrics)
     out = ROOT / f"eval/results/E12-{date.today()}.json"
