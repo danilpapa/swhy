@@ -1,4 +1,4 @@
-[← MR #11](MR-11-E10-protect.md) · [PR #10](https://github.com/danilpapa/swhy/pull/10) · [Все этапы](README.md) · [Техника](../agenticLog/MR-12-E11-chains.md)
+[← MR #11](MR-11-E10-protect.md) · [PR #10](https://github.com/danilpapa/swhy/pull/10) · [Все этапы](README.md) · [Техника](../agenticLog/MR-12-E11-chains.md) · [MR #13 →](MR-13-E12-tests.md)
 
 # MR #12 · E11 — Как одно исправление привело к следующему
 
@@ -85,4 +85,4 @@ python3 eval/e11.py
 
 ---
 
-[← MR #11](MR-11-E10-protect.md) · [Все этапы](README.md) · [Техника](../agenticLog/MR-12-E11-chains.md)
+[← MR #11](MR-11-E10-protect.md) · [Все этапы](README.md) · [Техника](../agenticLog/MR-12-E11-chains.md) · [MR #13 →](MR-13-E12-tests.md)

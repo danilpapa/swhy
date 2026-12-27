@@ -237,3 +237,13 @@
 | `crates/swhy-core/tests/chains.rs`, `fixtures/fx-chain*.sh`, `crates/swhy-cli/tests/history.rs` | Переезд, вставки, подтверждения, статистика кеша |
 | `crates/swhy-eval/src/bin/swhy-e11.rs`, `eval/e11.py`, `eval/results/E11-2026-12-20.json` | Две выборки Signal-iOS, сравнение с git blame |
 | `docs/decisions.md`, `docs/progress.md`, `docs/work/E11-checklist.md`, `docs/work/reviews/E11.md` | ADR-51/52, состояние и проверка |
+
+## [MR #13 · E12](MR-13-E12-tests.md)
+
+| Файлы | Изменение |
+|---|---|
+| `crates/swhy-core/src/tests/{mod,discover,history,coverage,guarding}.rs` | Обнаружение тестов, привязка по истории, покрытие и проверка откатом |
+| `crates/swhy-core/src/{cache,query,tracker/github}.rs` | Хранение связей, ответ по строке и коммиты одного PR |
+| `crates/swhy-cli/src/main.rs`, `crates/swhy-mcp/src/lib.rs` | Команда tests и порядок запуска для агента |
+| `fixtures/fx-tests.sh`, `crates/swhy-cli/tests/related_tests.rs`, `crates/swhy-core/tests/test_links.rs` | Проверка SwiftPM, переезда и устаревания |
+| `eval/e12.py` | Воспроизводимый замер на Signal-iOS |

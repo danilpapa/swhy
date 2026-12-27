@@ -1,4 +1,4 @@
-[← MR #11](MR-11-E10-protect.md) · [Все MR](README.md) · [Для человека](../changelog/MR-12-E11-chains.md)
+[← MR #11](MR-11-E10-protect.md) · [Все MR](README.md) · [Для человека](../changelog/MR-12-E11-chains.md) · [MR #13 →](MR-13-E12-tests.md)
 
 # MR #12 · E11 — Цепочки регрессий
 
@@ -108,4 +108,4 @@ E7 выдал на шесть прогнозов меньше. Число сов
 
 ---
 
-[← MR #11](MR-11-E10-protect.md) · [Все MR](README.md) · [Для человека](../changelog/MR-12-E11-chains.md)
+[← MR #11](MR-11-E10-protect.md) · [Все MR](README.md) · [Для человека](../changelog/MR-12-E11-chains.md) · [MR #13 →](MR-13-E12-tests.md)
