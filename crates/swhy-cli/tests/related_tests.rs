@@ -61,5 +61,14 @@ fn negative_is_guarding_positive_is_only_covered() {
         &query(&repo, false),
         &[(NEGATIVE, "stale"), (POSITIVE, "covered")],
     );
+    // A change elsewhere in the source file invalidates both verified links.
+    let path = repo.join(SOURCE);
+    let code = fs::read_to_string(&path).unwrap();
+    fs::write(path, format!("{code}\n// New source revision.\n")).unwrap();
+    fixtures::git(&repo, &["commit", "-am", "Document source"]);
+    assert_links(
+        &query(&repo, false),
+        &[(NEGATIVE, "stale"), (POSITIVE, "stale")],
+    );
     fs::remove_dir_all(repo).unwrap();
 }
