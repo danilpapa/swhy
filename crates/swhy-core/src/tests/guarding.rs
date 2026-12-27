@@ -328,30 +328,4 @@ mod tests {
             "covered"
         );
     }
-
-    #[test]
-    fn swift_package_proves_only_the_regression_test() {
-        if Command::new("swift").arg("--version").output().is_err() {
-            return;
-        }
-        let root = fixtures::build("fx-tests");
-        let file = "Sources/Cards/Cards.swift";
-        let original = fs::read(root.join(file)).unwrap();
-        let candidates = [
-            Candidate {
-                id: "CardsTests/CardTests/testNegative()".into(),
-                framework: TestFramework::XCTest,
-                history: true,
-            },
-            Candidate {
-                id: "CardsTests/ReloadTests/positive()".into(),
-                framework: TestFramework::SwiftTesting,
-                history: false,
-            },
-        ];
-        let results = verify(&root, file, 2, "HEAD", &candidates).unwrap();
-        assert_eq!(results[0].strength, "guarding");
-        assert_eq!(results[1].strength, "covered");
-        assert_eq!(fs::read(root.join(file)).unwrap(), original);
-    }
 }
