@@ -85,14 +85,14 @@ impl Context<'_> {
     ) -> Result<(), GitError> {
         let (rules, config) = Rules::load(self.repo);
         let scope = format!("E12-1:{}:{config}", self.start);
-        let tests = if let Some(tests) = self.cache.discovered(&scope) {
+        let tests = if let Some((tests, warnings)) = self.cache.discovered(&scope) {
+            answer.warnings.extend(warnings);
             tests
         } else {
             let count = answer.warnings.len();
             let tests = discover::discover(self.repo, self.start, &rules, &mut answer.warnings)?;
-            if answer.warnings.len() == count {
-                self.cache.save_discovered(&scope, &tests)
-            }
+            self.cache
+                .save_discovered(&scope, &tests, &answer.warnings[count..]);
             tests
         };
         if tests.is_empty() {
@@ -140,7 +140,12 @@ impl Context<'_> {
                     .min_by_key(|a| a.lines.1 - a.lines.0)
             });
             let location = match statement {
-                Some(a) => format!("{:?}:{}", a.anchor.canon_hash, line.line - a.lines.0),
+                Some(a) => format!(
+                    "{:?}:{:?}:{}",
+                    a.anchor.tree_path,
+                    a.anchor.canon_hash,
+                    line.line - a.lines.0
+                ),
                 None => line.line.to_string(),
             };
             let anchor =

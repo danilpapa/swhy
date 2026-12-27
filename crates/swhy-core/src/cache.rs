@@ -518,7 +518,10 @@ impl Cache {
 }
 
 impl Cache {
-    pub(crate) fn discovered(&self, scope: &str) -> Option<Vec<crate::tests::discover::Test>> {
+    pub(crate) fn discovered(
+        &self,
+        scope: &str,
+    ) -> Option<(Vec<crate::tests::discover::Test>, Vec<String>)> {
         let text: String = self
             .conn
             .query_row(
@@ -529,9 +532,14 @@ impl Cache {
             .ok()?;
         serde_json::from_str(&text).ok()
     }
-    pub(crate) fn save_discovered(&self, scope: &str, tests: &[crate::tests::discover::Test]) {
+    pub(crate) fn save_discovered(
+        &self,
+        scope: &str,
+        tests: &[crate::tests::discover::Test],
+        warnings: &[String],
+    ) {
         if !tests.is_empty()
-            && let Ok(data) = serde_json::to_string(tests)
+            && let Ok(data) = serde_json::to_string(&(tests, warnings))
         {
             let _ = self.conn.execute(
                 "INSERT OR REPLACE INTO test_discovery VALUES (?1,?2)",

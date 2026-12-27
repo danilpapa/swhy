@@ -16,8 +16,7 @@ use rmcp::{
 pub const SERVER_NAME: &str = "swhy";
 
 /// Shared with the related_tests tool description when tools are registered in E14.
-pub const RELATED_TESTS_DESCRIPTION: &str =
-    "Before editing protected lines, run their guarding and history tests first, then covered tests. \
+pub const RELATED_TESTS_DESCRIPTION: &str = "Before editing protected lines, run their guarding and history tests first, then covered tests. \
      Use swhy tests <file> <start>-<end> to find the test commands.";
 
 /// The `swhy` MCP server.
