@@ -296,11 +296,25 @@ pub(crate) fn analyze(
     bytes: &[u8],
     range: (u32, u32),
 ) -> Protection {
+    analyze_selected(repo, cache, tracker, start, parsed, bytes, |line| {
+        (range.0..=range.1).contains(&line)
+    })
+}
+
+pub(crate) fn analyze_selected(
+    repo: &Repo,
+    cache: &Cache,
+    tracker: &Tracker,
+    start: gix::ObjectId,
+    parsed: &ParsedFile,
+    bytes: &[u8],
+    selected: impl Fn(u32) -> bool,
+) -> Protection {
     let mut result = Protection::default();
     let rules = Rules::load(repo, &mut result.warnings);
     let source = scan(parsed.lang, bytes);
     let mut groups = BTreeMap::<_, Vec<u32>>::new();
-    for line in eligible_lines(&source, &rules).filter(|n| (range.0..=range.1).contains(n)) {
+    for line in eligible_lines(&source, &rules).filter(|n| selected(*n)) {
         if let Some(s) = parsed
             .symbols
             .iter()
@@ -324,7 +338,7 @@ pub(crate) fn analyze(
             start,
             &parsed.path,
             key,
-            range.0..=range.1,
+            requested[0]..=requested[requested.len() - 1],
             Some(cache),
         ) {
             Ok(rows) => {

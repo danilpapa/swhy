@@ -236,7 +236,7 @@ fn match_anchors(old: &ParsedSymbol, new: &ParsedSymbol, links: &mut [Option<(u3
         }
     }
 }
-pub(super) fn fill(
+pub(crate) fn fill(
     old: &ParsedSymbol,
     new: &ParsedSymbol,
     links: &mut [Option<(u32, ChangeClass)>],

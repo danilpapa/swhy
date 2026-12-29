@@ -54,6 +54,23 @@ struct HistoryArgs {
 
 #[derive(Debug, Subcommand)]
 enum Command {
+    /// Check staged changes or an explicit pair of revisions for protected lines
+    Guard {
+        #[arg(long, conflicts_with = "diff")]
+        staged: bool,
+        #[arg(long, value_name = "A..B")]
+        diff: Option<String>,
+        /// Execute related tests in the current working tree (trusted repositories only)
+        #[arg(long)]
+        run_tests: bool,
+        #[arg(long, value_enum, default_value_t=FailOn::Touched)]
+        fail_on: FailOn,
+        /// Return status only
+        #[arg(long)]
+        quiet: bool,
+        #[arg(long, conflicts_with_all=["diff","staged","run_tests","fail_on","quiet"])]
+        install_hook: bool,
+    },
     /// List tests related to protected lines
     Tests {
         file: String,
@@ -194,9 +211,58 @@ fn cache_command(action: CacheAction) -> ExitCode {
     ExitCode::SUCCESS
 }
 
+#[derive(Debug, Clone, Copy, clap::ValueEnum)]
+enum FailOn {
+    Touched,
+    Failing,
+}
+
 fn main() -> ExitCode {
     let cli = Cli::parse();
     match cli.command {
+        Some(Command::Guard {
+            diff,
+            run_tests,
+            fail_on,
+            quiet,
+            install_hook,
+            ..
+        }) => {
+            use swhy_core::guard::{self, Input};
+            if install_hook {
+                return match guard::install(&cwd()) {
+                    Ok(installed) => {
+                        println!(
+                            "{}",
+                            if installed {
+                                serde_json::json!({"installed":true})
+                            } else {
+                                serde_json::json!({"installed":false,"add":"swhy guard"})
+                            }
+                        );
+                        ExitCode::SUCCESS
+                    }
+                    Err(e) => error(ErrorCode::Internal, e),
+                };
+            }
+            let input = diff.as_deref().map_or(Input::Staged, Input::Range);
+            match guard::check(&cwd(), input, run_tests, quiet) {
+                Ok(report) => {
+                    if !quiet {
+                        println!(
+                            "{}",
+                            serde_json::to_string(&report).expect("serializable report")
+                        );
+                    }
+                    let fail = match fail_on {
+                        FailOn::Touched => !report.warnings.is_empty(),
+                        FailOn::Failing => report.tests.iter().any(|t| !t.passed),
+                    };
+                    ExitCode::from(u8::from(fail))
+                }
+                Err(e) => error(ErrorCode::Internal, e),
+            }
+        }
         Some(Command::Tests {
             file,
             range,

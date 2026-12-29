@@ -1,1 +1,277 @@
-//! Pre-commit check `swhy guard`. Filled in at E13.
+//! E13. The old side of a patch determines both line numbers and the history horizon.
+use crate::{
+    git::repo::Repo,
+    model::ChangeClass,
+    parse::{self, ParsedFile},
+    query::{self, CacheLocation},
+    response::ProtectedLineOut,
+    tracker::Tracker,
+};
+use serde::Serialize;
+use std::{collections::BTreeSet, fs, io::Write, path::Path, process::Command};
+
+pub enum Input<'a> {
+    Staged,
+    Range(&'a str),
+    Unified(&'a str),
+}
+#[derive(Default, Serialize)]
+pub struct Report {
+    pub warnings: Vec<Warning>,
+    pub tests: Vec<TestResult>,
+    pub diagnostics: Vec<String>,
+}
+#[derive(Serialize)]
+pub struct Warning {
+    pub file: String,
+    #[serde(flatten)]
+    pub protection: ProtectedLineOut,
+}
+#[derive(Serialize)]
+pub struct TestResult {
+    pub id: String,
+    pub passed: bool,
+}
+
+fn err(e: impl std::fmt::Display) -> String {
+    e.to_string()
+}
+
+pub fn install(cwd: &Path) -> Result<bool, String> {
+    let repo = Repo::discover(cwd).map_err(err)?;
+    let dir = repo.common_dir().join("hooks");
+    fs::create_dir_all(&dir).map_err(err)?;
+    let mut options = fs::OpenOptions::new();
+    #[cfg(unix)]
+    std::os::unix::fs::OpenOptionsExt::mode(&mut options, 0o755);
+    let mut file = match options
+        .write(true)
+        .create_new(true)
+        .open(dir.join("pre-commit"))
+    {
+        Ok(f) => f,
+        Err(e) if e.kind() == std::io::ErrorKind::AlreadyExists => return Ok(false),
+        Err(e) => return Err(err(e)),
+    };
+    file.write_all(b"#!/bin/sh\nexec swhy guard\n")
+        .map_err(err)?;
+    Ok(true)
+}
+
+struct Patch<'a> {
+    path: &'a str,
+    hunks: Vec<(usize, Vec<&'a str>)>,
+}
+fn span(s: &str) -> Result<(usize, usize), String> {
+    let (start, count) = s.split_once(',').unwrap_or((s, "1"));
+    let count = count.parse::<usize>().map_err(err)?;
+    let first = start
+        .parse::<usize>()
+        .map_err(err)?
+        .checked_sub(usize::from(count > 0))
+        .ok_or("bad diff offset")?;
+    Ok((first, count))
+}
+
+// Count both sides so a removed line starting with "-- " is data, never a header.
+fn patches(text: &str) -> Result<Vec<Patch<'_>>, String> {
+    let mut files = Vec::<Patch>::new();
+    let mut lines = text.split_terminator('\n');
+    while let Some(line) = lines.next() {
+        if let Some(name) = line.strip_prefix("--- ") {
+            let path = name.split('\t').next().unwrap();
+            let path = path.strip_prefix("a/").unwrap_or(path);
+            if !lines.next().is_some_and(|l| l.starts_with("+++ ")) {
+                return Err("missing +++ header".into());
+            }
+            files.push(Patch {
+                path,
+                hunks: vec![],
+            });
+        } else if let Some(header) = line.strip_prefix("@@ -") {
+            let file = files.last_mut().ok_or("missing --- header")?;
+            let (left, right) = header.split_once(" +").ok_or("bad hunk")?;
+            let (offset, mut old) = span(left)?;
+            let (_, mut new) = span(right.split_once(" @@").ok_or("bad hunk")?.0)?;
+            let mut rows = vec![];
+            while old != 0 || new != 0 {
+                let row = lines.next().ok_or("truncated diff")?;
+                match row.as_bytes().first() {
+                    Some(b' ') if old > 0 && new > 0 => {
+                        old -= 1;
+                        new -= 1;
+                    }
+                    Some(b'-') if old > 0 => old -= 1,
+                    Some(b'+') if new > 0 => new -= 1,
+                    Some(b'\\') => continue,
+                    _ => return Err("bad diff row".into()),
+                }
+                rows.push(row);
+            }
+            file.hunks.push((offset, rows));
+        }
+    }
+    Ok(files)
+}
+
+impl Patch<'_> {
+    fn apply(&self, source: &str) -> Result<(String, BTreeSet<u32>), String> {
+        let original: Vec<_> = source.split_terminator('\n').collect();
+        let mut out = vec![];
+        let mut removed = BTreeSet::new();
+        let mut at = 0;
+        for (start, rows) in &self.hunks {
+            out.extend_from_slice(original.get(at..*start).ok_or("bad hunk offset")?);
+            at = *start;
+            for row in rows {
+                let value = &row[1..];
+                if !row.starts_with('+') {
+                    if original.get(at) != Some(&value) {
+                        return Err(format!("diff does not match {}:{}", self.path, at + 1));
+                    }
+                    at += 1;
+                }
+                if row.starts_with('-') {
+                    removed.insert(at as u32);
+                } else {
+                    out.push(value);
+                }
+            }
+        }
+        out.extend_from_slice(&original[at..]);
+        Ok((out.join("\n"), removed))
+    }
+}
+
+fn semantic(old: &ParsedFile, new: &ParsedFile, changed: &mut BTreeSet<u32>) {
+    use ChangeClass::{FormatOnly, RenameOnly};
+    let mut seen = BTreeSet::new();
+    for &line in changed.clone().iter() {
+        let Some(a) = old
+            .symbols
+            .iter()
+            .filter(|s| (s.snapshot.lines.0..=s.snapshot.lines.1).contains(&line))
+            .min_by_key(|s| s.bytes.1 - s.bytes.0)
+        else {
+            continue;
+        };
+        if !seen.insert(&a.snapshot.key) {
+            continue;
+        }
+        let Some(b) = new
+            .symbols
+            .iter()
+            .find(|s| s.snapshot.key == a.snapshot.key)
+        else {
+            continue;
+        };
+        if matches!(
+            crate::classify::symbols(a, b).class,
+            FormatOnly | RenameOnly
+        ) {
+            changed.retain(|n| !(a.snapshot.lines.0..=a.snapshot.lines.1).contains(n));
+        } else {
+            let mut links = vec![None; (b.snapshot.lines.1 - b.snapshot.lines.0 + 1) as usize];
+            crate::track::lines::statements::fill(a, b, &mut links);
+            for (n, class) in links.into_iter().flatten() {
+                if matches!(class, FormatOnly | RenameOnly) {
+                    changed.remove(&n);
+                }
+            }
+        }
+    }
+}
+
+pub fn check(cwd: &Path, input: Input<'_>, run_tests: bool, quiet: bool) -> Result<Report, String> {
+    let repo = Repo::discover(cwd).map_err(err)?;
+    let root = repo.workdir().ok_or("guard needs a working tree")?;
+    let mut cmd = Command::new("git");
+    cmd.current_dir(root).args([
+        "-c",
+        "core.quotePath=false",
+        "diff",
+        "--no-color",
+        "--no-ext-diff",
+        "--no-textconv",
+        "--src-prefix=a/",
+        "--dst-prefix=b/",
+        "-U0",
+    ]);
+    let mut start = "HEAD".to_string();
+    let output;
+    let text = match input {
+        Input::Unified(diff) => diff,
+        _ => {
+            if let Input::Range(range) = input {
+                let (a, b) = range.split_once("..").ok_or("expected a..b")?;
+                start = repo.resolve(a).map_err(err)?.to_string();
+                cmd.arg(&start)
+                    .arg(repo.resolve(b).map_err(err)?.to_string());
+            } else {
+                cmd.arg("--cached");
+            }
+            output = cmd.arg("--").output().map_err(err)?;
+            if !output.status.success() {
+                return Err(String::from_utf8_lossy(&output.stderr).into_owned());
+            }
+            std::str::from_utf8(&output.stdout).map_err(err)?
+        }
+    };
+    let mut report = Report::default();
+    let cache = query::open_cache(&repo, &CacheLocation::Repository, &mut report.diagnostics);
+    let tracker = Tracker::for_repo(&repo).unwrap_or_else(|e| {
+        report.diagnostics.push(e.into());
+        Tracker::default()
+    });
+    for patch in patches(text)? {
+        let path = patch.path;
+        if parse::lang_for_path(path).is_none()
+            || patch
+                .hunks
+                .iter()
+                .all(|(_, rows)| !rows.iter().any(|r| r.starts_with('-')))
+        {
+            continue;
+        }
+        let base = repo.resolve(&start).map_err(err)?;
+        let blob = repo
+            .blob_at(&start, path)
+            .map_err(err)?
+            .ok_or_else(|| format!("missing {path} at {start}"))?;
+        let (after, mut changed) = patch.apply(std::str::from_utf8(&blob.data).map_err(err)?)?;
+        let old = parse::parse_source(path, &blob.data);
+        let new = parse::parse_source(path, after.as_bytes());
+        semantic(&old, &new, &mut changed);
+        if changed.is_empty() {
+            continue;
+        }
+        let protected = crate::protect::analyze_selected(
+            &repo,
+            &cache,
+            &tracker,
+            base,
+            &old,
+            &blob.data,
+            |n| changed.contains(&n),
+        );
+        report.diagnostics.extend(protected.warnings);
+        for hit in protected.protected_lines {
+            for line in hit.line..=hit.end {
+                report.warnings.push(Warning {
+                    file: path.into(),
+                    protection: ProtectedLineOut {
+                        line,
+                        protects: hit.protects.clone(),
+                        reason: hit.reason.clone(),
+                        broke_before: vec![],
+                        tests: vec![],
+                    },
+                });
+                if quiet && !run_tests {
+                    return Ok(report);
+                }
+            }
+        }
+    }
+    Ok(report)
+}
