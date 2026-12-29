@@ -8,4 +8,4 @@ mv temp "$file"
 fx_commit 'fix: IOS-300 handle empty list' '2024-01-05T00:00:00+00:00'
 sed 's/return 0;/return -1;/' "$file" > temp
 mv temp "$file"
-fx_commit 'fix: IOS-400 regression from IOS-300, introduced in 98132e8' '2024-01-06T00:00:00+00:00'
+fx_commit "fix: IOS-400 regression from IOS-300, introduced in $(git rev-parse --short=7 HEAD~3)" '2024-01-06T00:00:00+00:00'

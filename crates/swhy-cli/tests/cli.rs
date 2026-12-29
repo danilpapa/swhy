@@ -159,7 +159,7 @@ fn assert_only_json_rpc(lines: &[String]) {
 }
 
 #[test]
-fn mcp_initialize_then_tools_list_is_empty() {
+fn mcp_initialize_then_lists_check_change() {
     let mut mcp = Mcp::start();
 
     let init = mcp.request(json!({
@@ -188,7 +188,7 @@ fn mcp_initialize_then_tools_list_is_empty() {
     mcp.send(json!({"jsonrpc": "2.0", "method": "notifications/initialized"}));
 
     let tools = mcp.request(json!({"jsonrpc": "2.0", "id": 2, "method": "tools/list"}));
-    assert_eq!(tools["result"]["tools"], json!([]));
+    assert_eq!(tools["result"]["tools"][0]["name"], "check_change");
     assert!(tools.get("error").is_none(), "{tools}");
 
     let (code, lines, stderr) = mcp.finish();
@@ -199,7 +199,7 @@ fn mcp_initialize_then_tools_list_is_empty() {
 }
 
 #[test]
-fn mcp_stateless_2026_07_28_tools_list_is_empty() {
+fn mcp_stateless_2026_07_28_lists_check_change() {
     let meta = json!({
         "io.modelcontextprotocol/protocolVersion": "2026-07-28",
         "io.modelcontextprotocol/clientInfo": {"name": "swhy-test", "version": "0.0.1"},
@@ -234,7 +234,7 @@ fn mcp_stateless_2026_07_28_tools_list_is_empty() {
         "method": "tools/list",
         "params": {"_meta": meta}
     }));
-    assert_eq!(tools["result"]["tools"], json!([]));
+    assert_eq!(tools["result"]["tools"][0]["name"], "check_change");
 
     let (code, lines, stderr) = mcp.finish();
     assert_eq!(code, Some(0), "stderr: {stderr}");
