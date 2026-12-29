@@ -1,4 +1,4 @@
-[← MR #13](MR-13-E12-tests.md) · [Все этапы](README.md) · [Техника](../agenticLog/MR-14-E13-guard.md)
+[← MR #13](MR-13-E12-tests.md) · [PR #12](https://github.com/danilpapa/swhy/pull/12) · [Все этапы](README.md) · [Техника](../agenticLog/MR-14-E13-guard.md)
 
 # MR #14 · E13 — Предупреждение перед коммитом
 
