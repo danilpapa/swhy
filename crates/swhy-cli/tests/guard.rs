@@ -39,7 +39,11 @@ fn diff_of_a_warns_about_the_earlier_fix_only() {
 }
 #[test]
 fn staged_and_technical_changes() {
-    let dir = fixtures::build("fx-chain");
+    let dir = fixtures::root().join(format!(
+        "guard-staged_and_technical_changes-{}",
+        std::process::id()
+    ));
+    fixtures::build_fresh("fx-chain", &dir);
     let path = "Sources/UI/Cell.swift";
     let old = fs::read_to_string(dir.join(path)).unwrap();
     for new in [
@@ -63,10 +67,15 @@ fn staged_and_technical_changes() {
     stage(&dir, path, "");
     guard(&dir, &[], 1);
     guard(&dir, &["--diff", "bad"], 3);
+    fs::remove_dir_all(dir).unwrap();
 }
 #[test]
 fn existing_hook_is_preserved() {
-    let dir = fixtures::build("fx-chain");
+    let dir = fixtures::root().join(format!(
+        "guard-existing_hook_is_preserved-{}",
+        std::process::id()
+    ));
+    fixtures::build_fresh("fx-chain", &dir);
     guard(&dir, &["--install-hook"], 0);
     let path = dir.join(".git/hooks/pre-commit");
     assert!(fs::read_to_string(&path).unwrap().contains("swhy guard"));
@@ -74,11 +83,16 @@ fn existing_hook_is_preserved() {
     let result = guard(&dir, &["--install-hook"], 0);
     assert_eq!(result["add"], "swhy guard");
     assert_eq!(fs::read_to_string(path).unwrap(), "custom");
+    fs::remove_dir_all(dir).unwrap();
 }
 #[cfg(target_os = "macos")]
 #[test]
 fn failing_runs_the_working_tree_test() {
-    let dir = fixtures::build("fx-tests");
+    let dir = fixtures::root().join(format!(
+        "guard-failing_runs_the_working_tree_test-{}",
+        std::process::id()
+    ));
+    fixtures::build_fresh("fx-tests", &dir);
     let path = "Sources/Cards/Cards.swift";
     let old = fs::read_to_string(dir.join(path)).unwrap();
     stage(&dir, path, &old.replace("return 0", "return 1"));
@@ -87,4 +101,5 @@ fn failing_runs_the_working_tree_test() {
     assert_eq!(result["tests"][0]["passed"], false);
     fs::write(dir.join(path), old).unwrap();
     assert_eq!(guard(&dir, &args, 0)["tests"][0]["passed"], true);
+    fs::remove_dir_all(dir).unwrap();
 }
