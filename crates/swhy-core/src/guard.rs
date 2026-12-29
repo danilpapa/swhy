@@ -31,6 +31,8 @@ pub struct Report {
 pub struct Warning {
     pub file: String,
     pub confidence: Confidence,
+    #[serde(skip_serializing_if = "Vec::is_empty")]
+    pub parse_warnings: Vec<String>,
     #[serde(flatten)]
     pub protection: ProtectedLineOut,
 }
@@ -285,11 +287,17 @@ pub fn check(cwd: &Path, input: Input<'_>, run_tests: bool, quiet: bool) -> Resu
         let (after, mut changed) = patch.apply(std::str::from_utf8(&blob.data).map_err(err)?)?;
         let old = parse::parse_source(path, &blob.data);
         let new = parse::parse_source(path, after.as_bytes());
-        for parsed in [&old, &new] {
-            report
-                .diagnostics
-                .extend(parsed.warnings.iter().map(|w| format!("{path}: {w}")));
-        }
+        let parse_warnings: Vec<_> = old
+            .warnings
+            .iter()
+            .chain(&new.warnings)
+            .cloned()
+            .collect::<BTreeSet<_>>()
+            .into_iter()
+            .collect();
+        report
+            .diagnostics
+            .extend(parse_warnings.iter().map(|w| format!("{path}: {w}")));
         semantic(&old, &new, &mut changed);
         if changed.is_empty() {
             continue;
@@ -334,6 +342,7 @@ pub fn check(cwd: &Path, input: Input<'_>, run_tests: bool, quiet: bool) -> Resu
                     report.warnings.push(Warning {
                         file: path.into(),
                         confidence,
+                        parse_warnings,
                         protection: lines.remove(0),
                     });
                     return Ok(report);
@@ -366,6 +375,7 @@ pub fn check(cwd: &Path, input: Input<'_>, run_tests: bool, quiet: bool) -> Resu
             report.warnings.push(Warning {
                 file: path.into(),
                 confidence,
+                parse_warnings: parse_warnings.clone(),
                 protection,
             });
         }

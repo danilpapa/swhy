@@ -66,6 +66,16 @@ fn staged_and_technical_changes() {
         serde_json::json!(["IOS-100"])
     );
     guard(&dir, &["--fail-on", "failing"], 0);
+    stage(&dir, path, &old.replace("items.count - 1", "("));
+    let broken = guard(&dir, &[], 1);
+    let warning = &broken["warnings"][0];
+    assert_eq!(warning["confidence"], "low");
+    assert!(
+        warning["parse_warnings"]
+            .to_string()
+            .contains("parse_error")
+    );
+    assert_eq!(warning["protects"], "IOS-200");
     stage(&dir, path, "");
     guard(&dir, &[], 1);
     guard(&dir, &["--diff", "bad"], 3);
