@@ -296,9 +296,23 @@ pub(crate) fn analyze(
     bytes: &[u8],
     range: (u32, u32),
 ) -> Protection {
-    analyze_selected(repo, cache, tracker, start, parsed, bytes, |line| {
-        (range.0..=range.1).contains(&line)
-    })
+    analyze_selected(
+        repo,
+        cache,
+        tracker,
+        start,
+        parsed,
+        bytes,
+        Selection::Range(range),
+    )
+}
+
+pub(crate) enum Selection<'a> {
+    Range((u32, u32)),
+    Changed {
+        lines: &'a BTreeSet<u32>,
+        first_only: bool,
+    },
 }
 
 pub(crate) fn analyze_selected(
@@ -308,13 +322,17 @@ pub(crate) fn analyze_selected(
     start: gix::ObjectId,
     parsed: &ParsedFile,
     bytes: &[u8],
-    selected: impl Fn(u32) -> bool,
+    selection: Selection<'_>,
 ) -> Protection {
     let mut result = Protection::default();
     let rules = Rules::load(repo, &mut result.warnings);
     let source = scan(parsed.lang, bytes);
     let mut groups = BTreeMap::<_, Vec<u32>>::new();
-    for line in eligible_lines(&source, &rules).filter(|n| selected(*n)) {
+    let selected = |n: &u32| match &selection {
+        Selection::Range((a, b)) => (a..=b).contains(&n),
+        Selection::Changed { lines, .. } => lines.contains(n),
+    };
+    for line in eligible_lines(&source, &rules).filter(selected) {
         if let Some(s) = parsed
             .symbols
             .iter()
@@ -347,6 +365,16 @@ pub(crate) fn analyze_selected(
                         && let Some(hit) =
                             detector.detect(&row, &source[&row.line], &mut result.warnings)
                     {
+                        if matches!(
+                            selection,
+                            Selection::Changed {
+                                first_only: true,
+                                ..
+                            }
+                        ) {
+                            result.protected_lines.push(hit);
+                            return result;
+                        }
                         found.push(hit)
                     }
                 }

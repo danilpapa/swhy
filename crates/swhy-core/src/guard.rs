@@ -301,7 +301,10 @@ pub fn check(cwd: &Path, input: Input<'_>, run_tests: bool, quiet: bool) -> Resu
             base,
             &old,
             &blob.data,
-            |n| changed.contains(&n),
+            crate::protect::Selection::Changed {
+                lines: &changed,
+                first_only: quiet && !run_tests,
+            },
         );
         report.diagnostics.extend(protected.warnings);
 
