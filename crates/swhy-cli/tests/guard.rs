@@ -42,7 +42,12 @@ fn staged_and_technical_changes() {
     let dir = fixtures::build("fx-chain");
     let path = "Sources/UI/Cell.swift";
     let old = fs::read_to_string(dir.join(path)).unwrap();
-    for new in [old.replace("index", "position"), old.replace(" - ", "-")] {
+    for new in [
+        old.replace("index", "position"),
+        old.replace("func last", "func latest")
+            .replace("index", "position"),
+        old.replace(" - ", "-"),
+    ] {
         stage(&dir, path, &new);
         guard(&dir, &["--staged"], 0);
     }

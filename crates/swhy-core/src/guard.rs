@@ -1,7 +1,7 @@
 //! E13. The old side of a patch determines both line numbers and the history horizon.
 use crate::{
     git::repo::Repo,
-    model::ChangeClass,
+    model::{ChangeClass, Confidence},
     parse::{self, ParsedFile},
     query::{self, CacheLocation},
     response::ProtectedLineOut,
@@ -30,6 +30,7 @@ pub struct Report {
 #[derive(Serialize)]
 pub struct Warning {
     pub file: String,
+    pub confidence: Confidence,
     #[serde(flatten)]
     pub protection: ProtectedLineOut,
 }
@@ -65,8 +66,13 @@ pub fn install(cwd: &Path) -> Result<bool, String> {
 }
 
 struct Patch<'a> {
-    path: &'a str,
-    hunks: Vec<(usize, Vec<&'a str>)>,
+    path: String,
+    hunks: Vec<Hunk<'a>>,
+}
+struct Hunk<'a> {
+    before: usize,
+    after: usize,
+    rows: Vec<&'a str>,
 }
 fn span(s: &str) -> Result<(usize, usize), String> {
     let (start, count) = s.split_once(',').unwrap_or((s, "1"));
@@ -86,7 +92,9 @@ fn patches(text: &str) -> Result<Vec<Patch<'_>>, String> {
     while let Some(line) = lines.next() {
         if let Some(name) = line.strip_prefix("--- ") {
             let path = name.split('\t').next().unwrap();
-            let path = path.strip_prefix("a/").unwrap_or(path);
+            let (decoded, _) = gix::quote::ansi_c::undo(path.into()).map_err(err)?;
+            let path = std::str::from_utf8(&decoded).map_err(err)?;
+            let path = path.strip_prefix("a/").unwrap_or(path).to_owned();
             if !lines.next().is_some_and(|l| l.starts_with("+++ ")) {
                 return Err("missing +++ header".into());
             }
@@ -98,7 +106,7 @@ fn patches(text: &str) -> Result<Vec<Patch<'_>>, String> {
             let file = files.last_mut().ok_or("missing --- header")?;
             let (left, right) = header.split_once(" +").ok_or("bad hunk")?;
             let (offset, mut old) = span(left)?;
-            let (_, mut new) = span(right.split_once(" @@").ok_or("bad hunk")?.0)?;
+            let (after, mut new) = span(right.split_once(" @@").ok_or("bad hunk")?.0)?;
             let mut rows = vec![];
             while old != 0 || new != 0 {
                 let row = lines.next().ok_or("truncated diff")?;
@@ -114,8 +122,19 @@ fn patches(text: &str) -> Result<Vec<Patch<'_>>, String> {
                 }
                 rows.push(row);
             }
-            file.hunks.push((offset, rows));
+            file.hunks.push(Hunk {
+                before: offset,
+                after,
+                rows,
+            });
+        } else if line.starts_with("@@") || line.starts_with(['+', '-']) {
+            return Err("unexpected diff row".into());
         }
+    }
+    if files.iter().any(|f| f.hunks.is_empty())
+        || (files.is_empty() && !text.trim().is_empty() && !text.starts_with("diff --git "))
+    {
+        return Err("expected unified diff".into());
     }
     Ok(files)
 }
@@ -126,8 +145,16 @@ impl Patch<'_> {
         let mut out = vec![];
         let mut removed = BTreeSet::new();
         let mut at = 0;
-        for (start, rows) in &self.hunks {
+        for Hunk {
+            before: start,
+            after,
+            rows,
+        } in &self.hunks
+        {
             out.extend_from_slice(original.get(at..*start).ok_or("bad hunk offset")?);
+            if out.len() != *after {
+                return Err("bad destination hunk offset".into());
+            }
             at = *start;
             for row in rows {
                 let value = &row[1..];
@@ -169,6 +196,16 @@ fn semantic(old: &ParsedFile, new: &ParsedFile, changed: &mut BTreeSet<u32>) {
             .iter()
             .find(|s| s.snapshot.key == a.snapshot.key)
         else {
+            // A rename changes the symbol key. Only accept an unambiguous
+            // replacement, never an unchanged sibling of the deleted method.
+            let mut candidates = new.symbols.iter().filter(|s| {
+                s.snapshot.kind == a.snapshot.kind
+                    && !old.symbols.iter().any(|o| o.snapshot.key == s.snapshot.key)
+                    && crate::classify::symbols(a, s).class == RenameOnly
+            });
+            if candidates.next().is_some() && candidates.next().is_none() {
+                changed.retain(|n| !(a.snapshot.lines.0..=a.snapshot.lines.1).contains(n));
+            }
             continue;
         };
         if matches!(
@@ -231,12 +268,12 @@ pub fn check(cwd: &Path, input: Input<'_>, run_tests: bool, quiet: bool) -> Resu
     });
     let mut selected = BTreeMap::new();
     for patch in patches(text)? {
-        let path = patch.path;
+        let path = patch.path.as_str();
         if parse::lang_for_path(path).is_none()
             || patch
                 .hunks
                 .iter()
-                .all(|(_, rows)| !rows.iter().any(|r| r.starts_with('-')))
+                .all(|h| !h.rows.iter().any(|r| r.starts_with('-')))
         {
             continue;
         }
@@ -248,6 +285,11 @@ pub fn check(cwd: &Path, input: Input<'_>, run_tests: bool, quiet: bool) -> Resu
         let (after, mut changed) = patch.apply(std::str::from_utf8(&blob.data).map_err(err)?)?;
         let old = parse::parse_source(path, &blob.data);
         let new = parse::parse_source(path, after.as_bytes());
+        for parsed in [&old, &new] {
+            report
+                .diagnostics
+                .extend(parsed.warnings.iter().map(|w| format!("{path}: {w}")));
+        }
         semantic(&old, &new, &mut changed);
         if changed.is_empty() {
             continue;
@@ -268,9 +310,16 @@ pub fn check(cwd: &Path, input: Input<'_>, run_tests: bool, quiet: bool) -> Resu
         }
         let mut lines = vec![];
         let mut fixes = vec![];
+        let mut confidences = vec![];
         for hit in protected.protected_lines {
             for line in hit.line..=hit.end {
                 fixes.push(hit.introduced_by.clone());
+                let confidence = if old.has_error || new.has_error {
+                    Confidence::Low
+                } else {
+                    hit.confidence
+                };
+                confidences.push(confidence);
                 lines.push(ProtectedLineOut {
                     line,
                     protects: hit.protects.clone(),
@@ -281,6 +330,7 @@ pub fn check(cwd: &Path, input: Input<'_>, run_tests: bool, quiet: bool) -> Resu
                 if quiet && !run_tests {
                     report.warnings.push(Warning {
                         file: path.into(),
+                        confidence,
                         protection: lines.remove(0),
                     });
                     return Ok(report);
@@ -308,10 +358,11 @@ pub fn check(cwd: &Path, input: Input<'_>, run_tests: bool, quiet: bool) -> Resu
             Err(e) if run_tests => return Err(err(e)),
             Err(e) => report.diagnostics.push(err(e)),
         }
-        for (mut protection, fix) in lines.into_iter().zip(fixes) {
+        for ((mut protection, fix), confidence) in lines.into_iter().zip(fixes).zip(confidences) {
             protection.broke_before = crate::chains::related(&links, &fix, false);
             report.warnings.push(Warning {
                 file: path.into(),
+                confidence,
                 protection,
             });
         }
@@ -330,4 +381,31 @@ pub fn check(cwd: &Path, input: Input<'_>, run_tests: bool, quiet: bool) -> Resu
     report.diagnostics.sort();
     report.diagnostics.dedup();
     Ok(report)
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+    #[test]
+    fn malformed_input_is_not_a_clean_change() {
+        for diff in [
+            "not a patch",
+            "--- a/A.swift\n+++ b/A.swift",
+            "@@ -1 +1 @@\n-a\n+b",
+            "--- a/A.swift\n+++ b/A.swift\n@@ -1 +1 @@\n-a",
+        ] {
+            assert!(patches(diff).is_err());
+        }
+    }
+    #[test]
+    fn hunks_apply_to_the_base_without_shifting_old_line_numbers() {
+        let diff =
+            "--- a/A.swift\n+++ b/A.swift\n@@ -0,0 +1 @@\n+added\n@@ -2,2 +3 @@\n--- old\n tail\n";
+        let files = patches(diff).unwrap();
+        assert_eq!(
+            files[0].apply("first\n-- old\ntail\n").unwrap(),
+            ("added\nfirst\ntail".into(), BTreeSet::from([2]))
+        );
+        assert!(files[0].apply("first\nwrong\ntail\n").is_err());
+    }
 }
