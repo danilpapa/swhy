@@ -356,7 +356,11 @@ pub(crate) fn analyze_selected(
             start,
             &parsed.path,
             key,
-            requested[0]..=requested[requested.len() - 1],
+            match selection {
+                // A history query reuses this exact range for attribution.
+                Selection::Range((a, b)) => a..=b,
+                Selection::Changed { .. } => requested[0]..=requested[requested.len() - 1],
+            },
             Some(cache),
         ) {
             Ok(rows) => {
