@@ -51,6 +51,13 @@ impl From<rusqlite::Error> for CacheError {
 }
 
 const SCHEMA: &str = "
+CREATE TABLE IF NOT EXISTS test_links (
+    anchor TEXT NOT NULL, test_id TEXT NOT NULL, data TEXT NOT NULL, xcode TEXT NOT NULL,
+    PRIMARY KEY (anchor, test_id)
+) WITHOUT ROWID;
+CREATE TABLE IF NOT EXISTS test_discovery (
+    scope TEXT PRIMARY KEY, data TEXT NOT NULL
+) WITHOUT ROWID;
 CREATE TABLE IF NOT EXISTS regressions (sha TEXT PRIMARY KEY, version TEXT NOT NULL, data BLOB NOT NULL) WITHOUT ROWID;
 CREATE TABLE IF NOT EXISTS szz (sha TEXT PRIMARY KEY, version TEXT NOT NULL, data BLOB NOT NULL) WITHOUT ROWID;
 CREATE TABLE IF NOT EXISTS commit_info (
@@ -97,7 +104,9 @@ CREATE TABLE IF NOT EXISTS line_history (
 ";
 
 /// Tables of the cache, for `swhy cache stats`.
-pub const TABLES: [&str; 9] = [
+pub const TABLES: [&str; 11] = [
+    "test_links",
+    "test_discovery",
     "regressions",
     "szz",
     "tasks",
@@ -505,5 +514,73 @@ impl Cache {
                 params![sha, version, data],
             );
         }
+    }
+}
+
+impl Cache {
+    pub(crate) fn discovered(
+        &self,
+        scope: &str,
+    ) -> Option<(Vec<crate::tests::discover::Test>, Vec<String>)> {
+        let text: String = self
+            .conn
+            .query_row(
+                "SELECT data FROM test_discovery WHERE scope=?1",
+                [scope],
+                |r| r.get(0),
+            )
+            .ok()?;
+        serde_json::from_str(&text).ok()
+    }
+    pub(crate) fn save_discovered(
+        &self,
+        scope: &str,
+        tests: &[crate::tests::discover::Test],
+        warnings: &[String],
+    ) {
+        if !tests.is_empty()
+            && let Ok(data) = serde_json::to_string(&(tests, warnings))
+        {
+            let _ = self.conn.execute(
+                "INSERT OR REPLACE INTO test_discovery VALUES (?1,?2)",
+                params![scope, data],
+            );
+        }
+    }
+    pub(crate) fn test_links(
+        &self,
+        anchor: &str,
+    ) -> Result<Vec<crate::model::TestLink>, CacheError> {
+        let mut stmt = self
+            .conn
+            .prepare("SELECT data FROM test_links WHERE anchor=?1 ORDER BY test_id")?;
+        let rows = stmt.query_map([anchor], |r| r.get::<_, String>(0))?;
+        let mut links = Vec::new();
+        for row in rows {
+            if let Ok(link) = serde_json::from_str(&row?) {
+                links.push(link);
+            }
+        }
+        Ok(links)
+    }
+    pub(crate) fn save_test_link(
+        &self,
+        anchor: &str,
+        link: &crate::model::TestLink,
+        xcode: &str,
+    ) -> Result<(), CacheError> {
+        let data = serde_json::to_string(link).map_err(|e| CacheError(e.to_string()))?;
+        self.conn.execute(
+            "INSERT OR REPLACE INTO test_links VALUES (?1,?2,?3,?4)",
+            params![anchor, link.test_id, data, xcode],
+        )?;
+        Ok(())
+    }
+    pub(crate) fn remove_test_link(&self, anchor: &str, id: &str) -> Result<(), CacheError> {
+        self.conn.execute(
+            "DELETE FROM test_links WHERE anchor=?1 AND test_id=?2",
+            params![anchor, id],
+        )?;
+        Ok(())
     }
 }

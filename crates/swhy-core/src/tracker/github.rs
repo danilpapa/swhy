@@ -116,3 +116,45 @@ impl Tracker {
         ))
     }
 }
+
+impl Tracker {
+    /// GitHub is opt-in. A PR can contain commits without any task in the message.
+    pub(crate) fn sibling_commits(
+        &self,
+        repo: &crate::git::repo::Repo,
+        fix: gix::ObjectId,
+    ) -> Option<BTreeSet<gix::ObjectId>> {
+        let mut ids = BTreeSet::new();
+        if self.settings.kind != "github" {
+            return Some(ids);
+        }
+        let project = self.project(repo);
+        if project.split('/').count() != 2
+            || !project
+                .chars()
+                .all(|c| c.is_ascii_alphanumeric() || matches!(c, '/' | '_' | '-' | '.'))
+        {
+            return None;
+        }
+        let prs = self.request(&format!("/repos/{project}/commits/{fix}/pulls"), None)?;
+        for pr in prs.as_array()? {
+            let number = pr["number"].as_u64()?;
+            for page in 1..=3 {
+                let commits = self.request(
+                    &format!("/repos/{project}/pulls/{number}/commits?per_page=100&page={page}"),
+                    None,
+                )?;
+                for commit in commits.as_array()? {
+                    let id = gix::ObjectId::from_hex(commit["sha"].as_str()?.as_bytes()).ok()?;
+                    if repo.gix().find_commit(id).is_ok() {
+                        ids.insert(id);
+                    }
+                }
+                if commits.as_array()?.len() < 100 {
+                    break;
+                }
+            }
+        }
+        Some(ids)
+    }
+}

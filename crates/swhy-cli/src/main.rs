@@ -54,6 +54,17 @@ struct HistoryArgs {
 
 #[derive(Debug, Subcommand)]
 enum Command {
+    /// List tests related to protected lines
+    Tests {
+        file: String,
+        range: String,
+        /// Run selected tests in an isolated worktree (trusted repositories only)
+        #[arg(long)]
+        verify: bool,
+        /// Maximum candidates per line for verification
+        #[arg(long, default_value_t = 30)]
+        limit: usize,
+    },
     /// Show protected ranges and their original fixes
     Protected {
         file: String,
@@ -186,6 +197,21 @@ fn cache_command(action: CacheAction) -> ExitCode {
 fn main() -> ExitCode {
     let cli = Cli::parse();
     match cli.command {
+        Some(Command::Tests {
+            file,
+            range,
+            verify,
+            limit,
+        }) => {
+            let Some(lines) = parse_range(&range) else {
+                return error(ErrorCode::BadRange, "expected <start>-<end>");
+            };
+            print(&query::related_tests(
+                &Request::new(cwd(), file, lines),
+                verify,
+                limit,
+            ))
+        }
         Some(Command::Protected { file, range, rev }) => {
             let Some(lines) = range.as_deref().map_or(Some((1, 1)), parse_range) else {
                 return error(ErrorCode::BadRange, "expected <start>-<end>");

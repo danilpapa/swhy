@@ -311,8 +311,17 @@ pub fn history_response(out: &HistoryOutput) -> History {
 
 /// History of a range of lines: the one function behind every entry point.
 pub fn query(req: &Request) -> Response {
+    respond(req, None)
+}
+
+/// Focused view of the same swhy/1 response. Only explicit verification may run code.
+pub fn related_tests(req: &Request, verify: bool, limit: usize) -> Response {
+    respond(req, Some((verify, limit)))
+}
+
+fn respond(req: &Request, tests: Option<(bool, usize)>) -> Response {
     match run_history(req, WalkOptions::default()) {
-        Ok(out) => match symbol_response(req, &out) {
+        Ok(out) => match symbol_response(req, &out, tests) {
             Ok(answer) => Response::History(answer),
             Err(e) => Response::Error(ErrorResponse::new(e.code, e.message)),
         },
@@ -322,7 +331,11 @@ pub fn query(req: &Request) -> Response {
 
 /// E4 exposes the history of the innermost symbols selected by the range.
 /// The E3 text walk stays available through `run_history` for its baseline.
-fn symbol_response(req: &Request, out: &HistoryOutput) -> Result<History, QueryError> {
+fn symbol_response(
+    req: &Request,
+    out: &HistoryOutput,
+    tests: Option<(bool, usize)>,
+) -> Result<History, QueryError> {
     let mut answer = history_response(out);
     let repo = Repo::discover(&req.cwd)?;
     let cache = open_cache(&repo, &req.cache, &mut answer.warnings);
@@ -385,6 +398,29 @@ fn symbol_response(req: &Request, out: &HistoryOutput) -> Result<History, QueryE
                     tests: vec![],
                 });
         }
+    }
+    if !protected_fixes.is_empty() {
+        let context = crate::tests::Context {
+            repo: &repo,
+            cache: &cache,
+            tracker: &tracker,
+            start,
+            parsed: &parsed,
+        };
+        if let Err(e) = context.populate(
+            &mut answer,
+            &protected_fixes,
+            tests.and_then(|(verify, limit)| verify.then_some(limit)),
+        ) {
+            answer.warnings.push(e.to_string());
+        }
+    }
+    if tests.is_some() {
+        answer.events.clear();
+        answer.moves.clear();
+        answer.warnings.sort();
+        answer.warnings.dedup();
+        return Ok(answer);
     }
     let rank = |kind: EventKindOut| match kind {
         EventKindOut::BodyChanged => 4,

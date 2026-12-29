@@ -4,6 +4,6 @@ pub mod crosslang;
 mod edge;
 pub mod lhdiff;
 pub mod lines;
-mod modules;
+pub(crate) mod modules;
 pub mod moves;
 pub mod symbol;
