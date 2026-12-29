@@ -36,11 +36,10 @@ def controls(data):
 
 def replay(sha):
     parent = sp.check_output(["git", "rev-parse", sha + "^"], cwd=REPO, text=True).strip()
-    run = sp.run([BINARY, "guard", "--diff", f"{parent}..{sha}"],
+    run = sp.run([BINARY, "guard", "--quiet", "--diff", f"{parent}..{sha}"],
                  cwd=REPO, stdout=sp.PIPE, text=True)
     if run.returncode not in (0, 1):
         raise RuntimeError(f"guard failed for {sha}: {run.returncode}")
-    json.loads(run.stdout)
     print(sha, run.returncode, flush=True)
     return dict(parent=parent, warned=bool(run.returncode))
 
@@ -68,7 +67,7 @@ def main():
                               cases="E11 expected SHA per message pair, including repeated A",
                               control="first 500 non-merge Swift commits by SHA256(SHA), "
                                       "excluding E11 rows and regression hints",
-                              history="first parent of A via guard --diff A^..A"),
+                              history="first parent of A via guard --quiet --diff A^..A"),
                   metrics=metrics, control=control, results=results)
     out = ROOT / f"eval/results/E13-{date.today()}.json"
     out.write_text(json.dumps(result, indent=2) + "\n")
