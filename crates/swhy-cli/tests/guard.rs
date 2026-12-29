@@ -25,7 +25,8 @@ fn stage(dir: &Path, path: &str, text: &str) {
 }
 #[test]
 fn diff_of_a_warns_about_the_earlier_fix_only() {
-    let dir = fixtures::build("fx-chain");
+    let dir = fixtures::root().join(format!("e13-guard-{}", std::process::id()));
+    fixtures::build_fresh("fx-chain", &dir);
     let result = guard(&dir, &["--diff", "HEAD~3..HEAD~2"], 1);
     let warning = &result["warnings"][0];
     assert_eq!(warning["file"], "Sources/App/Row.swift");
@@ -36,6 +37,7 @@ fn diff_of_a_warns_about_the_earlier_fix_only() {
         guard(&dir, &["--diff", "HEAD~2..HEAD~1"], 0)["warnings"],
         serde_json::json!([])
     );
+    std::fs::remove_dir_all(dir).unwrap();
 }
 #[test]
 fn staged_and_technical_changes() {

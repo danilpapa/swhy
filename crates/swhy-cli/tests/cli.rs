@@ -163,7 +163,8 @@ fn assert_only_json_rpc(lines: &[String]) {
 
 #[test]
 fn mcp_initialize_then_lists_check_change() {
-    let dir = fixtures::build("fx-chain");
+    let dir = fixtures::root().join(format!("e13-cli-{}", std::process::id()));
+    fixtures::build_fresh("fx-chain", &dir);
     let mut mcp = Mcp::in_repo(&dir);
 
     let init = mcp.request(json!({
@@ -216,6 +217,7 @@ fn mcp_initialize_then_lists_check_change() {
     // One response per request, no other output.
     assert_eq!(lines.len(), 5, "{lines:?}");
     assert_only_json_rpc(&lines);
+    std::fs::remove_dir_all(dir).unwrap();
 }
 
 #[test]

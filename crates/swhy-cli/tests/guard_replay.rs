@@ -3,7 +3,8 @@ use std::process::Command;
 
 #[test]
 fn quiet_matches_the_report_for_every_step_in_the_chain() {
-    let dir = fixtures::build("fx-chain");
+    let dir = fixtures::root().join(format!("e13-guard_replay-{}", std::process::id()));
+    fixtures::build_fresh("fx-chain", &dir);
     for (range, code) in [
         ("HEAD~4..HEAD~3", 0),
         ("HEAD~3..HEAD~2", 1),
@@ -25,4 +26,5 @@ fn quiet_matches_the_report_for_every_step_in_the_chain() {
             }
         }
     }
+    std::fs::remove_dir_all(dir).unwrap();
 }
