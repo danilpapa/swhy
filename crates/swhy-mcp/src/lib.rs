@@ -61,7 +61,15 @@ struct ChangeInput {
 }
 
 fn check_change_tool() -> Tool {
-    Tool::new("check_change","Check either a unified diff against HEAD or staged changes for protected lines. Set run_tests=true only in trusted repositories to execute guarding and history tests on the working tree.",JsonObject::new()).with_input_schema::<ChangeInput>()
+    Tool::new(
+        "check_change",
+        "Before committing or removing a check, review a unified diff against HEAD or staged changes. \
+         Returns affected lines, original fixes, previous regressions and related tests \
+         (roughly 70 tokens per warning plus test details). \
+         Set run_tests=true only in trusted repositories to run guarding and history tests on the working tree.",
+        JsonObject::new(),
+    )
+    .with_input_schema::<ChangeInput>()
 }
 
 impl ServerHandler for SwhyServer {
