@@ -8,7 +8,13 @@ use crate::{
     tracker::Tracker,
 };
 use serde::Serialize;
-use std::{collections::BTreeSet, fs, io::Write, path::Path, process::Command};
+use std::{
+    collections::{BTreeMap, BTreeSet},
+    fs,
+    io::Write,
+    path::Path,
+    process::Command,
+};
 
 pub enum Input<'a> {
     Staged,
@@ -223,6 +229,7 @@ pub fn check(cwd: &Path, input: Input<'_>, run_tests: bool, quiet: bool) -> Resu
         report.diagnostics.push(e.into());
         Tracker::default()
     });
+    let mut selected = BTreeMap::new();
     for patch in patches(text)? {
         let path = patch.path;
         if parse::lang_for_path(path).is_none()
@@ -255,23 +262,72 @@ pub fn check(cwd: &Path, input: Input<'_>, run_tests: bool, quiet: bool) -> Resu
             |n| changed.contains(&n),
         );
         report.diagnostics.extend(protected.warnings);
+
+        if protected.protected_lines.is_empty() {
+            continue;
+        }
+        let mut lines = vec![];
+        let mut fixes = vec![];
         for hit in protected.protected_lines {
             for line in hit.line..=hit.end {
-                report.warnings.push(Warning {
-                    file: path.into(),
-                    protection: ProtectedLineOut {
-                        line,
-                        protects: hit.protects.clone(),
-                        reason: hit.reason.clone(),
-                        broke_before: vec![],
-                        tests: vec![],
-                    },
+                fixes.push(hit.introduced_by.clone());
+                lines.push(ProtectedLineOut {
+                    line,
+                    protects: hit.protects.clone(),
+                    reason: hit.reason.clone(),
+                    broke_before: vec![],
+                    tests: vec![],
                 });
                 if quiet && !run_tests {
+                    report.warnings.push(Warning {
+                        file: path.into(),
+                        protection: lines.remove(0),
+                    });
                     return Ok(report);
                 }
             }
         }
+        let ids = fixes
+            .iter()
+            .filter_map(|s| gix::ObjectId::from_hex(s.as_bytes()).ok())
+            .collect::<BTreeSet<_>>();
+        let links = crate::chains::links(&repo, &cache, &tracker, ids, &mut report.diagnostics);
+        let context = crate::tests::Context {
+            repo: &repo,
+            cache: &cache,
+            tracker: &tracker,
+            start: base,
+            parsed: &old,
+        };
+        match context.populate(&mut lines, &mut report.diagnostics, &fixes, None) {
+            Ok(candidates) => {
+                for test in candidates {
+                    selected.insert(test.id.clone(), test);
+                }
+            }
+            Err(e) if run_tests => return Err(err(e)),
+            Err(e) => report.diagnostics.push(err(e)),
+        }
+        for (mut protection, fix) in lines.into_iter().zip(fixes) {
+            protection.broke_before = crate::chains::related(&links, &fix, false);
+            report.warnings.push(Warning {
+                file: path.into(),
+                protection,
+            });
+        }
     }
+    if run_tests && !selected.is_empty() {
+        let scratch = tempfile::tempdir().map_err(err)?;
+        let mut runner = crate::tests::coverage::Runner::new(root, root, scratch.path())?;
+        if !runner.build(false)? {
+            return Err("test build failed".into());
+        }
+        for (id, test) in selected {
+            let passed = runner.run(&test, None)?.0;
+            report.tests.push(TestResult { id, passed });
+        }
+    }
+    report.diagnostics.sort();
+    report.diagnostics.dedup();
     Ok(report)
 }

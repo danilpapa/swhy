@@ -408,7 +408,8 @@ fn symbol_response(
             parsed: &parsed,
         };
         if let Err(e) = context.populate(
-            &mut answer,
+            &mut answer.protected_lines,
+            &mut answer.warnings,
             &protected_fixes,
             tests.and_then(|(verify, limit)| verify.then_some(limit)),
         ) {

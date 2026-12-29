@@ -25,6 +25,7 @@ httpdate.workspace = true
 reqwest.workspace = true
 rayon.workspace = true
 toml.workspace = true
+tempfile = "3.27.0"
 rusqlite.workspace = true
 schemars.workspace = true
 serde.workspace = true

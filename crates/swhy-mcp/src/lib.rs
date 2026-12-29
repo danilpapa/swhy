@@ -1,14 +1,17 @@
 //! MCP server of `swhy` over stdio.
 //!
-//! E0: the server answers the handshake and `tools/list` with an empty list.
-//! The four tools of docs/TZ.md ("Интерфейсы") are added at E14.
+//! E13 exposes check_change. Remaining history tools belong to E14.
 //!
 //! Nothing in this crate prints: the standard output belongs to the rmcp
 //! transport and carries JSON-RPC only.
 
 use rmcp::{
-    ServerHandler, ServiceExt,
-    model::{Implementation, JsonObject, ServerCapabilities, ServerConfig, Tool},
+    ErrorData, RoleServer, ServerHandler, ServiceExt,
+    model::{
+        CallToolRequestParams, CallToolResponse, CallToolResult, Implementation, JsonObject,
+        ListToolsResult, PaginatedRequestParams, ServerCapabilities, ServerConfig, Tool,
+    },
+    service::RequestContext,
     transport::stdio,
 };
 
@@ -46,7 +49,64 @@ pub const RELATED_TESTS_DESCRIPTION: &str = "Find tests for protected lines and 
 #[derive(Debug, Clone, Default)]
 pub struct SwhyServer;
 
+#[derive(rmcp::schemars::JsonSchema, serde::Deserialize)]
+#[schemars(crate = "rmcp::schemars")]
+#[serde(deny_unknown_fields)]
+struct ChangeInput {
+    diff: Option<String>,
+    #[serde(default)]
+    staged: bool,
+    #[serde(default)]
+    run_tests: bool,
+}
+
+fn check_change_tool() -> Tool {
+    Tool::new("check_change","Check either a unified diff against HEAD or staged changes for protected lines. Set run_tests=true only in trusted repositories to execute guarding and history tests on the working tree.",JsonObject::new()).with_input_schema::<ChangeInput>()
+}
+
 impl ServerHandler for SwhyServer {
+    async fn list_tools(
+        &self,
+        _: Option<PaginatedRequestParams>,
+        _: RequestContext<RoleServer>,
+    ) -> Result<ListToolsResult, ErrorData> {
+        Ok(ListToolsResult::with_all_items(vec![check_change_tool()]))
+    }
+    fn get_tool(&self, name: &str) -> Option<Tool> {
+        (name == "check_change").then(check_change_tool)
+    }
+    async fn call_tool(
+        &self,
+        request: CallToolRequestParams,
+        _: RequestContext<RoleServer>,
+    ) -> Result<CallToolResponse, ErrorData> {
+        use swhy_core::guard::{self, Input};
+        if request.name != "check_change" {
+            return Err(ErrorData::invalid_params("unknown tool", None));
+        }
+        let args: ChangeInput = serde_json::from_value(serde_json::Value::Object(
+            request.arguments.unwrap_or_default(),
+        ))
+        .map_err(|e| ErrorData::invalid_params(e.to_string(), None))?;
+        if args.staged == args.diff.is_some() {
+            return Err(ErrorData::invalid_params(
+                "provide either diff or staged=true",
+                None,
+            ));
+        }
+        let result = tokio::task::spawn_blocking(move || {
+            let input = args.diff.as_deref().map_or(Input::Staged, Input::Unified);
+            guard::check(std::path::Path::new("."), input, args.run_tests, false)
+        })
+        .await
+        .map_err(|e| ErrorData::internal_error(e.to_string(), None))?;
+        Ok(match result {
+            Ok(report) => CallToolResult::structured(serde_json::json!(report)),
+            Err(message) => CallToolResult::structured_error(serde_json::json!({"error":message})),
+        }
+        .into())
+    }
+
     // Without this override the server would introduce itself as `rmcp`.
     fn get_info(&self) -> ServerConfig {
         ServerConfig::new(ServerCapabilities::builder().enable_tools().build())

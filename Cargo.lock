@@ -3022,6 +3022,7 @@ dependencies = [
  "serde_json",
  "strsim",
  "swhy-fixtures",
+ "tempfile",
  "tokio",
  "toml",
  "tree-sitter",
@@ -3053,6 +3054,8 @@ name = "swhy-mcp"
 version = "0.1.0"
 dependencies = [
  "rmcp",
+ "serde",
+ "serde_json",
  "swhy-core",
  "tokio",
 ]
