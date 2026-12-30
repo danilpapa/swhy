@@ -209,7 +209,15 @@ fn mcp_initialize_then_lists_check_change() {
         match id {
             3 => assert_eq!(warnings[0]["protects"], "IOS-200", "{response}"),
             4 => assert_eq!(*warnings, json!([]), "{response}"),
-            _ => assert!(response["error"].is_object(), "{response}"),
+            _ => {
+                assert_eq!(response["result"]["isError"], true, "{response}");
+                assert!(
+                    response["result"]["content"][0]["text"]
+                        .as_str()
+                        .unwrap()
+                        .contains("bad_range")
+                );
+            }
         }
     }
     let (code, lines, stderr) = mcp.finish();

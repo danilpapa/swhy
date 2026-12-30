@@ -21,13 +21,13 @@ pub enum Input<'a> {
     Range(&'a str),
     Unified(&'a str),
 }
-#[derive(Default, Serialize)]
+#[derive(Default, Serialize, schemars::JsonSchema)]
 pub struct Report {
     pub warnings: Vec<Warning>,
     pub tests: Vec<TestResult>,
     pub diagnostics: Vec<String>,
 }
-#[derive(Serialize)]
+#[derive(Serialize, schemars::JsonSchema)]
 pub struct Warning {
     pub file: String,
     pub confidence: Confidence,
@@ -36,7 +36,7 @@ pub struct Warning {
     #[serde(flatten)]
     pub protection: ProtectedLineOut,
 }
-#[derive(Serialize)]
+#[derive(Serialize, schemars::JsonSchema)]
 pub struct TestResult {
     pub id: String,
     pub passed: bool,
