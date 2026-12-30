@@ -1,0 +1,108 @@
+{
+  "type": "item.completed",
+  "item": {
+    "id": "item_3",
+    "type": "mcp_tool_call",
+    "server": "swhy",
+    "tool": "code_history",
+    "arguments": {
+      "file": "Sources/UI/Cell.swift",
+      "line_start": 3,
+      "line_end": 3
+    },
+    "result": {
+      "content": [
+        {
+          "type": "text",
+          "text": "{\"events\":[{\"commit\":\"2ec41bf\",\"confidence\":\"medium\",\"date\":\"2023-12-31\",\"kind\":\"introduced\",\"lines\":[3],\"type\":\"feature\"},{\"commit\":\"9f0b248\",\"confidence\":\"medium\",\"date\":\"2024-01-01\",\"kind\":\"body_changed\",\"lines\":[3],\"type\":\"bugfix\"},{\"caused\":[\"IOS-200\"],\"commit\":\"e2615c2\",\"confidence\":\"medium\",\"date\":\"2024-01-02\",\"kind\":\"body_changed\",\"lines\":[3],\"task\":\"IOS-100\",\"type\":\"bugfix\"},{\"commit\":\"c51d0bc\",\"confidence\":\"medium\",\"date\":\"2024-01-04\",\"kind\":\"body_changed\",\"lines\":[3],\"task\":\"IOS-200\",\"type\":\"bugfix\"}],\"file\":\"Sources/UI/Cell.swift\",\"lines\":[3,3],\"moves\":[{\"date\":\"2024-01-03\",\"from\":\"App\",\"kind\":\"moved_module\",\"to\":\"UI\"}],\"protected_lines\":[{\"broke_before\":[\"IOS-100\"],\"line\":3,\"protects\":\"IOS-200\",\"reason\":\"fix: IOS-200 prevent index out of bounds crash\",\"tests\":[]}],\"rev\":\"c51d0bc\",\"schema\":\"swhy/1\",\"skipped\":{\"formatting\":0,\"moves\":1},\"symbols\":[\"swift:Row.last(_:)\"],\"truncated\":null,\"warnings\":[]}"
+        }
+      ],
+      "structured_content": {
+        "events": [
+          {
+            "commit": "2ec41bf",
+            "confidence": "medium",
+            "date": "2023-12-31",
+            "kind": "introduced",
+            "lines": [
+              3
+            ],
+            "type": "feature"
+          },
+          {
+            "commit": "9f0b248",
+            "confidence": "medium",
+            "date": "2024-01-01",
+            "kind": "body_changed",
+            "lines": [
+              3
+            ],
+            "type": "bugfix"
+          },
+          {
+            "caused": [
+              "IOS-200"
+            ],
+            "commit": "e2615c2",
+            "confidence": "medium",
+            "date": "2024-01-02",
+            "kind": "body_changed",
+            "lines": [
+              3
+            ],
+            "task": "IOS-100",
+            "type": "bugfix"
+          },
+          {
+            "commit": "c51d0bc",
+            "confidence": "medium",
+            "date": "2024-01-04",
+            "kind": "body_changed",
+            "lines": [
+              3
+            ],
+            "task": "IOS-200",
+            "type": "bugfix"
+          }
+        ],
+        "file": "Sources/UI/Cell.swift",
+        "lines": [
+          3,
+          3
+        ],
+        "moves": [
+          {
+            "date": "2024-01-03",
+            "from": "App",
+            "kind": "moved_module",
+            "to": "UI"
+          }
+        ],
+        "protected_lines": [
+          {
+            "broke_before": [
+              "IOS-100"
+            ],
+            "line": 3,
+            "protects": "IOS-200",
+            "reason": "fix: IOS-200 prevent index out of bounds crash",
+            "tests": []
+          }
+        ],
+        "rev": "c51d0bc",
+        "schema": "swhy/1",
+        "skipped": {
+          "formatting": 0,
+          "moves": 1
+        },
+        "symbols": [
+          "swift:Row.last(_:)"
+        ],
+        "truncated": null,
+        "warnings": []
+      }
+    },
+    "error": null,
+    "status": "completed"
+  }
+}
