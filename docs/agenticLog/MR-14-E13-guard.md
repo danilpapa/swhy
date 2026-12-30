@@ -1,4 +1,4 @@
-[← MR #13](MR-13-E12-tests.md) · [PR #12](https://github.com/danilpapa/swhy/pull/12) · [Все MR](README.md) · [Для человека](../changelog/MR-14-E13-guard.md)
+[← MR #13](MR-13-E12-tests.md) · [PR #12](https://github.com/danilpapa/swhy/pull/12) · [Все MR](README.md) · [Для человека](../changelog/MR-14-E13-guard.md) · [MR #15 →](MR-15-E14-response.md)
 
 # MR #14 · E13 — Проверка перед коммитом
 
@@ -44,3 +44,5 @@
 Первый запуск на больших файлах с длинной историей может занимать десятки минут. При обработке истории bf27cb8 обнаружилось переполнение стека при канонизации Swift. После [ADR-59](../decisions.md) в `crates/swhy-core/src/track/edge.rs` для разбора при поиске переносов используется собственный пул Rayon. Полный повторный прогон завершился, для bf27cb8 получен код 0.
 
 На 5cef398 прошли fmt, clippy, 276 локальных тестов и обе проверки GitHub Actions. [E13 принят пользователем](../work/reviews/E13.md) 30 декабря 2026 года после проверки разметки (`ACCEPTED`). Входы E11 и E12 сохраняют прежние вердикты.
+
+[MR #15 →](MR-15-E14-response.md)
