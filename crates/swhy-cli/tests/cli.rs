@@ -292,3 +292,57 @@ fn mcp_calling_a_tool_that_does_not_exist_is_an_error() {
     assert_eq!(code, Some(0));
     assert_only_json_rpc(&lines);
 }
+
+#[test]
+fn mcp_history_and_focused_views() {
+    let mut mcp = Mcp::in_repo(&fixtures::build("fx-chain"));
+    mcp.request(json!({"jsonrpc":"2.0","id":1,"method":"initialize","params":{"protocolVersion":"2025-11-25","capabilities":{},"clientInfo":{"name":"test","version":"1"}}}));
+    mcp.send(json!({"jsonrpc":"2.0","method":"notifications/initialized"}));
+    let list = mcp.request(json!({"jsonrpc":"2.0","id":2,"method":"tools/list"}));
+    let tools = list["result"]["tools"].as_array().unwrap();
+    assert_eq!(tools.len(), 4);
+    for tool in tools {
+        assert!(tool["outputSchema"].is_object(), "{tool}");
+    }
+    let file = "Sources/UI/Cell.swift";
+    let args = json!({"file":file,"line_start":3,"line_end":3});
+    for (id, name, args) in [
+        (3, "code_history", args.clone()),
+        (4, "protected_lines", json!({"file":file})),
+        (5, "related_tests", args),
+        (
+            6,
+            "code_history",
+            json!({"file":file,"line_start":3,"line_end":3,"include_diffs":true,"max_events":1}),
+        ),
+        (
+            7,
+            "code_history",
+            json!({"file":file,"line_start":8,"line_end":9}),
+        ),
+    ] {
+        let response=mcp.request(json!({"jsonrpc":"2.0","id":id,"method":"tools/call","params":{"name":name,"arguments":args}}));
+        let result = &response["result"];
+        let text = result["content"][0]["text"]
+            .as_str()
+            .unwrap_or_else(|| panic!("{response}"));
+        if id == 7 {
+            assert_eq!(result["isError"], true);
+            assert!(text.contains("bad_range"));
+            continue;
+        }
+        let body = &result["structuredContent"];
+        assert_eq!(&serde_json::from_str::<Value>(text).unwrap(), body);
+        match id {
+            3 => insta::assert_json_snapshot!("structured_history", body),
+            4 | 5 => assert_eq!(body["protected_lines"][0]["line"], 3),
+            _ => {
+                assert_eq!(body["events"].as_array().unwrap().len(), 1);
+                assert!(body["events"][0]["diff"].is_string());
+            }
+        }
+    }
+    let (code, lines, _) = mcp.finish();
+    assert_eq!(code, Some(0));
+    assert_only_json_rpc(&lines);
+}
