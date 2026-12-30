@@ -12,7 +12,7 @@ use crate::{
 };
 use gix::ObjectId;
 use std::{collections::VecDeque, ops::RangeInclusive};
-mod statements;
+pub(crate) mod statements;
 
 pub const LINE_VERSION: u32 = 3;
 

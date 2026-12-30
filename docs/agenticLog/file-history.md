@@ -247,3 +247,12 @@
 | `crates/swhy-cli/src/main.rs`, `crates/swhy-mcp/src/lib.rs` | Команда tests и порядок запуска для агента |
 | `fixtures/fx-tests.sh`, `crates/swhy-cli/tests/related_tests.rs`, `crates/swhy-core/tests/test_links.rs` | Проверка SwiftPM, переезда и устаревания |
 | `eval/e12.py` | Воспроизводимый замер на Signal-iOS |
+
+## [MR #14 · E13](MR-14-E13-guard.md)
+
+| Файлы | Изменение |
+|---|---|
+| `crates/swhy-core/src/guard.rs` | Сопоставление diff с историей защитных строк |
+| `crates/swhy-cli/src/main.rs`, `crates/swhy-mcp/src/lib.rs` | Команда guard и инструмент check_change |
+| `fixtures/fx-chain{,-more}.sh`, `crates/swhy-cli/tests/guard{,_replay}.rs` | Исправление до A, проверка индекса, кода выхода и хука |
+| `eval/e13.py` | Повтор правок на истории первого родителя |

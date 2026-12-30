@@ -9,7 +9,7 @@ use crate::{
     git::repo::{GitError, Repo},
     model::{CommitId, TestLink, TestStrength},
     parse::ParsedFile,
-    response::{History, TestOut},
+    response::{ProtectedLineOut, TestOut},
     track::modules::Rules,
     tracker::Tracker,
 };
@@ -79,24 +79,26 @@ impl Context<'_> {
 
     pub(crate) fn populate(
         &self,
-        answer: &mut History,
+        lines: &mut [ProtectedLineOut],
+        warnings: &mut Vec<String>,
         fixes: &[String],
         limit: Option<usize>,
-    ) -> Result<(), GitError> {
+    ) -> Result<Vec<guarding::Candidate>, GitError> {
+        let mut candidates_to_run = Vec::new();
         let (rules, config) = Rules::load(self.repo);
         let scope = format!("E12-1:{}:{config}", self.start);
-        let tests = if let Some((tests, warnings)) = self.cache.discovered(&scope) {
-            answer.warnings.extend(warnings);
+        let tests = if let Some((tests, saved_warnings)) = self.cache.discovered(&scope) {
+            warnings.extend(saved_warnings);
             tests
         } else {
-            let count = answer.warnings.len();
-            let tests = discover::discover(self.repo, self.start, &rules, &mut answer.warnings)?;
+            let count = warnings.len();
+            let tests = discover::discover(self.repo, self.start, &rules, warnings)?;
             self.cache
-                .save_discovered(&scope, &tests, &answer.warnings[count..]);
+                .save_discovered(&scope, &tests, &warnings[count..]);
             tests
         };
         if tests.is_empty() {
-            return Ok(());
+            return Ok(candidates_to_run);
         }
         let file = &self.parsed.path;
         let module = rules
@@ -105,7 +107,7 @@ impl Context<'_> {
         let root = self.repo.workdir().unwrap_or(self.repo.git_dir());
         let mut histories = BTreeMap::new();
         let mut xcode = None;
-        for (line, fix) in answer.protected_lines.iter_mut().zip(fixes) {
+        for (line, fix) in lines.iter_mut().zip(fixes) {
             let id = ObjectId::from_hex(fix.as_bytes())
                 .map_err(|e| GitError::Internal(e.to_string()))?;
             if !histories.contains_key(fix) {
@@ -118,7 +120,7 @@ impl Context<'_> {
                         self.start,
                         id,
                         &tests,
-                        &mut answer.warnings,
+                        warnings,
                     )?,
                 );
             }
@@ -165,7 +167,7 @@ impl Context<'_> {
                         strengths.insert(link.test_id, strength);
                     }
                 }
-                Err(e) => answer.warnings.push(e.to_string()),
+                Err(e) => warnings.push(e.to_string()),
             }
             let mut ranked: Vec<_> = tests.iter().collect();
             ranked.sort_by_key(|t| (!linked.contains(&t.id), !name_match(t, key)));
@@ -197,7 +199,7 @@ impl Context<'_> {
                                 "history" => Some(TestStrength::History),
                                 "none" => None,
                                 other => {
-                                    answer.warnings.push(format!("{other}: {}", outcome.id));
+                                    warnings.push(format!("{other}: {}", outcome.id));
                                     (other != "flaky" && linked.contains(&outcome.id))
                                         .then_some(TestStrength::History)
                                 }
@@ -232,15 +234,22 @@ impl Context<'_> {
                                 self.cache.remove_test_link(&anchor, &t.id)
                             };
                             if let Err(e) = saved {
-                                answer.warnings.push(e.to_string())
+                                warnings.push(e.to_string())
                             }
                         }
                     }
-                    Err(e) => answer.warnings.push(format!("test_verification: {e}")),
+                    Err(e) => warnings.push(format!("test_verification: {e}")),
                 }
             }
             for t in ranked {
                 if let Some(strength) = strengths.remove(&t.id) {
+                    if matches!(strength, TestStrength::Guarding | TestStrength::History) {
+                        candidates_to_run.push(guarding::Candidate {
+                            id: t.id.clone(),
+                            framework: t.framework,
+                            history: strength == TestStrength::History,
+                        });
+                    }
                     line.tests.push(TestOut {
                         id: t.id.clone(),
                         strength,
@@ -249,6 +258,6 @@ impl Context<'_> {
                 }
             }
         }
-        Ok(())
+        Ok(candidates_to_run)
     }
 }

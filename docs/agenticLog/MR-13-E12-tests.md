@@ -1,4 +1,4 @@
-[← MR #12](MR-12-E11-chains.md) · [Все MR](README.md) · [Для человека](../changelog/MR-13-E12-tests.md)
+[← MR #12](MR-12-E11-chains.md) · [Все MR](README.md) · [Для человека](../changelog/MR-13-E12-tests.md) · [MR #14 →](MR-14-E13-guard.md)
 
 # MR #13 · E12 — Связь защитных строк с тестами
 

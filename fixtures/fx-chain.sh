@@ -12,8 +12,12 @@ struct Row {
 }
 SWIFT
 }
+# The pre-A fix has no tracker ticket. E10 uses its SHA. E11 only
+# links fixes with tasks and still sees IOS-100 -> IOS-200.
+row '-1'
+fx_commit 'feat: select row' '2023-12-31T00:00:00+00:00'
 row 0
-fx_commit 'feat: select row' '2024-01-01T00:00:00+00:00'
+fx_commit 'fix: prevent negative array index' '2024-01-01T00:00:00+00:00'
 row 'items.count'
 fx_commit 'fix: IOS-100 select last row' '2024-01-02T00:00:00+00:00'
 mkdir Sources/UI

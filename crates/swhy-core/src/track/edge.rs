@@ -10,6 +10,17 @@ use gix::{ObjectId, object::tree::diff::ChangeDetached};
 use rayon::prelude::*;
 use std::collections::{HashMap, HashSet};
 
+// Canonicalization recursively visits the Swift syntax tree. In particular,
+// generated chains encountered while following historical moves can exceed
+// the default worker stack. Keep this local to the parser, including in MCP.
+static PARSERS: std::sync::LazyLock<Result<rayon::ThreadPool, String>> =
+    std::sync::LazyLock::new(|| {
+        rayon::ThreadPoolBuilder::new()
+            .stack_size(32 * 1024 * 1024)
+            .build()
+            .map_err(|e| e.to_string())
+    });
+
 pub(super) struct Edge {
     pub pure: HashMap<String, String>,
     pub removed: SymbolIndex,
@@ -106,21 +117,26 @@ impl Edge {
                     pending.push((i, path, *oid));
                 }
             }
-            let parsed = pending
-                .into_par_iter()
-                .map_init(
-                    || (Repo::from_shared(shared.clone()), Parser::from_env()),
-                    |(local, parser), (i, path, oid)| {
-                        let bytes = local.blob(oid)?;
-                        let file = if full {
-                            parser.parse(path, &bytes)
-                        } else {
-                            parser.parse_for_history(path, &bytes)
-                        };
-                        Ok((i, oid, file))
-                    },
-                )
-                .collect::<Result<Vec<_>, GitError>>()?;
+            let parsed = PARSERS
+                .as_ref()
+                .map_err(|e| GitError::Internal(format!("parser pool: {e}")))?
+                .install(|| {
+                    pending
+                        .into_par_iter()
+                        .map_init(
+                            || (Repo::from_shared(shared.clone()), Parser::from_env()),
+                            |(local, parser), (i, path, oid)| {
+                                let bytes = local.blob(oid)?;
+                                let file = if full {
+                                    parser.parse(path, &bytes)
+                                } else {
+                                    parser.parse_for_history(path, &bytes)
+                                };
+                                Ok((i, oid, file))
+                            },
+                        )
+                        .collect::<Result<Vec<_>, GitError>>()
+                })?;
             for (i, oid, file) in parsed {
                 if let Some(cache) = cache {
                     let _ = cache.put_parse(&oid.to_string(), fallback, &file);

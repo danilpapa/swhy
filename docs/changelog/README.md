@@ -27,6 +27,7 @@
 | [MR #11](MR-11-E10-protect.md) | E10 · Защитные строки | Какие строки сохранили исправление старой ошибки | принят пользователем с отклонением по разметке |
 | [MR #12](MR-12-E11-chains.md) | E11 · Цепочки регрессий | Как одно исправление привело к следующему | нужна проверка двух разметчиков |
 | [MR #13](MR-13-E12-tests.md) | E12 · Связь с тестами | Какой тест поймает возврат ошибки | [PR #11](https://github.com/danilpapa/swhy/pull/11) |
+| [MR #14](MR-14-E13-guard.md) | E13 · Проверка перед коммитом | Предупреждения о правках защитных строк | [PR #12](https://github.com/danilpapa/swhy/pull/12), принят пользователем |
 
 ```mermaid
 flowchart LR
@@ -36,7 +37,7 @@ flowchart LR
 
 ## Проект сейчас
 
-В `main` вошёл [поиск защитных строк](MR-11-E10-protect.md) через [PR #9](https://github.com/danilpapa/swhy/pull/9). В [PR #10](https://github.com/danilpapa/swhy/pull/10) добавлены [цепочки регрессий](MR-12-E11-chains.md). В [PR #11](https://github.com/danilpapa/swhy/pull/11) добавлена [проверка тестов](MR-13-E12-tests.md). Для замеров используется Signal-iOS.
+В `main` вошёл [поиск защитных строк](MR-11-E10-protect.md) через [PR #9](https://github.com/danilpapa/swhy/pull/9). В [PR #10](https://github.com/danilpapa/swhy/pull/10) добавлены [цепочки регрессий](MR-12-E11-chains.md). В [PR #11](https://github.com/danilpapa/swhy/pull/11) добавлена [проверка тестов](MR-13-E12-tests.md). В ветке `feature/e13` добавлена [проверка перед коммитом](MR-14-E13-guard.md). Для замеров используется Signal-iOS.
 
 С этапа E3 программа строит историю строк на уровне текста, разбирает Swift/ObjC и кеширует результаты.
 

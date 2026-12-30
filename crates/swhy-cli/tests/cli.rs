@@ -1,5 +1,4 @@
-//! E0, step 5 of docs/TZ.md: «`swhy --version` и `swhy mcp` с пустым списком
-//! инструментов».
+//! CLI version, MCP handshake, discovery and check_change.
 
 use std::{
     io::{BufRead, BufReader, Read, Write},
@@ -61,7 +60,11 @@ struct Mcp {
 
 impl Mcp {
     fn start() -> Self {
+        Self::in_repo(std::path::Path::new("."))
+    }
+    fn in_repo(dir: &std::path::Path) -> Self {
         let mut child = swhy()
+            .current_dir(dir)
             .arg("mcp")
             .stdin(Stdio::piped())
             .stdout(Stdio::piped())
@@ -159,8 +162,10 @@ fn assert_only_json_rpc(lines: &[String]) {
 }
 
 #[test]
-fn mcp_initialize_then_tools_list_is_empty() {
-    let mut mcp = Mcp::start();
+fn mcp_initialize_then_lists_check_change() {
+    let dir = fixtures::root().join(format!("e13-cli-{}", std::process::id()));
+    fixtures::build_fresh("fx-chain", &dir);
+    let mut mcp = Mcp::in_repo(&dir);
 
     let init = mcp.request(json!({
         "jsonrpc": "2.0",
@@ -188,18 +193,35 @@ fn mcp_initialize_then_tools_list_is_empty() {
     mcp.send(json!({"jsonrpc": "2.0", "method": "notifications/initialized"}));
 
     let tools = mcp.request(json!({"jsonrpc": "2.0", "id": 2, "method": "tools/list"}));
-    assert_eq!(tools["result"]["tools"], json!([]));
+    assert_eq!(tools["result"]["tools"][0]["name"], "check_change");
     assert!(tools.get("error").is_none(), "{tools}");
 
+    for (id, args) in [
+        (
+            3,
+            json!({"diff":"--- a/Sources/UI/Cell.swift\n+++ b/Sources/UI/Cell.swift\n@@ -3,2 +3,2 @@\n-        let index = items.count - 1\n+        let index = items.count\n         return items[index]\n"}),
+        ),
+        (4, json!({"staged":true})),
+        (5, json!({"staged":true,"diff":""})),
+    ] {
+        let response=mcp.request(json!({"jsonrpc":"2.0","id":id,"method":"tools/call","params":{"name":"check_change","arguments":args}}));
+        let warnings = &response["result"]["structuredContent"]["warnings"];
+        match id {
+            3 => assert_eq!(warnings[0]["protects"], "IOS-200", "{response}"),
+            4 => assert_eq!(*warnings, json!([]), "{response}"),
+            _ => assert!(response["error"].is_object(), "{response}"),
+        }
+    }
     let (code, lines, stderr) = mcp.finish();
     assert_eq!(code, Some(0), "stderr: {stderr}");
-    // Two requests, two responses, no other output.
-    assert_eq!(lines.len(), 2, "{lines:?}");
+    // One response per request, no other output.
+    assert_eq!(lines.len(), 5, "{lines:?}");
     assert_only_json_rpc(&lines);
+    std::fs::remove_dir_all(dir).unwrap();
 }
 
 #[test]
-fn mcp_stateless_2026_07_28_tools_list_is_empty() {
+fn mcp_stateless_2026_07_28_lists_check_change() {
     let meta = json!({
         "io.modelcontextprotocol/protocolVersion": "2026-07-28",
         "io.modelcontextprotocol/clientInfo": {"name": "swhy-test", "version": "0.0.1"},
@@ -234,7 +256,7 @@ fn mcp_stateless_2026_07_28_tools_list_is_empty() {
         "method": "tools/list",
         "params": {"_meta": meta}
     }));
-    assert_eq!(tools["result"]["tools"], json!([]));
+    assert_eq!(tools["result"]["tools"][0]["name"], "check_change");
 
     let (code, lines, stderr) = mcp.finish();
     assert_eq!(code, Some(0), "stderr: {stderr}");

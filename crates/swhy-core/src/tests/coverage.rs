@@ -155,7 +155,7 @@ fn case_result(nodes: &Value, id: &str) -> Option<bool> {
     walk(nodes, target, name, false)
 }
 
-pub(super) struct Runner {
+pub(crate) struct Runner {
     root: PathBuf,
     scratch: PathBuf,
     xcode: Option<Xcode>,
