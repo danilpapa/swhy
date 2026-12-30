@@ -1,0 +1,5 @@
+---
+source: crates/swhy-cli/tests/formats.rs
+expression: body
+---
+{"schema":"swhy/1","file":"CardColor.swift","lines":[1,7],"rev":"a61fad4","symbols":["swift:CardColor.init(name:age:)","swift:CardColor.init(red:)","swift:CardColor.save()","swift:CardColor.cards()","swift:CardColor.refresh(_:)"],"events":[{"date":"2024-01-01","commit":"b93284e","type":"unknown","kind":"introduced","lines":[]},{"date":"2024-01-03","commit":"6605a7b","type":"unknown","kind":"cross_language","lines":[2,3,4,5,6]}],"moves":[{"date":"2024-01-03","kind":"cross_language","from":"CardColor.m","to":"CardColor.swift"}],"protected_lines":[],"skipped":{"formatting":0,"moves":0},"truncated":null,"warnings":[]}

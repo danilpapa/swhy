@@ -1,0 +1,5 @@
+---
+source: crates/swhy-cli/tests/formats.rs
+expression: body
+---
+{"schema":"swhy/1","file":"Sources/Cards/Cards.swift","lines":[1,4],"rev":"1dbc41d","symbols":["swift:<global>.reload(_:)"],"events":[{"date":"2024-01-10","commit":"a3dfe51","type":"unknown","kind":"introduced","lines":[1,3,4]},{"date":"2024-01-11","commit":"1dbc41d","type":"bugfix","kind":"body_changed","task":"IOS-120","lines":[2,3],"confidence":"medium"}],"moves":[],"protected_lines":[{"line":2,"protects":"IOS-120","reason":"fix: prevent negative card counts (IOS-120)","broke_before":[],"tests":[{"id":"CardsTests/CardTests/testNegative()","strength":"history","run":"swift test --filter '^CardsTests\\.CardTests/testNegative(/|$)'"}]}],"skipped":{"formatting":0,"moves":0},"truncated":null,"warnings":[]}

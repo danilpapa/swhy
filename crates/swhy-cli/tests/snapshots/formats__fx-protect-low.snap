@@ -1,0 +1,5 @@
+---
+source: crates/swhy-cli/tests/formats.rs
+expression: body
+---
+{"schema":"swhy/1","file":"Limits.swift","lines":[1,4],"rev":"04bdbd1","symbols":["swift:<global>.update()"],"events":[{"date":"2024-02-01","commit":"606ee2c","type":"bugfix","kind":"introduced","lines":[1,2,3,4],"confidence":"medium"},{"date":"2024-02-02","commit":"04bdbd1","type":"feature","kind":"body_changed","lines":[2,3],"confidence":"medium"}],"moves":[],"protected_lines":[{"line":1,"protects":"606ee2c30ca8c03940270d240d84344ad4946cf9","reason":"fix: retry limit","broke_before":[],"tests":[]},{"line":2,"protects":"606ee2c30ca8c03940270d240d84344ad4946cf9","reason":"fix: retry limit","broke_before":[],"tests":[]}],"skipped":{"formatting":0,"moves":0},"truncated":null,"warnings":[]}

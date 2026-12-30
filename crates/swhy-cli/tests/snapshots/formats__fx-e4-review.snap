@@ -1,0 +1,5 @@
+---
+source: crates/swhy-cli/tests/formats.rs
+expression: body
+---
+{"schema":"swhy/1","file":"New.swift","lines":[1,4],"rev":"b5f3aec","symbols":["swift:New.load(for:)","swift:New.same()"],"events":[{"date":"2024-03-01","commit":"21b2e5d","type":"unknown","kind":"introduced","lines":[2,3]},{"date":"2024-03-02","commit":"b5f3aec","type":"unknown","kind":"renamed","lines":[2]}],"moves":[{"date":"2024-03-02","kind":"moved_file","from":"Old.swift","to":"New.swift"}],"protected_lines":[],"skipped":{"formatting":0,"moves":0},"truncated":null,"warnings":[]}

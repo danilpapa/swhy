@@ -1,0 +1,5 @@
+---
+source: crates/swhy-cli/tests/formats.rs
+expression: body
+---
+{"schema":"swhy/1","file":"Sources/App/Farewell.swift","lines":[1,3],"rev":"bad3f5e","symbols":["swift:<global>.farewell()"],"events":[{"date":"2024-01-13","commit":"83d6e0e","type":"unknown","kind":"introduced","lines":[1,2,3]}],"moves":[],"protected_lines":[],"skipped":{"formatting":0,"moves":0},"truncated":null,"warnings":[]}

@@ -1,0 +1,5 @@
+---
+source: crates/swhy-cli/tests/formats.rs
+expression: body
+---
+{"schema":"swhy/1","file":"Cards/CardViewModel+Reload.swift","lines":[1,9],"rev":"917c1cb","symbols":["swift:CardViewModel.reloadCards()"],"events":[{"date":"2024-01-10","commit":"b63dc21","type":"unknown","kind":"introduced","lines":[4,5,6,7,8]},{"date":"2024-02-15","commit":"917c1cb","type":"bugfix","kind":"body_changed","lines":[5,6],"confidence":"low"}],"moves":[{"date":"2024-02-01","kind":"moved_file","from":"Cards/CardViewModel.swift","to":"Cards/CardViewModel+Reload.swift"}],"protected_lines":[{"line":5,"protects":"917c1cb2dda0bdab223ff8077f935b2b56fb65cf","reason":"Fix duplicated cards after reload","broke_before":[],"tests":[]},{"line":6,"protects":"917c1cb2dda0bdab223ff8077f935b2b56fb65cf","reason":"Fix duplicated cards after reload","broke_before":[],"tests":[]}],"skipped":{"formatting":1,"moves":1},"truncated":null,"warnings":[]}
