@@ -88,3 +88,5 @@ existing logic, especially checks that look redundant. Typical size: 300-1500 to
 - [ ] Проверка через `npx @modelcontextprotocol/inspector swhy mcp` без ошибок.
 - [ ] На всех fixture ответ `compact` ≤ 1500 токенов; одинаковый запрос дважды даёт побайтово одинаковый ответ.
 - [ ] Claude Code с `.mcp.json` видит сервер и вызывает `code_history` в ручной проверке.
+
+По уточнению пользователя от 30 декабря 2026 года в цитатах ТЗ клиентом для проверки E14 служит Codex. См. ADR-62.
