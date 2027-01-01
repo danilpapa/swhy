@@ -1,4 +1,4 @@
-[← MR #14](MR-14-E13-guard.md) · [PR #13](https://github.com/danilpapa/swhy/pull/13) · [Все этапы](README.md) · [Для человека](../changelog/MR-15-E14-response.md)
+[← MR #14](MR-14-E13-guard.md) · [PR #13](https://github.com/danilpapa/swhy/pull/13) · [Все этапы](README.md) · [Для человека](../changelog/MR-15-E14-response.md) · [MR #16 →](MR-16-E15-tauri.md)
 
 # MR #15 · E14 — Форматы ответа, CLI и MCP
 

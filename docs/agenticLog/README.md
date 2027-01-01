@@ -23,10 +23,11 @@
 | [MR #13](MR-13-E12-tests.md) | E12 · Связь с тестами | 2026-12-27 | История, покрытие и откат одного фрагмента | 268 |
 | [MR #14](MR-14-E13-guard.md) | E13 · Проверка перед коммитом | 2026-12-29 | Индекс, диапазон ревизий, MCP и pre-commit | 276 |
 | [MR #15](MR-15-E14-response.md) | E14 · Форматы, CLI и MCP | 2026-12-30 | Форматы истории, бюджет и четыре инструмента MCP | 281 |
+| [MR #16](MR-16-E15-tauri.md) | E15 · Окно истории | 2027-01-01 | CodeMirror, защита строк и запуск тестов | — |
 
 ```mermaid
 flowchart LR
-    M1["MR #1 · E0<br/>каркас"] --> M2["MR #2 · E1<br/>замер и эталон"] --> M3["MR #3 · E2<br/>разбор кода"] --> M4["MR #4 · E3<br/>история строк v0"] --> M5["MR #5 · E4<br/>история символа"] --> M6["MR #6 · E5<br/>переезды"] --> M7["MR #7 · E6<br/>изменения Swift"] --> M8["MR #8 · E7<br/>происхождение строк"] --> M9["MR #9 · E8<br/>тип коммита"] --> M10["MR #10 · E9<br/>ObjC → Swift"] --> M11["MR #11 · E10<br/>защитные строки"] --> M12["MR #12 · E11<br/>цепочки регрессий"] -.-> M13["MR #13 · E12<br/>связь с тестами"] --> M14["MR #14 · E13<br/>защита"] --> M15["MR #15 · E14<br/>CLI и MCP"]
+    M1["MR #1 · E0<br/>каркас"] --> M2["MR #2 · E1<br/>замер и эталон"] --> M3["MR #3 · E2<br/>разбор кода"] --> M4["MR #4 · E3<br/>история строк v0"] --> M5["MR #5 · E4<br/>история символа"] --> M6["MR #6 · E5<br/>переезды"] --> M7["MR #7 · E6<br/>изменения Swift"] --> M8["MR #8 · E7<br/>происхождение строк"] --> M9["MR #9 · E8<br/>тип коммита"] --> M10["MR #10 · E9<br/>ObjC → Swift"] --> M11["MR #11 · E10<br/>защитные строки"] --> M12["MR #12 · E11<br/>цепочки регрессий"] -.-> M13["MR #13 · E12<br/>связь с тестами"] --> M14["MR #14 · E13<br/>защита"] --> M15["MR #15 · E14<br/>CLI и MCP"] --> M16["MR #16 · E15<br/>Tauri"]
 ```
 
 ## Как читать файл MR
@@ -43,6 +44,8 @@ flowchart LR
 
 ## Проект сейчас
 
+В [PR #14](https://github.com/danilpapa/swhy/pull/14) добавлено [окно истории E15](MR-16-E15-tauri.md). На fx-chain подтверждён уровень guarding. На Signal-iOS показана связь по истории.
+
 В [PR #13](https://github.com/danilpapa/swhy/pull/13) подготовлен [E14](MR-15-E14-response.md). Историю строк и символов можно читать в терминале и запрашивать через MCP из Codex. Независимая проверка пройдена.
 
 В `main` вошёл [поиск защитных строк](MR-11-E10-protect.md) через [PR #9](https://github.com/danilpapa/swhy/pull/9). В [PR #10](https://github.com/danilpapa/swhy/pull/10) добавлены [цепочки регрессий](MR-12-E11-chains.md). В [PR #11](https://github.com/danilpapa/swhy/pull/11) добавлена [проверка тестов](MR-13-E12-tests.md). В ветке `feature/e13` добавлена [проверка перед коммитом](MR-14-E13-guard.md). Для замеров используется Signal-iOS.
@@ -56,7 +59,7 @@ flowchart LR
     CLI["swhy-cli<br/>бинарь swhy"] --> MCP["swhy-mcp"]
     CLI --> CORE
     MCP --> CORE["swhy-core<br/>model · parse · cache<br/>git · query · response"]
-    APP["swhy-app<br/>заготовка"] --> CORE
+    APP["swhy-app<br/>Tauri + CodeMirror"] --> CORE
     EVAL["swhy-eval<br/>замеры"] --> CORE
     EVAL --> FX["swhy-fixtures"]
     CORE -. процесс .-> SS["tools/swhy-swiftsyntax"]

@@ -29,6 +29,7 @@
 | [MR #13](MR-13-E12-tests.md) | E12 · Связь с тестами | Какой тест поймает возврат ошибки | [PR #11](https://github.com/danilpapa/swhy/pull/11) |
 | [MR #14](MR-14-E13-guard.md) | E13 · Проверка перед коммитом | Предупреждения о правках защитных строк | [PR #12](https://github.com/danilpapa/swhy/pull/12), принят пользователем |
 | [MR #15](MR-15-E14-response.md) | E14 · Форматы, CLI и MCP | История строк и методов для разработчика и Codex | [PR #13](https://github.com/danilpapa/swhy/pull/13), принят |
+| [MR #16](MR-16-E15-tauri.md) | E15 · Окно истории | История выделения, щиты и запуск тестов | [PR #14](https://github.com/danilpapa/swhy/pull/14) |
 
 ```mermaid
 flowchart LR
@@ -37,6 +38,8 @@ flowchart LR
 ```
 
 ## Проект сейчас
+
+В [PR #14](https://github.com/danilpapa/swhy/pull/14) добавлено [окно истории E15](MR-16-E15-tauri.md). На fx-chain подтверждён уровень guarding. На Signal-iOS показана связь по истории.
 
 В [PR #13](https://github.com/danilpapa/swhy/pull/13) подготовлен [E14](MR-15-E14-response.md). Историю строк и символов можно читать в терминале и запрашивать через MCP из Codex. Независимая проверка пройдена.
 
