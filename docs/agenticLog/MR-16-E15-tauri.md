@@ -38,8 +38,8 @@ flowchart LR
 
 | Вход | Что происходит |
 |---|---|
-| [main.ts:310](../../app/ui/src/main.ts#L310), [lib.rs:96](../../app/src-tauri/src/lib.rs#L96) | Путь из события drop передаётся в open_repo. Ядро находит корень, file_at читает Git blob. |
-| [main.ts:344](../../app/ui/src/main.ts#L344) | Последняя включённая позиция равна to − 1. Если выделение заканчивается в начале следующей строки, она не попадёт в диапазон. Счётчик запросов отбрасывает запоздавшие ответы. |
+| [main.ts:330](../../app/ui/src/main.ts#L330), [lib.rs:96](../../app/src-tauri/src/lib.rs#L96) | Путь из события drop передаётся в open_repo. Ядро находит корень, file_at читает Git blob. |
+| [main.ts:364](../../app/ui/src/main.ts#L364) | Последняя включённая позиция равна to − 1. Если выделение заканчивается в начале следующей строки, она не попадёт в диапазон. Счётчик запросов отбрасывает запоздавшие ответы. |
 | [query.rs:339](../../crates/swhy-core/src/query.rs#L339) | query_with_details возвращает историю, имена авторов исправлений, URL и сведения о скрытых коммитах. Схема swhy/1 прежняя. |
 | [lib.rs:125](../../app/src-tauri/src/lib.rs#L125), [guarding.rs:208](../../crates/swhy-core/src/tests/guarding.rs#L208) | run_selected проверяет ID по найденным тестам и запускает его в отдельном worktree. Канал передаёт running, затем passed или failed. |
 
@@ -50,9 +50,9 @@ flowchart LR
 В [main.ts:81](../../app/ui/src/main.ts#L81) два поля CodeMirror. Одно хранит метки последнего события и защиты для строк, второе подсвечивает выделенный диапазон. Подсказка щита содержит ключ и причину. В smoke.mjs проверяются номер строки, текст подсказки, подсветка и SHA.
 </details>
 
-<details><summary>Почему у одной задачи есть ссылка, а у другой только ключ?</summary>
+<details><summary>Куда ведёт ссылка без трекера?</summary>
 
-[Tracker::browser_url](../../crates/swhy-core/src/tracker/mod.rs#L184) использует адрес Jira из конфигурации или URL самой задачи. Без трекера у IOS-200 нет адреса. Команда open_task отбрасывает локальные ссылки и URL с учётными данными. Это проверяет task_links_reject_local_files_and_credentials.
+[Tracker::browser_url](../../crates/swhy-core/src/tracker/mod.rs#L184) использует адрес Jira из конфигурации или URL самой задачи. Команда open_task отклоняет переданные извне локальные ссылки и URL с учётными данными. Когда адреса нет, [local_card](../../app/src-tauri/src/lib.rs#L177) создаёт временную HTML-страницу с данными истории. Тест offline_card_escapes_git_text_and_expires_on_drop проверяет экранирование и удаление файла. Решение описано в ADR-65.
 </details>
 
 <details><summary>Откуда берётся guarding?</summary>
@@ -74,6 +74,6 @@ cargo build --release -p swhy-app --example history
 )
 ```
 
-В workspace прошли 284 теста, падений нет. Четыре проверки приложения заменили одну проверку версии ядра из E0. В [тестах приложения](../../app/src-tauri/src/tests.rs) проверяются история и ревизия, отклонение неизвестного теста, успешный запуск XCTest на macOS и фильтрация ссылок. Браузерная проверка передаёт в окно результат [snapshot](../../app/src-tauri/src/lib.rs#L206) и воспроизводит событие drop. Она не проверяет перетаскивание из Finder.
+В workspace прошли 285 тестов, падений нет. Пять проверок приложения заменили одну проверку версии ядра из E0. В [тестах приложения](../../app/src-tauri/src/tests.rs) проверяются история и ревизия, отклонение неизвестного теста, успешный запуск XCTest на macOS и фильтрация ссылок. Браузерная проверка передаёт в окно результат [snapshot](../../app/src-tauri/src/lib.rs#L246) и воспроизводит событие drop. Она не проверяет перетаскивание из Finder.
 
-В Signal-iOS на строке 167 видны исправление Fix mention overflow handling и тест HydratedMessageBodyTest уровня history. На этой строке нет цепочки задач. Подтверждение guarding ограничено сборкой Signal на Xcode 26.0, см. [E12](MR-13-E12-tests.md).
+В двух раундах проверки пройдены 35 из 36 пунктов. Открыт пункт 35. В Signal-iOS на строке 167 видны исправление Fix mention overflow handling и тест HydratedMessageBodyTest уровня history. На этой строке нет цепочки задач. Подтверждение guarding ограничено сборкой Signal на Xcode 26.0, см. [E12](MR-13-E12-tests.md).
