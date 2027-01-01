@@ -320,14 +320,36 @@ pub fn history_response(out: &HistoryOutput) -> History {
     }
 }
 
+/// Extra desktop presentation data kept outside the swhy/1 wire format.
+#[derive(Default, serde::Serialize)]
+pub struct Details {
+    pub experts: std::collections::BTreeSet<String>,
+    pub urls: std::collections::BTreeMap<String, String>,
+    pub technical: Vec<TechnicalCommit>,
+}
+
+#[derive(serde::Serialize)]
+pub struct TechnicalCommit {
+    pub commit: String,
+    pub date: String,
+    pub kind: &'static str,
+}
+
+/// Collect the additional fields during the same walk as the compact answer.
+pub fn query_with_details(req: &Request) -> (Response, Details) {
+    let mut details = Details::default();
+    let response = respond(req, None, None, Some(&mut details));
+    (response, details)
+}
+
 /// History of a range of lines: the one function behind every entry point.
 pub fn query(req: &Request) -> Response {
-    respond(req, None, None)
+    respond(req, None, None, None)
 }
 
 /// Focused view of the same swhy/1 response. Only explicit verification may run code.
 pub fn related_tests(req: &Request, verify: bool, limit: usize) -> Response {
-    respond(req, Some((verify, limit)), None)
+    respond(req, Some((verify, limit)), None, None)
 }
 
 /// Resolve an unqualified repository-wide key using E2 path/position order.
@@ -371,16 +393,21 @@ pub fn symbol(
     let mut req = Request::new(repo.workdir().unwrap_or(cwd), file, snapshot.lines);
     req.rev = start.to_string();
     req.include_diffs = include_diffs;
-    Ok(respond(&req, None, Some((&snapshot.key.0, key))))
+    Ok(respond(&req, None, Some((&snapshot.key.0, key)), None))
 }
 
-fn respond(req: &Request, tests: Option<(bool, usize)>, symbol: Option<(&str, &str)>) -> Response {
+fn respond(
+    req: &Request,
+    tests: Option<(bool, usize)>,
+    symbol: Option<(&str, &str)>,
+    details: Option<&mut Details>,
+) -> Response {
     match run_history(req, WalkOptions::default()) {
         Ok(mut out) => {
             if let Some((local, _)) = symbol {
                 out.symbols = vec![local.into()];
             }
-            match symbol_response(req, &out, tests) {
+            match symbol_response(req, &out, tests, details) {
                 Ok(mut answer) => {
                     if let Some((_, key)) = symbol {
                         answer.symbols = vec![key.into()];
@@ -405,6 +432,7 @@ fn symbol_response(
     req: &Request,
     out: &HistoryOutput,
     tests: Option<(bool, usize)>,
+    mut details: Option<&mut Details>,
 ) -> Result<History, QueryError> {
     let mut answer = history_response(out);
     let repo = Repo::discover(&req.cwd)?;
@@ -413,26 +441,44 @@ fn symbol_response(
         answer.warnings.push(warning.into());
         crate::tracker::Tracker::default()
     });
-    let enrich = |event: &mut EventOut, id, warnings: &mut Vec<String>| {
-        let v = tracker.classify(&repo, &cache, id);
-        event.commit_type = v.commit_type;
-        // An unknown type makes no claim about the certainty of the line walk.
-        if v.commit_type != CommitType::Unknown {
-            event.confidence = confidence_out(
-                v.confidence
-                    .max(event.confidence.unwrap_or(Confidence::High)),
-            );
-        }
-        if let Some(task) = v.tasks.into_iter().next() {
-            event.task = Some(task.key.0);
-            event.title = (!task.title.is_empty()).then_some(task.title);
-            event.summary = (!task.summary.is_empty()).then_some(task.summary);
-        }
-        warnings.extend(v.warnings);
-    };
+    let enrich =
+        |event: &mut EventOut, id, warnings: &mut Vec<String>, details: Option<&mut Details>| {
+            let v = tracker.classify(&repo, &cache, id);
+            event.commit_type = v.commit_type;
+            if let Some(details) = details {
+                if v.commit_type == CommitType::Bugfix
+                    && let Ok(info) = repo.commit_info(id)
+                {
+                    details.experts.insert(info.author);
+                }
+                for task in &v.tasks {
+                    if let Some(url) = tracker.browser_url(task) {
+                        details.urls.insert(task.key.0.clone(), url);
+                    }
+                }
+            }
+            // An unknown type makes no claim about the certainty of the line walk.
+            if v.commit_type != CommitType::Unknown {
+                event.confidence = confidence_out(
+                    v.confidence
+                        .max(event.confidence.unwrap_or(Confidence::High)),
+                );
+            }
+            if let Some(task) = v.tasks.into_iter().next() {
+                event.task = Some(task.key.0);
+                event.title = (!task.title.is_empty()).then_some(task.title);
+                event.summary = (!task.summary.is_empty()).then_some(task.summary);
+            }
+            warnings.extend(v.warnings);
+        };
     if out.symbols.is_empty() || !out.history.warnings.is_empty() {
         for (event, source) in answer.events.iter_mut().zip(&out.history.events) {
-            enrich(event, source.info.id, &mut answer.warnings);
+            enrich(
+                event,
+                source.info.id,
+                &mut answer.warnings,
+                details.as_deref_mut(),
+            );
             if out.warnings.iter().any(|w| w.starts_with("parse_error")) {
                 event.confidence = Some(Confidence::Low);
             }
@@ -707,8 +753,17 @@ fn symbol_response(
     for (line, sha) in answer.protected_lines.iter_mut().zip(protected_fixes) {
         line.broke_before = crate::chains::related(&links, &sha, false);
     }
-    for (technical, moving) in skipped.into_values() {
+    for (sha, (technical, moving)) in skipped {
         if technical {
+            if let Some(details) = details.as_deref_mut() {
+                let id = gix::ObjectId::from_hex(sha.as_bytes())
+                    .map_err(|e| QueryError::new(ErrorCode::Internal, e.to_string()))?;
+                details.technical.push(TechnicalCommit {
+                    commit: repo.short_id(id),
+                    date: repo.commit_info(id)?.date(),
+                    kind: if moving { "moves" } else { "formatting" },
+                });
+            }
             // swhy/1 has just two counters. A rename without a path move
             // counts with other technical edits to the source spelling.
             if moving {
@@ -722,7 +777,7 @@ fn symbol_response(
     for ((_, sha), mut event) in events {
         let id = gix::ObjectId::from_hex(sha.as_bytes())
             .map_err(|e| QueryError::new(ErrorCode::Internal, e.to_string()))?;
-        enrich(&mut event, id, &mut answer.warnings);
+        enrich(&mut event, id, &mut answer.warnings, details.as_deref_mut());
         if req.include_diffs {
             let selection = selections.remove(&sha).unwrap_or_default();
             attach_diff(&repo, id, &selection, &mut event, &mut answer.warnings);
@@ -732,6 +787,11 @@ fn symbol_response(
         }
         event.caused = crate::chains::related(&links, &sha, true);
         answer.events.push(event);
+    }
+    if let Some(details) = details {
+        details
+            .technical
+            .sort_by(|a, b| (&a.date, &a.commit).cmp(&(&b.date, &b.commit)));
     }
     answer.moves = moves;
     answer.warnings.sort();
