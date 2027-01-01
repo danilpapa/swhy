@@ -45,6 +45,8 @@ rusqlite = { version = "=0.41.1", features = ["bundled"] }
 schemars = "1"
 strsim = "=0.11.1"
 toml = "=1.2.1"
+tauri = "=2.12.5"
+tauri-build = "2"
 tree-sitter = "=0.27.2"
 tree-sitter-objc = "=3.0.2"
 tree-sitter-swift = "=0.7.4"
