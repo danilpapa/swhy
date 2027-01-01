@@ -22,6 +22,19 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+          cache-dependency-path: app/ui/package-lock.json
+
+      - name: Check and build the desktop UI
+        working-directory: app/ui
+        run: |
+          npm ci
+          npm run typecheck
+          npm run build
+
       # The version is pinned in rust-toolchain.toml.
       - name: Install the Rust toolchain
         run: rustup toolchain install || rustup show

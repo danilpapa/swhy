@@ -1,0 +1,246 @@
+* {
+  box-sizing: border-box;
+}
+body {
+  margin: 0;
+  color: #192f42;
+  background: #f6f8fa;
+  font:
+    14px/1.5 -apple-system,
+    BlinkMacSystemFont,
+    sans-serif;
+}
+header {
+  height: 60px;
+  background: #132638;
+  color: white;
+  display: flex;
+  align-items: center;
+  gap: 24px;
+  padding: 0 24px;
+}
+header strong {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-weight: 500;
+}
+.brand {
+  font-size: 23px;
+  letter-spacing: -1px;
+  color: #75e4c6;
+}
+header code {
+  margin-left: auto;
+  color: #b5cddd;
+}
+main {
+  height: calc(100vh - 60px);
+  display: flex;
+}
+section {
+  flex: 1;
+  min-width: 0;
+  background: white;
+}
+.drop {
+  margin: 36px;
+  border: 2px dashed #b6c8d3;
+  border-radius: 20px;
+  display: grid;
+  place-content: center;
+  text-align: center;
+}
+.drop div {
+  font-size: 44px;
+  color: #067968;
+}
+.notice {
+  position: absolute;
+  top: 66%;
+  width: 100%;
+  text-align: center;
+}
+h1,
+h2,
+h3,
+p {
+  margin: 0;
+}
+h2 {
+  display: inline;
+  font-size: 23px;
+  letter-spacing: -0.6px;
+}
+h3 {
+  margin: 22px 0 10px;
+  font-size: 16px;
+}
+p,
+small,
+summary {
+  color: #54697c;
+  margin-top: 6px;
+}
+small {
+  display: block;
+  font-size: 12px;
+}
+code,
+.cm-editor .cm-scroller {
+  font-family: Menlo, monospace;
+}
+code {
+  font-size: 12px;
+}
+.cm-editor {
+  height: 100%;
+}
+.cm-editor.cm-focused {
+  outline: none;
+}
+.cm-editor .cm-scroller {
+  font-size: 14px;
+  line-height: 1.75;
+}
+.cm-editor .cm-content {
+  padding: 20px 0;
+}
+.cm-editor .cm-line {
+  padding: 0 16px;
+}
+.cm-editor .cm-gutters {
+  background: #f8fafc;
+  color: #778898;
+  border-color: #e4ebf0;
+}
+.cm-editor .cm-lineNumbers .cm-gutterElement {
+  padding-right: 10px;
+}
+.cm-editor .guards {
+  width: 26px;
+  text-align: center;
+}
+.cm-content ::selection,
+.cm-content::selection {
+  background: #b9eedd;
+}
+.shield {
+  cursor: help;
+  color: #00715d;
+  font: 18px/22px system-ui;
+}
+aside {
+  width: 39%;
+  min-width: 360px;
+  overflow: auto;
+  overflow-wrap: anywhere;
+  padding: 24px 28px 40px;
+  border-left: 1px solid #dfe7ed;
+}
+.range,
+.badge {
+  color: #056a58;
+  background: #d8f4eb;
+  padding: 4px 9px;
+  border-radius: 6px;
+  font-size: 12px;
+  font-weight: 600;
+}
+.range {
+  float: right;
+  margin-top: 4px;
+}
+.timeline {
+  margin: 20px 0 8px 5px;
+}
+article {
+  position: relative;
+  padding: 0 0 15px 20px;
+  border-left: 2px solid #c8d8df;
+}
+article:last-child {
+  border-color: transparent;
+  padding-bottom: 5px;
+}
+article:before {
+  content: "";
+  position: absolute;
+  left: -6px;
+  top: 5px;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: #128471;
+  box-shadow: 0 0 0 4px #f6f8fa;
+}
+.meta {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-size: 13px;
+  margin-bottom: 3px;
+}
+time,
+.meta code {
+  color: #526a80;
+}
+.meta code {
+  margin-left: auto;
+}
+.cause {
+  color: #ad4519;
+  display: inline;
+  margin-left: 10px;
+}
+a,
+summary,
+button {
+  cursor: pointer;
+}
+a {
+  color: #1264a2;
+}
+details {
+  margin: 10px 0;
+}
+.guard {
+  background: #e5f5ef;
+  color: #006250;
+  border-left: 3px solid #12947e;
+  padding: 10px 14px;
+  margin-top: 14px;
+}
+.guard p {
+  font-size: 13px;
+  margin: 2px 0;
+}
+.test {
+  background: white;
+  border: 1px solid #dae3eb;
+  border-radius: 9px;
+  padding: 12px;
+  margin: 6px 0;
+}
+.test code {
+  display: block;
+  margin-bottom: 10px;
+}
+button {
+  border: none;
+  background: #173c54;
+  color: white;
+  padding: 7px 14px;
+  border-radius: 6px;
+  margin-left: 12px;
+  font-weight: 500;
+}
+button:hover {
+  background: #036d60;
+}
+button:disabled {
+  opacity: 0.6;
+}
+.error {
+  color: #a6361b;
+}

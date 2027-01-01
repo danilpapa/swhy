@@ -1,56 +1,95 @@
-// Run from app/ui with a verified fx-chain --with-test checkout and the CLI.
-import { chromium } from 'playwright-core'
-import { createServer } from 'vite'
-import { execFileSync } from 'node:child_process'
-import { readFileSync } from 'node:fs'
-import { resolve } from 'node:path'
-import assert from 'node:assert/strict'
+// Run from app/ui with a verified fx-chain --with-test checkout and the history example.
+import { chromium } from "playwright-core";
+import { createServer } from "vite";
+import { execFileSync } from "node:child_process";
+import { resolve } from "node:path";
+import assert from "node:assert/strict";
 
-const [, , checkout, file = 'Sources/UI/Cell.swift', number = '3', screenshot] = process.argv
-const root = resolve(checkout)
-const line = Number(number)
-const rev = execFileSync('git', ['rev-parse', 'HEAD'], {cwd:root,encoding:'utf8'}).trim()
-const history = JSON.parse(execFileSync(resolve('../../target/release/swhy'), [file, number+'-'+number], {cwd:root}))
-const code = readFileSync(resolve(root,file),'utf8')
-const server = await createServer({ server: { host:'127.0.0.1' } })
-await server.listen()
-const browser = await chromium.launch({ channel:'chrome' })
+const [, , checkout, file = "Sources/UI/Cell.swift", number = "3", screenshot] =
+  process.argv;
+const root = resolve(checkout);
+const line = Number(number);
+const data = JSON.parse(
+  execFileSync(
+    resolve("../../target/release/examples/history"),
+    [resolve(root, file), number],
+    { maxBuffer: 16000000 },
+  ),
+);
+const {
+  code,
+  result: { history },
+} = data;
+const server = await createServer({ server: { host: "127.0.0.1" } });
+await server.listen();
+const browser = await chromium.launch({ channel: "chrome" });
 try {
-  const page = await browser.newPage({viewport:{width:1260,height:780}})
-  page.on('pageerror', console.error)
-  await page.route('**/', route => route.fulfill({ contentType:'text/html', body:'<meta charset=utf-8><div id="app"></div>' }))
-  await page.goto(server.resolvedUrls.local[0])
-  await page.evaluate(async data => {
-    const {mockWindows,mockIPC} = await import('/node_modules/@tauri-apps/api/mocks.js')
-    mockWindows('main')
-    mockIPC((cmd,args) => {
-      if(cmd==='open_repo') return data
-      if(cmd==='file_at') return data.code
-      if(cmd==='query') {
-        window.range = [args.start,args.end]
-        return data.result
-      }
-      throw Error(cmd)
-    },{shouldMockEvents:true})
-    await import('/src/main.ts')
-    const {emit} = await import('/node_modules/@tauri-apps/api/event.js')
-    await emit('tauri://drag-drop',{paths:[data.root+'/'+data.file]})
-  }, {root,file,rev,code,result:{history,experts:[],urls:{},technical:[]}})
-  const editor = page.locator('.cm-content')
-  await editor.waitFor()
-  await page.locator('.cm-scroller').evaluate((el,n)=>el.scrollTop=(n-10)*parseFloat(getComputedStyle(el.querySelector('.cm-line')).lineHeight),line)
-  const row = page.locator('.cm-line').filter({hasText:code.split('\n')[line-1].trim()}).first()
-  await row.dblclick()
-  await page.locator('.shield').first().waitFor({timeout:10000})
-  assert.deepEqual(await page.evaluate(()=>window.range),[line,line])
-  if(file==='Sources/UI/Cell.swift'){
-    assert.match(await page.locator('aside').innerText(),/вызвал IOS-200/)
-    assert.equal(await page.locator('.shield').getAttribute('title'),'IOS-200 · '+history.protected_lines[0].reason)
-    await page.getByText('guarding',{exact:true}).waitFor()
-    await page.getByRole('button',{name:'Запустить'}).waitFor()
+  const page = await browser.newPage({
+    viewport: { width: 1260, height: 780 },
+  });
+  page.on("pageerror", console.error);
+  await page.route("**/", (route) =>
+    route.fulfill({
+      contentType: "text/html",
+      body: '<meta charset=utf-8><div id="app"></div>',
+    }),
+  );
+  await page.goto(server.resolvedUrls.local[0]);
+  await page.evaluate(async (data) => {
+    const { mockWindows, mockIPC } =
+      await import("/node_modules/@tauri-apps/api/mocks.js");
+    mockWindows("main");
+    mockIPC(
+      (cmd, args) => {
+        if (cmd === "open_repo") return data;
+        if (cmd === "file_at") return data.code;
+        if (cmd === "query") {
+          window.range = [args.start, args.end];
+          return data.result;
+        }
+        throw Error(cmd);
+      },
+      { shouldMockEvents: true },
+    );
+    await import("/src/main.ts");
+    const { emit } = await import("/node_modules/@tauri-apps/api/event.js");
+    await new Promise((resolve) => setTimeout(resolve, 20));
+    await emit("tauri://drag-drop", {
+      position: { x: 1, y: 1 },
+      paths: [data.root + "/" + data.file],
+    });
+  }, data);
+  const editor = page.locator(".cm-content");
+  await editor.waitFor();
+  await page
+    .locator(".cm-scroller")
+    .evaluate(
+      (el, n) =>
+        (el.scrollTop =
+          (n - 10) *
+          parseFloat(
+            getComputedStyle(el.querySelector(".cm-line")).lineHeight,
+          )),
+      line,
+    );
+  const row = page
+    .locator(".cm-line")
+    .filter({ hasText: code.split("\n")[line - 1].trim() })
+    .first();
+  await row.dblclick();
+  await page.locator(".shield").first().waitFor({ timeout: 10000 });
+  assert.deepEqual(await page.evaluate(() => window.range), [line, line]);
+  if (file === "Sources/UI/Cell.swift") {
+    assert.match(await page.locator("aside").innerText(), /вызвал IOS-200/);
+    assert.equal(
+      await page.locator(".shield").getAttribute("title"),
+      "IOS-200 · " + history.protected_lines[0].reason,
+    );
+    await page.getByText("guarding", { exact: true }).waitFor();
+    await page.getByRole("button", { name: "Запустить" }).waitFor();
   }
-  if(screenshot) await page.screenshot({path:screenshot})
+  if (screenshot) await page.screenshot({ path: screenshot });
 } finally {
-  await browser.close()
-  await server.close()
+  await browser.close();
+  await server.close();
 }
