@@ -1,12 +1,5 @@
 //! `swhy`: history of Swift and Objective-C code.
 //!
-//! Commands of docs/TZ.md («Интерфейсы») so far:
-//!
-//! - `swhy <file> <start>-<end> [--rev <rev>]` — history of lines (E3: the
-//!   text-level history v0), answer `swhy/1` on stdout;
-//! - `swhy cache stats | clear | warm <path>` — the cache;
-//! - `swhy mcp` — the MCP server on stdio (E0).
-//!
 //! Exit codes: 0 — answer; 3 — error (the error answer `swhy/1` is on
 //! stdout); 2 — wrong usage (clap).
 
@@ -38,6 +31,13 @@ struct Cli {
     history: HistoryArgs,
 }
 
+#[derive(Debug, Clone, Copy, clap::ValueEnum)]
+enum Format {
+    Compact,
+    Full,
+    Text,
+}
+
 /// `swhy <file> <start>-<end>`
 #[derive(Debug, Args)]
 struct HistoryArgs {
@@ -50,10 +50,20 @@ struct HistoryArgs {
     /// Revision to start from
     #[arg(long, default_value = "HEAD")]
     rev: String,
+    #[arg(long,value_enum,default_value_t=Format::Compact)]
+    format: Format,
 }
 
 #[derive(Debug, Subcommand)]
 enum Command {
+    /// History of a symbol, e.g. 'swift:CardViewModel.reloadCards()'
+    Symbol {
+        key: String,
+        #[arg(long, default_value = "HEAD")]
+        rev: String,
+        #[arg(long,value_enum,default_value_t=Format::Compact)]
+        format: Format,
+    },
     /// Check staged changes or an explicit pair of revisions for protected lines
     Guard {
         #[arg(long, conflicts_with = "diff")]
@@ -152,7 +162,17 @@ fn history(args: HistoryArgs) -> ExitCode {
     };
     let mut request = Request::new(cwd(), file, lines);
     request.rev = args.rev;
-    print(&query::query(&request))
+    request.include_diffs = matches!(args.format, Format::Full);
+    display(&query::query(&request), args.format)
+}
+
+fn display(response: &Response, format: Format) -> ExitCode {
+    if let (Format::Text, Response::History(h)) = (format, response) {
+        println!("{}", h.timeline());
+        ExitCode::SUCCESS
+    } else {
+        print(response)
+    }
 }
 
 fn cache_command(action: CacheAction) -> ExitCode {
@@ -220,6 +240,12 @@ enum FailOn {
 fn main() -> ExitCode {
     let cli = Cli::parse();
     match cli.command {
+        Some(Command::Symbol { key, rev, format }) => {
+            match query::symbol(&cwd(), &key, &rev, matches!(format, Format::Full)) {
+                Ok(answer) => display(&answer, format),
+                Err(e) => error(e.code, e.message),
+            }
+        }
         Some(Command::Guard {
             diff,
             run_tests,

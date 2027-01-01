@@ -1,0 +1,5 @@
+---
+source: crates/swhy-cli/tests/formats.rs
+expression: body
+---
+{"schema":"swhy/1","file":"App/Config.swift","lines":[1,11],"rev":"7a1d762","symbols":["swift:Config.retries","swift:Config.timeout","swift:Config.isValid()"],"events":[{"date":"2020-03-01","commit":"8498749","type":"unknown","kind":"introduced","lines":[5,6,8,9,10]}],"moves":[],"protected_lines":[],"skipped":{"formatting":1,"moves":0},"truncated":null,"warnings":[]}

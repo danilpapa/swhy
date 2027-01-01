@@ -1,0 +1,14 @@
+---
+source: crates/swhy-cli/tests/formats.rs
+expression: "run(&repo, &[file, \"3-3\", \"--format\", \"text\"])"
+---
+Sources/UI/Cell.swift:3-3 @ c51d0bc
+swift:Row.last(_:)
+2023-12-31  2ec41bf  Feature · introduced
+2024-01-01  9f0b248  Bugfix · body changed
+2024-01-02  e2615c2  Bugfix · body changed  IOS-100  → caused IOS-200
+2024-01-03  Module changed  App → UI
+2024-01-04  c51d0bc  Bugfix · body changed  IOS-200
+Hidden technical commits: 1 (0 formatting, 1 moves)
+Protected line 3  IOS-200  fix: IOS-200 prevent index out of bounds crash
+  Previous fixes: IOS-100

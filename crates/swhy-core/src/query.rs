@@ -7,6 +7,7 @@
 //! history comes from [`crate::git::walk::line_history`] with the
 //! `file_commits` cache table. Nothing is computed before the request.
 
+mod diff;
 use std::path::PathBuf;
 
 use crate::{
@@ -48,6 +49,8 @@ pub struct Request {
     /// Start revision, `HEAD` by default.
     pub rev: String,
     pub cache: CacheLocation,
+    pub include_diffs: bool,
+    pub max_events: usize,
 }
 
 impl Request {
@@ -58,6 +61,8 @@ impl Request {
             lines,
             rev: "HEAD".to_string(),
             cache: CacheLocation::Repository,
+            include_diffs: false,
+            max_events: usize::MAX,
         }
     }
 }
@@ -153,10 +158,7 @@ fn load(
     let repo = Repo::discover(&req.cwd)?;
     let file = match repo.workdir() {
         Some(workdir) => repo_relative(workdir, &req.cwd, &req.file).ok_or_else(|| {
-            QueryError::new(
-                ErrorCode::NotTracked,
-                format!("{} is outside the repository", req.file),
-            )
+            QueryError::new(ErrorCode::NotTracked, "file is outside the repository")
         })?,
         None => req.file.trim_start_matches("./").to_string(),
     };
@@ -184,6 +186,14 @@ fn validate(lines: (u32, u32), n: u32) -> Result<(), QueryError> {
             format!("lines {a}-{b}: the file has lines 1-{n}"),
         ));
     }
+    Ok(())
+}
+
+/// Complete an open-ended range using the committed blob (not the working tree).
+pub fn through_eof(req: &mut Request) -> Result<(), QueryError> {
+    let (_, _, start, blob) = load(req)?;
+    req.rev = start.to_string();
+    req.lines.1 = line_count(&blob.data);
     Ok(())
 }
 
@@ -287,6 +297,7 @@ pub fn history_response(out: &HistoryOutput) -> History {
                 summary: None,
                 lines: e.head_lines.clone(),
                 caused: Vec::new(),
+                diff: None,
                 confidence: confidence_out(e.confidence),
             })
             .collect(),
@@ -311,20 +322,79 @@ pub fn history_response(out: &HistoryOutput) -> History {
 
 /// History of a range of lines: the one function behind every entry point.
 pub fn query(req: &Request) -> Response {
-    respond(req, None)
+    respond(req, None, None)
 }
 
 /// Focused view of the same swhy/1 response. Only explicit verification may run code.
 pub fn related_tests(req: &Request, verify: bool, limit: usize) -> Response {
-    respond(req, Some((verify, limit)))
+    respond(req, Some((verify, limit)), None)
 }
 
-fn respond(req: &Request, tests: Option<(bool, usize)>) -> Response {
+/// Resolve an unqualified repository-wide key using E2 path/position order.
+/// A definition wins over a declaration (e.g. Objective-C header).
+pub fn symbol(
+    cwd: &std::path::Path,
+    key: &str,
+    rev: &str,
+    include_diffs: bool,
+) -> Result<Response, QueryError> {
+    let repo = Repo::discover(cwd)?;
+    let start = repo.resolve(rev)?;
+    let mut warnings = Vec::new();
+    let cache = open_cache(&repo, &CacheLocation::Repository, &mut warnings);
+    let mut parser = Parser::from_env();
+    let (base, n) = key
+        .rsplit_once('#')
+        .and_then(|(base, n)| Some((base, n.parse::<usize>().ok()?)))
+        .unwrap_or((key, 1));
+    let mut counts = [0usize; 2];
+    let mut found = None;
+    'files: for (path, oid) in repo.files(start, "")? {
+        if parse::lang_for_path(&path).is_none() {
+            continue;
+        }
+        let data = repo.blob(oid)?;
+        let (file, _) = cache::parse_blob(&mut parser, &cache, &oid.to_string(), &path, &data);
+        for s in file.symbols.into_iter().filter(|s| s.base_key == base) {
+            let count = &mut counts[usize::from(s.decl_only)];
+            *count += 1;
+            if *count == n {
+                found = Some((path.clone(), s.snapshot));
+                if !s.decl_only {
+                    break 'files;
+                }
+            }
+        }
+    }
+    let (file, snapshot) = found
+        .ok_or_else(|| QueryError::new(ErrorCode::NotTracked, "symbol not found in revision"))?;
+    let mut req = Request::new(repo.workdir().unwrap_or(cwd), file, snapshot.lines);
+    req.rev = start.to_string();
+    req.include_diffs = include_diffs;
+    Ok(respond(&req, None, Some((&snapshot.key.0, key))))
+}
+
+fn respond(req: &Request, tests: Option<(bool, usize)>, symbol: Option<(&str, &str)>) -> Response {
     match run_history(req, WalkOptions::default()) {
-        Ok(out) => match symbol_response(req, &out, tests) {
-            Ok(answer) => Response::History(answer),
-            Err(e) => Response::Error(ErrorResponse::new(e.code, e.message)),
-        },
+        Ok(mut out) => {
+            if let Some((local, _)) = symbol {
+                out.symbols = vec![local.into()];
+            }
+            match symbol_response(req, &out, tests) {
+                Ok(mut answer) => {
+                    if let Some((_, key)) = symbol {
+                        answer.symbols = vec![key.into()];
+                    }
+                    if tests.is_some() {
+                        answer.events.clear();
+                        answer.moves.clear();
+                    }
+                    answer.finish(req.max_events);
+                    Response::History(answer)
+                }
+                Err(e) => Response::Error(ErrorResponse::new(e.code, e.message)),
+            }
+        }
         Err(e) => Response::Error(ErrorResponse::new(e.code, e.message)),
     }
 }
@@ -363,12 +433,28 @@ fn symbol_response(
     if out.symbols.is_empty() || !out.history.warnings.is_empty() {
         for (event, source) in answer.events.iter_mut().zip(&out.history.events) {
             enrich(event, source.info.id, &mut answer.warnings);
+            if out.warnings.iter().any(|w| w.starts_with("parse_error")) {
+                event.confidence = Some(Confidence::Low);
+            }
+            if req.include_diffs {
+                let mut selected = diff::Selection::default();
+                for &line in &event.lines {
+                    selected.add(&source.path, line);
+                }
+                attach_diff(
+                    &repo,
+                    source.info.id,
+                    &selected,
+                    event,
+                    &mut answer.warnings,
+                );
+            }
         }
         answer.warnings.sort();
         answer.warnings.dedup();
         return Ok(answer);
     }
-    let start = repo.resolve(&req.rev)?;
+    let start = out.history.start;
     let blob = repo
         .blob_at(&start.to_string(), &out.file)?
         .ok_or_else(|| QueryError::new(ErrorCode::NotTracked, "start file disappeared"))?;
@@ -430,6 +516,7 @@ fn symbol_response(
         EventKindOut::MovedFile | EventKindOut::MovedModule => 1,
         _ => 0,
     };
+    let mut selections = std::collections::BTreeMap::<String, diff::Selection>::new();
     let mut events = std::collections::BTreeMap::new();
     let mut moves = Vec::new();
     let mut skipped = std::collections::BTreeMap::new();
@@ -465,6 +552,12 @@ fn symbol_response(
         for row in attribution.iter().flatten() {
             for version in &row.versions {
                 if !version.class.technical() {
+                    if req.include_diffs {
+                        selections
+                            .entry(version.commit.0.clone())
+                            .or_default()
+                            .add(&version.path, version.line);
+                    }
                     affected
                         .entry(version.commit.as_str())
                         .or_insert_with(Vec::new)
@@ -582,6 +675,7 @@ fn symbol_response(
                     summary: None,
                     lines: Vec::new(),
                     caused: Vec::new(),
+                    diff: None,
                     confidence,
                 });
             if rank(kind) > rank(entry.kind) {
@@ -629,6 +723,10 @@ fn symbol_response(
         let id = gix::ObjectId::from_hex(sha.as_bytes())
             .map_err(|e| QueryError::new(ErrorCode::Internal, e.to_string()))?;
         enrich(&mut event, id, &mut answer.warnings);
+        if req.include_diffs {
+            let selection = selections.remove(&sha).unwrap_or_default();
+            attach_diff(&repo, id, &selection, &mut event, &mut answer.warnings);
+        }
         if degraded_fixes.contains(&id) {
             event.confidence = Some(Confidence::Low);
         }
@@ -717,6 +815,22 @@ pub fn warm(
     report.warnings.sort();
     report.warnings.dedup();
     Ok(report)
+}
+
+fn attach_diff(
+    repo: &Repo,
+    id: gix::ObjectId,
+    selected: &diff::Selection,
+    event: &mut EventOut,
+    warnings: &mut Vec<String>,
+) {
+    match selected.render(repo, id) {
+        Ok(diff) => event.diff = Some(diff),
+        Err(_) => {
+            event.confidence = Some(Confidence::Low);
+            warnings.push(format!("diff_unavailable: {}", event.commit));
+        }
+    }
 }
 
 #[cfg(test)]

@@ -1,0 +1,5 @@
+---
+source: crates/swhy-cli/tests/formats.rs
+expression: body
+---
+{"schema":"swhy/1","file":"Broken.swift","lines":[1,1],"rev":"dcdc6bd","symbols":[],"events":[{"date":"2024-01-05","commit":"fc23865","type":"feature","kind":"introduced","lines":[1],"confidence":"low"},{"date":"2024-01-06","commit":"dcdc6bd","type":"bugfix","kind":"body_changed","task":"IOS-300","lines":[1],"confidence":"low"}],"moves":[],"protected_lines":[],"skipped":{"formatting":0,"moves":0},"truncated":null,"warnings":["parse_error: the file has syntax errors"]}

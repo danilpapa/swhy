@@ -256,6 +256,7 @@ mod tests {
             summary: None,
             lines: vec![51, 52],
             caused: vec![],
+            diff: None,
             confidence: None,
         }
     }

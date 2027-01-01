@@ -1,0 +1,5 @@
+---
+source: crates/swhy-cli/tests/formats.rs
+expression: body
+---
+{"schema":"swhy/1","file":"Sources/UI/Cell.swift","lines":[1,6],"rev":"c51d0bc","symbols":["swift:Row.last(_:)"],"events":[{"date":"2023-12-31","commit":"2ec41bf","type":"feature","kind":"introduced","lines":[2,3,4,5],"confidence":"medium"},{"date":"2024-01-01","commit":"9f0b248","type":"bugfix","kind":"body_changed","lines":[3],"confidence":"medium"},{"date":"2024-01-02","commit":"e2615c2","type":"bugfix","kind":"body_changed","task":"IOS-100","lines":[3],"caused":["IOS-200"],"confidence":"medium"},{"date":"2024-01-04","commit":"c51d0bc","type":"bugfix","kind":"body_changed","task":"IOS-200","lines":[3],"confidence":"medium"}],"moves":[{"date":"2024-01-03","kind":"moved_module","from":"App","to":"UI"}],"protected_lines":[{"line":3,"protects":"IOS-200","reason":"fix: IOS-200 prevent index out of bounds crash","broke_before":["IOS-100"],"tests":[]}],"skipped":{"formatting":0,"moves":1},"truncated":null,"warnings":[]}

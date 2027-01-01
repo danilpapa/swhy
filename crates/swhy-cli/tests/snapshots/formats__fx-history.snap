@@ -1,0 +1,5 @@
+---
+source: crates/swhy-cli/tests/formats.rs
+expression: body
+---
+{"schema":"swhy/1","file":"Cards/Badge.swift","lines":[1,9],"rev":"59b3d72","symbols":["swift:Badge.count","swift:Badge.text","swift:Badge.isHidden"],"events":[{"date":"2024-01-23","commit":"1c8cf31","type":"unknown","kind":"introduced","lines":[2,4,5,6]},{"date":"2024-01-24","commit":"51c4822","type":"unknown","kind":"body_changed","lines":[5,8]}],"moves":[],"protected_lines":[],"skipped":{"formatting":0,"moves":0},"truncated":null,"warnings":[]}

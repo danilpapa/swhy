@@ -256,3 +256,12 @@
 | `crates/swhy-cli/src/main.rs`, `crates/swhy-mcp/src/lib.rs` | Команда guard и инструмент check_change |
 | `fixtures/fx-chain{,-more}.sh`, `crates/swhy-cli/tests/guard{,_replay}.rs` | Исправление до A, проверка индекса, кода выхода и хука |
 | `eval/e13.py` | Повтор правок на истории первого родителя |
+
+## [MR #15 · E14](MR-15-E14-response.md)
+
+| Файлы | Изменение |
+|---|---|
+| `crates/swhy-core/src/response.rs`, `query.rs`, `query/diff.rs`, `schema.rs`, `guard.rs` | Бюджет, история символа, диффы и формат ответа |
+| `crates/swhy-cli/src/main.rs`, `crates/swhy-mcp/src/lib.rs` | Выбор формата и четыре инструмента |
+| `crates/swhy-cli/tests/{cli,formats}.rs`, `snapshots/`, `eval/e14.py` | Снимки, проверка stdio и повтор запросов |
+| `.mcp.json`, `docs/mcp.md`, `docs/schema/swhy-1.schema.json` | Настройка клиентов и поле diff |

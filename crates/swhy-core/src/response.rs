@@ -9,11 +9,7 @@
 //! example (`task`, `title`, `summary`, `caused`, `to`, `confidence`) are
 //! omitted when absent.
 //!
-//! E3 fills what the line-range history v0 knows: events with `date`,
-//! `commit`, `type`, `kind`, `lines` and, when a revision could not be read,
-//! `"confidence": "low"`; renames of the file in `moves`. Fields that later
-//! stages compute are present and empty (`protected_lines`, `skipped`,
-//! `truncated`). The token budget and the `full` format come with E14.
+//! Compact and full share the wire contract. Only full supplies event diffs.
 
 use schemars::JsonSchema;
 use serde::{Deserialize, Serialize};
@@ -70,6 +66,10 @@ pub struct EventOut {
     /// Tasks of the bugs this change caused (E11).
     #[serde(default, skip_serializing_if = "Vec::is_empty")]
     pub caused: Vec<String>,
+    /// Full only: up to 30 changed lines in the selected range.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    #[schemars(with = "String")]
+    pub diff: Option<String>,
     /// Absent when the event is certain; `low` when it rests on a revision
     /// or a file that could not be read or parsed (the reason is in
     /// `warnings`).
@@ -225,6 +225,175 @@ impl Response {
     }
 }
 
+/// 1,500 estimated tokens at 3.5 bytes each, before the CLI newline.
+pub const HISTORY_BYTES: usize = 5250;
+
+fn size(value: &impl Serialize) -> usize {
+    serde_json::to_vec(value)
+        .expect("serializable response")
+        .len()
+}
+
+impl History {
+    /// Apply the event cap and budget once, before either transport serializes.
+    pub fn finish(&mut self, max_events: usize) {
+        self.events.sort_by(|a, b| a.date.cmp(&b.date));
+        self.protected_lines.sort_by_key(|l| l.line);
+        for event in &mut self.events {
+            if let Some(summary) = &mut event.summary
+                && let Some((at, _)) = summary.char_indices().nth(160)
+            {
+                summary.truncate(at);
+            }
+        }
+        let mut cuts = Vec::new();
+        if self.events.len() > max_events {
+            self.events.drain(..self.events.len() - max_events);
+            cuts.push("max_events");
+        }
+        self.truncated = (!cuts.is_empty()).then(|| cuts.join(","));
+        if size(self) <= HISTORY_BYTES {
+            return;
+        }
+        // Account for escaped UTF-8 bytes and the truncation marker itself.
+        // Keep the remaining records in order, even when dates coincide.
+        for field in [
+            "events",
+            "summary",
+            "diff",
+            "bugfixes",
+            "moves",
+            "symbols",
+            "warnings",
+            "protected_lines",
+        ] {
+            cuts.push(field);
+            let old = self.truncated.replace(cuts.join(","));
+            let mut excess = size(self).saturating_sub(HISTORY_BYTES);
+            let mut removed = 0;
+            match field {
+                "events" | "bugfixes" => self.events.retain(|e| {
+                    if removed >= excess
+                        || (field == "events" && e.commit_type == CommitType::Bugfix)
+                    {
+                        return true;
+                    }
+                    removed += size(e) + 1;
+                    false
+                }),
+                "summary" | "diff" => {
+                    for e in &mut self.events {
+                        let part = if field == "summary" {
+                            &mut e.summary
+                        } else {
+                            &mut e.diff
+                        };
+                        if let Some(value) = part.take() {
+                            removed += size(&value) + field.len() + 4;
+                            if removed >= excess {
+                                break;
+                            }
+                        }
+                    }
+                }
+                _ => {
+                    fn trim<T: Serialize>(items: &mut Vec<T>, excess: &mut usize) -> usize {
+                        let before = *excess;
+                        while *excess > 0
+                            && let Some(item) = items.pop()
+                        {
+                            *excess =
+                                excess.saturating_sub(size(&item) + usize::from(!items.is_empty()));
+                        }
+                        before - *excess
+                    }
+                    removed = match field {
+                        "moves" => trim(&mut self.moves, &mut excess),
+                        "symbols" => trim(&mut self.symbols, &mut excess),
+                        "warnings" => trim(&mut self.warnings, &mut excess),
+                        _ => trim(&mut self.protected_lines, &mut excess),
+                    };
+                }
+            }
+            if removed == 0 {
+                self.truncated = old;
+                cuts.pop();
+            } else if size(self) <= HISTORY_BYTES {
+                return;
+            }
+        }
+    }
+
+    pub fn timeline(&self) -> String {
+        let mut lines = vec![format!(
+            "{}:{}-{} @ {}",
+            self.file, self.lines[0], self.lines[1], self.rev
+        )];
+        lines.extend(self.symbols.iter().cloned());
+        let mut timeline = Vec::new();
+        for e in &self.events {
+            let kind = match e.kind {
+                EventKindOut::Introduced => "introduced",
+                EventKindOut::BodyChanged => "body changed",
+                EventKindOut::SignatureChanged => "signature changed",
+                EventKindOut::Renamed => "renamed",
+                EventKindOut::MovedFile => "file moved",
+                EventKindOut::MovedModule => "module changed",
+                EventKindOut::CrossLanguage => "language changed",
+                EventKindOut::Split => "split",
+                EventKindOut::FormatOnly => "formatting",
+                EventKindOut::Removed => "removed",
+            };
+            let mut label = format!("{}  {}  {:?} · {}", e.date, e.commit, e.commit_type, kind);
+            for s in [&e.task, &e.title, &e.summary].into_iter().flatten() {
+                label.push_str(&format!("  {s}"));
+            }
+            if !e.caused.is_empty() {
+                label.push_str(&format!("  → caused {}", e.caused.join(", ")));
+            }
+            timeline.push(label);
+        }
+        for m in &self.moves {
+            timeline.push(format!(
+                "{}  {}  {} → {}",
+                m.date,
+                match m.kind {
+                    MoveKind::MovedFile => "File moved",
+                    MoveKind::MovedModule => "Module changed",
+                    MoveKind::CrossLanguage => "Language changed",
+                },
+                m.from,
+                m.to.as_deref().unwrap_or(&self.file)
+            ));
+        }
+        timeline.sort();
+        lines.extend(timeline);
+        lines.push(format!(
+            "Hidden technical commits: {} ({} formatting, {} moves)",
+            self.skipped.moves + self.skipped.formatting,
+            self.skipped.formatting,
+            self.skipped.moves
+        ));
+        for p in &self.protected_lines {
+            lines.push(format!(
+                "Protected line {}  {}  {}",
+                p.line, p.protects, p.reason
+            ));
+            if !p.broke_before.is_empty() {
+                lines.push(format!("  Previous fixes: {}", p.broke_before.join(", ")));
+            }
+            for t in &p.tests {
+                lines.push(format!("  {:?}  {}  {}", t.strength, t.id, t.run));
+            }
+        }
+        if let Some(cut) = &self.truncated {
+            lines.push(format!("Truncated: {cut}"));
+        }
+        lines.extend(self.warnings.iter().map(|w| format!("Warning: {w}")));
+        lines.join("\n")
+    }
+}
+
 #[cfg(test)]
 mod tests {
     use super::*;
@@ -265,6 +434,7 @@ mod tests {
                 summary: None,
                 lines: vec![2],
                 caused: vec![],
+                diff: None,
                 confidence: None,
             }],
             moves: vec![],
@@ -281,5 +451,34 @@ mod tests {
                 r#""moves":[],"protected_lines":[],"skipped":{"formatting":0,"moves":0},"truncated":null,"warnings":[]}"#
             )
         );
+    }
+
+    #[test]
+    fn budget_keeps_bug_fixes_and_removes_summary_before_diff() {
+        let mut h:History=serde_json::from_value(serde_json::json!({
+            "schema":SCHEMA,"file":"A.swift","lines":[1,1],"rev":"1234567","symbols":[],
+            "events":[
+                {"date":"2024-01-02","commit":"2222222","type":"bugfix","kind":"body_changed","lines":[1],"summary":"я".repeat(200),"diff":"+".repeat(5500)},
+                {"date":"2024-01-01","commit":"1111111","type":"feature","kind":"introduced","lines":[1]}
+            ],
+            "moves":[],"protected_lines":[],"skipped":{"formatting":0,"moves":0},"truncated":null,"warnings":[]
+        })).unwrap();
+        let mut small = h.clone();
+        small.events[0].diff = None;
+        small.finish(usize::MAX);
+        assert!(small.truncated.is_none());
+        assert_eq!(
+            small.events[1].summary.as_ref().unwrap().chars().count(),
+            160
+        );
+        h.finish(usize::MAX);
+        assert_eq!(h.events.len(), 1);
+        assert_eq!(h.events[0].commit, "2222222");
+        assert_eq!(h.truncated.as_deref(), Some("events,summary,diff"));
+        assert!(size(&h) <= HISTORY_BYTES);
+        h.events = vec![h.events[0].clone(); 200];
+        h.finish(usize::MAX);
+        assert_eq!(h.truncated.as_deref(), Some("bugfixes"));
+        assert!(size(&h) <= HISTORY_BYTES);
     }
 }

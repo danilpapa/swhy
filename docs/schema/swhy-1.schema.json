@@ -106,6 +106,10 @@
           "description": "Author date, `YYYY-MM-DD`.",
           "type": "string"
         },
+        "diff": {
+          "description": "Full only: up to 30 changed lines in the selected range.",
+          "type": "string"
+        },
         "kind": {
           "$ref": "#/$defs/EventKindOut"
         },

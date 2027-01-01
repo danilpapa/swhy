@@ -1,0 +1,5 @@
+---
+source: crates/swhy-cli/tests/formats.rs
+expression: body
+---
+{"schema":"swhy/1","file":"Cards/CardViewModel.swift","lines":[1,45],"rev":"6bcd3f4","symbols":["swift:CardViewModel.isEmpty","swift:CardViewModel.items","swift:CardViewModel.init(api:)","swift:CardViewModel.reloadCards()","swift:CardViewModel.load(id:completion:)","swift:CardViewModel.load(_:)","swift:CardViewModel.subscript(index:)","swift:CardViewModel.make(from:)","swift:CardViewModel.State.reset()","swift:CardViewModel.dump()","swift:CardViewModel.dump()#2"],"events":[{"date":"2024-02-01","commit":"5afa248","type":"unknown","kind":"introduced","lines":[5,6,8,9,10,12,13,14,15,16,17,18,20,21,22,24,25,26,28,29,30,32,33,34,37,41,43]}],"moves":[],"protected_lines":[],"skipped":{"formatting":0,"moves":0},"truncated":null,"warnings":[]}
