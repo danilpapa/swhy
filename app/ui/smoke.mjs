@@ -42,10 +42,10 @@ try {
     mockIPC(
       (cmd, args) => {
         if (cmd === "open_repo") return data;
-        if (cmd === "file_at") return data.code;
+        if (cmd === "file_at") return args.onData.onmessage(data.code);
         if (cmd === "query") {
           window.range = [args.start, args.end];
-          return data.result;
+          return args.onData.onmessage(data.result);
         }
         throw Error(cmd);
       },
@@ -76,10 +76,15 @@ try {
     .locator(".cm-line")
     .filter({ hasText: code.split("\n")[line - 1].trim() })
     .first();
-  await row.dblclick();
+  await row.click({ clickCount: 3 });
   await page.locator(".shield").first().waitFor({ timeout: 10000 });
   assert.deepEqual(await page.evaluate(() => window.range), [line, line]);
   if (file === "Sources/UI/Cell.swift") {
+    assert.equal(
+      await page.locator(".commit").innerText(),
+      data.rev.slice(0, 7),
+    );
+    assert.equal(await page.locator(".cm-line.selected").count(), 1);
     assert.match(await page.locator("aside").innerText(), /вызвал IOS-200/);
     assert.equal(
       await page.locator(".shield").getAttribute("title"),
@@ -87,6 +92,15 @@ try {
     );
     await page.getByText("guarding", { exact: true }).waitFor();
     await page.getByRole("button", { name: "Запустить" }).waitFor();
+  }
+  if (file.endsWith("/HydratedMessageBody.swift") && line === 167) {
+    assert.match(
+      await page.locator(".shield").getAttribute("title"),
+      /Fix mention overflow handling/,
+    );
+    const description = await page.locator("aside").innerText();
+    assert.match(description, /HydratedMessageBodyTest\/testVarious/);
+    assert.match(description, /Max Radermacher/);
   }
   if (screenshot) await page.screenshot({ path: screenshot });
 } finally {

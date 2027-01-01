@@ -244,3 +244,11 @@ button:disabled {
 .error {
   color: #a6361b;
 }
+.cm-line.selected {
+  background: #e6f8f2;
+}
+.commit {
+  font-size: 11px;
+  color: #527487;
+  padding-left: 6px;
+}

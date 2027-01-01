@@ -2,6 +2,8 @@ import { Channel, invoke } from "@tauri-apps/api/core";
 import { getCurrentWebview } from "@tauri-apps/api/webview";
 import { EditorState, StateEffect, StateField } from "@codemirror/state";
 import {
+  Decoration,
+  type DecorationSet,
   EditorView,
   gutter,
   GutterMarker,
@@ -27,6 +29,7 @@ type Change = {
   task?: string;
   title?: string;
   summary?: string;
+  lines: number[];
   caused?: string[];
 };
 type Move = { date: string; from: string; to?: string; kind: string };
@@ -86,21 +89,65 @@ class Shield extends GutterMarker {
     return node;
   }
 }
-const mark = StateEffect.define<Guard[]>();
-const markers = StateField.define<Map<number, Shield>>({
+class Commit extends GutterMarker {
+  constructor(readonly sha: string) {
+    super();
+  }
+  toDOM() {
+    return el("span", this.sha, "commit");
+  }
+}
+const mark = StateEffect.define<Result["history"]>();
+const markers = StateField.define<Map<number, GutterMarker[]>>({
   create: () => new Map(),
   update(value, tr) {
-    for (const effect of tr.effects)
-      if (effect.is(mark))
-        return new Map(
-          effect.value.map((g) => [
-            g.line,
-            new Shield(g.protects + " · " + g.reason),
-          ]),
-        );
+    if (tr.selection) return new Map();
+    for (const effect of tr.effects) {
+      if (!effect.is(mark)) continue;
+      const rows = new Map<number, GutterMarker[]>();
+      for (const event of effect.value.events)
+        for (const line of event.lines)
+          rows.set(line, [new Commit(event.commit)]);
+      for (const g of effect.value.protected_lines) {
+        const row = rows.get(g.line) ?? [];
+        row.push(new Shield(g.protects + " · " + g.reason));
+        rows.set(g.line, row);
+      }
+      return rows;
+    }
     return value;
   },
 });
+const selected = StateField.define<DecorationSet>({
+  create: () => Decoration.none,
+  update(value, tr) {
+    if (!tr.selection) return value;
+    const { from, to, empty } = tr.selection.main;
+    if (empty) return Decoration.none;
+    const rows = [];
+    for (
+      let n = tr.newDoc.lineAt(from).number;
+      n <= tr.newDoc.lineAt(to - 1).number;
+      n++
+    )
+      rows.push(
+        Decoration.line({ class: "selected" }).range(tr.newDoc.line(n).from),
+      );
+    return Decoration.set(rows);
+  },
+  provide: (field) => EditorView.decorations.from(field),
+});
+
+// Large responses may arrive after the invoke promise resolves.
+function receive<T>(
+  command: string,
+  args: Record<string, unknown>,
+): Promise<T> {
+  return new Promise((resolve, reject) => {
+    const onData = new Channel<T>((value) => resolve(value));
+    invoke(command, { ...args, onData }).catch(reject);
+  });
+}
 
 function testRow(repo: Repo, test: Test) {
   const row = el("div", "", "test");
@@ -204,11 +251,12 @@ function render(
     }
     timeline.append(item);
   }
-  if (!timeline.childElementCount)
+  if (!timeline.childElementCount && !technical.length)
     timeline.append(el("p", "Для выделения нет событий"));
   if (technical.length) {
     const details = el("details");
     const count = technical.length;
+    details.open = !timeline.childElementCount;
     const forms = {
       one: "технический коммит",
       few: "технических коммита",
@@ -272,7 +320,7 @@ async function openFile(path: string) {
       ...(await invoke<Omit<Repo, "path">>("open_repo", { path })),
       path,
     };
-    const doc = await invoke<string>("file_at", { path, rev: repo.rev });
+    const doc = await receive<string>("file_at", { path, rev: repo.rev });
     if (current !== version) return;
     file.textContent = repo.file;
     revision.textContent = repo.rev.slice(0, 8);
@@ -307,14 +355,14 @@ async function openFile(path: string) {
       timer = window.setTimeout(async () => {
         aside.replaceChildren(el("p", "Поиск изменений…"));
         try {
-          const result = await invoke<Result>("query", {
+          const result = await receive<Result>("query", {
             path,
             start,
             end,
             opts: { rev: repo.rev },
           });
           if (request !== version) return;
-          v.dispatch({ effects: mark.of(result.history.protected_lines) });
+          v.dispatch({ effects: mark.of(result.history) });
           render(repo, result, start, end);
           aside.scrollTop = 0;
         } catch (error) {
@@ -333,14 +381,19 @@ async function openFile(path: string) {
         StreamLanguage.define(language),
         syntaxHighlighting(defaultHighlightStyle),
         markers,
-        gutter({
-          class: "guards",
-          lineMarker: (v, line) =>
-            v.state.field(markers).get(v.state.doc.lineAt(line.from).number) ??
-            null,
-          lineMarkerChange: (u) =>
-            u.startState.field(markers) !== u.state.field(markers),
-        }),
+        selected,
+        ...[Commit, Shield].map((kind) =>
+          gutter({
+            class: kind === Shield ? "guards" : "commits",
+            lineMarker: (v, line) =>
+              v.state
+                .field(markers)
+                .get(v.state.doc.lineAt(line.from).number)
+                ?.find((m) => m instanceof kind) ?? null,
+            lineMarkerChange: (u) =>
+              u.startState.field(markers) !== u.state.field(markers),
+          }),
+        ),
         lineNumbers(),
         EditorView.domEventHandlers({
           mousedown(_, v) {

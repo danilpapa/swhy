@@ -98,17 +98,27 @@ async fn open_repo(path: PathBuf) -> Result<Opened, String> {
 }
 
 #[tauri::command]
-async fn file_at(rev: String, path: PathBuf) -> Result<String, String> {
-    spawn_blocking(move || source(&path, &rev))
+async fn file_at(rev: String, path: PathBuf, on_data: Channel<String>) -> Result<(), String> {
+    spawn_blocking(move || on_data.send(source(&path, &rev)?).map_err(error))
         .await
         .map_err(error)?
 }
 
 #[tauri::command]
-async fn query(path: PathBuf, start: u32, end: u32, opts: Options) -> Result<Timeline, String> {
-    spawn_blocking(move || timeline(&path, start, end, opts.rev))
-        .await
-        .map_err(error)?
+async fn query(
+    path: PathBuf,
+    start: u32,
+    end: u32,
+    opts: Options,
+    on_data: Channel<Timeline>,
+) -> Result<(), String> {
+    spawn_blocking(move || {
+        on_data
+            .send(timeline(&path, start, end, opts.rev)?)
+            .map_err(error)
+    })
+    .await
+    .map_err(error)?
 }
 
 #[tauri::command]
