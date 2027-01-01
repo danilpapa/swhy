@@ -47,6 +47,10 @@ try {
           window.range = [args.start, args.end];
           return args.onData.onmessage(data.result);
         }
+        if (cmd === "open_task") {
+          window.task = args;
+          return;
+        }
         throw Error(cmd);
       },
       { shouldMockEvents: true },
@@ -90,6 +94,10 @@ try {
       await page.locator(".shield").getAttribute("title"),
       "IOS-200 · " + history.protected_lines[0].reason,
     );
+    await page.getByRole("link", { name: "IOS-100" }).click();
+    const card = await page.evaluate(() => window.task);
+    assert.equal(card.key, "IOS-100");
+    assert.match(card.body, /IOS-100.*→ IOS-200/);
     await page.getByText("guarding", { exact: true }).waitFor();
     await page.getByRole("button", { name: "Запустить" }).waitFor();
   }

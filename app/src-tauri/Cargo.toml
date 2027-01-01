@@ -9,6 +9,7 @@ repository.workspace = true
 publish.workspace = true
 
 [dependencies]
+tempfile = "3.27"
 swhy-core.workspace = true
 serde.workspace = true
 tauri.workspace = true

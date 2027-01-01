@@ -73,3 +73,15 @@ fn task_links_reject_local_files_and_credentials() {
     assert!(task_link("file:///example").is_err());
     assert!(task_link("https://example.org@localhost/").is_err());
 }
+
+#[test]
+fn offline_card_escapes_git_text_and_expires_on_drop() {
+    let card = local_card("IOS-200", "<script>bad()</script> & fix").unwrap();
+    let path = card.to_path_buf();
+    let html = std::fs::read_to_string(&path).unwrap();
+    assert!(html.contains("IOS-200"));
+    assert!(html.contains("&lt;script&gt;bad()&lt;/script&gt; &amp; fix"));
+    assert!(!html.contains("<script>"));
+    drop(card);
+    assert!(!path.exists());
+}

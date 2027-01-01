@@ -170,10 +170,49 @@ fn task_link(url: &str) -> Result<tauri::Url, String> {
     Ok(link)
 }
 
+// Keep the private files alive until the browser has opened them. Dropping
+// Tauri's managed state removes them when the application exits.
+type Cards = std::sync::Arc<std::sync::Mutex<Vec<tempfile::TempPath>>>;
+
+fn local_card(key: &str, body: &str) -> Result<tempfile::TempPath, String> {
+    use std::io::Write;
+    let escape = |s: &str| {
+        s.replace('&', "&amp;")
+            .replace('<', "&lt;")
+            .replace('>', "&gt;")
+    };
+    let mut file = tempfile::Builder::new()
+        .prefix("swhy-")
+        .suffix(".html")
+        .tempfile()
+        .map_err(error)?;
+    let key = escape(key);
+    let body = escape(body);
+    write!(file, r#"<!doctype html><html lang="ru"><meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'">
+<title>swhy · {key}</title>
+<style>body{{margin:10vh auto;max-width:45rem;padding:2rem;color:#192f42;font:16px/1.6 system-ui}}b{{color:#067968}}pre{{white-space:pre-wrap;overflow-wrap:anywhere}}</style>
+<b>swhy · Локальная история Git</b><h1>{key}</h1><pre>{body}</pre></html>"#).map_err(error)?;
+    Ok(file.into_temp_path())
+}
+
 #[tauri::command]
-async fn open_task(url: String) -> Result<(), String> {
+async fn open_task(
+    url: Option<String>,
+    key: String,
+    body: String,
+    cards: tauri::State<'_, Cards>,
+) -> Result<(), String> {
+    let cards = cards.inner().clone();
     spawn_blocking(move || {
-        let link = task_link(&url)?;
+        let link = if let Some(url) = url {
+            task_link(&url)?
+        } else {
+            let card = local_card(&key, &body)?;
+            let link = tauri::Url::from_file_path(&card).map_err(|_| "Некорректный путь")?;
+            cards.lock().map_err(error)?.push(card);
+            link
+        };
         #[cfg(target_os = "macos")]
         let browser = "/usr/bin/open";
         #[cfg(not(target_os = "macos"))]
@@ -195,6 +234,7 @@ async fn open_task(url: String) -> Result<(), String> {
 
 pub fn run() {
     tauri::Builder::default()
+        .manage(Cards::default())
         .invoke_handler(tauri::generate_handler![
             open_repo, file_at, query, run_tests, open_task
         ])

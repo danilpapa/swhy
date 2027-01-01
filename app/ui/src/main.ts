@@ -204,12 +204,32 @@ function render(
 ) {
   function task(key: string) {
     const url = urls[key];
-    if (!url) return el("strong", key);
+
     const link = el("a", key);
-    link.href = url;
+    link.href = url ?? "#task";
+    link.title = url ?? "Открыть локальную историю задачи в браузере";
     link.onclick = (e) => {
       e.preventDefault();
-      invoke("open_task", { url }).catch((error) =>
+      const body = [
+        repo.file + " · " + repo.rev.slice(0, 8),
+        ...history.events
+          .filter((event) => event.task === key || event.caused?.includes(key))
+          .map((event) =>
+            [
+              event.date,
+              event.commit,
+              event.task,
+              event.title,
+              ...(event.caused ?? []).map((id) => "→ " + id),
+            ]
+              .filter(Boolean)
+              .join("  "),
+          ),
+        ...history.protected_lines
+          .filter((g) => g.protects === key)
+          .map((g) => "Строка " + g.line + " · " + g.reason),
+      ].join("\n\n");
+      invoke("open_task", { url: url ?? null, key, body }).catch((error) =>
         aside.prepend(el("p", String(error), "error")),
       );
     };

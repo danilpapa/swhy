@@ -5055,6 +5055,7 @@ dependencies = [
  "swhy-fixtures",
  "tauri",
  "tauri-build",
+ "tempfile",
 ]
 
 [[package]]
