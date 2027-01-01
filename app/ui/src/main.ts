@@ -208,8 +208,17 @@ function render(
     timeline.append(el("p", "Для выделения нет событий"));
   if (technical.length) {
     const details = el("details");
+    const count = technical.length;
+    const forms = {
+      one: "технический коммит",
+      few: "технических коммита",
+      many: "технических коммитов",
+    };
+    const plural = new Intl.PluralRules("ru").select(count);
+    const noun =
+      plural === "one" ? forms.one : plural === "few" ? forms.few : forms.many;
     details.append(
-      el("summary", "Скрыто " + technical.length + " технических коммитов"),
+      el("summary", `Скрыт${plural === "one" ? "" : "о"} ${count} ${noun}`),
     );
     for (const t of technical)
       details.append(

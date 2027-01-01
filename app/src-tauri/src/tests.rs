@@ -29,9 +29,7 @@ fn dropped_chain_uses_the_same_revision_for_source_and_timeline() {
     assert_eq!(data.details.technical[0].kind, "moves");
 }
 
-#[test]
-fn invalid_test_ids_do_not_start_a_build() {
-    let path = fixtures::build("fx-chain").join("Sources/UI/Cell.swift");
+fn progress_for(path: PathBuf, id: &str) -> Vec<std::collections::BTreeMap<String, String>> {
     let (tx, rx) = std::sync::mpsc::channel();
     let progress = Channel::new(move |body| {
         tx.send(
@@ -41,14 +39,27 @@ fn invalid_test_ids_do_not_start_a_build() {
         .unwrap();
         Ok(())
     });
-    tauri::async_runtime::block_on(run_tests(
-        path,
-        "HEAD".into(),
-        vec!["--help".into()],
-        progress,
-    ))
-    .unwrap();
-    let messages: Vec<_> = rx.try_iter().collect();
+    tauri::async_runtime::block_on(run_tests(path, "HEAD".into(), vec![id.into()], progress))
+        .unwrap();
+    rx.try_iter().collect()
+}
+
+#[cfg(target_os = "macos")]
+#[test]
+fn selected_swift_test_reports_success() {
+    let path = fixtures::build("fx-tests").join("Sources/Cards/Cards.swift");
+    let id = "CardsTests/CardTests/testNegative()";
+    let messages = progress_for(path, id);
+    assert_eq!(messages.len(), 2);
+    assert_eq!(messages[0]["status"], "running");
+    assert_eq!(messages[1]["status"], "passed", "{messages:?}");
+    assert_eq!(messages[1]["id"], id);
+}
+
+#[test]
+fn invalid_test_ids_do_not_start_a_build() {
+    let path = fixtures::build("fx-chain").join("Sources/UI/Cell.swift");
+    let messages = progress_for(path, "--help");
     assert_eq!(messages.len(), 2);
     assert_eq!(messages[0]["status"], "running");
     assert_eq!(messages[1]["status"], "failed");
