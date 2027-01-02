@@ -1,5 +1,5 @@
 {
-  "head_sha": "ee159fefeea14dc246bbbf70cc865ae0467b2568",
+  "head_sha": "40245472d551e6abc9a443c075dce3781b2443a1",
   "command": "python3 eval/e11_review.py",
   "params": {
     "predictions": "eval/results/E11-2026-12-20.json",
@@ -10,26 +10,38 @@
   },
   "metrics": {
     "labels": {
-      "unconfirmed": 48,
+      "unconfirmed": 47,
       "configuration": 46,
-      "regression": 5,
+      "regression": 6,
       "cleanup": 1
     },
-    "n_pairs": 5,
+    "n_pairs": 6,
     "anchors": {
-      "correct": 5,
-      "predicted": 5,
+      "correct": 6,
+      "predicted": 6,
       "precision": 1.0,
       "recall": 1.0
     },
     "blame": {
-      "correct": 4,
-      "predicted": 5,
-      "precision": 0.8,
-      "recall": 0.8
+      "correct": 5,
+      "predicted": 6,
+      "precision": 0.8333333333333334,
+      "recall": 0.8333333333333334
     }
   },
   "pairs": [
+    {
+      "sha": "c0249b8e8ad3ffda1a1b9e897827c0fbe1ca9a99",
+      "expected": "67e1a4afda6b8edbff231482ae6e22ba2c516bb4",
+      "hint": "reverts commit",
+      "fix": false,
+      "origin": "67e1a4afda6b8edbff231482ae6e22ba2c516bb4",
+      "prior_fix": false,
+      "warnings": [
+        "szz: c0249b8e8ad3ffda1a1b9e897827c0fbe1ca9a99 Signal/Notifications/PushRegistrationManager.swift: parse_error: the file has syntax errors"
+      ],
+      "blame": "67e1a4afda6b8edbff231482ae6e22ba2c516bb4"
+    },
     {
       "sha": "26cfaf610caf2928729c09959a3bb9b027d2009e",
       "expected": "2a738fb4594076f2468df4a94b322660ce5aae0a",
