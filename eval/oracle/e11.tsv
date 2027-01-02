@@ -14,7 +14,7 @@ b173b247c89c76bd440035dd9bbd6adc8560f57a	925e3d775b0032e56ed5fdecd367592b956ba11
 fe31e73eeffb0ae3c608bcbcf3dd469af56a1da2	684a952905148a3fa03ebda081b212dc829cdfae	unconfirmed		Частичный откат ожидания messageProcessor. Swift ±4, отличается от обратного изменения.
 3b8449efd82e9825e1103d06a139b07037acbe55	2d25f13ee188bcff092f7d51c7e77923f226386c	unconfirmed		Обратный дифф без доказательства бага. Swift ±6, строки совпадают с обратным изменением.
 46346d17d954adb60422e52449964c81bab55d48	f93be49c1a7e902f8d872abda44c0697969001f0	unconfirmed		Обратный дифф без доказательства бага. Swift ±2, строки совпадают с обратным изменением.
-c0249b8e8ad3ffda1a1b9e897827c0fbe1ca9a99	67e1a4afda6b8edbff231482ae6e22ba2c516bb4	unconfirmed		Обратный дифф без доказательства бага. Swift ±43, строки совпадают с обратным изменением.
+c0249b8e8ad3ffda1a1b9e897827c0fbe1ca9a99	67e1a4afda6b8edbff231482ae6e22ba2c516bb4	regression	67e1a4afda6b8edbff231482ae6e22ba2c516bb4	При await до уведомления CallKit система могла завершить приложение. Откат восстанавливает синхронное ожидание в pushRegistry. Обратный дифф совпадает.
 c58095dcb0bbe6eb85f90fd8583ad72e2d2af72f	56610dfc3bc1d2ace40769261ab9375ea0838364	unconfirmed		Обратный дифф без доказательства бага. Swift ±6, строки совпадают с обратным изменением.
 5792b261eeaafd08f1dda5ddf3e27cc86e20ce46	05ae0c3b20ec62d6f9c2aaa881cbbdb10620c83f	configuration		Переключение конфигурации. Swift ±2, строки совпадают с обратным изменением.
 c06efedf5349747d18ff8ccc00b707a4c481aae1	e6c2a07276aea4741dc14129463c7840755013fb	unconfirmed		Обратный дифф без доказательства бага. Swift ±6, строки совпадают с обратным изменением.
