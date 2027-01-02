@@ -1,0 +1,27 @@
+{
+  "$schema": "https://schema.tauri.app/config/2",
+  "productName": "swhy",
+  "identifier": "com.github.danilpapa.swhy",
+  "build": {
+    "beforeDevCommand": { "cwd": "../ui", "script": "npm run dev -- --port 5173 --strictPort" },
+    "devUrl": "http://localhost:5173",
+    "beforeBuildCommand": { "cwd": "../ui", "script": "npm run build" },
+    "frontendDist": "../ui/dist"
+  },
+  "app": {
+    "windows": [
+      { "title": "swhy", "width": 1260, "height": 780, "minWidth": 850, "minHeight": 550 }
+    ],
+    "security": {
+      "capabilities": [
+        {
+          "identifier": "desktop",
+          "windows": ["main"],
+          "permissions": ["core:event:allow-listen", "core:event:allow-unlisten"]
+        }
+      ],
+      "csp": "default-src 'self'; connect-src ipc: http://ipc.localhost; style-src 'self' 'unsafe-inline'; img-src 'self' data:"
+    }
+  },
+  "bundle": { "active": true, "targets": ["app"], "icon": ["icons/icon.icns", "icons/icon.png"] }
+}

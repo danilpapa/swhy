@@ -1,6 +1,6 @@
 [package]
 name = "swhy-app"
-description = "Desktop application of swhy (Tauri). Skeleton; the application is built at E15"
+description = "Desktop application of swhy (Tauri)"
 version.workspace = true
 edition.workspace = true
 rust-version.workspace = true
@@ -9,7 +9,20 @@ repository.workspace = true
 publish.workspace = true
 
 [dependencies]
+tempfile = "3.27"
 swhy-core.workspace = true
+serde.workspace = true
+tauri.workspace = true
+
+[build-dependencies]
+tauri-build.workspace = true
+
+[dev-dependencies]
+serde_json.workspace = true
+swhy-fixtures.workspace = true
 
 [lints]
 workspace = true
+
+[features]
+custom-protocol = ["tauri/custom-protocol"]

@@ -180,6 +180,18 @@ impl Tracker {
         }
     }
 
+    /// Keep Jira links available offline, even if lookup yielded a placeholder.
+    pub(crate) fn browser_url(&self, task: &Task) -> Option<String> {
+        if self.settings.kind == "jira" {
+            return Some(format!(
+                "{}/browse/{}",
+                self.settings.base_url,
+                task.key.as_str()
+            ));
+        }
+        (!task.url.is_empty()).then(|| task.url.clone())
+    }
+
     pub fn classify(&self, repo: &Repo, cache: &Cache, id: gix::ObjectId) -> CommitClassification {
         let sha = id.to_string();
         let gh = self.settings.kind == "github";

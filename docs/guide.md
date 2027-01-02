@@ -142,7 +142,7 @@ swhy/
 │   └── src/lib.rs             fixtures::build("fx-rename") для тестов на Rust
 │
 ├── tools/swhy-swiftsyntax/    утилита на Swift — запасной разборщик [работает] (E2)
-├── app/                       приложение Tauri [заготовка] → E15
+├── app/                       приложение Tauri → E15
 ├── bench/tasks/               задачи бенчмарка [пусто] → E16
 │
 ├── eval/                      ВСЁ ПРО ЦИФРЫ
@@ -299,7 +299,7 @@ fx_commit "Add CardViewModel" "2024-01-10T10:00:00+00:00"
 
 ### 5.6 `swhy-app` и `tools/swhy-swiftsyntax`
 
-- `app/src-tauri` + `app/ui` — заготовка десктоп-приложения, которое будет показывать историю в редакторе. Сейчас там одна функция и одна строка текста. Этап E15.
+- `app/src-tauri` + `app/ui` — окно истории на Tauri. Перетащите файл и выделите строки в CodeMirror, чтобы увидеть исправления, защитные строки и связанные тесты. [Сборка и пример E15](changelog/MR-16-E15-tauri.md#как-проверить-самому).
 - `tools/swhy-swiftsyntax` — не Rust, а Swift-пакет. Читает Swift-код из stdin, пишет JSON с объявлениями. Ядро запускает её только для файлов, на которых tree-sitter ошибся. Собирается отдельно: `swift build -c release --package-path tools/swhy-swiftsyntax`.
 
 ---

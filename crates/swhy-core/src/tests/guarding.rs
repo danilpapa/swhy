@@ -202,6 +202,31 @@ fn repeat(
     Ok((values, start.elapsed()))
 }
 
+/// Run a user-selected test once, against precisely the displayed revision.
+/// Only IDs found in that tree reach the runner. Never execute a command
+/// string received from the UI or stored in the test-link cache.
+pub fn run_selected(root: &Path, rev: &str, id: &str) -> Result<bool, String> {
+    let repo = Repo::open(root).map_err(err)?;
+    let commit = repo.resolve(rev).map_err(err)?;
+    let (rules, _) = crate::track::modules::Rules::load(&repo);
+    let tests = super::discover::discover(&repo, commit, &rules, &mut Vec::new()).map_err(err)?;
+    let test = tests
+        .into_iter()
+        .find(|test| test.id == id)
+        .ok_or_else(|| format!("unknown test: {id}"))?;
+    let tree = Worktree::create(root, commit)?;
+    let mut runner = Runner::new(root, &tree.path, &tree.scratch)?;
+    if !runner.build(false)? {
+        return Err("test build failed".into());
+    }
+    let candidate = Candidate {
+        id: test.id,
+        framework: test.framework,
+        history: false,
+    };
+    runner.run(&candidate, None).map(|(passed, _)| passed)
+}
+
 /// All phases share one isolated checkout and build directory. The caller
 /// supplies the bounded union of history, name and module candidates.
 pub fn verify(

@@ -265,3 +265,12 @@
 | `crates/swhy-cli/src/main.rs`, `crates/swhy-mcp/src/lib.rs` | Выбор формата и четыре инструмента |
 | `crates/swhy-cli/tests/{cli,formats}.rs`, `snapshots/`, `eval/e14.py` | Снимки, проверка stdio и повтор запросов |
 | `.mcp.json`, `docs/mcp.md`, `docs/schema/swhy-1.schema.json` | Настройка клиентов и поле diff |
+
+## [MR #16 · E15](MR-16-E15-tauri.md)
+
+| Файлы | Изменение |
+|---|---|
+| `app/src-tauri/` | Команды Tauri, конфигурация сборки, тесты IPC, пример history |
+| `app/ui/` | CodeMirror 6, таймлайн, прогресс тестов, проверка в Chrome |
+| `crates/swhy-core/src/{query,tracker/mod,tests/guarding}.rs` | Данные для окна и запуск выбранного теста |
+| `fixtures/fx-chain.sh`, `docs/screenshots/` | Вариант со SwiftPM и снимки интерфейса |
