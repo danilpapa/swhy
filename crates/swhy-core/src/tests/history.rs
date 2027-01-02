@@ -145,60 +145,7 @@ pub(super) fn linked(
     }
     let mut changed = BTreeSet::new();
     for id in related(repo, cache, tracker, start, fix, warnings)? {
-        let parent = repo.parents(id)?.first().copied();
-        let paths = git(
-            repo,
-            &[
-                "diff-tree",
-                "--root",
-                "--no-commit-id",
-                "--name-only",
-                "--diff-filter=AM",
-                "--no-renames",
-                "--first-parent",
-                "-m",
-                "-r",
-                "-z",
-                &id.to_string(),
-                "--",
-                "*.swift",
-            ],
-        )?;
-        for path in paths.split('\0').filter(|p| !p.is_empty()) {
-            let Some(blob) = repo.blob_at(&id.to_string(), path)? else {
-                continue;
-            };
-            if !blob.data.windows(5).any(|s| s == b"@Test" || s == b" test") {
-                continue;
-            }
-            let old = match parent {
-                Some(p) => repo
-                    .blob_at(&p.to_string(), path)?
-                    .map(|b| b.data)
-                    .unwrap_or_default(),
-                None => vec![],
-            };
-            let hunks = diff::hunks(&old, &blob.data, Default::default());
-            let file = parse::parse_source(path, &blob.data);
-            for s in file.symbols {
-                if !matches!(s.snapshot.kind, SymbolKind::Function | SymbolKind::Method) {
-                    continue;
-                }
-                let (first, last) = s.snapshot.lines;
-                let signature = s.base_key.rsplit('.').next().unwrap_or("");
-                if !(signature.starts_with("test") && signature.ends_with("()")
-                    || s.signature_text.contains("@Test"))
-                {
-                    continue;
-                }
-                if hunks
-                    .iter()
-                    .any(|h| h.after.start < last && h.after.end > first - 1)
-                {
-                    changed.insert((id.to_string(), path.to_owned(), s.snapshot.key.0));
-                }
-            }
-        }
+        changed.extend(changed_tests(repo, id)?);
     }
     let mut result = BTreeSet::new();
     // Resolve direct matches first. Only unmatched historical declarations need
@@ -256,4 +203,67 @@ pub(super) fn linked(
         }
     }
     Ok(result)
+}
+
+pub(crate) fn changed_tests(
+    repo: &Repo,
+    id: ObjectId,
+) -> Result<BTreeSet<(String, String, String)>, GitError> {
+    let mut changed = BTreeSet::new();
+    let parent = repo.parents(id)?.first().copied();
+    let paths = git(
+        repo,
+        &[
+            "diff-tree",
+            "--root",
+            "--no-commit-id",
+            "--name-only",
+            "--diff-filter=AM",
+            "--no-renames",
+            "--first-parent",
+            "-m",
+            "-r",
+            "-z",
+            &id.to_string(),
+            "--",
+            "*.swift",
+        ],
+    )?;
+    for path in paths.split('\0').filter(|p| !p.is_empty()) {
+        let Some(blob) = repo.blob_at(&id.to_string(), path)? else {
+            continue;
+        };
+        if !blob.data.windows(5).any(|s| s == b"@Test" || s == b" test") {
+            continue;
+        }
+        let old = match parent {
+            Some(p) => repo
+                .blob_at(&p.to_string(), path)?
+                .map(|b| b.data)
+                .unwrap_or_default(),
+            None => vec![],
+        };
+        let hunks = diff::hunks(&old, &blob.data, Default::default());
+        let file = parse::parse_source(path, &blob.data);
+        for s in file.symbols {
+            if !matches!(s.snapshot.kind, SymbolKind::Function | SymbolKind::Method) {
+                continue;
+            }
+            let (first, last) = s.snapshot.lines;
+            let signature = s.base_key.rsplit('.').next().unwrap_or("");
+            if !(signature.starts_with("test") && signature.ends_with("()")
+                || s.signature_text.contains("@Test"))
+            {
+                continue;
+            }
+            if hunks
+                .iter()
+                .any(|h| h.after.start < last && h.after.end > first - 1)
+            {
+                changed.insert((id.to_string(), path.to_owned(), s.snapshot.key.0));
+            }
+        }
+    }
+
+    Ok(changed)
 }

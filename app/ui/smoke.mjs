@@ -110,6 +110,13 @@ try {
     assert.match(description, /HydratedMessageBodyTest\/testVarious/);
     assert.match(description, /Max Radermacher/);
   }
+  if (file.endsWith("/OWSFormat.swift") && line === 170) {
+    assert.equal(data.rev.slice(0, 8), "a690a26d");
+    assert.match(await page.locator(".followup").innerText(), /f3b2118 → 919e744/);
+    assert.match(await page.locator(".shield").getAttribute("title"), /IOS-2364/);
+    assert.match(await page.locator("aside").innerText(), /OWSFormatTest\/testTimeIntervals/);
+    assert.equal(history.protected_lines[0].tests[0].strength, "history");
+  }
   if (screenshot) await page.screenshot({ path: screenshot });
 } finally {
   await browser.close();

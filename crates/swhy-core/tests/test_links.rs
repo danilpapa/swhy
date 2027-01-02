@@ -158,3 +158,53 @@ fn github_sibling_commit_links_a_test_without_an_issue_key() {
     );
     std::fs::remove_dir_all(dir).unwrap();
 }
+
+#[test]
+fn desktop_links_a_followup_only_when_the_same_test_changes() {
+    let dir = fixtures::root().join(format!("test-followup-{}", std::process::id()));
+    fixtures::build_fresh("fx-tests", &dir);
+    let source = "Sources/Cards/Cards.swift";
+    let test = "Tests/CardsTests/CardTests.swift";
+    let commit = |message: &str| {
+        assert!(
+            Command::new("git")
+                .current_dir(&dir)
+                .args([
+                    "-c",
+                    "user.name=Tester",
+                    "-c",
+                    "user.email=test@example.com",
+                    "commit",
+                    "-qam",
+                    message
+                ])
+                .status()
+                .unwrap()
+                .success()
+        );
+    };
+    let edit = |path: &str, before: &str, after: &str| {
+        let path = dir.join(path);
+        let text = std::fs::read_to_string(&path).unwrap();
+        std::fs::write(path, text.replace(before, after)).unwrap();
+    };
+    edit(
+        source,
+        "return count",
+        "let capped = min(count, 100)\n    return capped",
+    );
+    edit(test, "reload(-1)", "reload(-2)");
+    commit("fix: cap card counts");
+    let request = Request::new(&dir, source, (4, 4));
+    assert!(query::query_with_details(&request).1.followups.is_empty());
+    edit(source, "min(count, 100)", "min(count, 99)");
+    edit(test, "reload(-2)", "reload(-3)");
+    commit("Adjust limit");
+    let (_, details) = query::query_with_details(&request);
+    assert_eq!(details.followups.len(), 1);
+    assert_eq!(details.followups[0].title, "Adjust limit");
+    assert_eq!(
+        details.followups[0].test,
+        "CardsTests/CardTests/testNegative()"
+    );
+}
