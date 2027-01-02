@@ -1,0 +1,96 @@
+{
+  "head_sha": "40245472d551e6abc9a443c075dce3781b2443a1",
+  "command": "python3 eval/e11_review.py",
+  "params": {
+    "predictions": "eval/results/E11-2026-12-20.json",
+    "labels": "eval/oracle/e11.tsv",
+    "annotation": "single agent diff review",
+    "human_review": false,
+    "rev": "a690a26d2cfe1bc15f99d73d2ef2054d41ba5e45"
+  },
+  "metrics": {
+    "labels": {
+      "unconfirmed": 47,
+      "configuration": 46,
+      "regression": 6,
+      "cleanup": 1
+    },
+    "n_pairs": 6,
+    "anchors": {
+      "correct": 6,
+      "predicted": 6,
+      "precision": 1.0,
+      "recall": 1.0
+    },
+    "blame": {
+      "correct": 5,
+      "predicted": 6,
+      "precision": 0.8333333333333334,
+      "recall": 0.8333333333333334
+    }
+  },
+  "pairs": [
+    {
+      "sha": "c0249b8e8ad3ffda1a1b9e897827c0fbe1ca9a99",
+      "expected": "67e1a4afda6b8edbff231482ae6e22ba2c516bb4",
+      "hint": "reverts commit",
+      "fix": false,
+      "origin": "67e1a4afda6b8edbff231482ae6e22ba2c516bb4",
+      "prior_fix": false,
+      "warnings": [
+        "szz: c0249b8e8ad3ffda1a1b9e897827c0fbe1ca9a99 Signal/Notifications/PushRegistrationManager.swift: parse_error: the file has syntax errors"
+      ],
+      "blame": "67e1a4afda6b8edbff231482ae6e22ba2c516bb4"
+    },
+    {
+      "sha": "26cfaf610caf2928729c09959a3bb9b027d2009e",
+      "expected": "2a738fb4594076f2468df4a94b322660ce5aae0a",
+      "hint": "regression in",
+      "fix": true,
+      "origin": "2a738fb4594076f2468df4a94b322660ce5aae0a",
+      "prior_fix": false,
+      "warnings": [],
+      "blame": "2a738fb4594076f2468df4a94b322660ce5aae0a"
+    },
+    {
+      "sha": "d0fbb47c25e95310c173f9f476416020b2b5bbe4",
+      "expected": "16daabdd2eaecef25bdb86393b7108f8df678d89",
+      "hint": "introduced a bug in",
+      "fix": true,
+      "origin": "16daabdd2eaecef25bdb86393b7108f8df678d89",
+      "prior_fix": true,
+      "warnings": [],
+      "blame": "16daabdd2eaecef25bdb86393b7108f8df678d89"
+    },
+    {
+      "sha": "ddad327212bab9115a3a60c77250f80915925dd6",
+      "expected": "b2c0e975b618788949e7b04a8cca15db8c59520b",
+      "hint": "introduced in",
+      "fix": true,
+      "origin": "b2c0e975b618788949e7b04a8cca15db8c59520b",
+      "prior_fix": false,
+      "warnings": [],
+      "blame": "c5bd634ff1f93c31f7f0385eff7fa7f178aca72c"
+    },
+    {
+      "sha": "c3aabc46e9bc85785a83654c433e9c31a42cabe4",
+      "expected": "51247f7d74040540e187bbcad10955a07e50688e",
+      "hint": "introduced a bug in",
+      "fix": true,
+      "origin": "51247f7d74040540e187bbcad10955a07e50688e",
+      "prior_fix": false,
+      "warnings": [],
+      "blame": "51247f7d74040540e187bbcad10955a07e50688e"
+    },
+    {
+      "sha": "82e706ff80083b909034b741c84c274ed1f31fed",
+      "expected": "45db3a963eab405526745bb9ed6dfe26d7cd63ef",
+      "hint": "introduced in",
+      "fix": true,
+      "origin": "45db3a963eab405526745bb9ed6dfe26d7cd63ef",
+      "prior_fix": false,
+      "warnings": [],
+      "blame": "45db3a963eab405526745bb9ed6dfe26d7cd63ef"
+    }
+  ]
+}

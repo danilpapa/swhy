@@ -34,6 +34,7 @@ type Change = {
 };
 type Move = { date: string; from: string; to?: string; kind: string };
 type Result = {
+  followups: { from: string; to: string; title: string; test: string }[];
   history: {
     events: Change[];
     moves: Move[];
@@ -198,7 +199,7 @@ const names: Record<string, string> = {
 };
 function render(
   repo: Repo,
-  { history, experts, urls, technical }: Result,
+  { history, experts, urls, technical, followups }: Result,
   start: number,
   end: number,
 ) {
@@ -269,6 +270,16 @@ function render(
         item.append(cause);
       }
     }
+    timeline.append(item);
+  }
+  for (const link of followups) {
+    const item = el("article", "", "followup");
+    item.append(
+      el("b", "Возможная регрессия · SZZ"),
+      el("p", link.from + " → " + link.to),
+      el("p", link.title),
+    );
+    item.title = "Оба коммита меняют тест " + link.test;
     timeline.append(item);
   }
   if (!timeline.childElementCount && !technical.length)

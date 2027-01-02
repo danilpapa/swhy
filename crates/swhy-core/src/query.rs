@@ -323,6 +323,7 @@ pub fn history_response(out: &HistoryOutput) -> History {
 /// Extra desktop presentation data kept outside the swhy/1 wire format.
 #[derive(Default, serde::Serialize)]
 pub struct Details {
+    pub followups: Vec<Followup>,
     pub experts: std::collections::BTreeSet<String>,
     pub urls: std::collections::BTreeMap<String, String>,
     pub technical: Vec<TechnicalCommit>,
@@ -333,6 +334,69 @@ pub struct TechnicalCommit {
     pub commit: String,
     pub date: String,
     pub kind: &'static str,
+}
+
+/// A test-backed SZZ candidate is weaker than a tracker-confirmed regression.
+#[derive(serde::Serialize)]
+pub struct Followup {
+    pub from: String,
+    pub to: String,
+    pub title: String,
+    pub test: String,
+}
+
+fn followup(
+    repo: &Repo,
+    cache: &Cache,
+    id: gix::ObjectId,
+    protected: &[crate::response::ProtectedLineOut],
+    fixes: &[String],
+) -> Option<Followup> {
+    let info = repo.commit_info(id).ok()?;
+    if info.parents.len() != 1 || fixes.contains(&id.to_string()) {
+        return None;
+    }
+    let changes = crate::tests::history::changed_tests(repo, id).ok()?;
+    if changes.is_empty() {
+        return None;
+    }
+    let mut warnings = vec![];
+    let rows = crate::chains::candidates(repo, cache, id, &mut warnings).ok()?;
+    if !warnings.is_empty() {
+        return None;
+    }
+    let prior = crate::chains::latest(repo, &rows, None)?;
+    let prior_sha = prior.to_string();
+    let test = protected
+        .iter()
+        .zip(fixes)
+        .filter(|(_, fix)| **fix == prior_sha)
+        .flat_map(|(line, _)| &line.tests)
+        .find(|t| {
+            changes.iter().any(|(_, _, key)| {
+                let Some((_, name)) = t.id.split_once('/') else {
+                    return false;
+                };
+                key.strip_prefix("swift:")
+                    .is_some_and(|k| k == name.replace('/', "."))
+            })
+        })?;
+    let title = repo
+        .gix()
+        .find_commit(id)
+        .ok()?
+        .message_raw()
+        .ok()?
+        .to_string()
+        .lines()
+        .next()?
+        .to_owned();
+    Some(Followup {
+        from: repo.short_id(prior),
+        to: repo.short_id(id),
+        title,
+        test: test.id.clone(),
+    })
 }
 
 /// Collect the additional fields during the same walk as the compact answer.
@@ -750,6 +814,23 @@ fn symbol_response(
         &mut answer.warnings,
         &mut degraded_fixes,
     );
+    if let Some(extra) = details.as_deref_mut()
+        && answer
+            .protected_lines
+            .iter()
+            .any(|line| !line.tests.is_empty())
+    {
+        for (sha, (technical, _)) in &skipped {
+            if !technical
+                && let Ok(id) = gix::ObjectId::from_hex(sha.as_bytes())
+                && !links.iter().any(|link| link.fix_c.as_str() == sha)
+                && let Some(candidate) =
+                    followup(&repo, &cache, id, &answer.protected_lines, &protected_fixes)
+            {
+                extra.followups.push(candidate);
+            }
+        }
+    }
     for (line, sha) in answer.protected_lines.iter_mut().zip(protected_fixes) {
         line.broke_before = crate::chains::related(&links, &sha, false);
     }
