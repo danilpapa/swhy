@@ -49,3 +49,25 @@ class BenchmarkTests(unittest.TestCase):
                 prepare(task, repo)
                 for patch in ("D.patch", "E.patch", "hidden_guard.patch"):
                     sp.run(["git", "apply", "--check", task / patch], cwd=repo, check=True)
+
+    def test_snapshot_retains_ancestors_but_no_future_objects(self):
+        from benchmark import snapshot
+        with tempfile.TemporaryDirectory() as tmp:
+            src, dest = Path(tmp) / "source", Path(tmp) / "dest"
+            prepare(TASKS[0], src)
+            def git(repo, *args):
+                return sp.check_output(["git", *args], cwd=repo, text=True).strip()
+            base = git(src, "rev-parse", "HEAD")
+            git(src, "add", ".")
+            git(src, "commit", "-qm", "Future tests")
+            git(src, "tag", "future")
+            git(src, "branch", "fix")
+            future = git(src, "rev-parse", "HEAD")
+            snapshot(src, base, dest)
+            self.assertEqual(git(dest, "rev-list", "--all"), git(src, "rev-list", base))
+            self.assertEqual(git(dest, "remote"), "")
+            self.assertEqual(git(dest, "tag"), "")
+            self.assertEqual(git(dest, "reflog", "--all"), "")
+            self.assertEqual(git(dest, "fsck", "--no-reflogs", "--unreachable"), "")
+            self.assertNotEqual(sp.run(["git", "cat-file", "-e", future], cwd=dest).returncode, 0)
+            self.assertEqual(git(src, "rev-parse", "future"), future)

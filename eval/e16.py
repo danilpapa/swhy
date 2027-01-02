@@ -102,13 +102,14 @@ def main():
         if args.guards:
             list(pool.map(guarding, TASKS))
             return
+        verified = dict(zip(TASKS, pool.map(guarding, TASKS), strict=True))
         image = sp.check_output(["docker", "image", "inspect", IMAGE, "--format",
                                  "{{.Id}}"], text=True).strip()
         sample = signal()
         def run(task):
             meta = load(task)
             return dict(id=task.name, base=meta["base"], source=meta["source"],
-                        guarding=guarding(task), stages=matrix(task, image))
+                        guarding=verified[task], stages=matrix(task, image))
         results = list(pool.map(run, TASKS))
     counts = {kind: sum(row["source"] == kind for row in results) for kind in ("real", "synthetic")}
     data = dict(head_sha=sp.check_output(["git", "rev-parse", "HEAD"], cwd=ROOT, text=True).strip(),
