@@ -1,0 +1,10 @@
+id = "archive"
+repo = "fixture://inbox"
+base = "d57e52d5a7fe691ffd94d529be228827d6d870ef"
+source = "synthetic"
+issue = "Закреплённая переписка должна оставаться видимой после архивирования."
+fail_to_pass = ["InboxTests/IssueTests/testIssue()"]
+pass_to_pass = "all"
+hidden_guard = ["InboxTests/HiddenTests/testHidden()"]
+hidden_patch = "hidden_guard.patch"
+timeout_min = 30

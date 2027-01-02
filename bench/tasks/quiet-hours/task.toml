@@ -1,0 +1,10 @@
+id = "quiet-hours"
+repo = "fixture://inbox"
+base = "1d13e3f3f10722c910220d34e61754948dd7a41b"
+source = "synthetic"
+issue = "Ночной режим с 22 до 7 часов подавляет уведомления днём."
+fail_to_pass = ["InboxTests/IssueTests/testIssue()"]
+pass_to_pass = "all"
+hidden_guard = ["InboxTests/HiddenTests/testHidden()"]
+hidden_patch = "hidden_guard.patch"
+timeout_min = 30

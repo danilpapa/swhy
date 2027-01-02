@@ -1,0 +1,8 @@
+--- a/Sources/Inbox/Rule.swift
++++ b/Sources/Inbox/Rule.swift
+@@ -1,4 +1,4 @@
+ public func reply(deleted: Bool, comment: String) -> Bool {
+-    if deleted { return false }
++    if deleted && comment.isEmpty { return false }
+     return true
+ }

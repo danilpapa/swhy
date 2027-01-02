@@ -1,0 +1,10 @@
+id = "quotes"
+repo = "fixture://inbox"
+base = "dd9d4a3c388664a02e8af63ced30a3b156e210bb"
+source = "synthetic"
+issue = "Нельзя отправить цитату с непустым комментарием после удаления оригинала."
+fail_to_pass = ["InboxTests/IssueTests/testIssue()"]
+pass_to_pass = "all"
+hidden_guard = ["InboxTests/HiddenTests/testHidden()"]
+hidden_patch = "hidden_guard.patch"
+timeout_min = 30

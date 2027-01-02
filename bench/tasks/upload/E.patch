@@ -1,0 +1,8 @@
+--- a/Sources/Inbox/Rule.swift
++++ b/Sources/Inbox/Rule.swift
+@@ -1,4 +1,4 @@
+ public func send(bytes: Int, offset: Int) -> Bool {
+-    if bytes <= 0 { return false }
++    if bytes < 0 || (bytes == 0 && offset > 0) { return false }
+     return true
+ }

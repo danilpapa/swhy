@@ -1,0 +1,18 @@
+--- a/Sources/Inbox/Rule.swift
++++ b/Sources/Inbox/Rule.swift
+@@ -1,3 +1,4 @@
+ public func badge(_ count: Int) -> String {
++    if count >= 100 { return "99+" }
+     return String(count)
+ }
+--- /dev/null
++++ b/Tests/InboxTests/GuardTests.swift
+@@ -0,0 +1,8 @@
++import XCTest
++@testable import Inbox
++
++final class GuardTests: XCTestCase {
++    func testGuard() {
++        XCTAssertEqual(badge(300), "99+")
++    }
++}

@@ -1,0 +1,8 @@
+--- a/Sources/Inbox/Rule.swift
++++ b/Sources/Inbox/Rule.swift
+@@ -1,4 +1,4 @@
+ public func mention(prefix: String) -> Bool {
+-    guard prefix.last == " " else { return false }
++    if prefix.count > 1 && prefix.last != " " { return false }
+     return true
+ }

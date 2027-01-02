@@ -1,0 +1,8 @@
+--- a/Sources/Inbox/Rule.swift
++++ b/Sources/Inbox/Rule.swift
+@@ -1,4 +1,4 @@
+ public func visible(archived: Bool, pinned: Bool, muted: Bool) -> Bool {
+-    if archived { return false }
++    if archived && !pinned { return false }
+     return true
+ }

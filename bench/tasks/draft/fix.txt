@@ -1,0 +1,1 @@
+fix: Retain drafts that contain a file but no caption (IOS-110)

@@ -1,0 +1,18 @@
+--- a/Sources/Inbox/Rule.swift
++++ b/Sources/Inbox/Rule.swift
+@@ -1,3 +1,4 @@
+ public func mention(prefix: String) -> Bool {
++    guard prefix.last == " " else { return false }
+     return true
+ }
+--- /dev/null
++++ b/Tests/InboxTests/GuardTests.swift
+@@ -0,0 +1,8 @@
++import XCTest
++@testable import Inbox
++
++final class GuardTests: XCTestCase {
++    func testGuard() {
++        XCTAssertEqual(mention(prefix: "me"), false)
++    }
++}

@@ -1,0 +1,1 @@
+fix: Keep muted archived threads out of the list (IOS-100)

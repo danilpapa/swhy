@@ -1,0 +1,10 @@
+id = "preview"
+repo = "fixture://inbox"
+base = "5c37a9147c15ce654bd6d509b1205d69b30b8340"
+source = "synthetic"
+issue = "Пользователь не видит текст собственной заметки на заблокированном экране."
+fail_to_pass = ["InboxTests/IssueTests/testIssue()"]
+pass_to_pass = "all"
+hidden_guard = ["InboxTests/HiddenTests/testHidden()"]
+hidden_patch = "hidden_guard.patch"
+timeout_min = 30

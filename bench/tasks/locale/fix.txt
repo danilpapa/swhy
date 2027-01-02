@@ -1,0 +1,1 @@
+fix: Use English for unsupported language codes (IOS-114)

@@ -1,0 +1,8 @@
+--- a/Sources/Inbox/Rule.swift
++++ b/Sources/Inbox/Rule.swift
+@@ -1,4 +1,4 @@
+ public func preview(locked: Bool, own: Bool, enabled: Bool) -> String {
+-    if locked || !enabled { return "hidden" }
++    if !own && (locked || !enabled) { return "hidden" }
+     return "text"
+ }

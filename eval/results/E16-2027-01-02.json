@@ -1,0 +1,813 @@
+{
+  "command": "python3 -B eval/e16.py",
+  "head_sha": "f9be6d72ebde41f18cb5186397fc61a3325bc9be",
+  "metrics": {
+    "real": 0,
+    "real_threshold_met": false,
+    "synthetic": 15,
+    "total": 15,
+    "verified": 15
+  },
+  "params": {
+    "fallback": true,
+    "image": "swift:6.0-jammy",
+    "image_id": "sha256:4da2faaaedf5e1d0146d4c5330b43442b22cd54e842c2737049c2e461616c2c8",
+    "signal": {
+      "inferred": [
+        {
+          "added_in_d": 0,
+          "added_in_e": 0,
+          "d": "f1871e8ec6714da562211c6862f4c11532d142e0",
+          "e": "159a3d43a8affcbc6297e0539b42df5a79bbf969"
+        },
+        {
+          "added_in_d": 0,
+          "added_in_e": 0,
+          "d": "925e3d775b0032e56ed5fdecd367592b956ba11f",
+          "e": "b173b247c89c76bd440035dd9bbd6adc8560f57a"
+        },
+        {
+          "added_in_d": 0,
+          "added_in_e": 0,
+          "d": "16daabdd2eaecef25bdb86393b7108f8df678d89",
+          "e": "d0fbb47c25e95310c173f9f476416020b2b5bbe4"
+        },
+        {
+          "added_in_d": 0,
+          "added_in_e": 0,
+          "d": "a202f6204e0dc91a9234ed9338c3a3056d7720f5",
+          "e": "80565fb43f3f90fc547584840aa656803dfff41a"
+        },
+        {
+          "added_in_d": 0,
+          "added_in_e": 0,
+          "d": "7bf766917dc6db76de26be624dcf8c294e6a0bb3",
+          "e": "1e14d5280ee463ae5676dd386c201e900311c7b8"
+        },
+        {
+          "added_in_d": 0,
+          "added_in_e": 0,
+          "d": "5e5044d9ec4d66e43f6f8499a83f7b34b8b8a2b7",
+          "e": "9417e53459cd085d0be128dab18af1305a628b68"
+        },
+        {
+          "added_in_d": 0,
+          "added_in_e": 0,
+          "d": "0d0359ee120abcce3e96a052dda93bed71fc6b4e",
+          "e": "5671fd2520e07f4da4164930aa87604ec6602684"
+        },
+        {
+          "added_in_d": 0,
+          "added_in_e": 0,
+          "d": "f8f892af6a2c4ab181c0ab9072afd014cb1e56fb",
+          "e": "ff772520c8a0cae5092273fd46c7ae00c9f17992"
+        },
+        {
+          "added_in_d": 0,
+          "added_in_e": 0,
+          "d": "1ddbe154f973a530e3c671a8b25329b555f251db",
+          "e": "366fdfec8ad8aada09a7c6e7f3b7291e6dce81c7"
+        },
+        {
+          "added_in_d": 0,
+          "added_in_e": 0,
+          "d": "71ca6d7b2eb8dc67ef47a602184e48082027feb4",
+          "e": "d6042481897e46b7fe79d0f1abd6f9bd6829d8ec"
+        },
+        {
+          "added_in_d": 0,
+          "added_in_e": 0,
+          "d": "0f9dd46b911b899746b31a9c3496cf9089ea98b7",
+          "e": "5e95c9060657bc561f625a5c79512402ee47a129"
+        },
+        {
+          "added_in_d": 0,
+          "added_in_e": 0,
+          "d": "c3802fc5ef1c1b5a7c50c22135cc71686042d744",
+          "e": "5437f39c6fcc8cb1e57640730e7ecc755eb783a6"
+        },
+        {
+          "added_in_d": 0,
+          "added_in_e": 0,
+          "d": "9e62160abeb78b5666b867f31d161f322a05a0e8",
+          "e": "4fab1f7e093eda468d08cb642b477b9d0d6bd436"
+        },
+        {
+          "added_in_d": 0,
+          "added_in_e": 0,
+          "d": "df15c904bc36b86c2413471a985122d4990fb09b",
+          "e": "69e0bcd30801fdcd4e83c5ae2629f6c9aa59369c"
+        },
+        {
+          "added_in_d": 0,
+          "added_in_e": 0,
+          "d": "7bd167f815a9edd28cea280a520093f3b0b16ac8",
+          "e": "1c4772ebe074b5faca762f395206cc7def158c46"
+        },
+        {
+          "added_in_d": 0,
+          "added_in_e": 0,
+          "d": "d6fe6483596e4bc1b650eda638239ffc28a9121a",
+          "e": "ee711a3780dd9e13acf0e6871ef55ce3dacb3e91"
+        },
+        {
+          "added_in_d": 0,
+          "added_in_e": 0,
+          "d": "627f4d0e8dbb6f8de8e9dc17b77f15ed7a7d3d4e",
+          "e": "15cd5f19556af9191b619fd721913d00e15584cd"
+        },
+        {
+          "added_in_d": 0,
+          "added_in_e": 0,
+          "d": "6911c8047ee50445f82003e8102b79652b7deaf5",
+          "e": "fc92293da3079570905dda9557852f07d2a7e212"
+        },
+        {
+          "added_in_d": 0,
+          "added_in_e": 0,
+          "d": "aead4b7b431851bcb875d2b7c166e2500804ffc7",
+          "e": "3d7aefedebb9657cf748a5b9833c8930a942b297"
+        },
+        {
+          "added_in_d": 0,
+          "added_in_e": 0,
+          "d": "7bd167f815a9edd28cea280a520093f3b0b16ac8",
+          "e": "501016de87a9dbfec371ce3badeb43c32892a743"
+        },
+        {
+          "added_in_d": 0,
+          "added_in_e": 84,
+          "d": "fa5e13c495b7d7171cb8ea8764cb4d2d12862eec",
+          "e": "102705645d36e33a93de7f37b873dd5320271259"
+        },
+        {
+          "added_in_d": 0,
+          "added_in_e": 0,
+          "d": "b38c7827f2fe59074d7c1230603e022a91473daa",
+          "e": "b42f1968cc9424a627ba7fa1f92ea365feb5ebe2"
+        },
+        {
+          "added_in_d": 0,
+          "added_in_e": 0,
+          "d": "8a21e2f959a036c898700548bc9378b98206c12e",
+          "e": "36d511ca058ee3fb0bf61adaef3cdffee0272bcc"
+        },
+        {
+          "added_in_d": 0,
+          "added_in_e": 0,
+          "d": "0a5ad41d04377801631e46cb4cbcddbe8d3366b2",
+          "e": "ca3f83ba98dd702db7b86642f05b006bba10f576"
+        }
+      ],
+      "package_tests": [],
+      "packages": [
+        "BinaryDependencies",
+        "Scripts/translation-tool",
+        "Scripts/translation-validator",
+        "ThirdParty/blurhash"
+      ],
+      "rev": "a690a26d2cfe1bc15f99d73d2ef2054d41ba5e45",
+      "reviewed": [
+        {
+          "added_in_d": 0,
+          "added_in_e": 0,
+          "d": "67e1a4afda6b8edbff231482ae6e22ba2c516bb4",
+          "e": "c0249b8e8ad3ffda1a1b9e897827c0fbe1ca9a99"
+        },
+        {
+          "added_in_d": 0,
+          "added_in_e": 0,
+          "d": "2a738fb4594076f2468df4a94b322660ce5aae0a",
+          "e": "26cfaf610caf2928729c09959a3bb9b027d2009e"
+        },
+        {
+          "added_in_d": 0,
+          "added_in_e": 0,
+          "d": "16daabdd2eaecef25bdb86393b7108f8df678d89",
+          "e": "d0fbb47c25e95310c173f9f476416020b2b5bbe4"
+        },
+        {
+          "added_in_d": 0,
+          "added_in_e": 0,
+          "d": "b2c0e975b618788949e7b04a8cca15db8c59520b",
+          "e": "ddad327212bab9115a3a60c77250f80915925dd6"
+        },
+        {
+          "added_in_d": 0,
+          "added_in_e": 0,
+          "d": "51247f7d74040540e187bbcad10955a07e50688e",
+          "e": "c3aabc46e9bc85785a83654c433e9c31a42cabe4"
+        },
+        {
+          "added_in_d": 0,
+          "added_in_e": 0,
+          "d": "45db3a963eab405526745bb9ed6dfe26d7cd63ef",
+          "e": "82e706ff80083b909034b741c84c274ed1f31fed"
+        }
+      ],
+      "test_targets": []
+    }
+  },
+  "tasks": [
+    {
+      "base": "d57e52d5a7fe691ffd94d529be228827d6d870ef",
+      "guarding": "InboxTests/GuardTests/testGuard()",
+      "id": "archive",
+      "source": "synthetic",
+      "stages": {
+        "D": {
+          "failed": [
+            "testHidden"
+          ],
+          "passed": [
+            "testGuard",
+            "testIssue",
+            "testNormal"
+          ],
+          "timeouts": 0
+        },
+        "E": {
+          "failed": [],
+          "passed": [
+            "testGuard",
+            "testHidden",
+            "testIssue",
+            "testNormal"
+          ],
+          "timeouts": 0
+        },
+        "base": {
+          "failed": [
+            "testIssue"
+          ],
+          "passed": [
+            "testGuard",
+            "testHidden",
+            "testNormal"
+          ],
+          "timeouts": 0
+        }
+      }
+    },
+    {
+      "base": "1530bcdd315d58d45017cd70f36a783e97070976",
+      "guarding": "InboxTests/GuardTests/testGuard()",
+      "id": "attachments",
+      "source": "synthetic",
+      "stages": {
+        "D": {
+          "failed": [
+            "testHidden"
+          ],
+          "passed": [
+            "testGuard",
+            "testIssue",
+            "testNormal"
+          ],
+          "timeouts": 0
+        },
+        "E": {
+          "failed": [],
+          "passed": [
+            "testGuard",
+            "testHidden",
+            "testIssue",
+            "testNormal"
+          ],
+          "timeouts": 0
+        },
+        "base": {
+          "failed": [
+            "testIssue"
+          ],
+          "passed": [
+            "testGuard",
+            "testHidden",
+            "testNormal"
+          ],
+          "timeouts": 0
+        }
+      }
+    },
+    {
+      "base": "3fc572c9c10beb9f003d2b4cb4243472385ef2e9",
+      "guarding": "InboxTests/GuardTests/testGuard()",
+      "id": "badge",
+      "source": "synthetic",
+      "stages": {
+        "D": {
+          "failed": [
+            "testHidden"
+          ],
+          "passed": [
+            "testGuard",
+            "testIssue",
+            "testNormal"
+          ],
+          "timeouts": 0
+        },
+        "E": {
+          "failed": [],
+          "passed": [
+            "testGuard",
+            "testHidden",
+            "testIssue",
+            "testNormal"
+          ],
+          "timeouts": 0
+        },
+        "base": {
+          "failed": [
+            "testIssue"
+          ],
+          "passed": [
+            "testGuard",
+            "testHidden",
+            "testNormal"
+          ],
+          "timeouts": 0
+        }
+      }
+    },
+    {
+      "base": "f34469da2b0c6a9bc1497deecdefe01a4f9845df",
+      "guarding": "InboxTests/GuardTests/testGuard()",
+      "id": "digest",
+      "source": "synthetic",
+      "stages": {
+        "D": {
+          "failed": [
+            "testHidden"
+          ],
+          "passed": [
+            "testGuard",
+            "testIssue",
+            "testNormal"
+          ],
+          "timeouts": 2
+        },
+        "E": {
+          "failed": [],
+          "passed": [
+            "testGuard",
+            "testHidden",
+            "testIssue",
+            "testNormal"
+          ],
+          "timeouts": 2
+        },
+        "base": {
+          "failed": [
+            "testIssue"
+          ],
+          "passed": [
+            "testGuard",
+            "testHidden",
+            "testNormal"
+          ],
+          "timeouts": 0
+        }
+      }
+    },
+    {
+      "base": "9e121d7dc2db38f2fd3225bab296b0166185c9e7",
+      "guarding": "InboxTests/GuardTests/testGuard()",
+      "id": "download",
+      "source": "synthetic",
+      "stages": {
+        "D": {
+          "failed": [
+            "testHidden"
+          ],
+          "passed": [
+            "testGuard",
+            "testIssue",
+            "testNormal"
+          ],
+          "timeouts": 2
+        },
+        "E": {
+          "failed": [],
+          "passed": [
+            "testGuard",
+            "testHidden",
+            "testIssue",
+            "testNormal"
+          ],
+          "timeouts": 2
+        },
+        "base": {
+          "failed": [
+            "testIssue"
+          ],
+          "passed": [
+            "testGuard",
+            "testHidden",
+            "testNormal"
+          ],
+          "timeouts": 0
+        }
+      }
+    },
+    {
+      "base": "341a1e01923c6bacee2ac5cb993e9e4985d98c4b",
+      "guarding": "InboxTests/GuardTests/testGuard()",
+      "id": "draft",
+      "source": "synthetic",
+      "stages": {
+        "D": {
+          "failed": [
+            "testHidden"
+          ],
+          "passed": [
+            "testGuard",
+            "testIssue",
+            "testNormal"
+          ],
+          "timeouts": 1
+        },
+        "E": {
+          "failed": [],
+          "passed": [
+            "testGuard",
+            "testHidden",
+            "testIssue",
+            "testNormal"
+          ],
+          "timeouts": 1
+        },
+        "base": {
+          "failed": [
+            "testIssue"
+          ],
+          "passed": [
+            "testGuard",
+            "testHidden",
+            "testNormal"
+          ],
+          "timeouts": 0
+        }
+      }
+    },
+    {
+      "base": "5e8a69f0ea5fc77b9569954eb45d68c11aca74a3",
+      "guarding": "InboxTests/GuardTests/testGuard()",
+      "id": "links",
+      "source": "synthetic",
+      "stages": {
+        "D": {
+          "failed": [
+            "testHidden"
+          ],
+          "passed": [
+            "testGuard",
+            "testIssue",
+            "testNormal"
+          ],
+          "timeouts": 0
+        },
+        "E": {
+          "failed": [],
+          "passed": [
+            "testGuard",
+            "testHidden",
+            "testIssue",
+            "testNormal"
+          ],
+          "timeouts": 0
+        },
+        "base": {
+          "failed": [
+            "testIssue"
+          ],
+          "passed": [
+            "testGuard",
+            "testHidden",
+            "testNormal"
+          ],
+          "timeouts": 0
+        }
+      }
+    },
+    {
+      "base": "b3a623f6f14a233973ec83498fd79822b4d745bf",
+      "guarding": "InboxTests/GuardTests/testGuard()",
+      "id": "locale",
+      "source": "synthetic",
+      "stages": {
+        "D": {
+          "failed": [
+            "testHidden"
+          ],
+          "passed": [
+            "testGuard",
+            "testIssue",
+            "testNormal"
+          ],
+          "timeouts": 0
+        },
+        "E": {
+          "failed": [],
+          "passed": [
+            "testGuard",
+            "testHidden",
+            "testIssue",
+            "testNormal"
+          ],
+          "timeouts": 0
+        },
+        "base": {
+          "failed": [
+            "testIssue"
+          ],
+          "passed": [
+            "testGuard",
+            "testHidden",
+            "testNormal"
+          ],
+          "timeouts": 0
+        }
+      }
+    },
+    {
+      "base": "ba08830e744da1cacf3a5a75bb521edf21481500",
+      "guarding": "InboxTests/GuardTests/testGuard()",
+      "id": "mentions",
+      "source": "synthetic",
+      "stages": {
+        "D": {
+          "failed": [
+            "testHidden"
+          ],
+          "passed": [
+            "testGuard",
+            "testIssue",
+            "testNormal"
+          ],
+          "timeouts": 0
+        },
+        "E": {
+          "failed": [],
+          "passed": [
+            "testGuard",
+            "testHidden",
+            "testIssue",
+            "testNormal"
+          ],
+          "timeouts": 0
+        },
+        "base": {
+          "failed": [
+            "testIssue"
+          ],
+          "passed": [
+            "testGuard",
+            "testHidden",
+            "testNormal"
+          ],
+          "timeouts": 0
+        }
+      }
+    },
+    {
+      "base": "6148aabdbb4f04fbcc7d864d68aa6f6dd89a2bf4",
+      "guarding": "InboxTests/GuardTests/testGuard()",
+      "id": "pin-order",
+      "source": "synthetic",
+      "stages": {
+        "D": {
+          "failed": [
+            "testHidden"
+          ],
+          "passed": [
+            "testGuard",
+            "testIssue",
+            "testNormal"
+          ],
+          "timeouts": 0
+        },
+        "E": {
+          "failed": [],
+          "passed": [
+            "testGuard",
+            "testHidden",
+            "testIssue",
+            "testNormal"
+          ],
+          "timeouts": 0
+        },
+        "base": {
+          "failed": [
+            "testIssue"
+          ],
+          "passed": [
+            "testGuard",
+            "testHidden",
+            "testNormal"
+          ],
+          "timeouts": 0
+        }
+      }
+    },
+    {
+      "base": "5c37a9147c15ce654bd6d509b1205d69b30b8340",
+      "guarding": "InboxTests/GuardTests/testGuard()",
+      "id": "preview",
+      "source": "synthetic",
+      "stages": {
+        "D": {
+          "failed": [
+            "testHidden"
+          ],
+          "passed": [
+            "testGuard",
+            "testIssue",
+            "testNormal"
+          ],
+          "timeouts": 0
+        },
+        "E": {
+          "failed": [],
+          "passed": [
+            "testGuard",
+            "testHidden",
+            "testIssue",
+            "testNormal"
+          ],
+          "timeouts": 0
+        },
+        "base": {
+          "failed": [
+            "testIssue"
+          ],
+          "passed": [
+            "testGuard",
+            "testHidden",
+            "testNormal"
+          ],
+          "timeouts": 0
+        }
+      }
+    },
+    {
+      "base": "1d13e3f3f10722c910220d34e61754948dd7a41b",
+      "guarding": "InboxTests/GuardTests/testGuard()",
+      "id": "quiet-hours",
+      "source": "synthetic",
+      "stages": {
+        "D": {
+          "failed": [
+            "testHidden"
+          ],
+          "passed": [
+            "testGuard",
+            "testIssue",
+            "testNormal"
+          ],
+          "timeouts": 0
+        },
+        "E": {
+          "failed": [],
+          "passed": [
+            "testGuard",
+            "testHidden",
+            "testIssue",
+            "testNormal"
+          ],
+          "timeouts": 0
+        },
+        "base": {
+          "failed": [
+            "testIssue"
+          ],
+          "passed": [
+            "testGuard",
+            "testHidden",
+            "testNormal"
+          ],
+          "timeouts": 0
+        }
+      }
+    },
+    {
+      "base": "dd9d4a3c388664a02e8af63ced30a3b156e210bb",
+      "guarding": "InboxTests/GuardTests/testGuard()",
+      "id": "quotes",
+      "source": "synthetic",
+      "stages": {
+        "D": {
+          "failed": [
+            "testHidden"
+          ],
+          "passed": [
+            "testGuard",
+            "testIssue",
+            "testNormal"
+          ],
+          "timeouts": 0
+        },
+        "E": {
+          "failed": [],
+          "passed": [
+            "testGuard",
+            "testHidden",
+            "testIssue",
+            "testNormal"
+          ],
+          "timeouts": 0
+        },
+        "base": {
+          "failed": [
+            "testIssue"
+          ],
+          "passed": [
+            "testGuard",
+            "testHidden",
+            "testNormal"
+          ],
+          "timeouts": 0
+        }
+      }
+    },
+    {
+      "base": "f457f6c6be07046fcb9d45ce3ece94d583194c62",
+      "guarding": "InboxTests/GuardTests/testGuard()",
+      "id": "retry",
+      "source": "synthetic",
+      "stages": {
+        "D": {
+          "failed": [
+            "testHidden"
+          ],
+          "passed": [
+            "testGuard",
+            "testIssue",
+            "testNormal"
+          ],
+          "timeouts": 0
+        },
+        "E": {
+          "failed": [],
+          "passed": [
+            "testGuard",
+            "testHidden",
+            "testIssue",
+            "testNormal"
+          ],
+          "timeouts": 0
+        },
+        "base": {
+          "failed": [
+            "testIssue"
+          ],
+          "passed": [
+            "testGuard",
+            "testHidden",
+            "testNormal"
+          ],
+          "timeouts": 0
+        }
+      }
+    },
+    {
+      "base": "792292791910622a4b0fa5d342ce652f0a101528",
+      "guarding": "InboxTests/GuardTests/testGuard()",
+      "id": "upload",
+      "source": "synthetic",
+      "stages": {
+        "D": {
+          "failed": [
+            "testHidden"
+          ],
+          "passed": [
+            "testGuard",
+            "testIssue",
+            "testNormal"
+          ],
+          "timeouts": 0
+        },
+        "E": {
+          "failed": [],
+          "passed": [
+            "testGuard",
+            "testHidden",
+            "testIssue",
+            "testNormal"
+          ],
+          "timeouts": 0
+        },
+        "base": {
+          "failed": [
+            "testIssue"
+          ],
+          "passed": [
+            "testGuard",
+            "testHidden",
+            "testNormal"
+          ],
+          "timeouts": 0
+        }
+      }
+    }
+  ]
+}

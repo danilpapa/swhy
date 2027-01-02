@@ -1,0 +1,8 @@
+--- a/Sources/Inbox/Rule.swift
++++ b/Sources/Inbox/Rule.swift
+@@ -1,4 +1,4 @@
+ public func quiet(hour: Int, start: Int, end: Int) -> Bool {
+-    if start > end { return true }
++    if start > end { return hour >= start }
+     return hour >= start && hour < end
+ }

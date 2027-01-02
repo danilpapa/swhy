@@ -1,0 +1,1 @@
+fix: Reject files with misleading extensions (IOS-109)

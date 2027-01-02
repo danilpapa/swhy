@@ -1,0 +1,10 @@
+id = "upload"
+repo = "fixture://inbox"
+base = "792292791910622a4b0fa5d342ce652f0a101528"
+source = "synthetic"
+issue = "У нового пустого вложения сервер не получает завершающий запрос."
+fail_to_pass = ["InboxTests/IssueTests/testIssue()"]
+pass_to_pass = "all"
+hidden_guard = ["InboxTests/HiddenTests/testHidden()"]
+hidden_patch = "hidden_guard.patch"
+timeout_min = 30

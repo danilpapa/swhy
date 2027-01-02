@@ -1,0 +1,8 @@
+--- a/Sources/Inbox/Rule.swift
++++ b/Sources/Inbox/Rule.swift
+@@ -1,4 +1,4 @@
+ public func pin(_ id: Int, to list: [Int]) -> [Int] {
+-    if list.count >= 3 || list.contains(id) { return list }
++    if list.contains(id) { return list }
+     return Array(([id] + list).prefix(3))
+ }

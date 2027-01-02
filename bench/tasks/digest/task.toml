@@ -1,0 +1,10 @@
+id = "digest"
+repo = "fixture://inbox"
+base = "f34469da2b0c6a9bc1497deecdefe01a4f9845df"
+source = "synthetic"
+issue = "В ежедневной сводке пропадают соседние сообщения с одинаковым текстом от разных авторов."
+fail_to_pass = ["InboxTests/IssueTests/testIssue()"]
+pass_to_pass = "all"
+hidden_guard = ["InboxTests/HiddenTests/testHidden()"]
+hidden_patch = "hidden_guard.patch"
+timeout_min = 30
