@@ -52,9 +52,10 @@ def matrix(task, image):
                 # Retry only a timeout, never a test failure or build error.
                 script = """set -eu
 cp -R /input/Package.swift /input/Sources /input/Tests .
+cpu=$(awk '/^Cpus_allowed_list:/{print $2}' /proc/self/status | cut -d, -f1 | cut -d- -f1)
 for attempt in 1 2 3; do
     rc=0
-    timeout -k 3 45 swift test --jobs 2 --disable-swift-testing >run.log 2>&1 || rc=$?
+    timeout -k 3 45 taskset -c "$cpu" swift test --jobs 2 --disable-swift-testing >run.log 2>&1 || rc=$?
     if [ "$rc" != 124 ]; then cat run.log; exit "$rc"; fi
     echo "XCTest timeout"
 done
@@ -122,7 +123,7 @@ def main():
             meta = load(task)
             return dict(id=task.name, base=meta["base"], source=meta["source"],
                         stages=matrix(task, image), guarding=verified[task].result())
-        with ThreadPoolExecutor(2) as linux:
+        with ThreadPoolExecutor(3) as linux:
             results = list(linux.map(run, TASKS))
     counts = {kind: sum(row["source"] == kind for row in results) for kind in ("real", "synthetic")}
     data = dict(head_sha=sp.check_output(["git", "rev-parse", "HEAD"], cwd=ROOT, text=True).strip(),
