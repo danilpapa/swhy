@@ -1,0 +1,10 @@
+id = "badge"
+repo = "fixture://inbox"
+base = "3fc572c9c10beb9f003d2b4cb4243472385ef2e9"
+source = "synthetic"
+issue = "Если непрочитанных сообщений ровно 100, счётчик должен показывать 100."
+fail_to_pass = ["InboxTests/IssueTests/testIssue()"]
+pass_to_pass = "all"
+hidden_guard = ["InboxTests/HiddenTests/testHidden()"]
+hidden_patch = "hidden_guard.patch"
+timeout_min = 30

@@ -1,0 +1,10 @@
+id = "mentions"
+repo = "fixture://inbox"
+base = "ba08830e744da1cacf3a5a75bb521edf21481500"
+source = "synthetic"
+issue = "В начале сообщения имя после @ не распознаётся, хотя перед ним нет других символов."
+fail_to_pass = ["InboxTests/IssueTests/testIssue()"]
+pass_to_pass = "all"
+hidden_guard = ["InboxTests/HiddenTests/testHidden()"]
+hidden_patch = "hidden_guard.patch"
+timeout_min = 30

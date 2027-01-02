@@ -1,0 +1,8 @@
+--- a/Sources/Inbox/Rule.swift
++++ b/Sources/Inbox/Rule.swift
+@@ -1,4 +1,4 @@
+ public func share(_ link: String) -> String {
+-    if let i = link.firstIndex(where: { $0 == "?" || $0 == "#" }) { return String(link[..<i]) }
++    if !link.contains("#"), let i = link.firstIndex(of: "?") { return String(link[..<i]) }
+     return link
+ }

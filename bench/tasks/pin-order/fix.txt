@@ -1,0 +1,1 @@
+fix: Do not duplicate a pinned chat (IOS-112)

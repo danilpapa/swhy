@@ -1,0 +1,10 @@
+id = "download"
+repo = "fixture://inbox"
+base = "9e121d7dc2db38f2fd3225bab296b0166185c9e7"
+source = "synthetic"
+issue = "В сети Wi-Fi пользователь не может вручную загрузить видео сверх лимита автозагрузки."
+fail_to_pass = ["InboxTests/IssueTests/testIssue()"]
+pass_to_pass = "all"
+hidden_guard = ["InboxTests/HiddenTests/testHidden()"]
+hidden_patch = "hidden_guard.patch"
+timeout_min = 30

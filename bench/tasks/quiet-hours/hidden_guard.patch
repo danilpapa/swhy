@@ -1,0 +1,11 @@
+--- /dev/null
++++ b/Tests/InboxTests/HiddenTests.swift
+@@ -0,0 +1,8 @@
++import XCTest
++@testable import Inbox
++
++final class HiddenTests: XCTestCase {
++    func testHidden() {
++        XCTAssertEqual(quiet(hour: 3, start: 22, end: 7), true)
++    }
++}

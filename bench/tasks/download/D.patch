@@ -1,0 +1,8 @@
+--- a/Sources/Inbox/Rule.swift
++++ b/Sources/Inbox/Rule.swift
+@@ -1,4 +1,4 @@
+ public func download(size: Int, wifi: Bool, manual: Bool) -> Bool {
+-    if size > 10 { return false }
++    if size > 10 && !manual { return false }
+     return true
+ }

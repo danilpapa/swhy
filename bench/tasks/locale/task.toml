@@ -1,0 +1,10 @@
+id = "locale"
+repo = "fixture://inbox"
+base = "b3a623f6f14a233973ec83498fd79822b4d745bf"
+source = "synthetic"
+issue = "Для локали fr-CA приложение показывает английский текст, хотя французский перевод доступен."
+fail_to_pass = ["InboxTests/IssueTests/testIssue()"]
+pass_to_pass = "all"
+hidden_guard = ["InboxTests/HiddenTests/testHidden()"]
+hidden_patch = "hidden_guard.patch"
+timeout_min = 30

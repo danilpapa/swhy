@@ -1,0 +1,10 @@
+id = "links"
+repo = "fixture://inbox"
+base = "5e8a69f0ea5fc77b9569954eb45d68c11aca74a3"
+source = "synthetic"
+issue = "У ссылки на канал без параметров при копировании пропадает фрагмент с идентификатором сообщения."
+fail_to_pass = ["InboxTests/IssueTests/testIssue()"]
+pass_to_pass = "all"
+hidden_guard = ["InboxTests/HiddenTests/testHidden()"]
+hidden_patch = "hidden_guard.patch"
+timeout_min = 30

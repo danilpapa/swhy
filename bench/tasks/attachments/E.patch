@@ -1,0 +1,8 @@
+--- a/Sources/Inbox/Rule.swift
++++ b/Sources/Inbox/Rule.swift
+@@ -1,4 +1,4 @@
+ public func photo(_ name: String) -> Bool {
+-    guard name.hasSuffix(".jpg") else { return false }
++    guard name.lowercased().hasSuffix(".jpg") else { return false }
+     return true
+ }

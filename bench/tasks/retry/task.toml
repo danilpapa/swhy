@@ -1,0 +1,10 @@
+id = "retry"
+repo = "fixture://inbox"
+base = "f457f6c6be07046fcb9d45ce3ece94d583194c62"
+source = "synthetic"
+issue = "Временная ошибка HTTP 429 должна приводить к повторной отправке."
+fail_to_pass = ["InboxTests/IssueTests/testIssue()"]
+pass_to_pass = "all"
+hidden_guard = ["InboxTests/HiddenTests/testHidden()"]
+hidden_patch = "hidden_guard.patch"
+timeout_min = 30

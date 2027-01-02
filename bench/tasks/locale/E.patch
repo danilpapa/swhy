@@ -1,0 +1,8 @@
+--- a/Sources/Inbox/Rule.swift
++++ b/Sources/Inbox/Rule.swift
+@@ -1,4 +1,4 @@
+ public func language(_ tag: String) -> String {
+-    if tag != "fr" { return "en" }
++    if tag != "fr" && !tag.hasPrefix("fr-") { return "en" }
+     return "fr"
+ }

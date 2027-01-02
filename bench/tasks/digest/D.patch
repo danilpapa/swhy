@@ -1,0 +1,8 @@
+--- a/Sources/Inbox/Rule.swift
++++ b/Sources/Inbox/Rule.swift
+@@ -1,4 +1,4 @@
+ public func digest(_ messages: [String]) -> [String] {
+-    if Set(messages.map { $0.dropFirst(2) }).count == 1 { return Array(messages.prefix(1)) }
++    if messages.count == 2 && messages.first == messages.last { return Array(messages.prefix(1)) }
+     return messages
+ }

@@ -1,0 +1,10 @@
+id = "draft"
+repo = "fixture://inbox"
+base = "341a1e01923c6bacee2ac5cb993e9e4985d98c4b"
+source = "synthetic"
+issue = "После удаления последнего символа пустой черновик остаётся в списке."
+fail_to_pass = ["InboxTests/IssueTests/testIssue()"]
+pass_to_pass = "all"
+hidden_guard = ["InboxTests/HiddenTests/testHidden()"]
+hidden_patch = "hidden_guard.patch"
+timeout_min = 30

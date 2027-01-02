@@ -1,0 +1,10 @@
+id = "attachments"
+repo = "fixture://inbox"
+base = "1530bcdd315d58d45017cd70f36a783e97070976"
+source = "synthetic"
+issue = "При выборе фото в альбом нельзя добавить файл с расширением JPG в верхнем регистре."
+fail_to_pass = ["InboxTests/IssueTests/testIssue()"]
+pass_to_pass = "all"
+hidden_guard = ["InboxTests/HiddenTests/testHidden()"]
+hidden_patch = "hidden_guard.patch"
+timeout_min = 30

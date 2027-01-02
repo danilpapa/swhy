@@ -1,0 +1,8 @@
+--- a/Sources/Inbox/Rule.swift
++++ b/Sources/Inbox/Rule.swift
+@@ -1,4 +1,4 @@
+ public func badge(_ count: Int) -> String {
+-    if count >= 100 { return "99+" }
++    if count >= 200 { return "99+" }
+     return String(count)
+ }

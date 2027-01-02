@@ -1,0 +1,10 @@
+id = "pin-order"
+repo = "fixture://inbox"
+base = "6148aabdbb4f04fbcc7d864d68aa6f6dd89a2bf4"
+source = "synthetic"
+issue = "Новое закрепление должно попадать на первое место, даже если список уже заполнен."
+fail_to_pass = ["InboxTests/IssueTests/testIssue()"]
+pass_to_pass = "all"
+hidden_guard = ["InboxTests/HiddenTests/testHidden()"]
+hidden_patch = "hidden_guard.patch"
+timeout_min = 30

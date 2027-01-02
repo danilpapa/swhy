@@ -1,0 +1,1 @@
+fix: Never retry login and permission errors (IOS-104)
