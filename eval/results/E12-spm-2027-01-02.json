@@ -1,0 +1,32 @@
+{
+  "head_sha": "fb1afefb790913d2f90b91d5f491d891cb732034",
+  "command": "python3 eval/e12_spm.py",
+  "params": {
+    "rev": "f3b2118d0e86de78d05de8aa0aac537f98ce318c",
+    "test": "SignalServiceKit/tests/Util/OWSFormatTest.swift",
+    "sample": "Signal-iOS isolated Time extension, not E10 or full app"
+  },
+  "metrics": {
+    "lines": 1,
+    "linked": 1,
+    "history_fraction": 1.0,
+    "history_links": 1,
+    "guarding_links": 1,
+    "guarding_fraction": 1.0,
+    "completed": 1,
+    "median_seconds": 15.769126917,
+    "warnings": [],
+    "rows": [
+      {
+        "path": "SignalServiceKit/src/Util/OWSFormat.swift",
+        "line": 186,
+        "history": [
+          "SignalServiceKitTests/OWSFormatTest/testTimeIntervals()"
+        ],
+        "guarding": [
+          "SignalServiceKitTests/OWSFormatTest/testTimeIntervals()"
+        ]
+      }
+    ]
+  }
+}
