@@ -48,15 +48,27 @@ def matrix(task, image):
                 sp.run(["git", "apply", task / f"{stage}.patch"], cwd=repo, check=True)
             cmd = ["swift", "test", "--jobs", "2"]
             if image:
+                # Keep artifacts and XCTest event files on the Linux filesystem.
+                # Retry only a timeout, never a test failure or build error.
+                script = """set -eu
+cp -R /input/Package.swift /input/Sources /input/Tests .
+for attempt in 1 2 3; do
+    rc=0
+    timeout -k 3 45 swift test --jobs 2 --disable-swift-testing >run.log 2>&1 || rc=$?
+    if [ "$rc" != 124 ]; then cat run.log; exit "$rc"; fi
+    echo "XCTest timeout"
+done
+cat run.log
+exit 124"""
                 cmd = ["docker", "run", "--rm", "--network=none", "--cap-drop=ALL",
-                       "-v", f"{repo}:/work", "-w", "/work", image, *cmd]
+                       "-v", f"{repo}:/input:ro", "-w", "/work", image, "sh", "-c", script]
             proc = sp.run(cmd, cwd=repo, text=True, stdout=sp.PIPE, stderr=sp.STDOUT,
                           timeout=meta["timeout_min"] * 60)
             try:
                 check_run(proc.returncode, proc.stdout, TESTS, red)
             except ValueError as exc:
                 raise ValueError(f"{task.name} {stage}: {exc}") from exc
-            result[stage] = dict(passed=sorted(TESTS-red), failed=sorted(red))
+            result[stage] = dict(timeouts=proc.stdout.count("XCTest timeout"), passed=sorted(TESTS-red), failed=sorted(red))
             print(task.name, stage, sorted(red), flush=True)
         return result
 
@@ -102,15 +114,16 @@ def main():
         if args.guards:
             list(pool.map(guarding, TASKS))
             return
-        verified = dict(zip(TASKS, pool.map(guarding, TASKS), strict=True))
+        verified = {task: pool.submit(guarding, task) for task in TASKS}
         image = sp.check_output(["docker", "image", "inspect", IMAGE, "--format",
                                  "{{.Id}}"], text=True).strip()
         sample = signal()
         def run(task):
             meta = load(task)
             return dict(id=task.name, base=meta["base"], source=meta["source"],
-                        guarding=verified[task], stages=matrix(task, image))
-        results = list(pool.map(run, TASKS))
+                        stages=matrix(task, image), guarding=verified[task].result())
+        with ThreadPoolExecutor(2) as linux:
+            results = list(linux.map(run, TASKS))
     counts = {kind: sum(row["source"] == kind for row in results) for kind in ("real", "synthetic")}
     data = dict(head_sha=sp.check_output(["git", "rev-parse", "HEAD"], cwd=ROOT, text=True).strip(),
                 command="python3 -B eval/e16.py", params=dict(image=IMAGE, image_id=image,
