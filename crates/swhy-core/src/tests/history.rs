@@ -85,6 +85,52 @@ fn related(
     Ok(ids)
 }
 
+// Stop at the known fix when the exact declaration survives along a
+// file rename. Ambiguous histories fall back to the full symbol walk.
+fn continuous(repo: &Repo, start: ObjectId, test: &Test, fix: &str, old_path: &str) -> bool {
+    let Ok(log) = git(
+        repo,
+        &[
+            "--literal-pathspecs",
+            "log",
+            "--follow",
+            "--name-only",
+            "-z",
+            "--no-show-signature",
+            "-32",
+            "--format=%H",
+            &start.to_string(),
+            "--",
+            &test.path,
+        ],
+    ) else {
+        return false;
+    };
+    let mut fields = log.split_terminator('\0');
+    while let (Some(sha), Some(raw)) = (fields.next(), fields.next()) {
+        let Some(path) = raw.strip_prefix('\n') else {
+            return false;
+        };
+        if sha == fix {
+            return path == old_path;
+        }
+        let Ok(Some(blob)) = repo.blob_at(sha, path) else {
+            return false;
+        };
+        let parsed = parse::parse_source(path, &blob.data);
+        if parsed
+            .symbols
+            .iter()
+            .filter(|s| s.snapshot.key == test.key)
+            .count()
+            != 1
+        {
+            return false;
+        }
+    }
+    false
+}
+
 pub(super) fn linked(
     repo: &Repo,
     cache: &Cache,
@@ -159,6 +205,19 @@ pub(super) fn linked(
     // a cross-file walk of other current tests.
     if changed.is_empty() {
         return Ok(result);
+    }
+    for test in tests {
+        changed.retain(|(fix, path, key)| {
+            if key == &test.key.0 && continuous(repo, start, test, fix, path) {
+                result.insert(test.id.clone());
+                false
+            } else {
+                true
+            }
+        });
+        if changed.is_empty() {
+            return Ok(result);
+        }
     }
     let mut ranked: Vec<_> = tests.iter().collect();
     ranked.sort_by_cached_key(|t| {
